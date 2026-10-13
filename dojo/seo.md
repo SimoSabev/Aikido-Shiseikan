@@ -134,3 +134,23 @@ Not present, may be added later after owner answers: `Event` for the annual summ
 3. Canonical and hreflang are unchanged on a spot check of `/`, `/програма`, one post and one `/en` page.
 4. JSON-LD on `/` and `/програма` validates, and `foundingDate` is either confirmed or removed.
 5. Search Console: resubmit `/sitemap.xml` after DNS (source: docs/MIGRATION.md §6).
+
+
+## Google Business Profile checklist (owner task, document only)
+
+Status: DRAFT checklist. Nothing here has been done; the profile is the owner's.
+
+1. Name, address, phone exactly as in the site footer and JSON-LD (`dojo/facts.md`): same spelling, same street format, same phone with +359.
+2. Primary category: Aikido school (or the closest available Martial arts school); secondary: Self-defense school, Sports club (only if true).
+3. Website link: `https://www.aikidoshiseikan.com/`; appointment/booking link: `https://www.aikidoshiseikan.com/free-training`.
+4. Opening hours = class hours from `src/content/schedule.ts` (Tuesday, Wednesday, Thursday, Saturday, Sunday); add "special hours" for holidays once Q15 is answered.
+5. Photos: upload real photos only (the USE list in `dojo/photos.md`): hall, kids class (wide shots), adults, entrance when it exists (Q18). No AI images.
+6. Services/products: "Безплатна първа тренировка", "Тренировки за деца", "Тренировки за възрастни", "Курс за начинаещи". No prices until Q2 to Q6 are answered.
+7. Posts: one short post per seminar or course start (from `/новини`).
+8. Reviews: ask satisfied parents and adults for a review with the profile's review link (with consent); reply to every review. Never buy or fake reviews.
+9. Messaging and Q&A: answer the common questions from `dojo/faq.md`.
+10. After the DNS switch: update the website link on the profile, check the NAP again.
+
+## Local content plan (topics only, no facts)
+
+Topics for `/новини` posts that support the target keywords: "Как протича първата тренировка по айкидо", "Айкидо за деца: какво да очаквате като родител", "Подходящо ли е айкидото за възрастни начинаещи", "Какво е айкидо и защо няма състезания", "Облекло и етикет в доджото", "Какво е семинар по айкидо и кой е Шихан Сато". Each post uses only confirmed facts (`dojo/`), real photos, and links to `/free-training` and `/програма`.

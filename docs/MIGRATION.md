@@ -71,8 +71,37 @@ Check any time: `node scripts/verify-urls.mjs <baseUrl>` — currently **97/97 O
 - [ ] Search Console: verification carries over; resubmit `/sitemap.xml`; watch Coverage for 2–4 weeks.
 - [ ] Update the Google Business Profile website link and NAP (name, address, phone) to match the footer exactly.
 - [ ] Keep the Wix site (unpublished) for ~30 days as a fallback, then cancel the plan.
+- [ ] Resend: after installing, verify the sending domain (SPF + DKIM DNS records), set `RESEND_API_KEY`, `LEAD_FROM_EMAIL`, optionally `LEAD_TO_EMAIL` (names in `.env.example`). Send one test lead from `/free-training` and one from `/курс`; check spam folder.
+- [ ] Bing Webmaster Tools: the `msvalidate.01` tag is carried over; resubmit `/sitemap.xml` there too.
+- [ ] Redirect check: open 5 old Wix URLs from the table in section 3 and confirm a 308 to the new URL.
+- [ ] Analytics: decide (see section 8). Nothing is enabled by default and no cookies are set.
+- [ ] Decide the security headers / CSP step (section 8) before or right after launch.
 
 ## 7. Re-running the migration tooling
 
 - `node scripts/import-wix-posts.mjs` — rebuild `src/content/posts/*.md` from the audit.
 - `scripts/wix-audit/*.py` — re-crawl the Wix site (needs Python + Playwright; see the crawler notes in `docs/wix-audit/`).
+
+## 8. Proposals, not enabled (decide with the owner)
+
+### 8.1 Content Security Policy (not enabled: it could break the site overnight)
+Current headers (`next.config.ts`): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`. Proposed next step, in report-only mode first:
+
+```
+Content-Security-Policy-Report-Only:
+  default-src 'self';
+  script-src 'self' 'unsafe-inline';   # Next.js inline bootstrap scripts; move to nonces later
+  style-src 'self' 'unsafe-inline';
+  img-src 'self' data: blob:;
+  font-src 'self';
+  connect-src 'self';
+  frame-ancestors 'self';
+  base-uri 'self';
+  form-action 'self'
+```
+Steps: ship as Report-Only, watch the browser console on `/`, `/free-training`, a post and `/en` for violations for a week, then switch to enforcing. Add `https://vitals.vercel-insights.com` etc. only if an analytics tool is later enabled.
+
+### 8.2 Analytics (not enabled)
+Recommendation: cookieless, aggregate-only (Vercel Web Analytics or Plausible), so no consent banner is needed. Conversion events to track: click on "Запиши се безплатно" (by placement: hero, header, mobile bar, footer), click on the phone number, `?slot=` booking started, form success. Do not enable before the owner approves and the privacy policy (`/privacy-policy`) names the tool.
+
+### 8.3 Google Business Profile (owner task, see `dojo/seo.md` section GBP)

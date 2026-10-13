@@ -54,3 +54,6 @@ next-env.d.ts
 /`
 /'
 /~0.11`
+
+# but keep the names-only template
+!.env.example
