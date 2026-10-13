@@ -1,0 +1,83 @@
+import type { Locale } from "@/lib/site";
+import { dojo } from "@/lib/site";
+
+export interface FaqItem {
+  id: string;
+  q: string;
+  a: string;
+}
+
+/**
+ * Questions and answers for visitors. Every answer is a line marked `confirmed`
+ * in dojo/faq.md (sections 1.3, 3.1, 4.4, 4.6, 5.2 and the phone contact in
+ * dojo/people.md), kept at its own strength. Shared by the home page and, later,
+ * /free-training. No FAQPage JSON-LD yet (owner decision pending).
+ * OWNER-CONFIRM: the clothes answer is migration-team copy (Q7); the booking
+ * answer promises a call back (Q1, Q34).
+ */
+export const faq: Record<Locale, readonly FaqItem[]> = {
+  bg: [
+    {
+      id: "clothes",
+      q: "Какво да облека на първата тренировка?",
+      a: "Достатъчен е спортен екип. Кимоно не е нужно за първата тренировка.",
+    },
+    {
+      id: "fitness",
+      q: "Трябва ли да съм във форма или гъвкав?",
+      a: "Не. Не са нужни опит и специална подготовка. Заниманията развиват координация, гъвкавост и издръжливост.",
+    },
+    {
+      id: "free",
+      q: "Наистина ли първата тренировка е безплатна?",
+      a: "Първата тренировка е безплатна. Елате, вижте залата и решете спокойно.",
+    },
+    {
+      id: "competition",
+      q: "Защо няма състезания?",
+      a: "Обучението по айкидо не акцентува към боя и състезателния принцип. Бойните знания развиват защитните навици и поведението в житейски ситуации. Подпомагат се лидерските умения, работата в екип и вземането на решения, за които се носи отговорност.",
+    },
+    {
+      id: "book",
+      q: "Как да се запиша?",
+      a: `Попълнете формуляра на страницата за безплатна тренировка или се обадете на ${dojo.phone}. Ще ви се обадим, за да изберем удобен ден.`,
+    },
+    {
+      id: "call",
+      q: "Мога ли първо да се обадя?",
+      a: `Да. Обадете се на ${dojo.phone}. Това е телефонът на главния инструктор ${dojo.headInstructor.bg}.`,
+    },
+  ],
+  en: [
+    {
+      id: "clothes",
+      q: "What should I wear to the first class?",
+      a: "Sportswear is enough. You don’t need a gi for your first class.",
+    },
+    {
+      id: "fitness",
+      q: "Do I need to be fit or flexible?",
+      a: "No. You don’t need experience or special preparation. Classes develop coordination, flexibility and endurance.",
+    },
+    {
+      id: "free",
+      q: "Is the first class really free?",
+      a: "The first class is free. Come, see the dojo and decide in your own time.",
+    },
+    {
+      id: "competition",
+      q: "Why are there no competitions?",
+      a: "Aikido training does not emphasise fighting or competition. The martial knowledge gained develops protective habits and how we act in everyday situations. It supports leadership, teamwork and making decisions you take responsibility for.",
+    },
+    {
+      id: "book",
+      q: "How do I sign up?",
+      a: `Fill in the form on the free class page or call ${dojo.phone}. We’ll call you to find a day that suits you.`,
+    },
+    {
+      id: "call",
+      q: "Can I call first?",
+      a: `Yes. Call ${dojo.phone}. It is the phone of the head instructor, ${dojo.headInstructor.en}.`,
+    },
+  ],
+};

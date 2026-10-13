@@ -307,3 +307,11 @@ Status of all questions below: OPEN, no owner answer yet.
 - EN: Do you hold parental consent to publish close-up photos of children? Which photos should be removed?
 - Why: the gallery and kids sections use photos with identifiable children.
 - Default now: only wide group shots of children; close-ups excluded (dojo/photos.md DO-NOT-USE list).
+
+## Home page (added during the P5a implementation)
+
+**Q47. Кога и кой вдига телефона**
+- BG: В кои дни и часове отговаряте на +359 888 005561 и ако не вдигнете, връщате ли обаждането? Кой отговаря освен Сенсей Гетов?
+- EN: On which days and hours do you answer +359 888 005561, and do you call back if you miss a call? Who answers besides Sensei Getov?
+- Why: the home FAQ answers "Мога ли първо да се обадя?" with "Да" and the head instructor's number (confirmed phone contact, dojo/people.md); no hours or call-back promise are printed until answered.
+- Default now: "Да. Обадете се на +359 888 005561. Това е телефонът на главния инструктор Тодор Гетов."

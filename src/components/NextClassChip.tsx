@@ -63,3 +63,23 @@ export function NextClassChip({ locale, isInverted = false }: Props) {
     </Link>
   );
 }
+
+/** The same fact as plain footer text: "Следваща тренировка: днес, 20:00, Възрастни". */
+export function NextClassLine({ locale }: { locale: Locale }) {
+  const d = t(locale);
+  const minuteStamp = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  if (minuteStamp === 0) return <span aria-hidden className="inline-block h-11 w-64 max-w-full" />;
+
+  const { slot, daysAhead, inProgress } = nextClass(new Date(minuteStamp * MINUTE));
+  const when = inProgress ? d.next.now : daysAhead === 0 ? d.next.today : daysAhead === 1 ? d.next.tomorrow : d.days[slot.day].toLowerCase();
+
+  return (
+    <Link href={localePath(locale, "/програма")} className="inline-flex min-h-11 items-center text-ink-soft underline-offset-4 hover:text-ink hover:underline">
+      <span>
+        {d.next.label}: {when}
+        {inProgress ? "" : `, ${slot.start}`}, {d.groups[slot.group]}
+      </span>
+    </Link>
+  );
+}

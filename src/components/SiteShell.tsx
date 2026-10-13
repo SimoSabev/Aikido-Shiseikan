@@ -3,6 +3,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { MotionProvider } from "./motion/Reveal";
 import { MobileActionBar } from "./MobileActionBar";
+import { NoticeBanner } from "./NoticeBanner";
 import type { Locale } from "@/lib/site";
 import { t } from "@/lib/i18n";
 
@@ -21,8 +22,9 @@ export function SiteShell({ locale, children }: Props) {
       >
         {d.skip}
       </a>
+      <NoticeBanner locale={locale} />
       <Header locale={locale} />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="pt-[var(--notice-h,0px)] outline-none">
         {children}
       </main>
       <Footer locale={locale} />

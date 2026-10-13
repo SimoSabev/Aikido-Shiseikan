@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useScroll } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 import { buttonClass } from "./ui";
 import type { Locale } from "@/lib/site";
@@ -27,21 +26,10 @@ function alternateFor(locale: Locale, pathname: string): string {
   return stripped || "/";
 }
 
-/** Scrolled past the top? Read from Motion's scroll value (no raw scroll listener). */
-function useScrolled(threshold = 24): boolean {
-  const { scrollY } = useScroll();
-  return useSyncExternalStore(
-    (onChange) => scrollY.on("change", onChange),
-    () => scrollY.get() > threshold,
-    () => false,
-  );
-}
-
-// avoid-ai-design-ignore-file: K3 (blur only on the fixed nav over scrolling content)
+/** Solid washi with a hairline: no blur, no transparency, readable over any section. */
 export function Header({ locale }: Props) {
   const d = t(locale);
   const pathname = usePathname();
-  const isScrolled = useScrolled();
   const [isOpen, setIsOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const close = () => setIsOpen(false);
@@ -78,10 +66,7 @@ export function Header({ locale }: Props) {
 
   return (
     <header
-      // Constant blur; scrolling only fades in a solid layer and a hairline (opacity, nothing else).
-      className={`fixed inset-x-0 top-0 z-50 bg-washi/75 text-ink backdrop-blur-lg backdrop-saturate-150 before:absolute before:inset-0 before:-z-10 before:bg-washi before:opacity-0 before:transition-opacity before:duration-200 before:ease-[var(--ease-out)] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-ink/10 after:opacity-0 after:transition-opacity after:duration-200 ${
-        isScrolled || isOpen ? "before:opacity-90 after:opacity-100" : ""
-      }`}
+      className="fixed inset-x-0 top-[var(--notice-h,0px)] z-50 border-b border-ink/12 bg-washi text-ink"
     >
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-3 sm:gap-6">
         <Logo locale={locale} />
@@ -139,7 +124,7 @@ export function Header({ locale }: Props) {
       <div
         id="mobile-nav"
         hidden={!isOpen}
-        className="mobile-nav h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain border-t border-ink/5 bg-paper xl:hidden"
+        className="mobile-nav h-[calc(100dvh-var(--header-h)-var(--notice-h,0px))] overflow-y-auto overscroll-contain border-t border-ink/5 bg-washi xl:hidden"
       >
         <nav aria-label={locale === "bg" ? "Мобилна навигация" : "Mobile navigation"} className="container-x py-8">
           <ul className="flex flex-col">

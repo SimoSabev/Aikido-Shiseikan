@@ -38,10 +38,10 @@ interface Dictionary {
   morning: string;
   rest: string;
   footer: {
-    tagline: string;
-    visit: string;
-    contact: string;
+    /** The dojo's own harmony / no-competition wording (from the Wix home page). */
+    statement: string;
     explore: string;
+    privacy: string;
     rights: string;
   };
   news: {
@@ -95,10 +95,9 @@ const bg: Dictionary = {
   morning: "сутрин",
   rest: "Почивен ден",
   footer: {
-    tagline: "Дисциплина, сила и увереност за всички възрасти.",
-    visit: "Елате в доджото",
-    contact: "Връзка с нас",
+    statement: "Обучението в айкидо не акцентува към боя и състезателния принцип.",
     explore: "Разгледайте",
+    privacy: "Политика за поверителност",
     rights: "Всички права запазени.",
   },
   news: {
@@ -156,10 +155,9 @@ const en: Dictionary = {
   morning: "morning",
   rest: "Rest day",
   footer: {
-    tagline: "Discipline, strength and confidence for all ages.",
-    visit: "Visit the dojo",
-    contact: "Get in touch",
+    statement: "Aikido training does not emphasise fighting or competition.",
     explore: "Explore",
+    privacy: "Privacy policy",
     rights: "All rights reserved.",
   },
   news: {

@@ -131,3 +131,6 @@
 - Hero (LCP): един `<Image priority fill>` само за хероя, `fetchPriority="high"` се добавя автоматично от `priority`. `sizes="(min-width: 1320px) 1320px, 100vw"` вместо `100vw` (контейнерът е най-много 1320px). Качество 75-80 за B/W. Източник поне 2560px (hero-throw-bw-1). Всички останали снимки без `priority`, със `loading="lazy"` по подразбиране.
 - Галерия и карти: точни `sizes` (например `(min-width: 768px) 25vw, 50vw`), `object-position` от колоната "Фокусна точка".
 - Задай явни `width`/`height` или `fill` със зададено съотношение, за да няма CLS.
+
+## Home page photo map (P5a, "hall")
+Hero: hero-throw-bw-1 (crop `object-[50%_70%]` on a 120% wide layer so both people stay right of the panel at 1440 and 1024x768). First-class steps: dojo-hall-warm-1, kids-class-hall, adults-practice-3, adults-seiza-line. Instructor: kids-group-sensei (Q46). Gallery: seminar-group-2, kids-class-wide, adults-throw-1, adults-hakama-throw, adults-wrist-grab. Not used on the home page: kids-pin-*, kids-ukemi-help (adult or teenager kneeling over a child), kids-parents-group, kids-belt-tying, kids-smiling.

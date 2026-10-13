@@ -97,7 +97,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scroll-padding-top: calc(var(--header-h) + var(--notice-h, 0px) + 1rem);
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
   }
@@ -380,5 +380,66 @@
 @media (max-width: 639px) {
   html {
     scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/*
+ * Print: /програма prints as a plain black-on-white timetable. No header,
+ * footer, bars, forms or photos; every reveal shown; the week as the grid.
+ */
+@media print {
+  header,
+  footer,
+  form,
+  img,
+  [data-photo],
+  [data-print-hide] {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+  main {
+    padding-top: 0 !important;
+  }
+  main *,
+  main *::before,
+  main *::after {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .schedule-grid {
+    display: grid !important;
+    border: 1px solid #000;
+  }
+  .schedule-days {
+    display: none !important;
+  }
+  .schedule-grid > li {
+    break-inside: avoid;
+    border-color: #000 !important;
+  }
+  .schedule-grid [data-reveal] {
+    border: 1px solid #000 !important;
+  }
+  /* Buttons mean nothing on paper */
+  a[class*="bg-cta"],
+  a[class*="ring-ink/20"] {
+    display: none !important;
+  }
+  main section {
+    padding-block: 1rem !important;
+  }
+  a {
+    text-decoration: none;
   }
 }

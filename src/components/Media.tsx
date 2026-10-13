@@ -30,7 +30,7 @@ export function Photo({ name, alt, sizes, className, imgClassName, priority, fil
     />
   );
   return (
-    <div className={`relative overflow-hidden ${className ?? ""}`}>
+    <div data-photo="" className={`relative overflow-hidden ${className ?? ""}`}>
       {image}
     </div>
   );

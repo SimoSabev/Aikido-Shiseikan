@@ -34,3 +34,9 @@ Preview server for the night: own `next start -p 3101` (port 3100 is held by ano
 
 ## P4 Critic panel (done)
 - Five project critic agents via Workflow: votes hall 4, first-class 1, week 0, editorial 0; points hall 402, first-class 388, editorial 357, week 350. Winner: hall. Decision, merge list and repeated fixes: docs/overnight/DECISION.md.
+
+## P5a Home and shell (done)
+- One implementer agent ported the winning concept to the real home (`/`, `/en`) and the shell: new `src/components/home/*` (Hero with solid washi panel, NextClassRows one row per kind, ScheduleSection with audience anchors, FirstClassSteps, PathStatement, Instructor, FaqSection from `src/content/faq.ts`, SignUpBand, Gallery); Header solid washi; Footer light and quiet; MobileActionBar shows only after the hero CTA leaves view and hides over forms (IntersectionObserver); NoticeBanner driven by `src/content/notice.ts` (null = off); print styles for the schedule; lab removed.
+- Copy hygiene: stat strip and the "30"/"35 години" claims removed; FAQ only from confirmed answers; new question Q47 (phone hours).
+- Gates after the change (its own run): qa ALL PASSED (tsc, eslint, verify-urls 97/97, overflow 7 widths, console, reduced-motion, no-JS, detector 0/0).
+- Lead check of the fold at 1440 and 390: single CTA, first rows visible, photo crop clear of the panel.

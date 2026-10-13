@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ClassKind, ClassSlot } from "@/content/schedule";
-import { classKinds, kindOf, restDays, slotAt, slotId, slotsForDay, startTimes, weekdays } from "@/content/schedule";
+import { classKinds, kindOf, restDays, slotId, slotsForDay, weekdays } from "@/content/schedule";
 import type { Locale } from "@/lib/site";
 import { localePath } from "@/lib/site";
 import { t } from "@/lib/i18n";
@@ -11,6 +11,8 @@ type Props = {
   locale: Locale;
   /** Show the "first class is free" footer with CTA. */
   withCta?: boolean;
+  /** The four-colour key above the week (default on; pages that name the kinds themselves can drop it). */
+  withLegend?: boolean;
 };
 
 /**
@@ -65,62 +67,42 @@ function Block({ slot, locale, index }: { slot: ClassSlot; locale: Locale; index
   );
 }
 
-export function WeekSchedule({ locale, withCta = false }: Props) {
+export function WeekSchedule({ locale, withCta = false, withLegend = true }: Props) {
   const d = t(locale);
-  const times = startTimes();
 
   return (
     <div>
-      <Legend locale={locale} />
+      {withLegend && <Legend locale={locale} />}
 
-      {/* Desktop / tablet: week × time matrix */}
-      <div className="mt-10 hidden overflow-hidden rounded-[var(--radius-l)] bg-white ring-1 ring-ink/8 md:block">
-        <table className="w-full table-fixed border-collapse">
-          <caption className="sr-only">{locale === "bg" ? "Седмична програма" : "Weekly schedule"}</caption>
-          <thead>
-            <tr>
-              <th scope="col" className="w-20 p-4 text-left text-sm font-medium text-ink-faint">
-                <span className="sr-only">{locale === "bg" ? "Час" : "Time"}</span>
-              </th>
-              {weekdays.map((day) => (
-                <th
-                  key={day}
-                  scope="col"
-                  className={`p-4 text-left text-[0.95rem] font-bold ${restDays.includes(day) ? "text-ink-faint" : "text-ink"}`}
-                >
-                  <span className="lg:hidden">{d.daysShort[day]}</span>
-                  <span className="hidden lg:inline">{d.days[day]}</span>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {times.map((time, row) => (
-              <tr key={time} className="border-t border-ink/6">
-                <th scope="row" className="p-4 text-left align-top text-[0.95rem] font-bold tabular-nums text-ink-soft">
-                  {time}
-                </th>
-                {weekdays.map((day, col) => {
-                  const slot = slotAt(day, time);
-                  const isRest = restDays.includes(day);
-                  return (
-                    <td key={day} className={`h-[7.5rem] p-1.5 align-top ${isRest ? "bg-washi" : ""}`}>
-                      {slot ? (
-                        <Block slot={slot} locale={locale} index={row * 2 + col} />
-                      ) : isRest && time === times[0] ? (
-                        <span className="block p-3 text-sm text-ink-faint">{d.rest}</span>
-                      ) : null}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {/* Tablet / desktop: one column per day, each class stacked in its day (no empty time rows) */}
+      <ol className="schedule-grid mt-10 hidden grid-cols-7 divide-x divide-ink/10 rounded-[var(--radius-l)] bg-white ring-1 ring-ink/8 md:grid">
+        {weekdays.map((day) => {
+          const slots = slotsForDay(day);
+          const isRest = restDays.includes(day);
+          return (
+            <li key={day} className={`min-w-0 p-2 ${isRest ? "bg-washi" : ""}`}>
+              <p className={`px-1 pb-2 pt-1 text-[0.95rem] font-bold ${isRest ? "text-ink-faint" : "text-ink"}`}>
+                <span className="lg:hidden">{d.daysShort[day]}</span>
+                <span className="hidden lg:inline">{d.days[day]}</span>
+              </p>
+              {slots.length === 0 ? (
+                <p className="px-1 text-sm text-ink-faint">{d.rest}</p>
+              ) : (
+                <ul className="grid gap-2">
+                  {slots.map((slot, i) => (
+                    <li key={`${slot.start}-${slot.group}`} className="min-h-[5.75rem]">
+                      <Block slot={slot} locale={locale} index={day + i} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ol>
 
       {/* Phone: one card per day; the day stacks above its classes on narrow screens */}
-      <ol className="mt-8 space-y-2 md:hidden">
+      <ol className="schedule-days mt-8 space-y-2 md:hidden">
         {weekdays.map((day) => {
           const slots = slotsForDay(day);
           return (
