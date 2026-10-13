@@ -17,3 +17,6 @@ Preview server for the night: own `next start -p 3101` (port 3100 is held by ano
 - Harness test: a fresh sub-agent with only the harness answered 10/10 correctly, no gaps.
 - qa baseline: all PASS (tsc, eslint, verify-urls 97/97, overflow 7 widths, console, reduced-motion, no-JS, detector).
 - Findings for later phases: no-JS already handled by a `<noscript>` override in both layouts; LeadForm already has autocomplete, honeypot, role=alert/status; gallery uses kids-parents-group (close-up children, replace); no solo portrait of Sensei.
+
+## P2 Gap audit (done)
+- docs/overnight/GAP-AUDIT.md: every checklist item scored. Main no-owner gaps: FAQ, fuller first-class section, parent objections, etiquette, how-to-find-us (sourced facts only), notice banner, `.env.example`, print styles, hover gating, gallery photo swap, mobile bar vs home form overlap, `.ics`, OG images (add only), CSP/go-live/GBP/analytics docs, hero polish.
