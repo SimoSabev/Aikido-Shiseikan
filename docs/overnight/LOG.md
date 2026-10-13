@@ -24,3 +24,10 @@ Preview server for the night: own `next start -p 3101` (port 3100 is held by ano
 ## P1 Research (done)
 - Four parallel agents via the Workflow tool, files in docs/research/overnight-{A-world-sites,B-local-competitors,C-conversion-ux,D-motion}.md.
 - Key takeaways: closest model is Kokikai Berlin (one offer H1, one filled button, first 460px on phone); no dark-wash heroes; one CTA label repeated; schedule as stacked list on phone and grid on desktop with next-2-3 teaser; first-class as 6 plain steps; trust by lineage in words; only 2 of 8 Varna aikido clubs publish prices (about 45 to 70 EUR/month market), none has real slot booking; rival Dojoto is strict-discipline and well funded; current hero looks finished at about 1.0 to 1.4s, not 1.8s, because the front-loaded ease-outs leave an invisible tail, and the photo wipe runs mostly under the washi gradient.
+
+## P3 Layout concepts (done)
+- One implementer agent built four live home concepts behind a guarded lab route: `/lab/hall`, `/lab/week`, `/lab/first-class`, `/lab/editorial` (+ picker `/lab`). Guard: `notFound()` when NODE_ENV=production and LAB!=1; noindex; not in sitemap; `dynamicParams=false`. Verified: a normal build gives 404 for /lab and nothing in sitemap.xml.
+- Descriptions and header/footer/inner-page implications: docs/overnight/CONCEPTS.md. Screenshots: docs/overnight/shots/concepts/ (full page, fold, and readable slices in parts/).
+- Checks by the builder: tsc, eslint, detector 0 P0 0 P1, no overflow at 1440/390/320.
+- Known: language switcher on /lab pages loops on /en/lab (lab-only artefact). `kids-group-sensei` (children's faces) is used for the instructor in all four, as on the current live home page; consent question Q46.
+- Note: `.next` currently holds a LAB=1 build; rebuild before relying on any server.
