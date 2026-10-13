@@ -11,9 +11,6 @@ import { NextClassRows } from "./NextClassRows";
 
 // avoid-ai-design-ignore-file: SD5 (every headline line gets the same span for the rise; no word is accented)
 
-/** Entrance delay for one element of the hero sequence (see .hero-fade in globals.css). */
-const at = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
-
 /**
  * Home hero, "the hall". One full-bleed photograph is the first screen; the
  * offer sits on a SOLID washi panel (no wash or gradient over the photo).
@@ -23,8 +20,10 @@ const at = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
  * empty wall). Phones: a short photo band, then the panel, with the button and
  * the first two next-class rows inside 390x844.
  *
- * One slow entrance, once, in plain CSS (.hero-* in globals.css): the final
- * state is the natural state, so reduced motion and no JS show it at once.
+ * One slow entrance, once, in plain CSS (.hero-* in motion.css): a washi veil
+ * lifts off the photo, the name, the headline lines, the offer, the button and
+ * the class rows follow in reading order. The final state is the natural state,
+ * so reduced motion and no JS show it at once.
  */
 export function Hero({ locale }: { locale: Locale }) {
   const c = homeContent[locale].hero;
@@ -53,7 +52,7 @@ export function Hero({ locale }: { locale: Locale }) {
 
         <div className="container-x relative w-full">
           <div className="bg-washi pb-6 pt-5 lg:w-[min(38rem,50vw)] lg:rounded-t-[var(--radius-m)] lg:p-8 xl:p-9">
-            <p className="hero-fade font-semibold text-ai" style={at(0.2)}>
+            <p className="hero-kicker font-semibold text-ai">
               {c.kicker}
             </p>
 
@@ -68,11 +67,11 @@ export function Hero({ locale }: { locale: Locale }) {
               ))}
             </h1>
 
-            <p className="hero-fade mt-4 max-w-[34rem] text-lead text-ink-soft" style={at(0.7)}>
+            <p className="hero-sub mt-4 max-w-[34rem] text-lead text-ink-soft">
               {c.sub}
             </p>
 
-            <div className="hero-fade mt-6 flex flex-wrap items-center gap-x-6 gap-y-0" style={at(0.85)}>
+            <div className="hero-cta mt-6 flex flex-wrap items-center gap-x-6 gap-y-0">
               <Link href="#zapishi-se" data-hero-cta="" className={buttonClass("primary", "", "lg")}>
                 {d.cta.freeClass}
               </Link>
@@ -84,7 +83,7 @@ export function Hero({ locale }: { locale: Locale }) {
               </span>
             </div>
 
-            <div className="hero-fade mt-4 lg:mt-6" style={at(1)}>
+            <div className="mt-4 lg:mt-6">
               <p className="mb-1 text-[0.8125rem] font-semibold text-ink-soft">{c.slotsLabel}</p>
               <NextClassRows locale={locale} />
             </div>

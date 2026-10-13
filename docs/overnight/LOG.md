@@ -46,3 +46,9 @@ Preview server for the night: own `next start -p 3101` (port 3100 is held by ano
 - SEO: FAQPage JSON-LD on `/free-training`; per-page OG images via `src/content/og.ts` (BG pages only); `git diff HEAD -- src/content/pages.ts src/content/redirects.ts` empty; verify-urls 97/97.
 - Judgement calls: removed three close-up child photos and an AI image from post bodies, the Greece post's `seminar-mat-wide`; privacy page now says no cookies are set; sponsors intro rewritten to drop an unsourced claim. `.ics` not built (Q48): the form requests a class, it does not confirm one.
 - New owner questions Q48 to Q50. Gates: qa ALL PASSED on its own run.
+
+## P6 Motion pass (done)
+- Implementer applied docs/research/overnight-D-motion.md: hero entrance rewritten in `src/app/motion.css` (veil 1.65s, settle 1.8s, kicker, 3 masked headline lines, sub, CTA, staggered rows; `backwards` fill, natural style = final state), CSS-first reveals with one IntersectionObserver leaf (`RevealObserver`) and a failsafe (content is visible before hydration and without JS), schedule ink-fill clips a tint layer only, press feedback 0.97/120ms, FAQ open 200ms, page title via CSS, logo hover rotation removed, live-dot limited to 2 iterations. `motion` dependency removed (nothing imports it any more).
+- Measured with getAnimations() at 250/500/1000/1500 ms (frames in docs/overnight/shots/motion/): photo opens visibly from 0.5s, CTA 80% by 1.0s and 95% by 1.15s, all hero animations gone by 2.5s; no hydration replay; CLS 0 to 0.0035 (font swap, same under reduced motion).
+- Deviations from the spec (documented by the implementer): veil 1.65s instead of 1.3s so the opening is visible, lines start at 100% + 0.2em, `overflow: hidden` on the photo, ink fill 500ms.
+- Lead check: frames at 500 ms and 1000 ms inspected; independent motion-reviewer agent launched.

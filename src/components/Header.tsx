@@ -111,10 +111,10 @@ export function Header({ locale }: Props) {
             <span className="sr-only">{isOpen ? d.nav.close : d.nav.menu}</span>
             <span aria-hidden className="relative block h-3 w-5">
               <span
-                className={`absolute left-0 top-0 h-[1.5px] w-5 bg-current transition-transform duration-300 ${isOpen ? "translate-y-[5px] rotate-45" : ""}`}
+                className={`absolute left-0 top-0 h-[1.5px] w-5 bg-current transition-transform duration-200 ease-[var(--ease-out)] ${isOpen ? "translate-y-[5px] rotate-45" : ""}`}
               />
               <span
-                className={`absolute bottom-0 left-0 h-[1.5px] w-5 bg-current transition-transform duration-300 ${isOpen ? "-translate-y-[5.5px] -rotate-45" : ""}`}
+                className={`absolute bottom-0 left-0 h-[1.5px] w-5 bg-current transition-transform duration-200 ease-[var(--ease-out)] ${isOpen ? "-translate-y-[5.5px] -rotate-45" : ""}`}
               />
             </span>
           </button>

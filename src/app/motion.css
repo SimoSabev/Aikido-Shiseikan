@@ -1,0 +1,215 @@
+/*
+ * Motion. Plain CSS, compositor-only (transform, opacity, clip-path, scale, translate).
+ *
+ * Rule of thumb in this file: the NATURAL style of every element is its FINAL style.
+ * Keyframes carry only the `from` state and use `backwards` fill, so reduced motion,
+ * no JS and "animation finished" are all the same rendered state.
+ * Big and slow: the home hero entrance only (about 1.8s, once). Everything else is light.
+ */
+
+/* ---- Home hero entrance (components/home/Hero.tsx, NextClassRows.tsx) ---- */
+
+.hero-photo {
+  background: var(--washi-2);
+  overflow: hidden; /* the settling photo (scale 1.06) must not spill past the band */
+}
+/* A washi veil over the photo; its natural position is off the photo (to the left). */
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--washi);
+  transform: translateX(-101%);
+  pointer-events: none;
+}
+/* On desktop the photo layer is 120% wide (Hero.tsx); size the veil to the screen so its edge
+   enters at the right edge of the screen and the opening is visible from the first moment. */
+@media (min-width: 1024px) {
+  .hero-photo::after {
+    right: calc(100% / 6);
+  }
+}
+.hero-photo-img {
+  transform-origin: 62% 50%;
+}
+
+@keyframes hero-veil {
+  from {
+    transform: translateX(0);
+  }
+}
+@keyframes hero-settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+/* The mask has 0.16em of bottom padding, so start the line fully below it (no stray glyph tops). */
+@keyframes hero-rise {
+  from {
+    transform: translateY(calc(100% + 0.2em));
+  }
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hero-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--dy, 10px));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo::after {
+    animation: hero-veil 1.65s var(--ease-sweep) 0.05s backwards;
+  }
+  .hero-photo-img {
+    animation: hero-settle 1.8s var(--ease-settle) 0s backwards;
+  }
+  .hero-kicker {
+    animation: hero-in 0.7s var(--ease-settle) 0.25s backwards;
+  }
+  .hero-line {
+    animation: hero-rise 1.1s var(--ease-rise) calc(0.35s + min(var(--i, 0), 3) * 0.12s) backwards;
+  }
+  .hero-sub {
+    --dy: 8px;
+    animation: hero-up 0.8s var(--ease-rise) 0.65s backwards;
+  }
+  .hero-cta {
+    --dy: 10px;
+    animation: hero-up 0.8s var(--ease-rise) 0.75s backwards;
+  }
+  .hero-cell {
+    --dy: 10px;
+    animation: hero-up 0.7s var(--ease-rise) calc(0.9s + var(--i, 0) * 0.08s) backwards;
+  }
+}
+
+/* Without scripting the next-class rows are never filled in: hide the empty placeholder rows. */
+@media (scripting: none) {
+  .rows-placeholder {
+    display: none;
+  }
+}
+
+/* ---- Inner pages: title and lead settle in on load (never hidden before hydration) ---- */
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* Form outcome: success panel moves, an error only fades (serious tone, no shake). */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* FAQ answer, opacity and a few pixels only. */
+@keyframes faq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-in {
+    animation: page-in 0.6s var(--ease-out) 0.05s backwards;
+  }
+  .page-in-lead {
+    animation: page-in 0.6s var(--ease-out) 0.13s backwards;
+  }
+  .enter-up {
+    animation: enter-up 0.28s var(--ease-out) backwards;
+  }
+  .enter-fade {
+    animation: enter-fade 0.2s var(--ease-out) backwards;
+  }
+  /* Not when the summary is keyboard-focused: nothing animates on keyboard actions. */
+  details[open]:not(:has(> summary:focus-visible)) > :not(summary) {
+    animation: faq-in 0.2s var(--ease-out) backwards;
+  }
+
+  /* The one ambient motion: a live dot, two pulses (under 5s), then still. */
+  .live-dot::after {
+    animation: pulse-ring 2.4s var(--ease-out) 2;
+  }
+
+  /* Mobile menu: opens in 200ms, closes instantly (the hidden attribute). */
+  .mobile-nav:not([hidden]) {
+    transition:
+      opacity 0.2s var(--ease-out),
+      translate 0.2s var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
+
+/* ---- Scroll reveals (components/motion/Reveal.tsx + RevealObserver.tsx) ----
+ * Content is visible in the server HTML. The hidden pre-state exists only when
+ * scripting is on and motion is allowed; one IntersectionObserver sets data-in once
+ * per block. If the script never arrives, a 3s failsafe shows everything anyway. */
+
+@keyframes rv-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-reveal] {
+    transition:
+      opacity 450ms var(--ease-out),
+      transform 450ms var(--ease-out);
+    transition-delay: calc(var(--rv-delay, 0s) + min(var(--rv-i, 0), 5) * 60ms);
+  }
+  [data-reveal]:not([data-in]) {
+    opacity: 0;
+    transform: translateY(var(--rv-y, 8px));
+  }
+  html:not([data-rv-ready]) [data-reveal]:not([data-in]) {
+    animation: rv-failsafe 0.01s linear 3s forwards;
+  }
+
+  /* Schedule ink: only the tint layer fills in, text and the colour band stay readable. */
+  [data-ink] {
+    position: relative;
+    isolation: isolate;
+    background-color: transparent;
+  }
+  [data-ink]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--ink-tint);
+    transition: clip-path 500ms var(--ease-settle);
+    transition-delay: calc(min(var(--rv-i, 0), 6) * 50ms);
+  }
+  [data-ink]:not([data-in])::before {
+    clip-path: inset(0 0 100% 0);
+  }
+  html:not([data-rv-ready]) [data-ink]:not([data-in])::before {
+    animation: ink-failsafe 0.01s linear 3s forwards;
+  }
+}
+@keyframes ink-failsafe {
+  to {
+    clip-path: inset(0);
+  }
+}

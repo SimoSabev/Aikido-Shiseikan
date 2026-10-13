@@ -3,8 +3,8 @@ type Size = "sm" | "md" | "lg";
 
 const base =
   "inline-flex items-center justify-center gap-2.5 rounded-[var(--radius-m)] font-semibold " +
-  "transition-[background-color,color,box-shadow,scale] duration-150 ease-[var(--ease-out)] " +
-  "select-none active:scale-[0.98] focus-visible:outline-offset-4";
+  "[transition:background-color_150ms_ease,color_150ms_ease,box-shadow_150ms_ease,scale_120ms_var(--ease-out)] " +
+  "select-none active:scale-[0.97] focus-visible:outline-offset-4";
 
 const sizes: Record<Size, string> = {
   sm: "min-h-11 px-5 text-[0.94rem]",

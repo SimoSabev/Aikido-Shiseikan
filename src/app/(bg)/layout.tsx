@@ -28,9 +28,6 @@ export default function BgRootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="bg" className={`${unbounded.variable} ${onest.variable}`}>
       <body>
-        <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}"}</style>
-        </noscript>
         <SiteShell locale="bg">{children}</SiteShell>
       </body>
     </html>

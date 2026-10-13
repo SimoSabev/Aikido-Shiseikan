@@ -28,9 +28,6 @@ export default function EnRootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${unbounded.variable} ${onest.variable}`}>
       <body>
-        <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}"}</style>
-        </noscript>
         <SiteShell locale="en">{children}</SiteShell>
       </body>
     </html>

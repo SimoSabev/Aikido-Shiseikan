@@ -20,7 +20,7 @@ export function Logo({ locale, isInverted = false }: Props) {
   return (
     <Link
       href={localePath(locale, "/")}
-      className="group flex min-w-0 items-center gap-2 min-[360px]:gap-2.5"
+      className="flex min-w-0 items-center gap-2 min-[360px]:gap-2.5"
       aria-label={locale === "bg" ? "Шисейкан Айкидо Доджо, начало" : "Shiseikan Aikido Dojo, home"}
     >
       <Image
@@ -28,7 +28,7 @@ export function Logo({ locale, isInverted = false }: Props) {
         alt=""
         width={46}
         height={45}
-        className="h-[40px] w-auto flex-none transition-transform duration-500 ease-[var(--ease-out)] group-hover:-rotate-12 min-[360px]:h-[46px]"
+        className="h-[40px] w-auto flex-none min-[360px]:h-[46px]"
       />
       <Image src={isInverted ? wordmarkLight : wordmark} alt="" width={134} height={38} className="h-[32px] w-auto min-[360px]:h-[38px]" />
     </Link>

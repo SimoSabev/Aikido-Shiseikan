@@ -122,7 +122,7 @@ export function LeadForm({ locale, kind }: Props) {
         ref={statusRef}
         role="status"
         tabIndex={-1}
-        className="enter-fade flex flex-col items-center rounded-[var(--radius-m)] bg-white p-10 text-center text-ink ring-1 ring-ink/8 outline-none"
+        className="enter-up flex flex-col items-center rounded-[var(--radius-m)] bg-white p-10 text-center text-ink ring-1 ring-ink/8 outline-none"
       >
         <CheckCircle size={64} weight="light" className="text-kids" aria-hidden />
         <p className="mt-5 font-display text-h3">{c.okTitle}</p>

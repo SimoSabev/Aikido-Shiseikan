@@ -16,7 +16,7 @@ Full rules: `dojo/brand.md`. Tokens: `src/app/globals.css`. Do not undo the owne
 - Icons: Phosphor only, no hand-rolled SVG.
 
 ## Motion
-- Big and slow only in the first home section's entrance (CSS keyframes in `globals.css`, runs once, about 1.8s, final state for reduced-motion and no-JS).
+- Big and slow only in the first home section's entrance (CSS keyframes in `src/app/motion.css`, runs once, about 1.8s, final state for reduced-motion and no-JS).
 - Everywhere else light: reveal, press feedback, hover on pointer devices only. Transform, opacity, clip-path only.
 - Use the `animate`, `review-animations`, `improve-animations` skills for any change. No scroll listeners.
 

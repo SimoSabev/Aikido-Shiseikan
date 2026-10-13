@@ -5,7 +5,7 @@ This file is for THIS repo. It overrides the generic parent `C:\Users\User\CLAUD
 ## What this is
 Bespoke Next.js site for Shiseikan Aikido Dojo, Varna, Bulgaria. It replaces a Wix site 1:1 on URLs (BG at root with Cyrillic slugs, EN under `/en`, posts BG-only). Not yet deployed; DNS still points at Wix. Goal: the best dojo site in Bulgaria, serious and traditional but modern, very readable, with one unmistakable action: book the free first class.
 
-Stack: Next.js 16.4 App Router + Turbopack (two root layouts via route groups `src/app/(bg)` and `src/app/(en)`), React 19.3, Tailwind v4 (`@theme inline` tokens in `src/app/globals.css`), motion/react 12, Phosphor icons.
+Stack: Next.js 16.4 App Router + Turbopack (two root layouts via route groups `src/app/(bg)` and `src/app/(en)`), React 19.3, Tailwind v4 (`@theme inline` tokens in `src/app/globals.css`, motion in `src/app/motion.css`, plain CSS plus one IntersectionObserver leaf), Phosphor icons.
 
 ## Commands
 ```bash

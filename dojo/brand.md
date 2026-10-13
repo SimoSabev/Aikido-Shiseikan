@@ -28,7 +28,7 @@ Radius 2 to 4px (`--radius-s/m/l`). One shadow language, one icon family (Phosph
 The original Wix wordmark `public/media/brand/wordmark.png`, with a light variant for dark grounds. Never re-typeset it.
 
 ## Motion
-- Big and slow motion only in the entrance of the first home section (CSS keyframes in `globals.css`, ease `--ease-hero`, finished feeling at about 1.8s, runs once).
+- Big and slow motion only in the entrance of the first home section (CSS keyframes in `src/app/motion.css`, eases `--ease-sweep/--ease-settle/--ease-rise`, finished feeling at about 1.8s, runs once).
 - Everywhere else light: subtle reveals, press feedback, hover (hover only on pointer devices).
 - Animate transform, opacity and clip-path only, never layout properties.
 - `prefers-reduced-motion` and no-JS must show the final state with all content visible.

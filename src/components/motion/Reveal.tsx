@@ -1,95 +1,63 @@
-"use client";
+import type { CSSProperties, ReactNode } from "react";
 
-import type { ReactNode } from "react";
-import { MotionConfig, motion } from "motion/react";
-import type { Variants } from "motion/react";
+// avoid-ai-design-ignore-file: M1 (used for list cascades and a few blocks only, not every section)
 
-/** Strong ease-out (Emil Kowalski's UI curve). */
-const EASE = [0.23, 1, 0.32, 1] as const;
+/**
+ * Scroll reveals, CSS first. These are plain server components: the content is in the
+ * HTML and visible. The hidden pre-state, the transition and the failsafe live in
+ * motion.css and exist only when scripting is on and motion is allowed; one tiny
+ * client leaf (RevealObserver, mounted in SiteShell) sets `data-in` once per block.
+ */
 
-/** Site-wide: honour the OS "reduce motion" setting for every Motion animation. */
-export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
-}
-
-// avoid-ai-design-ignore-file: M1 (used for list cascades + inner-page titles only, not every section)
 type RevealProps = {
   children: ReactNode;
   className?: string;
-  /** Rise distance in px — keep it small; this is a whisper, not a slide. */
+  /** Rise distance in px. Keep it small; this is a whisper, not a slide (default 8). */
   y?: number;
+  /** Extra delay in seconds, on top of the group stagger. */
   delay?: number;
   as?: "div" | "li" | "section" | "header";
 };
 
+const DEFAULT_Y = 8;
+
+function revealStyle(y: number, delay: number): CSSProperties | undefined {
+  if (y === DEFAULT_Y && delay === 0) return undefined;
+  return { "--rv-y": `${y}px`, "--rv-delay": `${delay}s` } as CSSProperties;
+}
+
 /** Light fade-and-settle once, when the block first scrolls into view. */
-export function Reveal({ children, className, y = 10, delay = 0, as = "div" }: RevealProps) {
-  const Tag = motion[as];
+export function Reveal({ children, className, y = DEFAULT_Y, delay = 0, as: Tag = "div" }: RevealProps) {
   return (
-    <Tag
-      data-reveal=""
-      className={className}
-      initial={{ opacity: 0, transform: `translateY(${y}px)` }}
-      whileInView={{ opacity: 1, transform: "translateY(0px)" }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.5, ease: EASE, delay }}
-    >
+    <Tag data-reveal="" className={className} style={revealStyle(y, delay)}>
       {children}
     </Tag>
   );
 }
 
-const groupVariants: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.05, delayChildren: 0.04 } },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, transform: "translateY(10px)" },
-  show: { opacity: 1, transform: "translateY(0px)", transition: { duration: 0.5, ease: EASE } },
-};
-
-/** Parent for a list whose items should appear in a short cascade (capped by count). */
-export function RevealGroup({ children, className, as = "ul" }: { children: ReactNode; className?: string; as?: "ul" | "ol" | "div" }) {
-  const Tag = motion[as];
-  return (
-    <Tag className={className} variants={groupVariants} initial="hidden" whileInView="show" viewport={{ once: true, amount: "some" }}>
-      {children}
-    </Tag>
-  );
+/** Parent for a list whose items should appear in a short cascade (60ms apart, capped at 5). */
+export function RevealGroup({ children, className, as: Tag = "ul" }: { children: ReactNode; className?: string; as?: "ul" | "ol" | "div" }) {
+  return <Tag className={className}>{children}</Tag>;
 }
 
-export function RevealItem({ children, className, as = "li" }: { children: ReactNode; className?: string; as?: "li" | "div" }) {
-  const Tag = motion[as];
+/** One block of a group. The observer staggers the items that enter the screen together. */
+export function RevealItem({ children, className, as: Tag = "li" }: { children: ReactNode; className?: string; as?: "li" | "div" }) {
   return (
-    <Tag data-reveal="" className={className} variants={itemVariants}>
+    <Tag data-reveal="" className={className}>
       {children}
     </Tag>
   );
 }
 
 /**
- * Timetable block: colour "fills" downward like ink soaking cloth.
- * The in-view trigger sits on an unclipped wrapper — Chromium's
- * IntersectionObserver honours the target's own clip-path, so a fully
- * clipped element would never count as visible.
+ * Timetable block. Only its tint layer fills in downward, like ink soaking cloth
+ * (a clip-path on ::before in motion.css): the text and the colour band are always readable.
+ * The tint colour comes from the kind's `--ink-tint` (see kindStyle in WeekSchedule).
  */
 export function InkFill({ children, className, index = 0 }: { children: ReactNode; className?: string; index?: number }) {
   return (
-    <motion.div className="h-full" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.5 }}>
-      <motion.div
-        data-reveal=""
-        className={className}
-        variants={{
-          hidden: { clipPath: "inset(0 0 100% 0 round 2px)" },
-          show: {
-            clipPath: "inset(0 0 0% 0 round 2px)",
-            transition: { duration: 0.6, ease: EASE, delay: Math.min(index, 10) * 0.05 },
-          },
-        }}
-      >
-        {children}
-      </motion.div>
-    </motion.div>
+    <div data-ink="" className={className} style={{ "--rv-i": index } as CSSProperties}>
+      {children}
+    </div>
   );
 }

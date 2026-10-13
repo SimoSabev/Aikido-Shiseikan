@@ -19,10 +19,10 @@ type Props = {
  * pill:  strong fill for small labels
  */
 export const kindStyle: Record<ClassKind, { block: string; dot: string; pill: string }> = {
-  kids: { block: "bg-kids-tint border-t-4 border-kids", dot: "bg-kids", pill: "bg-kids text-white" },
-  morning: { block: "bg-morning-tint border-t-4 border-morning", dot: "bg-morning", pill: "bg-morning text-ink" },
-  adults: { block: "bg-adults-tint border-t-4 border-adults", dot: "bg-adults", pill: "bg-adults text-white" },
-  family: { block: "bg-family-tint border-t-4 border-family", dot: "bg-family", pill: "bg-family text-white" },
+  kids: { block: "bg-kids-tint [--ink-tint:var(--c-kids-tint)] border-t-4 border-kids", dot: "bg-kids", pill: "bg-kids text-white" },
+  morning: { block: "bg-morning-tint [--ink-tint:var(--c-morning-tint)] border-t-4 border-morning", dot: "bg-morning", pill: "bg-morning text-ink" },
+  adults: { block: "bg-adults-tint [--ink-tint:var(--c-adults-tint)] border-t-4 border-adults", dot: "bg-adults", pill: "bg-adults text-white" },
+  family: { block: "bg-family-tint [--ink-tint:var(--c-family-tint)] border-t-4 border-family", dot: "bg-family", pill: "bg-family text-white" },
 };
 
 /** Every class in the timetable opens the free-class form with that class chosen. */

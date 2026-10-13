@@ -17,8 +17,8 @@ type Props = {
 /**
  * Inner-page header, concept "hall": a solid washi ground under the fixed
  * header, ONE calm photographic band with nothing on it, then the H1 and lead
- * in a narrow reading column. No overlay, no entrance animation: the text is
- * there on the first paint.
+ * in a narrow reading column. No overlay. The title and lead settle in with a
+ * CSS animation (page-in, 8px, 0.6s); the text is in the HTML and visible without JS.
  */
 export function PageHero({ photo, alt, focus = "object-center", title, lead, children }: Props) {
   return (
@@ -34,8 +34,8 @@ export function PageHero({ photo, alt, focus = "object-center", title, lead, chi
       />
       <div className="container-x pb-10 pt-8 md:pb-14 md:pt-12">
         <div className="max-w-[46rem]">
-          <h1 className="font-display text-[clamp(1.9rem,1.1rem+2.5vw,3.1rem)] font-semibold leading-[1.05] tracking-[-0.03em]">{title}</h1>
-          {lead && <div className="mt-5 max-w-[60ch] text-lead text-ink-soft">{lead}</div>}
+          <h1 className="page-in font-display text-[clamp(1.9rem,1.1rem+2.5vw,3.1rem)] font-semibold leading-[1.05] tracking-[-0.03em]">{title}</h1>
+          {lead && <div className="page-in-lead mt-5 max-w-[60ch] text-lead text-ink-soft">{lead}</div>}
           {children}
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { useSyncExternalStore } from "react";
 import { CaretRight } from "@phosphor-icons/react/dist/ssr";
 import { kindStyle } from "@/components/WeekSchedule";
@@ -21,8 +22,15 @@ const getSnapshot = () => Math.floor(Date.now() / MINUTE);
 /** 0 on the server and during hydration: the clock is only read after mount. */
 const getServerSnapshot = () => 0;
 
-/** One row tall enough for a thumb; the placeholder uses the same height so nothing jumps. */
-const rowBox = "min-h-[3.75rem] border-t border-ink/15 last:border-b";
+/**
+ * One row tall enough for a thumb; the placeholder uses the same height so nothing jumps.
+ * The placeholder and the real rows share keys (the index) and classes, so React keeps the
+ * same <li> nodes at hydration and the hero entrance never replays.
+ */
+const rowBox = "hero-cell min-h-[3.75rem] border-t border-ink/15 last:border-b";
+
+/** Stagger index for the hero entrance (.hero-cell in motion.css). */
+const cellDelay = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** "Днес · сряда", "Утре · сряда", or the weekday: the day is never lost behind a relative word. */
 function whenLabel(locale: Locale, { slot, daysAhead }: UpcomingClass): string {
@@ -45,9 +53,9 @@ export function NextClassRows({ locale }: { locale: Locale }) {
   if (minuteStamp === 0) {
     return (
       <>
-        <ul aria-hidden>
+        <ul aria-hidden className="rows-placeholder">
           {[0, 1, 2].map((i) => (
-            <li key={i} className={rowBox} />
+            <li key={i} className={rowBox} style={cellDelay(i)} />
           ))}
         </ul>
         <noscript>
@@ -63,14 +71,14 @@ export function NextClassRows({ locale }: { locale: Locale }) {
 
   return (
     <ul>
-      {rows.map((u) => {
+      {rows.map((u, i) => {
         const kind = kindOf(u.slot);
         const href = `${localePath(locale, "/free-training")}?slot=${encodeURIComponent(slotId(u.slot))}`;
         return (
-          <li key={slotId(u.slot)} className={rowBox}>
+          <li key={i} className={rowBox} style={cellDelay(i)}>
             <Link
               href={href}
-              className="group flex min-h-[3.75rem] items-center gap-3.5 py-2 pr-1 transition-[background-color,scale] duration-150 ease-[var(--ease-out)] hover:bg-white active:scale-[0.99]"
+              className="group flex min-h-[3.75rem] items-center gap-3.5 py-2 pr-1 transition-[background-color,scale] duration-150 ease-[var(--ease-out)] hover:bg-white active:scale-[0.98]"
             >
               <span aria-hidden className={`h-3 w-3 flex-none rounded-[2px] ${kindStyle[kind].dot}`} />
               <span className="w-[4.2rem] flex-none font-display text-[1.3rem] font-semibold leading-none tracking-[-0.02em] tabular-nums">{u.slot.start}</span>
