@@ -31,3 +31,6 @@ Preview server for the night: own `next start -p 3101` (port 3100 is held by ano
 - Checks by the builder: tsc, eslint, detector 0 P0 0 P1, no overflow at 1440/390/320.
 - Known: language switcher on /lab pages loops on /en/lab (lab-only artefact). `kids-group-sensei` (children's faces) is used for the instructor in all four, as on the current live home page; consent question Q46.
 - Note: `.next` currently holds a LAB=1 build; rebuild before relying on any server.
+
+## P4 Critic panel (done)
+- Five project critic agents via Workflow: votes hall 4, first-class 1, week 0, editorial 0; points hall 402, first-class 388, editorial 357, week 350. Winner: hall. Decision, merge list and repeated fixes: docs/overnight/DECISION.md.
