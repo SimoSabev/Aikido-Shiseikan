@@ -147,6 +147,10 @@
   }
 
   /* Mobile menu: opens in 200ms, closes instantly (the hidden attribute). */
+  /* Keyboard-opened menu appears at once (no motion on keyboard actions). */
+  :root:has(header button:focus-visible) .mobile-nav:not([hidden]) {
+    transition: none;
+  }
   .mobile-nav:not([hidden]) {
     transition:
       opacity 0.2s var(--ease-out),

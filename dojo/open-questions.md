@@ -292,7 +292,7 @@ Status of all questions below: OPEN, no owner answer yet.
 
 ## Summary count
 
-46 questions (44 sourced from the code and posts, 2 on photos added overnight): Pricing 7, People 3, Schedule/holidays 7, Location 6, Policies 7, Contact channels 5, Reviews 3, Legal/insurance 4, Founding/experience 2.
+52 questions (44 sourced from the code and posts, 8 added during the overnight redesign: Q45 to Q52): Pricing 7, People 3, Schedule/holidays 7, Location 6, Policies 7, Contact channels 5, Reviews 3, Legal/insurance 4, Founding/experience 2.
 
 ## Photos and media (added during the overnight redesign)
 
@@ -335,3 +335,17 @@ Status of all questions below: OPEN, no owner answer yet.
 - EN: The old site had an empty "Members" page (a Wix app). Do you want a members sign-in (timetable, fees, notices), or should the page stay a contact page?
 - Why: the new page says honestly that the site has no sign-in and points to the schedule, the news and the contact details.
 - Default now: contact page, no sign-in.
+
+## Additional questions (overnight)
+
+**Q51. Ваучери, фирмени и женски курсове**
+- BG: Предлагате ли (или искате да предлагате) подаръчни ваучери, фирмени тренировки или курс по самозащита само за жени? Ако да, при какви условия?
+- EN: Do you offer, or want to offer, gift vouchers, corporate classes or a women-only self-defence course, and on what terms?
+- Why: common requests in Varna; nothing may be published without confirmation.
+- Default now: nothing is mentioned.
+
+**Q52. Видеото на курса: има ли говор?**
+- BG: Видеото в публикацията за курса от 2024 г. има звукова следа. Говори ли някой в него? Ако да, можете ли да дадете текста, за да добавим субтитри или транскрипция?
+- EN: The 2024 course video has an audio track. Does anyone speak in it? If so, please send the text so we can add captions or a transcript.
+- Why: accessibility (WCAG 1.2). The clip is 19 seconds and used only in that post.
+- Default now: the video plays with controls and no captions.

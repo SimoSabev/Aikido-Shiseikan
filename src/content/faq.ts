@@ -10,8 +10,8 @@ export interface FaqItem {
 /**
  * Questions and answers for visitors. Every answer is a line marked `confirmed`
  * in dojo/faq.md (sections 1.3, 3.1, 4.4, 4.6, 5.2 and the phone contact in
- * dojo/people.md), kept at its own strength. Shared by the home page and, later,
- * /free-training. No FAQPage JSON-LD yet (owner decision pending).
+ * dojo/people.md), kept at its own strength. Shared by the home page and /free-training,
+ * where the same answers also feed the FAQPage JSON-LD (src/components/JsonLd.tsx).
  * OWNER-CONFIRM: the clothes answer is migration-team copy (Q7); the booking
  * answer promises a call back (Q1, Q34).
  */

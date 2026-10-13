@@ -43,8 +43,8 @@ export function NewsCards({ locale, limit, posts }: Props) {
               <time dateTime={post.published}>{formatDate(post.published, locale)}</time>
               <span>{d.news.minutes(post.minutesToRead)}</span>
             </p>
-            <h3 className="mt-3 line-clamp-3 text-h3 transition-colors group-hover:text-tide-deep">{post.title}</h3>
-            <p className="mt-3 line-clamp-2 text-ink-soft">{summary(post, 140)}</p>
+            <h3 lang="bg" className="mt-3 line-clamp-3 text-h3 transition-colors group-hover:text-tide-deep">{post.title}</h3>
+            <p lang="bg" className="mt-3 line-clamp-2 text-ink-soft">{summary(post, 140)}</p>
           </Link>
         </RevealItem>
       ))}

@@ -44,7 +44,7 @@ export function NextClassChip({ locale, isInverted = false }: Props) {
       ? d.next.today
       : daysAhead === 1
         ? d.next.tomorrow
-        : d.days[slot.day].toLowerCase();
+        : (locale === "bg" ? d.days[slot.day].toLowerCase() : d.days[slot.day]);
 
   const tone = isInverted ? "bg-white/8 text-white ring-white/15 hover:ring-white/40" : "bg-white text-ink ring-ink/10 hover:ring-ink/30";
 
@@ -72,7 +72,7 @@ export function NextClassLine({ locale }: { locale: Locale }) {
   if (minuteStamp === 0) return <span aria-hidden className="inline-block h-11 w-64 max-w-full" />;
 
   const { slot, daysAhead, inProgress } = nextClass(new Date(minuteStamp * MINUTE));
-  const when = inProgress ? d.next.now : daysAhead === 0 ? d.next.today : daysAhead === 1 ? d.next.tomorrow : d.days[slot.day].toLowerCase();
+  const when = inProgress ? d.next.now : daysAhead === 0 ? d.next.today : daysAhead === 1 ? d.next.tomorrow : (locale === "bg" ? d.days[slot.day].toLowerCase() : d.days[slot.day]);
 
   return (
     <Link href={localePath(locale, "/програма")} className="inline-flex min-h-11 items-center text-ink-soft underline-offset-4 hover:text-ink hover:underline">

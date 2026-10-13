@@ -134,6 +134,14 @@ export function LeadForm({ locale, kind }: Props) {
 
   return (
     <form action={formAction} className="rounded-[var(--radius-m)] bg-white p-6 text-ink ring-1 ring-ink/8 sm:p-10">
+      <noscript>
+        <p className="mb-6 rounded-[var(--radius-s)] bg-washi px-4 py-3">
+          {locale === "bg" ? "Формулярът работи с JavaScript. Обадете ни се на " : "The form needs JavaScript. Please call us on "}
+          <a href={dojo.phoneHref} className="font-semibold underline underline-offset-4">
+            {dojo.phone}
+          </a>
+        </p>
+      </noscript>
       {chosen && (
         <p className="mb-6 rounded-[var(--radius-s)] bg-washi px-4 py-3 text-[0.98rem]">
           {locale === "bg" ? "Избран час: " : "Chosen class: "}

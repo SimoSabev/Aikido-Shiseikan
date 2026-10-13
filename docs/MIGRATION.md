@@ -55,8 +55,8 @@ Check any time: `node scripts/verify-urls.mjs <baseUrl>` — currently **97/97 O
 ## 5. Content decisions to confirm with the dojo
 
 1. **Email** — ✅ decided 2026-10-11: `shiseikan.dojo.varna@gmail.com` everywhere (footer, contact card, privacy, form delivery). `shiseikan_varna@abv.bg` remains only inside the migrated text of older posts.
-2. **Instructor bio** — Wix said "над [XX] години". Replaced with "над 35 години" (Sensei began in 1990, per the June 2026 seminar post).
-3. **Founding year** — 1995, derived from the "30 години Шисейкан" post (Jan 2025). Used in the stats band and JSON-LD.
+2. **Instructor bio** — Wix said "над [XX] години". The redesign (2026-10-14) prints no number of years at all; only "VI дан Айкикай" and, where the posts say so, "практикува от 1990" (June 2026 seminar post). Confirm with the dojo (Q8, Q44) before any number is shown again.
+3. **Founding year** — 1995 is derived from the "30 години Шисейкан" post (Jan 2025). It is used only in the JSON-LD `foundingDate`; the visible stat band was removed in the redesign. OWNER-CONFIRM (Q43).
 4. **EN schedule** — the Wix EN page was outdated and contradicted the BG flyer. The new site uses the current flyer for both languages.
 5. **EN copy** — Wix EN was half Bulgarian with template filler. All EN pages now have proper English (translated from the BG originals).
 6. **New UX copy** (review): "Вашата първа тренировка" 4-step section, free-class reassurance points, privacy policy text.

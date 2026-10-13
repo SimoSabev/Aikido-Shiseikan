@@ -32,7 +32,7 @@ export function MobileActionBar({ locale }: { locale: Locale }) {
     const forms = [...document.querySelectorAll(FORM_TARGETS)];
     const visible = new Set<Element>();
 
-    const heroObserver = new IntersectionObserver(([entry]) => setIsHeroCtaVisible(entry.isIntersecting));
+    const heroObserver = new IntersectionObserver((entries) => setIsHeroCtaVisible(entries[entries.length - 1].isIntersecting));
     const formObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) visible.add(entry.target);

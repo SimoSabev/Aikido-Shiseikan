@@ -101,15 +101,6 @@ export function kindOf(slot: ClassSlot): ClassKind {
 
 export const classKinds: readonly ClassKind[] = ["kids", "morning", "adults", "family"];
 
-/** Distinct start times, ascending — rows of the timetable matrix. */
-export function startTimes(): string[] {
-  return [...new Set(schedule.map((s) => s.start))].toSorted();
-}
-
-export function slotAt(day: Weekday, start: string): ClassSlot | undefined {
-  return schedule.find((s) => s.day === day && s.start === start);
-}
-
 export interface UpcomingClass {
   slot: ClassSlot;
   /** 0 = today, 1 = tomorrow, … */

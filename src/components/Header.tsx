@@ -60,6 +60,14 @@ export function Header({ locale }: Props) {
     };
   }, [isOpen]);
 
+  // The menu toggle disappears at xl: never leave the page locked behind a menu nobody can close.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 80rem)");
+    const onChange = () => wide.matches && setIsOpen(false);
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
+
   const isActive = (href: string) => decodeURI(pathname) === decodeURI(href);
   const otherLocale: Locale = locale === "bg" ? "en" : "bg";
   const alternatePath = alternateFor(locale, pathname);

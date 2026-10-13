@@ -1,5 +1,6 @@
 import { Check } from "@phosphor-icons/react/dist/ssr";
 import { FindUs } from "@/components/FindUs";
+import { AikidoWords, ParentsBlock } from "@/components/FirstTimeHelp";
 import { LeadForm } from "@/components/LeadForm";
 import { PageHero } from "@/components/PageHero";
 import { FaqSection } from "@/components/home/FaqSection";
@@ -75,6 +76,8 @@ export function FreeTrainingPage({ locale }: Props) {
       </section>
 
       <FirstClassSteps locale={locale} />
+      <ParentsBlock locale={locale} />
+      <AikidoWords locale={locale} />
       <FaqSection locale={locale} />
       <FindUs locale={locale} isCompact />
     </>

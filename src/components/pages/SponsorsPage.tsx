@@ -73,7 +73,7 @@ export function SponsorsPage({ locale }: Props) {
       <section className="pb-[var(--section)]" aria-label={c.seminarLink}>
         <div className="container-x">
           <p className="max-w-[68ch] text-ink-soft">{c.seminarLead}</p>
-          <Link href={SUMMER_POST} className="mt-2 inline-flex min-h-11 items-center font-semibold text-ai underline underline-offset-4">
+          <Link href={SUMMER_POST} prefetch={false} className="mt-2 inline-flex min-h-11 items-center font-semibold text-ai underline underline-offset-4">
             {c.seminarLink}
           </Link>
         </div>

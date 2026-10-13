@@ -1,4 +1,4 @@
-type Variant = "primary" | "ghost" | "light" | "outline-light";
+type Variant = "primary" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const base =
@@ -15,8 +15,6 @@ const sizes: Record<Size, string> = {
 const variants: Record<Variant, string> = {
   primary: "bg-cta text-white hover:bg-cta-hover",
   ghost: "text-ink ring-1 ring-ink/20 hover:ring-ink/50 hover:bg-white",
-  light: "bg-white text-ink hover:bg-mist",
-  "outline-light": "text-white ring-1 ring-white/35 hover:ring-white/80 hover:bg-white/5",
 };
 
 export function buttonClass(variant: Variant = "primary", extra = "", size: Size = "md"): string {
