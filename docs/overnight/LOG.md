@@ -9,3 +9,11 @@ Preview server for the night: own `next start -p 3101` (port 3100 is held by ano
 - detector: 0 P0, 0 P1, 1 P2 (`world-class` in a Wix meta string, allowed exception).
 - Screenshots: 9 pages x 4 widths in docs/overnight/shots/baseline/. No horizontal overflow at any width. Only console error is the 404 page's own 404.
 - Observed at baseline: gallery and news sections render empty in a full-page shot (reveal/lazy not triggered); to check in P5.
+
+## P0.5 Project harness (done)
+- Built: CLAUDE.md (67 lines), dojo/ (19 files, 46 owner questions), 7 shiseikan-* skills, 8 agents, scripts/qa.mjs (+ `npm run qa`, playwright-core devDependency), scripts/hooks/post-edit.mjs, .claude/settings.json, scripts/contact-sheet.py.
+- Formats confirmed by claude-code-guide (hook exit 2 = non-blocking stderr to Claude; `${CLAUDE_PROJECT_DIR}` quoting).
+- plugin-dev:skill-reviewer: 3 real fixes applied (Photo component name, JSON-LD hours already derive from schedule, rubric pointer); its "no .git" finding was outdated.
+- Harness test: a fresh sub-agent with only the harness answered 10/10 correctly, no gaps.
+- qa baseline: all PASS (tsc, eslint, verify-urls 97/97, overflow 7 widths, console, reduced-motion, no-JS, detector).
+- Findings for later phases: no-JS already handled by a `<noscript>` override in both layouts; LeadForm already has autocomplete, honeypot, role=alert/status; gallery uses kids-parents-group (close-up children, replace); no solo portrait of Sensei.
