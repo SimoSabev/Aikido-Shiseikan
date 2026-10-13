@@ -6,7 +6,7 @@
 - [x] P2 Gap audit (docs/overnight/GAP-AUDIT.md)
 - [x] P3 Four layout concepts behind a guarded lab route
 - [x] P4 Critic panel (5 critics) and decision
-- [ ] P5 Implement winner site-wide
+- [x] P5 Implement winner site-wide
 - [ ] P6 Motion pass
 - [ ] P7 QA gates
 - [ ] P8 Morning report (Bulgarian)

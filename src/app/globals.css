@@ -234,25 +234,34 @@
   }
 }
 
-/* Migrated post galleries */
+/* Migrated posts: figures with readable captions, galleries as a tight grid */
+.post-body .post-figure {
+  margin-block: 2rem;
+}
+.post-body .post-figure img {
+  border-radius: var(--radius-m);
+}
+.post-body figcaption {
+  margin-top: 0.6rem;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
 .post-body .post-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   gap: 0.6rem;
   margin-block: 2rem;
 }
-.post-body .post-gallery p {
-  display: contents;
+.post-body .post-gallery .post-figure {
+  margin: 0;
 }
 .post-body .post-gallery img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius-s);
-  margin: 0;
-}
-.post-body img {
-  border-radius: var(--radius-m);
 }
 
 /* Live "next class" dot: the only ambient motion outside the hero (a ring that scales out, compositor-only) */

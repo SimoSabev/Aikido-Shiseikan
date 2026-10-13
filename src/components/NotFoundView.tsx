@@ -1,24 +1,41 @@
 import Link from "next/link";
+import { PageHero } from "./PageHero";
 import { buttonClass } from "./ui";
 import type { Locale } from "@/lib/site";
-import { localePath } from "@/lib/site";
+import { dojo, localePath } from "@/lib/site";
 import { t } from "@/lib/i18n";
 
-type Props = { locale: Locale };
+const photoAlt = {
+  bg: "Детска група в просторната зала с големи прозорци",
+  en: "A children’s group in the spacious hall with large windows",
+} as const;
 
-export function NotFoundView({ locale }: Props) {
+const callLead = { bg: "Или се обадете на", en: "Or call" } as const;
+
+/** A kind, plain 404: say what happened, offer home, the schedule, the phone and the one button. */
+export function NotFoundView({ locale }: { locale: Locale }) {
   const d = t(locale);
+  const linkClass = "inline-flex min-h-11 items-center font-semibold text-ai underline underline-offset-4";
+
   return (
-    <section className="relative isolate grid min-h-[80svh] place-items-center overflow-hidden px-4 pt-[var(--header-h)] text-center">
-      <div>
-        <p className="eyebrow justify-center">404</p>
-        <h1 className="mt-6 text-h1">{d.notFound.title}</h1>
-        <p className="mx-auto mt-5 max-w-md text-lead text-ink-soft">{d.notFound.body}</p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link href={localePath(locale, "/")} className={buttonClass("primary")}>{d.notFound.home}</Link>
-          <Link href={localePath(locale, "/програма")} className={buttonClass("ghost")}>{d.cta.seeSchedule}</Link>
-        </div>
+    <PageHero photo="kids-class-hall" alt={photoAlt[locale]} focus="object-[60%_60%]" title={d.notFound.title} lead={d.notFound.body}>
+      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
+        <Link href={localePath(locale, "/free-training")} className={buttonClass("primary", "", "lg")}>
+          {d.cta.freeClass}
+        </Link>
+        <Link href={localePath(locale, "/")} className={linkClass}>
+          {d.notFound.home}
+        </Link>
+        <Link href={localePath(locale, "/програма")} className={linkClass}>
+          {d.cta.seeSchedule}
+        </Link>
       </div>
-    </section>
+      <p className="mt-6 text-ink-soft">
+        {callLead[locale]}{" "}
+        <a href={dojo.phoneHref} className="inline-block whitespace-nowrap py-2 font-semibold text-ai underline underline-offset-4">
+          {dojo.phone}
+        </a>
+      </p>
+    </PageHero>
   );
 }

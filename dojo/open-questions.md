@@ -315,3 +315,23 @@ Status of all questions below: OPEN, no owner answer yet.
 - EN: On which days and hours do you answer +359 888 005561, and do you call back if you miss a call? Who answers besides Sensei Getov?
 - Why: the home FAQ answers "Мога ли първо да се обадя?" with "Да" and the head instructor's number (confirmed phone contact, dojo/people.md); no hours or call-back promise are printed until answered.
 - Default now: "Да. Обадете се на +359 888 005561. Това е телефонът на главния инструктор Тодор Гетов."
+
+## Inner pages (added during P5c)
+
+**Q48. Потвърждавате ли часа по телефона?**
+- BG: След като някой попълни формата за безплатна тренировка, вие ли се обаждате и уговаряте ден и час, или избраният час от програмата се смята за потвърден?
+- EN: After someone sends the free class form, do you call back to agree a day and time, or does the class chosen from the timetable count as booked?
+- Why: an add-to-calendar file (.ics) would promise a time the dojo has not confirmed, so none is built. The form only requests a class and the page says "Ще ви се обадим, за да изберем удобен ден".
+- Default now: no calendar file; the confirmation text says the dojo will get in touch.
+
+**Q49. Идват ли при вас хора, които са тренирали другаде?**
+- BG: Какво казвате на човек, който вече е тренирал айкидо в друго доджо? Признавате ли степента му, може ли да се включи във вече започнала група?
+- EN: What do you tell someone who has already trained aikido in another dojo? Do you recognise their grade, can they join a group that has already started?
+- Why: the schedule and course pages carry the line "Тренирали сте другаде? Обадете ни се" with the phone number and promise nothing about grades or joining mid-course.
+- Default now: only an invitation to call.
+
+**Q50. Нужна ли е зона за членове?**
+- BG: Старият сайт имаше страница "Членове" без съдържание (приложение на Wix). Искате ли вход за членове (график, такси, обяви), или страницата да остане само с контакти?
+- EN: The old site had an empty "Members" page (a Wix app). Do you want a members sign-in (timetable, fees, notices), or should the page stay a contact page?
+- Why: the new page says honestly that the site has no sign-in and points to the schedule, the news and the contact details.
+- Default now: contact page, no sign-in.

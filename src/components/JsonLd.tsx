@@ -1,3 +1,4 @@
+import { faq } from "@/content/faq";
 import type { PageKind } from "@/content/pages";
 import { schedule } from "@/content/schedule";
 import type { Post } from "@/lib/posts";
@@ -59,6 +60,19 @@ function breadcrumb(locale: Locale, items: { name: string; path: string }[]) {
   };
 }
 
+/** The same questions and answers the visitor reads on /free-training (src/content/faq.ts). */
+function faqPage(locale: Locale) {
+  return {
+    "@type": "FAQPage",
+    inLanguage: locale,
+    mainEntity: faq[locale].map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
 export function JsonLd(props: Props) {
   const { locale } = props;
   const home = locale === "bg" ? "Начало" : "Home";
@@ -97,6 +111,7 @@ export function JsonLd(props: Props) {
   } else {
     graph.push({ "@type": "WebPage", url: absoluteUrl(localePath(locale, props.path)), isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": ORG_ID } });
     if (props.kind === "schedule") graph.push(dojoEntity(locale));
+    if (props.kind === "free-training") graph.push(faqPage(locale));
   }
 
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");

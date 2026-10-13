@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Media";
-import { NewsCards } from "@/components/news/NewsCards";
+import { NewsList } from "@/components/news/NewsList";
 import { buttonClass } from "@/components/ui";
 import { getPosts } from "@/lib/posts";
 import type { Locale } from "@/lib/site";
@@ -9,65 +9,79 @@ import { localePath } from "@/lib/site";
 
 type Props = { locale: Locale };
 
+/**
+ * Seminars and camps come from the posts only; each post's own date is printed
+ * and no event date is invented. No Event JSON-LD: the June 2026 camp is past
+ * and no future dated event exists.
+ * OWNER-CONFIRM (Q17): dates and fee of the next summer camp.
+ * OWNER-CONFIRM (Q10): permission to repeat the visiting shihan's names and ranks.
+ */
 const copy = {
   bg: {
-    eyebrow: "Семинари",
     title: "Семинари на Шисейкан Варна",
     lead: "Шисейкан Айкидо доджо Варна е активен организатор и участник в множество семинари.",
+    photoAlt: "Черно-бяло хвърляне в айкидо, партньорът идва насреща",
     featured: "Годишен летен семинар",
     featuredText:
       "Всяко лято доджото посреща гости от цял свят с инструктори от Aikido World Alliance: Шихан Андрю Сато (7-ми Дан Айкикай), Леонардо Х. Саканаши (6-ти Дан Айкикай) и Тодор Гетов (6-ти Дан Айкикай).",
+    groupAlt: "Участници в международен семинар по айкидо във Варна",
     read: "Прочетете за семинара 2026",
-    more: "Всички семинари",
+    more: "Семинари и лагери в новините",
+    allNews: "Всички новини",
   },
   en: {
-    eyebrow: "Seminars",
     title: "Shiseikan Varna seminars",
     lead: "Shiseikan Aikido Dojo Varna organises and takes part in many seminars.",
+    photoAlt: "A black and white aikido throw with the partner coming in",
     featured: "Annual summer seminar",
     featuredText:
       "Every summer the dojo welcomes guests from around the world with Aikido World Alliance instructors: Shihan Andrew Sato (7th Dan Aikikai), Leonardo H. Sakanashi (6th Dan Aikikai) and Todor Getov (6th Dan Aikikai).",
+    groupAlt: "Participants at an international aikido seminar in Varna",
     read: "Read about the 2026 seminar (BG)",
-    more: "All seminars",
+    more: "Seminars and camps in the news",
+    allNews: "All news",
   },
 } as const;
 
 const SUMMER_POST = "годишен-летен-семинар-по-айкидо-варна-българия";
+const SEMINAR_WORDS = /семинар|лагер/i;
 
 export function SeminarsPage({ locale }: Props) {
   const c = copy[locale];
-  const seminarPosts = getPosts().filter((p) => p.categories.includes("seminari") || /семинар/i.test(p.title));
+  const seminarPosts = getPosts().filter((p) => p.categories.includes("seminari") || SEMINAR_WORDS.test(`${p.title} ${p.excerpt}`));
+
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} />
+      <PageHero photo="throw-bw-6" alt={c.photoAlt} focus="object-[50%_55%]" title={c.title} lead={c.lead} />
 
-      <section className="pb-[var(--section)]">
-        <div className="container-x grid items-center gap-10 overflow-hidden rounded-[var(--radius-l)] bg-white ring-1 ring-ink/8 lg:grid-cols-2">
+      <section className="pb-14 md:pb-20" aria-labelledby="summer-seminar">
+        <div className="container-x grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
           <Photo
             name="seminar-group-1"
-            alt={locale === "bg" ? "Участници в международен семинар по айкидо във Варна" : "Participants at an international aikido seminar in Varna"}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="aspect-[4/3] h-full"
+            alt={c.groupAlt}
+            sizes="(min-width: 1320px) 760px, (min-width: 1024px) 58vw, 100vw"
+            className="aspect-[2/1] rounded-[var(--radius-m)] lg:col-span-7"
           />
-          <div className="p-8 lg:p-12">
-            <p className="eyebrow">Aikido World Alliance</p>
-            <h2 className="mt-4 text-h2">{c.featured}</h2>
+          <div className="lg:col-span-5">
+            <h2 id="summer-seminar" className="text-h2">
+              {c.featured}
+            </h2>
             <p className="mt-5 text-ink-soft">{c.featuredText}</p>
-            <Link href={`/post/${SUMMER_POST}`} className={buttonClass("primary", "mt-8")}>
+            <Link href={`/post/${SUMMER_POST}`} className={buttonClass("ghost", "mt-7")}>
               {c.read}
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="pb-[var(--section)]">
+      <section className="pb-[var(--section)]" aria-labelledby="seminar-list">
         <div className="container-x">
-          <h2 className="reveal text-h2">{c.more}</h2>
-          <div className="mt-12">
-            <NewsCards locale="bg" posts={seminarPosts} />
-          </div>
-          <Link href={localePath(locale, "/новини")} className={buttonClass("ghost", "mt-12")}>
-            {locale === "bg" ? "Всички новини" : "All news"}
+          <h2 id="seminar-list" className="mb-8 text-h2">
+            {c.more}
+          </h2>
+          <NewsList locale={locale} posts={seminarPosts} isDateLabelled />
+          <Link href={localePath(locale, "/новини")} className="mt-10 inline-flex min-h-11 items-center font-semibold text-ai underline underline-offset-4">
+            {c.allNews}
           </Link>
         </div>
       </section>

@@ -2,6 +2,7 @@ import "server-only";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { marked } from "marked";
+import { publicImageSize } from "./image-size";
 
 export interface Post {
   id: string;
@@ -13,6 +14,8 @@ export interface Post {
   excerpt: string;
   metaDescription: string;
   cover: string;
+  /** Optional description of a photographic cover (posters get a generic one). */
+  coverAlt?: string;
   /** Optional cover video (Wix "embed" media). */
   video: string;
   categories: string[];
@@ -54,9 +57,36 @@ export function getPost(slug: string): Post | undefined {
   return getPosts().find((p) => p.slug === slug);
 }
 
-/** Post body → HTML. Content is first-party (migrated from the dojo's own Wix blog). */
+const IMG_ONLY_PARAGRAPH = /<p>((?:\s*<img\s+[^>]*?\/?>)+)\s*<\/p>/g;
+const IMG = /<img\s+([^>]*?)\/?>/g;
+const GALLERY = /<div class="post-gallery">[\s\S]*?<\/div>/g;
+const CAPTION = /<figcaption>[\s\S]*?<\/figcaption>/g;
+const FIGURE = /<figure class="post-figure" data-src="([^"]*)">[\s\S]*?<\/figure>/g;
+const attr = (attrs: string, name: string) => attrs.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? "";
+
+/** An image in a paragraph of images becomes a figure; the title (or else the alt) is shown as the caption. */
+function toFigure(attrs: string): string {
+  const src = attr(attrs, "src");
+  const alt = attr(attrs, "alt");
+  const caption = attr(attrs, "title") || alt;
+  const size = publicImageSize(src);
+  const dims = size ? ` width="${size.width}" height="${size.height}"` : "";
+  const img = `<img src="${src}" alt="${alt}"${dims} loading="lazy" decoding="async">`;
+  return `<figure class="post-figure" data-src="${src}">${img}${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
+}
+
+/**
+ * Post body → HTML. Content is first-party (migrated from the dojo's own Wix blog).
+ * Paragraphs that only hold images become figures with captions and reserved space.
+ * Gallery tiles keep their alt text but show no caption (ten equal captions are noise).
+ * A body image equal to the cover is dropped: the page shows the cover itself.
+ */
 export function renderPost(post: Post): string {
-  return marked.parse(post.body, { async: false, gfm: true });
+  const html = marked
+    .parse(post.body, { async: false, gfm: true })
+    .replace(IMG_ONLY_PARAGRAPH, (_m, imgs: string) => imgs.replace(IMG, (_i, attrs: string) => toFigure(attrs)))
+    .replace(GALLERY, (block) => block.replace(CAPTION, ""));
+  return post.cover ? html.replace(FIGURE, (figure, src: string) => (src === post.cover ? "" : figure)).trim() : html;
 }
 
 /** First paragraph as plain text — used when Wix had no excerpt/meta description. */

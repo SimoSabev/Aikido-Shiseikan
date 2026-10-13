@@ -190,4 +190,4 @@ Status: NOT ANSWERABLE (→ Q43). Do not print "30 години" or "35 годи
 | Dojo age | Q43 |
 
 ## Where these answers ship
-The home page FAQ (`src/content/faq.ts`, BG and EN) uses only these confirmed answers: 3.1 (clothes), 1.3 (fitness), 4.4 (free), 5.2 (no competitions), 4.6 (how to book) and a "can I call" answer built from the confirmed phone contact (dojo/people.md). No FAQPage JSON-LD yet. The phone answer prints no hours or call-back promise until Q47 is answered.
+The home page FAQ (`src/content/faq.ts`, BG and EN) uses only these confirmed answers: 3.1 (clothes), 1.3 (fitness), 4.4 (free), 5.2 (no competitions), 4.6 (how to book) and a "can I call" answer built from the confirmed phone contact (dojo/people.md). The same list also feeds the FAQPage JSON-LD on `/free-training` (BG and EN), where the questions are visible. The phone answer prints no hours or call-back promise until Q47 is answered.

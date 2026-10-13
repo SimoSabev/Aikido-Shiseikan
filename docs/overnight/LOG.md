@@ -40,3 +40,9 @@ Preview server for the night: own `next start -p 3101` (port 3100 is held by ano
 - Copy hygiene: stat strip and the "30"/"35 години" claims removed; FAQ only from confirmed answers; new question Q47 (phone hours).
 - Gates after the change (its own run): qa ALL PASSED (tsc, eslint, verify-urls 97/97, overflow 7 widths, console, reduced-motion, no-JS, detector 0/0).
 - Lead check of the fold at 1440 and 390: single CTA, first rows visible, photo crop clear of the panel.
+
+## P5c Inner pages (done)
+- One implementer agent applied the hall template to every inner page (BG and EN): thin real photo band with no overlay, then H1 and lead in a ~46rem column. Schedule page (legend, audience blocks from schedule.ts, find-us, trained-elsewhere line), free-training (form, steps, FAQ, find-us), course, news list and post template, sponsors (equal boxes, alt text), members, events, seminars, privacy, and a real kind 404 (removed `dynamicParams = false` from both catch-all pages so Next's default 404 no longer bypasses `NotFoundView`; unknown paths still return 404).
+- SEO: FAQPage JSON-LD on `/free-training`; per-page OG images via `src/content/og.ts` (BG pages only); `git diff HEAD -- src/content/pages.ts src/content/redirects.ts` empty; verify-urls 97/97.
+- Judgement calls: removed three close-up child photos and an AI image from post bodies, the Greece post's `seminar-mat-wide`; privacy page now says no cookies are set; sponsors intro rewritten to drop an unsourced claim. `.ics` not built (Q48): the form requests a class, it does not confirm one.
+- New owner questions Q48 to Q50. Gates: qa ALL PASSED on its own run.

@@ -4,13 +4,10 @@ import { classKinds, kindOf, restDays, slotId, slotsForDay, weekdays } from "@/c
 import type { Locale } from "@/lib/site";
 import { localePath } from "@/lib/site";
 import { t } from "@/lib/i18n";
-import { buttonClass } from "./ui";
-import { InkFill, Reveal } from "./motion/Reveal";
+import { InkFill } from "./motion/Reveal";
 
 type Props = {
   locale: Locale;
-  /** Show the "first class is free" footer with CTA. */
-  withCta?: boolean;
   /** The four-colour key above the week (default on; pages that name the kinds themselves can drop it). */
   withLegend?: boolean;
 };
@@ -67,7 +64,7 @@ function Block({ slot, locale, index }: { slot: ClassSlot; locale: Locale; index
   );
 }
 
-export function WeekSchedule({ locale, withCta = false, withLegend = true }: Props) {
+export function WeekSchedule({ locale, withLegend = true }: Props) {
   const d = t(locale);
 
   return (
@@ -133,19 +130,6 @@ export function WeekSchedule({ locale, withCta = false, withLegend = true }: Pro
           );
         })}
       </ol>
-
-      {withCta && (
-        <Reveal className="mt-8 flex flex-col items-start justify-between gap-5 rounded-[var(--radius-l)] bg-sumi p-6 text-white sm:flex-row sm:items-center sm:p-8">
-          <p className="max-w-xl text-lg">
-            {locale === "bg"
-              ? "Изберете час от програмата. Първата тренировка е безплатна, без значение коя група."
-              : "Pick any class from the schedule. Your first class is free, whichever group you choose."}
-          </p>
-          <Link href={localePath(locale, "/free-training")} className={buttonClass("primary", "flex-none")}>
-            {d.cta.freeClass}
-          </Link>
-        </Reveal>
-      )}
     </div>
   );
 }

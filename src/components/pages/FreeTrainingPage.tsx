@@ -1,18 +1,25 @@
-import Image from "next/image";
-import { LeadForm } from "@/components/LeadForm";
 import { Check } from "@phosphor-icons/react/dist/ssr";
-import { photos } from "@/content/photos";
+import { FindUs } from "@/components/FindUs";
+import { LeadForm } from "@/components/LeadForm";
+import { PageHero } from "@/components/PageHero";
+import { FaqSection } from "@/components/home/FaqSection";
+import { FirstClassSteps } from "@/components/home/FirstClassSteps";
 import type { Locale } from "@/lib/site";
 import { dojo } from "@/lib/site";
 import { t } from "@/lib/i18n";
 
 type Props = { locale: Locale };
 
+/**
+ * Only lines already shipped on the site and confirmed in dojo/first-class.md.
+ * OWNER-CONFIRM (Q7): "кимоно не е нужно" is migration copy, not from Wix.
+ * OWNER-CONFIRM (Q1, Q34): the call back to choose a day.
+ */
 const copy = {
   bg: {
-    eyebrow: "Първата тренировка е безплатна",
-    titleA: "Запишете се за",
-    titleB: "безплатна тренировка",
+    title: "Запишете се за безплатна тренировка",
+    lead: "Първата тренировка е безплатна. Елате, вижте залата и решете спокойно.",
+    photoAlt: "Жена и млад мъж упражняват хват за китка на татамито",
     points: [
       "Без опит и без специална подготовка",
       "Удобни спортни дрехи, кимоно не е нужно",
@@ -20,12 +27,11 @@ const copy = {
       "Ще ви се обадим, за да изберем удобен ден",
     ],
     orCall: "Предпочитате да говорите?",
-    photoAlt: "Детската група на Шисейкан със сенсей Гетов",
   },
   en: {
-    eyebrow: "Your first class is free",
-    titleA: "Book your",
-    titleB: "free class",
+    title: "Book your free class",
+    lead: "The first class is free. Come, see the dojo and decide in your own time.",
+    photoAlt: "A woman and a young man practising a wrist grab on the tatami",
     points: [
       "No experience or special fitness needed",
       "Comfortable sportswear, no gi required",
@@ -33,43 +39,44 @@ const copy = {
       "We’ll call you to find a day that suits you",
     ],
     orCall: "Prefer to talk?",
-    photoAlt: "Shiseikan children’s group with Sensei Getov",
   },
 } as const;
 
 export function FreeTrainingPage({ locale }: Props) {
   const c = copy[locale];
   const d = t(locale);
+
   return (
-    <section className="relative isolate overflow-hidden pb-[var(--section)] pt-[calc(var(--header-h)+3rem)]">
-      <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <p className="eyebrow">{c.eyebrow}</p>
-          <h1 className="mt-6 text-h1">
-            {c.titleA} {c.titleB}
-          </h1>
-          <ul className="mt-8 space-y-3">
-            {c.points.map((p) => (
-              <li key={p} className="flex gap-3 text-ink-soft">
-                <Check size={20} weight="bold" className="mt-1 flex-none text-ai" aria-hidden />
-                {p}
-              </li>
-            ))}
-          </ul>
-          <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-[var(--radius-l)] lg:block">
-            <Image src={photos["kids-group-sensei"].src} alt={c.photoAlt} fill sizes="40vw" className="object-cover" />
+    <>
+      <PageHero photo="adults-wrist-grab" alt={c.photoAlt} focus="object-[55%_45%]" title={c.title} lead={c.lead} />
+
+      <section id="zapishi-se" className="scroll-mt-24 pb-16 md:pb-24" aria-label={d.cta.freeClass}>
+        <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <ul className="space-y-3">
+              {c.points.map((p) => (
+                <li key={p} className="flex gap-3 text-ink-soft">
+                  <Check size={20} weight="bold" className="mt-1 flex-none text-ai" aria-hidden />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-ink-soft">
+              {c.orCall}{" "}
+              <a href={dojo.phoneHref} className="inline-block whitespace-nowrap py-2 font-semibold text-ai underline underline-offset-4">
+                {d.cta.call}: {dojo.phone}
+              </a>
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <LeadForm locale={locale} kind="free-training" />
           </div>
         </div>
-        <div className="lg:col-span-7">
-          <LeadForm locale={locale} kind="free-training" />
-          <p className="mt-6 text-center text-ink-soft">
-            {c.orCall}{" "}
-            <a href={dojo.phoneHref} className="font-semibold text-tide-deep underline underline-offset-4">
-              {d.cta.call}: {dojo.phone}
-            </a>
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
+
+      <FirstClassSteps locale={locale} />
+      <FaqSection locale={locale} />
+      <FindUs locale={locale} isCompact />
+    </>
   );
 }

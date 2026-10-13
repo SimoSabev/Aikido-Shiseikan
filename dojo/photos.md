@@ -134,3 +134,7 @@
 
 ## Home page photo map (P5a, "hall")
 Hero: hero-throw-bw-1 (crop `object-[50%_70%]` on a 120% wide layer so both people stay right of the panel at 1440 and 1024x768). First-class steps: dojo-hall-warm-1, kids-class-hall, adults-practice-3, adults-seiza-line. Instructor: kids-group-sensei (Q46). Gallery: seminar-group-2, kids-class-wide, adults-throw-1, adults-hakama-throw, adults-wrist-grab. Not used on the home page: kids-pin-*, kids-ukemi-help (adult or teenager kneeling over a child), kids-parents-group, kids-belt-tying, kids-smiling.
+
+## Inner page photo map (P5c)
+One calm band under the header, no text on it, a different photo per page. `/програма` kids-class-wide, `/курс` adults-throw-1, `/free-training` adults-wrist-grab, `/новини` hero-throw-bw-2, `/новини/categories/seminari` seminar-seiza-bw, `/webinar-registration` throw-bw-6 (plus seminar-group-1 in the page body), `/спонсори` adults-hakama-throw, `/членове` dojo-hall-warm-2, `/event-list` and `/events-page` adults-practice-3, `/privacy-policy` dojo-hall-warm-1, 404 kids-class-hall. Posts show their own cover (mostly Wix posters) in natural proportions, no band.
+Post bodies: three close-up child photos (kids-smiling, kids-parents-group, kids-belt-tying) were removed from the post "Запишете детето си..."; `seminar-mat-wide` from the Greece seminar post; an AI-generated Wix image from the partnerships post.

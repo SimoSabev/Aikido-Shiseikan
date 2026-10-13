@@ -6,8 +6,6 @@ import { decodeSegments } from "@/lib/seo";
 
 const LOCALE = "en" as const;
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return staticParams(LOCALE);
 }

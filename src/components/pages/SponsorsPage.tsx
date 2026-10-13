@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import type { Locale } from "@/lib/site";
 
@@ -6,57 +7,76 @@ type Props = { locale: Locale };
 
 /** Partners, in the order and with the links of the Wix /спонсори page. */
 const partners = [
-  { name: "Top Rent-a-Car", href: "https://toprentacar.bg/", logo: "top-rent-a-car", w: 640, h: 326 },
-  { name: "Бул Имот", href: "https://bulimot.imot.bg/", logo: "bul-imot", w: 640, h: 272 },
-  { name: "Силекс Арт", href: "https://www.silexart.com/", logo: "silex-art", w: 640, h: 430 },
-  { name: "Plasico IT Superstore", href: "https://plasico.bg/", logo: "plasico", w: 640, h: 251 },
-  { name: "Enterpryze Consulting", href: "https://enterpryzeconsulting.com/", logo: "enterpryze-consulting", w: 640, h: 349 },
-  { name: "ПИАР Петров Строй", href: "https://www.facebook.com/prpetrovstroy/", logo: "pr-petrov-stroy", w: 640, h: 348 },
-  { name: "Brevco", href: "https://brevcoservices.com/", logo: "brevco", w: 640, h: 279 },
-  { name: "Fly Ticket", href: "http://www.fly-ticket.com", logo: "fly-ticket", w: 357, h: 234 },
-  { name: "Click & Rent", href: "https://clickandrent.bg/", logo: "click-and-rent", w: 640, h: 342 },
+  { name: "Top Rent-a-Car", href: "https://toprentacar.bg/", logo: "top-rent-a-car" },
+  { name: "Бул Имот", href: "https://bulimot.imot.bg/", logo: "bul-imot" },
+  { name: "Силекс Арт", href: "https://www.silexart.com/", logo: "silex-art" },
+  { name: "Plasico IT Superstore", href: "https://plasico.bg/", logo: "plasico" },
+  { name: "Enterpryze Consulting", href: "https://enterpryzeconsulting.com/", logo: "enterpryze-consulting" },
+  { name: "ПИАР Петров Строй", href: "https://www.facebook.com/prpetrovstroy/", logo: "pr-petrov-stroy" },
+  { name: "Brevco", href: "https://brevcoservices.com/", logo: "brevco" },
+  { name: "Fly Ticket", href: "http://www.fly-ticket.com", logo: "fly-ticket" },
+  { name: "Click & Rent", href: "https://clickandrent.bg/", logo: "click-and-rent" },
 ] as const;
 
 const copy = {
   bg: {
-    eyebrow: "Спонсори",
     title: "Нашите партньори",
-    lead: "Благодарим на партньорите, които подкрепят тренировките, семинарите и пътуванията на нашите ученици.",
+    lead: "Благодарим на партньорите, които подкрепят доджото и семинарите, които организираме.",
+    photoAlt: "Мъж в хакама хвърля партньор пред оранжевата завеса",
+    seminarLead: "Организацията на летния семинар през 2026 г. беше подкрепена от Бул Имот, Brevco, Силекс Арт, Plasico IT Superstore, Top Rent-a-Car и ПИАР Петров Строй.",
+    seminarLink: "Прочетете за семинара",
+    logoOf: "Лого на",
+    list: "Партньори на доджото",
   },
   en: {
-    eyebrow: "Sponsors",
     title: "Our partners",
-    lead: "Thank you to the partners who support our training, seminars and our students’ travel.",
+    lead: "Thank you to the partners who support the dojo and the seminars we organise.",
+    photoAlt: "A man in hakama throws a partner in front of the orange curtain",
+    seminarLead: "The 2026 summer seminar was supported by Bul Imot, Brevco, Silex Art, Plasico IT Superstore, Top Rent-a-Car and PR Petrov Stroy.",
+    seminarLink: "Read about the seminar (BG)",
+    logoOf: "Logo of",
+    list: "Partners of the dojo",
   },
 } as const;
+
+const SUMMER_POST = "/post/годишен-летен-семинар-по-айкидо-варна-българия";
 
 export function SponsorsPage({ locale }: Props) {
   const c = copy[locale];
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} />
-      <section className="pb-[var(--section)]">
-        <ul className="container-x grid grid-cols-2 gap-3 md:grid-cols-3">
+      <PageHero photo="adults-hakama-throw" alt={c.photoAlt} focus="object-[30%_50%]" title={c.title} lead={c.lead} />
+      <section className="pb-14 md:pb-20" aria-label={c.list}>
+        <ul className="container-x grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4">
           {partners.map((p) => (
             <li key={p.logo}>
               <a
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="group grid aspect-[3/2] place-items-center rounded-[var(--radius-m)] bg-white p-8 ring-1 ring-ink/6 transition-[box-shadow] duration-200 ease-[var(--ease-out)] hover:ring-tide/40"
+                className="group flex aspect-[3/2] items-center justify-center rounded-[var(--radius-m)] bg-white p-6 ring-1 ring-ink/10 transition-[box-shadow] duration-200 ease-[var(--ease-out)] hover:ring-ai/50 sm:p-8"
               >
-                <Image
-                  src={`/media/partners/${p.logo}.png`}
-                  alt={p.name}
-                  width={p.w}
-                  height={p.h}
-                  sizes="(min-width: 768px) 25vw, 45vw"
-                  className="max-h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-                />
+                <span className="relative block h-full w-full">
+                  <Image
+                    src={`/media/partners/${p.logo}.png`}
+                    alt={`${c.logoOf} ${p.name}`}
+                    fill
+                    sizes="(min-width: 1320px) 340px, (min-width: 768px) 26vw, 40vw"
+                    className="object-contain"
+                  />
+                </span>
               </a>
             </li>
           ))}
         </ul>
+      </section>
+      <section className="pb-[var(--section)]" aria-label={c.seminarLink}>
+        <div className="container-x">
+          <p className="max-w-[68ch] text-ink-soft">{c.seminarLead}</p>
+          <Link href={SUMMER_POST} className="mt-2 inline-flex min-h-11 items-center font-semibold text-ai underline underline-offset-4">
+            {c.seminarLink}
+          </Link>
+        </div>
       </section>
     </>
   );

@@ -113,7 +113,7 @@ JSON-LD is built in `src/components/JsonLd.tsx`. The dojo entity (`@type` `Sport
 
 If any source value changes, change it in `src/lib/site.ts` or `src/content/schedule.ts` once. JSON-LD, footer and contact card then follow. Name, address and phone must also match the Google Business Profile exactly (source: docs/MIGRATION.md §6). The profile itself is not confirmed to exist (→ Q32).
 
-Not present, may be added later after owner answers: `Event` for the annual summer camp (needs next dates and fee, → Q17), `FAQPage` (Google shows few FAQ rich results now, source: docs/research/design-research.md §3; add only if the FAQ in faq.md gets owner approval), `Person` for the instructor.
+`FAQPage` is emitted on `/free-training` (BG and EN) from `src/content/faq.ts`, the same confirmed answers that are visible on the page (added in P5c; Google shows few FAQ rich results now, so this is for machines and assistants, not a ranking promise). Not present, may be added later after owner answers: `Event` for the annual summer camp (needs next dates and fee, → Q17), `Person` for the instructor.
 
 ## 4. What may change
 
