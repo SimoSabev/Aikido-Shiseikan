@@ -9,4 +9,4 @@
 - [x] P5 Implement winner site-wide
 - [x] P6 Motion pass
 - [x] P7 QA gates
-- [ ] P8 Morning report (Bulgarian)
+- [x] P8 Morning report (Bulgarian)
