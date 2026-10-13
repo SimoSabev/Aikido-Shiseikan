@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+/*
+ * Shiseikan — "Aizome" (藍染, Japanese indigo dyeing).
+ * Brand palette kept from the Wix site & logo; traditional cues come from
+ * indigo cloth, sumi ink and sashiko stitching, modern cues from type & grid.
+ */
+:root {
+  /* brand */
+  --sumi: #281a39; /* ink — primary text, dark grounds (16:1 on white) */
+  --sumi-2: #3a2c4d;
+  --ink-soft: #4f4560; /* secondary text (8.9:1) */
+  --ink-faint: #6b6275; /* tertiary text (5.3:1) */
+  --ai: #005e9d; /* indigo — links, adults (6.8:1 on white) */
+  --ai-deep: #0b2f52; /* deep indigo cloth */
+  --cta: #0077b8; /* action blue (4.9:1 with white text) */
+  --cta-hover: #00609a;
+  --sora: #6ab7dc; /* sky — morning classes; text only on dark */
+  --mist: #bde9fb;
+  --washi: #f4f7f9; /* cool paper ground */
+  --washi-2: #e8eef2;
+  --white: #ffffff;
+
+  /* schedule — one colour per kind of class */
+  /* One cool gamut: sky, teal, indigo, violet.
+     Blocks use the light tint with near-black text (14.5-15.5:1) and the strong
+     colour as a top band, so times read instantly and kinds still read apart. */
+  --c-morning: #4fa9d8; /* sky: adults, morning */
+  --c-morning-tint: #e4f3fb;
+  --c-kids: #0f7a70; /* teal: young children */
+  --c-kids-tint: #dff3ef;
+  --c-adults: #005e9d; /* indigo: adults (evening / Saturday) */
+  --c-adults-tint: #e1eaf6;
+  --c-family: #5b4a9b; /* violet: children + adults together */
+  --c-family-tint: #ece8f7;
+
+  /* One small radius, like the edge of a tatami: no soft SaaS cards. */
+  --radius-s: 2px;
+  --radius-m: 4px;
+  --radius-l: 4px;
+
+  /* Strong ease-out for UI; a longer-tailed ease-out for the slow hero entrance. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-hero: cubic-bezier(0.25, 1, 0.5, 1);
+  --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.75rem);
+  --section: clamp(4.5rem, 3rem + 5vw, 8.5rem);
+  --header-h: 76px;
+}
+
+@theme inline {
+  --color-sumi: var(--sumi);
+  --color-sumi-2: var(--sumi-2);
+  --color-ink: var(--sumi);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-ai: var(--ai);
+  --color-ai-deep: var(--ai-deep);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-sora: var(--sora);
+  --color-mist: var(--mist);
+  --color-washi: var(--washi);
+  --color-washi-2: var(--washi-2);
+  --color-kids: var(--c-kids);
+  --color-adults: var(--c-adults);
+  --color-morning: var(--c-morning);
+  --color-family: var(--c-family);
+  --color-kids-tint: var(--c-kids-tint);
+  --color-adults-tint: var(--c-adults-tint);
+  --color-morning-tint: var(--c-morning-tint);
+  --color-family-tint: var(--c-family-tint);
+  /* legacy aliases used by inner pages */
+  --color-tide-deep: var(--ai);
+  --color-tide: #008bc6;
+  --color-tide-light: var(--sora);
+  --color-tide-mist: var(--mist);
+  --color-paper: var(--washi);
+  --color-paper-2: var(--washi-2);
+  --color-dusk: var(--sumi);
+  --color-hanko: #b4483a;
+
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+
+  --text-hero: clamp(2.5rem, 1.1rem + 5.4vw, 6.2rem);
+  --text-hero--line-height: 0.98;
+  --text-h1: clamp(2rem, 1.3rem + 2.8vw, 3.8rem);
+  --text-h1--line-height: 1.05;
+  --text-h2: clamp(1.65rem, 1.2rem + 1.8vw, 2.8rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.1rem, 1.02rem + 0.4vw, 1.4rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.075rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  summary,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  body {
+    background: var(--washi);
+    color: var(--sumi);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  h3 {
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--mist);
+    color: var(--sumi);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cta);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dusk :focus-visible {
+    outline-color: var(--sora);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Small section label — sentence case, indigo, no rule */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ai);
+  }
+  .on-dark .eyebrow,
+  .on-dusk .eyebrow {
+    color: var(--sora);
+  }
+
+  /* Sashiko — running-stitch line, the traditional divider */
+  .sashiko {
+    background-image: linear-gradient(90deg, currentColor 0 10px, transparent 10px 18px);
+    background-size: 18px 2px;
+    background-repeat: repeat-x;
+    height: 2px;
+  }
+
+  /* Prose for migrated Wix content (blog posts, long pages) */
+  .prose-shiseikan {
+    max-width: 68ch;
+    font-size: 1.0625rem;
+  }
+  .prose-shiseikan > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-shiseikan h2 {
+    font-size: var(--text-h3);
+    margin-top: 2.2em;
+  }
+  .prose-shiseikan h3 {
+    font-size: 1.1rem;
+    margin-top: 1.8em;
+  }
+  .prose-shiseikan a {
+    color: var(--ai);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-shiseikan ul {
+    list-style: none;
+    padding: 0;
+  }
+  .prose-shiseikan ul li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+  .prose-shiseikan ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--ai);
+  }
+  .prose-shiseikan blockquote {
+    padding: 0.25rem 0 0.25rem 1.5rem;
+    font-size: 1.2rem;
+    color: var(--ai-deep);
+    background: linear-gradient(var(--mist), var(--mist)) left 0.35em / 1px calc(100% - 0.7em) no-repeat;
+  }
+}
+
+/* Migrated post galleries */
+.post-body .post-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 0.6rem;
+  margin-block: 2rem;
+}
+.post-body .post-gallery p {
+  display: contents;
+}
+.post-body .post-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-s);
+  margin: 0;
+}
+.post-body img {
+  border-radius: var(--radius-m);
+}
+
+/* Live "next class" dot: the only ambient motion outside the hero (a ring that scales out, compositor-only) */
+.live-dot {
+  position: relative;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(106 183 220 / 0.6);
+  opacity: 0;
+}
+@keyframes pulse-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Home hero entrance: slow and large, once, from the first paint (see components/home/Hero.tsx) */
+@keyframes hero-shoji {
+  from {
+    clip-path: inset(0 0 0 38%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    animation: pulse-ring 2.4s var(--ease-out) infinite;
+  }
+
+  .hero-photo {
+    animation: hero-shoji 1.6s var(--ease-hero) both;
+  }
+  .hero-photo-img {
+    animation: hero-settle 2.2s var(--ease-hero) both;
+  }
+  .hero-line {
+    animation: hero-rise 1.2s var(--ease-out) both;
+    animation-delay: calc(0.35s + var(--i, 0) * 0.14s);
+  }
+  .hero-fade {
+    animation: hero-fade 0.8s var(--ease-out) both;
+    animation-delay: var(--d, 0s);
+  }
+
+  /* State changes that would otherwise teleport: form outcome, mobile menu opening */
+  .enter-fade {
+    animation: enter-fade 0.3s var(--ease-out) both;
+  }
+  .mobile-nav:not([hidden]) {
+    transition:
+      opacity 0.18s var(--ease-out),
+      translate 0.18s var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  /* Scroll reveals: show the final state at once (same DOM as SSR, so hydration-safe). */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep focused fields clear of the fixed mobile action bar (WCAG 2.4.11) */
+@media (max-width: 639px) {
+  html {
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
+}

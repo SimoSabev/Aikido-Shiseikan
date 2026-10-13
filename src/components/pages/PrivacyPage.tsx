@@ -1,0 +1,59 @@
+import { PageHero } from "@/components/PageHero";
+import type { Locale } from "@/lib/site";
+import { dojo } from "@/lib/site";
+
+type Props = { locale: Locale };
+
+/**
+ * NEW page — Wix linked /privacy-policy but served a 404. Required (GDPR) because
+ * the forms collect names, phone numbers, ages and emails. Review with the dojo.
+ */
+const copy = {
+  bg: {
+    eyebrow: "Поверителност",
+    title: "Политика за поверителност",
+    updated: "Последна актуализация: октомври 2026 г.",
+    sections: [
+      ["Кой обработва данните", `Шисейкан Айкидо Доджо, Варна. Контакт: ${dojo.email}, ${dojo.phone}.`],
+      ["Какви данни събираме", "Име, фамилия, телефон, имейл и възраст, само когато ги изпратите чрез формулярите за записване."],
+      ["За какво ги използваме", "Единствено за да се свържем с вас относно тренировки, групи и курсове. Не изпращаме реклами и не продаваме данни."],
+      ["Колко време ги пазим", "До 12 месеца след последния контакт, освен ако не станете член на клуба."],
+      ["Вашите права", "Можете да поискате достъп, корекция или изтриване на данните си по всяко време на посочения имейл. Имате право на жалба до Комисията за защита на личните данни."],
+      ["Бисквитки", "Сайтът не използва рекламни или проследяващи бисквитки."],
+    ],
+  },
+  en: {
+    eyebrow: "Privacy",
+    title: "Privacy policy",
+    updated: "Last updated: October 2026",
+    sections: [
+      ["Who processes the data", `Shiseikan Aikido Dojo, Varna. Contact: ${dojo.email}, ${dojo.phone}.`],
+      ["What we collect", "First name, last name, phone, email and age, only when you send them through the sign-up forms."],
+      ["Why we use it", "Only to contact you about classes, groups and courses. We do not send advertising or sell data."],
+      ["How long we keep it", "Up to 12 months after our last contact, unless you become a club member."],
+      ["Your rights", "You may request access, correction or deletion of your data at any time via the email above, and you may complain to the Bulgarian Commission for Personal Data Protection."],
+      ["Cookies", "This website does not use advertising or tracking cookies."],
+    ],
+  },
+} as const;
+
+export function PrivacyPage({ locale }: Props) {
+  const c = copy[locale];
+  return (
+    <>
+      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.updated} />
+      <section className="pb-[var(--section)]">
+        <div className="container-x">
+          <div className="prose-shiseikan">
+            {c.sections.map(([h, p]) => (
+              <section key={h}>
+                <h2>{h}</h2>
+                <p>{p}</p>
+              </section>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

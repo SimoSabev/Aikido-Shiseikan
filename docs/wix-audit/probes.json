@@ -1,0 +1,286 @@
+[
+  {
+    "url": "https://www.aikidoshiseikan.com/blog-feed.xml",
+    "decoded": "https://www.aikidoshiseikan.com/blog-feed.xml",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/blog-feed.xml",
+    "finalDecoded": "https://www.aikidoshiseikan.com/blog-feed.xml",
+    "chain": [],
+    "contentType": "text/xml; charset=UTF-8",
+    "bytes": 9456,
+    "saved": "raw/blog-feed.xml"
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/en/blog-feed.xml",
+    "decoded": "https://www.aikidoshiseikan.com/en/blog-feed.xml",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/en/blog-feed.xml",
+    "finalDecoded": "https://www.aikidoshiseikan.com/en/blog-feed.xml",
+    "chain": [],
+    "contentType": "text/xml; charset=UTF-8",
+    "bytes": 9459,
+    "saved": "raw/en-blog-feed.xml"
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/robots.txt",
+    "decoded": "https://www.aikidoshiseikan.com/robots.txt",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/robots.txt",
+    "finalDecoded": "https://www.aikidoshiseikan.com/robots.txt",
+    "chain": [],
+    "contentType": "text/plain; charset=utf-8",
+    "bytes": 556,
+    "saved": "raw/robots.txt"
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/sitemap.xml",
+    "decoded": "https://www.aikidoshiseikan.com/sitemap.xml",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/sitemap.xml",
+    "finalDecoded": "https://www.aikidoshiseikan.com/sitemap.xml",
+    "chain": [],
+    "contentType": "text/xml; charset=utf-8",
+    "bytes": 490,
+    "saved": "raw/sitemap.xml"
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/en_en-sitemap.xml",
+    "decoded": "https://www.aikidoshiseikan.com/en_en-sitemap.xml",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/en_en-sitemap.xml",
+    "finalDecoded": "https://www.aikidoshiseikan.com/en_en-sitemap.xml",
+    "chain": [],
+    "contentType": "text/xml; charset=utf-8",
+    "bytes": 257,
+    "saved": "raw/en_en-sitemap.xml"
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/en/sitemap.xml",
+    "decoded": "https://www.aikidoshiseikan.com/en/sitemap.xml",
+    "status": 404,
+    "final": "https://www.aikidoshiseikan.com/en/sitemap.xml",
+    "finalDecoded": "https://www.aikidoshiseikan.com/en/sitemap.xml",
+    "chain": [],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 2205
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/favicon.ico",
+    "decoded": "https://www.aikidoshiseikan.com/favicon.ico",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/favicon.ico",
+    "finalDecoded": "https://www.aikidoshiseikan.com/favicon.ico",
+    "chain": [],
+    "contentType": "image/png",
+    "bytes": 32799
+  },
+  {
+    "url": "http://www.aikidoshiseikan.com/",
+    "decoded": "http://www.aikidoshiseikan.com/",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/",
+    "finalDecoded": "https://www.aikidoshiseikan.com/",
+    "chain": [
+      [
+        301,
+        "http://www.aikidoshiseikan.com/",
+        "https://www.aikidoshiseikan.com/"
+      ]
+    ],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 1127053
+  },
+  {
+    "url": "http://aikidoshiseikan.com/",
+    "decoded": "http://aikidoshiseikan.com/",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/",
+    "finalDecoded": "https://www.aikidoshiseikan.com/",
+    "chain": [
+      [
+        301,
+        "http://aikidoshiseikan.com/",
+        "https://aikidoshiseikan.com/"
+      ],
+      [
+        301,
+        "https://aikidoshiseikan.com/",
+        "https://www.aikidoshiseikan.com/"
+      ]
+    ],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 1127053
+  },
+  {
+    "url": "https://aikidoshiseikan.com/",
+    "decoded": "https://aikidoshiseikan.com/",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/",
+    "finalDecoded": "https://www.aikidoshiseikan.com/",
+    "chain": [
+      [
+        301,
+        "https://aikidoshiseikan.com/",
+        "https://www.aikidoshiseikan.com/"
+      ]
+    ],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 1127053
+  },
+  {
+    "url": "https://aikidoshiseikan.com/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8",
+    "decoded": "https://aikidoshiseikan.com/новини",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8",
+    "finalDecoded": "https://www.aikidoshiseikan.com/новини",
+    "chain": [
+      [
+        301,
+        "https://aikidoshiseikan.com/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8",
+        "https://www.aikidoshiseikan.com/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8"
+      ]
+    ],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 1096459
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8/",
+    "decoded": "https://www.aikidoshiseikan.com/новини/",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8",
+    "finalDecoded": "https://www.aikidoshiseikan.com/новини",
+    "chain": [
+      [
+        301,
+        "https://www.aikidoshiseikan.com/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8/",
+        "https://www.aikidoshiseikan.com/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8"
+      ]
+    ],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 1096459
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/en/",
+    "decoded": "https://www.aikidoshiseikan.com/en/",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/en",
+    "finalDecoded": "https://www.aikidoshiseikan.com/en",
+    "chain": [
+      [
+        301,
+        "https://www.aikidoshiseikan.com/en/",
+        "https://www.aikidoshiseikan.com/en"
+      ]
+    ],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 1131165
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/%D0%9D%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8",
+    "decoded": "https://www.aikidoshiseikan.com/Новини",
+    "status": 404,
+    "final": "https://www.aikidoshiseikan.com/%D0%9D%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8",
+    "finalDecoded": "https://www.aikidoshiseikan.com/Новини",
+    "chain": [],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 2205
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/index.html",
+    "decoded": "https://www.aikidoshiseikan.com/index.html",
+    "status": 400,
+    "final": "https://www.aikidoshiseikan.com/index.html",
+    "finalDecoded": "https://www.aikidoshiseikan.com/index.html",
+    "chain": [],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 2202
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/home",
+    "decoded": "https://www.aikidoshiseikan.com/home",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/home",
+    "finalDecoded": "https://www.aikidoshiseikan.com/home",
+    "chain": [],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 1127660
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/bg",
+    "decoded": "https://www.aikidoshiseikan.com/bg",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/",
+    "finalDecoded": "https://www.aikidoshiseikan.com/",
+    "chain": [
+      [
+        301,
+        "https://www.aikidoshiseikan.com/bg",
+        "https://www.aikidoshiseikan.com/"
+      ]
+    ],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 1127053
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/?lang=en",
+    "decoded": "https://www.aikidoshiseikan.com/?lang=en",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/en",
+    "finalDecoded": "https://www.aikidoshiseikan.com/en",
+    "chain": [
+      [
+        301,
+        "https://www.aikidoshiseikan.com/?lang=en",
+        "https://www.aikidoshiseikan.com/en"
+      ]
+    ],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 1126509
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8?lang=en",
+    "decoded": "https://www.aikidoshiseikan.com/новини?lang=en",
+    "status": 200,
+    "final": "https://www.aikidoshiseikan.com/en/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8",
+    "finalDecoded": "https://www.aikidoshiseikan.com/en/новини",
+    "chain": [
+      [
+        301,
+        "https://www.aikidoshiseikan.com/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8?lang=en",
+        "https://www.aikidoshiseikan.com/en/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8"
+      ]
+    ],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 981463
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/this-page-does-not-exist-xyz",
+    "decoded": "https://www.aikidoshiseikan.com/this-page-does-not-exist-xyz",
+    "status": 404,
+    "final": "https://www.aikidoshiseikan.com/this-page-does-not-exist-xyz",
+    "finalDecoded": "https://www.aikidoshiseikan.com/this-page-does-not-exist-xyz",
+    "chain": [],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 2204
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/en/this-page-does-not-exist-xyz",
+    "decoded": "https://www.aikidoshiseikan.com/en/this-page-does-not-exist-xyz",
+    "status": 404,
+    "final": "https://www.aikidoshiseikan.com/en/this-page-does-not-exist-xyz",
+    "finalDecoded": "https://www.aikidoshiseikan.com/en/this-page-does-not-exist-xyz",
+    "chain": [],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 2204
+  },
+  {
+    "url": "https://www.aikidoshiseikan.com/post/this-post-does-not-exist-xyz",
+    "decoded": "https://www.aikidoshiseikan.com/post/this-post-does-not-exist-xyz",
+    "status": 404,
+    "final": "https://www.aikidoshiseikan.com/post/this-post-does-not-exist-xyz",
+    "finalDecoded": "https://www.aikidoshiseikan.com/post/this-post-does-not-exist-xyz",
+    "chain": [],
+    "contentType": "text/html; charset=UTF-8",
+    "bytes": 880687
+  }
+]

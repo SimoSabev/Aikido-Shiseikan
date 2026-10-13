@@ -1,0 +1,284 @@
+{
+ "hero-throw-bw-1": {
+  "wixFileId": "638786_729344eff8524eb094ce2ec358b60fe7~mv2.jpg",
+  "w": 2560,
+  "h": 1440,
+  "kb": 455
+ },
+ "hero-throw-bw-2": {
+  "wixFileId": "638786_e99f411e5d664d63a3d086b1972c0dc7~mv2.jpg",
+  "w": 2560,
+  "h": 1440,
+  "kb": 461
+ },
+ "throw-bw-3": {
+  "wixFileId": "638786_9469ecab2ccd48fa90a2eca7f06a4dfb~mv2.jpg",
+  "w": 2000,
+  "h": 1125,
+  "kb": 240
+ },
+ "throw-bw-4": {
+  "wixFileId": "cfcc84_f02d3433cfe54726a381a2115c7b3800~mv2.jpg",
+  "w": 2000,
+  "h": 1429,
+  "kb": 316
+ },
+ "throw-bw-5": {
+  "wixFileId": "cfcc84_a426c25696624d3a8f0844dd80836d99~mv2.jpg",
+  "w": 2000,
+  "h": 1526,
+  "kb": 343
+ },
+ "throw-bw-6": {
+  "wixFileId": "cfcc84_e722546f83c04c4b9e56b571ba9a9da4~mv2.png",
+  "w": 1969,
+  "h": 1687,
+  "kb": 414
+ },
+ "throw-bw-7": {
+  "wixFileId": "cfcc84_3fc100a5ab714c31bdae9a23e33b1215~mv2.jpg",
+  "w": 1142,
+  "h": 1600,
+  "kb": 232
+ },
+ "kids-group-sensei": {
+  "wixFileId": "638786_35e97fd680f748d88451d167fe6eb5f5~mv2.jpg",
+  "w": 2400,
+  "h": 1597,
+  "kb": 328
+ },
+ "kids-parents-group": {
+  "wixFileId": "638786_02e32197c2394c01b5e23699aa1e74fb~mv2.jpg",
+  "w": 2400,
+  "h": 1597,
+  "kb": 239
+ },
+ "kids-belt-tying": {
+  "wixFileId": "638786_0ee4609e3b73428e9148bae8fa122ee4~mv2.jpg",
+  "w": 1202,
+  "h": 1800,
+  "kb": 141
+ },
+ "kids-smiling": {
+  "wixFileId": "638786_a373262a8ff549a7b840075698ee4529~mv2.jpg",
+  "w": 1202,
+  "h": 1800,
+  "kb": 126
+ },
+ "kids-class-line": {
+  "wixFileId": "cfcc84_cdcd937bce4b48298fd8484a1eef7b28~mv2.jpeg",
+  "w": 2000,
+  "h": 1500,
+  "kb": 173
+ },
+ "kids-class-hall": {
+  "wixFileId": "cfcc84_b2229eeeb8004c2bb47fecf70715e7fe~mv2.jpeg",
+  "w": 2000,
+  "h": 1500,
+  "kb": 301
+ },
+ "kids-ukemi-help": {
+  "wixFileId": "cfcc84_9eeeb41e2a4b426a95a5f6e71ff0d706~mv2.jpeg",
+  "w": 2000,
+  "h": 1500,
+  "kb": 272
+ },
+ "kids-class-wide": {
+  "wixFileId": "cfcc84_103269a35156470bb80febdcc50d3af9~mv2.jpeg",
+  "w": 2000,
+  "h": 1500,
+  "kb": 270
+ },
+ "kids-pin-1": {
+  "wixFileId": "cfcc84_79dc2c638bb6497691721f6aac9acbc8~mv2.png",
+  "w": 1200,
+  "h": 1600,
+  "kb": 174
+ },
+ "kids-pin-2": {
+  "wixFileId": "cfcc84_595d0b577e3d49028960039fc11381db~mv2.png",
+  "w": 1200,
+  "h": 1600,
+  "kb": 212
+ },
+ "kids-pin-3": {
+  "wixFileId": "cfcc84_1e28585d1dd04fa39a5439b5db19e10c~mv2.png",
+  "w": 1800,
+  "h": 1440,
+  "kb": 281
+ },
+ "kids-portrait-1": {
+  "wixFileId": "cfcc84_9db0d44cd9b747a08516bee671842f5c~mv2.jpeg",
+  "w": 900,
+  "h": 1600,
+  "kb": 143
+ },
+ "kids-portrait-2": {
+  "wixFileId": "cfcc84_fd0a42842f5747898063609bd71be87e~mv2.jpeg",
+  "w": 900,
+  "h": 1600,
+  "kb": 135
+ },
+ "adults-seiza-line": {
+  "wixFileId": "cfcc84_8f4f06a78b67438f8a39b147feecf503~mv2.jpg",
+  "w": 2400,
+  "h": 1597,
+  "kb": 383
+ },
+ "adults-throw-1": {
+  "wixFileId": "cfcc84_04ef5f999fbb4c5a987abce7624758f3~mv2.jpg",
+  "w": 2200,
+  "h": 1464,
+  "kb": 263
+ },
+ "adults-throw-2": {
+  "wixFileId": "cfcc84_cd2bb5e25b1a421ca3979246a5d72609~mv2.jpg",
+  "w": 2200,
+  "h": 1464,
+  "kb": 312
+ },
+ "adults-practice-1": {
+  "wixFileId": "cfcc84_445db9f5836749ee9911a7c1945081af~mv2.jpg",
+  "w": 2200,
+  "h": 1464,
+  "kb": 243
+ },
+ "adults-practice-2": {
+  "wixFileId": "cfcc84_f7eb49ab120649e08d929ec9b622d885~mv2.jpg",
+  "w": 2200,
+  "h": 1464,
+  "kb": 328
+ },
+ "adults-practice-3": {
+  "wixFileId": "cfcc84_7ae53ab0e43245c0aec79f9c754627c4~mv2.jpg",
+  "w": 2200,
+  "h": 1464,
+  "kb": 310
+ },
+ "adults-hakama-throw": {
+  "wixFileId": "cfcc84_caa86672af734d25b441e75ba148ba3a~mv2.jpg",
+  "w": 2200,
+  "h": 1464,
+  "kb": 280
+ },
+ "adults-practice-4": {
+  "wixFileId": "cfcc84_5419df7e1b5c4ea0b3deb61af3fe140a~mv2.jpg",
+  "w": 2200,
+  "h": 1464,
+  "kb": 312
+ },
+ "adults-wrist-grab": {
+  "wixFileId": "cfcc84_36da8a6e95034a4eb60cc47e6d89c656~mv2.jpg",
+  "w": 2200,
+  "h": 1464,
+  "kb": 328
+ },
+ "kids-seiza-row": {
+  "wixFileId": "cfcc84_574444bc69cc45d58aa68415cc47485b~mv2.jpg",
+  "w": 2200,
+  "h": 1461,
+  "kb": 240
+ },
+ "dojo-hall-warm-1": {
+  "wixFileId": "cfcc84_c14e7df8406a4324b9c1f65bba832fc2~mv2.jpg",
+  "w": 1445,
+  "h": 722,
+  "kb": 148
+ },
+ "dojo-hall-warm-2": {
+  "wixFileId": "cfcc84_6b0a8ef0f4324b6f95d6d67b1c9e17d7~mv2.jpg",
+  "w": 1600,
+  "h": 722,
+  "kb": 162
+ },
+ "seminar-seiza-bw": {
+  "wixFileId": "638786_b12316f56e064555b66dea1a0e321162~mv2.jpg",
+  "w": 2000,
+  "h": 1335,
+  "kb": 268
+ },
+ "seminar-seiza-1": {
+  "wixFileId": "638786_052dcaad1fef440a83bd0d13bfe8a569~mv2.jpg",
+  "w": 2000,
+  "h": 1335,
+  "kb": 267
+ },
+ "seminar-seiza-color": {
+  "wixFileId": "638786_440d931f2f574bc6a950a0a7324bdb25~mv2.jpg",
+  "w": 2000,
+  "h": 1335,
+  "kb": 275
+ },
+ "seminar-group-1": {
+  "wixFileId": "638786_93a1d9bc85e946ec989e9957d4afe815~mv2.jpg",
+  "w": 2400,
+  "h": 1107,
+  "kb": 384
+ },
+ "seminar-group-2": {
+  "wixFileId": "638786_37fdaa6498334b02b4d3d4efa7b2a64d~mv2.jpg",
+  "w": 2400,
+  "h": 1107,
+  "kb": 445
+ },
+ "seminar-practice-1": {
+  "wixFileId": "638786_d7da6563049d40e980fb20c811dbd25e~mv2.jpg",
+  "w": 2400,
+  "h": 1107,
+  "kb": 410
+ },
+ "seminar-group-3": {
+  "wixFileId": "638786_41e48d2a51c9453ea2cc6e34e251e7e9~mv2.jpg",
+  "w": 2400,
+  "h": 1107,
+  "kb": 402
+ },
+ "seminar-practice-2": {
+  "wixFileId": "638786_b2a7f37818f74bd8a93eb17fbfbeb09a~mv2.jpg",
+  "w": 2400,
+  "h": 1107,
+  "kb": 414
+ },
+ "seminar-group-sensei": {
+  "wixFileId": "638786_53f9c200e57741c1817ef67cd879c2b5~mv2.jpg",
+  "w": 1600,
+  "h": 1197,
+  "kb": 175
+ },
+ "seminar-mat-wide": {
+  "wixFileId": "638786_130d5bdcffa5405f9d54b6535a3bf042~mv2.jpg",
+  "w": 2400,
+  "h": 1106,
+  "kb": 267
+ },
+ "shihan-sato-1": {
+  "wixFileId": "cfcc84_5c51c90ba795486991afb654c0cc991a~mv2.png",
+  "w": 759,
+  "h": 900,
+  "kb": 72
+ },
+ "sakanashi-portrait": {
+  "wixFileId": "cfcc84_333ec5312d1542a4afa4c69b47cea5e9~mv2.jpg",
+  "w": 933,
+  "h": 1400,
+  "kb": 115
+ },
+ "sakanashi-throw-1": {
+  "wixFileId": "cfcc84_b1b6cb78187c40e2a9d06d3f1024f814~mv2.jpg",
+  "w": 1200,
+  "h": 1800,
+  "kb": 193
+ },
+ "sakanashi-throw-2": {
+  "wixFileId": "cfcc84_761f2ca827e043e18f21d93b7122cbce~mv2.jpg",
+  "w": 1200,
+  "h": 1800,
+  "kb": 221
+ },
+ "sakanashi-throw-3": {
+  "wixFileId": "cfcc84_f8560548029a4128bd4854e7ad9fdede~mv2.jpg",
+  "w": 1800,
+  "h": 1200,
+  "kb": 196
+ }
+}

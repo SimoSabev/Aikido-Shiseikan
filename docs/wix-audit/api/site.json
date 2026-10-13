@@ -1,0 +1,48 @@
+{
+  "source": "Wix REST APIs, site 521b57c2-b6fe-4993-a2f4-15016a9295f4 (Aikidoshiseikan), exported 2026-10-11",
+  "site": {
+    "displayName": "Aikidoshiseikan",
+    "businessName": "Aikidoshiseikan",
+    "url": "https://www.aikidoshiseikan.com",
+    "plan": "Premium, custom domain",
+    "editor": "Wix Editor (classic), Velo enabled",
+    "created": "2024-08-11",
+    "businessConfig": "FITNESS SERVICE",
+    "categories": { "primary": "other", "secondary": ["Local Business"] },
+    "logo": "cfcc84_26cfa144d0a04ba2bce69f4bd4d5bcd3~mv2.png",
+    "address": "EMPTY in Wix site properties (no structured address set)",
+    "timeZone": "Europe/Sofia",
+    "currency": "BGN",
+    "languages": [
+      { "code": "bg", "locale": "bg-BG", "primary": true, "resolution": "subdirectory (root)" },
+      { "code": "en", "locale": "en-US", "primary": false, "resolution": "subdirectory /en" }
+    ],
+    "autoLanguageRedirect": false
+  },
+  "installedApps": [
+    "Promote SEO", "Wix Blog", "Wix Events & Tickets", "Wix Forms & Payments", "Wix Hotels",
+    "Wix Invoices", "Wix Members Area", "Wix Multilingual"
+  ],
+  "redirects301": [
+    { "from": "/lead-collection", "to": "/free-training", "created": "2026-09-19" },
+    { "from": "/members", "to": "/членове", "created": "2025-05-17" },
+    { "from": "/blog", "to": "/новини", "created": "2025-05-17" },
+    { "from": "/programs-1", "to": "/програма", "created": "2025-05-17" },
+    { "from": "/contact-3", "to": "/курс", "created": "2025-05-17" }
+  ],
+  "events": { "count": 0, "note": "Wix Events installed but no events exist; /event-list and /events-page are empty app pages" },
+  "forms": { "wixFormsAppForms": 0, "note": "No Wix Forms v4 forms; contact/lead forms (if any) are legacy Wix Forms & Payments widgets — see crawler output" },
+  "contact": {
+    "email": "shiseikan_varna@abv.bg",
+    "phone": "+359 888 005561",
+    "headInstructor": "Тодор Гетов, VI Дан Айкикай (главен инструктор, технически директор, основател)"
+  },
+  "affiliation": "Aikido World Alliance (AWA), Shihan Andrew Sato 7th Dan; Aikikai Foundation (Hombu Dojo, Tokyo)",
+  "mediaLibrary": {
+    "files": 230, "images": 226, "videos": 3, "documents": 1, "totalMB": 762,
+    "folders": ["/ (root)", "/Mobile Uploads", "/Google Ads AI generated images", "/Social Planner AI Images", "/7zE09C934C6 (empty)"],
+    "aiGeneratedImages": "36 in root (\"-post-ai-image\") + 70 in Social Planner AI Images — NOT real dojo photos; do not use as authentic imagery",
+    "inventory": "docs/wix-audit/api/media-library.txt (tag|fileId|KB|url) — tag: folder r/m/g/s + type I/V/D + A=AI",
+    "localArchive": "media-archive/wix-library/ (gitignored)"
+  }
+}
