@@ -8,5 +8,5 @@
 - [x] P4 Critic panel (5 critics) and decision
 - [x] P5 Implement winner site-wide
 - [x] P6 Motion pass
-- [ ] P7 QA gates
+- [x] P7 QA gates
 - [ ] P8 Morning report (Bulgarian)

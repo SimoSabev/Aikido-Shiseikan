@@ -36,7 +36,7 @@ export function SignUpBand({ locale }: { locale: Locale }) {
             </p>
             <p className="pl-8">
               {c.callLead}{" "}
-              <a href={dojo.phoneHref} className="inline-block whitespace-nowrap py-2 font-semibold text-white underline underline-offset-4">
+              <a href={dojo.phoneHref} className="inline-block py-2 font-semibold text-white underline underline-offset-4">
                 {dojo.phone}
               </a>
             </p>

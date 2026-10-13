@@ -4,7 +4,6 @@ import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import type { Post } from "@/lib/posts";
 import { formatDate, getPosts, summary } from "@/lib/posts";
 import type { Locale } from "@/lib/site";
-import { localePath } from "@/lib/site";
 import { t } from "@/lib/i18n";
 
 type Props = {
@@ -23,7 +22,8 @@ export function NewsCards({ locale, limit, posts }: Props) {
     <RevealGroup className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
       {list.map((post) => (
         <RevealItem key={post.id}>
-          <Link href={localePath(locale, `/post/${post.slug}`)} className="group block">
+          {/* Posts are BG-only and live in the other root layout: link them directly and skip the prefetch (it would 404 from /en). */}
+          <Link href={`/post/${post.slug}`} prefetch={false} className="group block">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-m)] bg-tide-mist/40">
               {post.cover ? (
                 <Image
@@ -31,7 +31,7 @@ export function NewsCards({ locale, limit, posts }: Props) {
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.03]"
                 />
               ) : (
                 <div className="grid h-full place-items-center">

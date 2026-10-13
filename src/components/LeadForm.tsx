@@ -109,7 +109,8 @@ export function LeadForm({ locale, kind }: Props) {
   useEffect(() => {
     const target = state.status === "ok" ? statusRef.current : state.status === "error" ? errorRef.current : null;
     target?.focus({ preventScroll: true });
-    target?.scrollIntoView({ block: "center", behavior: "smooth" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target?.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
   }, [state.status, state.attempt]);
 
   const v = state.values ?? {};

@@ -198,8 +198,8 @@
     z-index: -1;
     border-radius: inherit;
     background-color: var(--ink-tint);
-    transition: clip-path 500ms var(--ease-settle);
-    transition-delay: calc(min(var(--rv-i, 0), 6) * 50ms);
+    transition: clip-path 400ms var(--ease-settle);
+    transition-delay: calc(min(var(--rv-i, 0), 6) * 40ms);
   }
   [data-ink]:not([data-in])::before {
     clip-path: inset(0 0 100% 0);

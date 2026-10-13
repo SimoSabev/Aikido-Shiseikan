@@ -7,8 +7,8 @@
  * Runs: tsc, eslint, build, verify-urls (97/97), avoid-ai-design detector,
  * then (via playwright-core + installed Chrome) horizontal overflow at 7 widths,
  * reduced-motion and no-JS visibility, console errors.
- * If nothing answers on --base, it starts `next start` on QA_PORT (default 3199)
- * after the build and stops it at the end. Prints a PASS/FAIL table and exits
+ * Without --base it starts its own `next start` on QA_PORT (default 3199) and stops it at the end;
+ * with --base (or QA_BASE) it tests that server as given. Prints a PASS/FAIL table and exits
  * non-zero on any FAIL. A check that cannot run is SKIP, never silently PASS.
  */
 import { spawn, spawnSync } from "node:child_process";
@@ -21,7 +21,7 @@ const opt = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) +
 
 const ROOT = process.cwd();
 const QA_PORT = process.env.QA_PORT ?? "3199";
-let base = (opt("--base", process.env.QA_BASE ?? "http://localhost:3100")).replace(/\/$/, "");
+let base = opt("--base", process.env.QA_BASE ?? `http://localhost:${QA_PORT}`).replace(/\/$/, "");
 const WIDTHS = [320, 375, 390, 768, 1024, 1440, 1920];
 const PAGES = ["/", "/програма", "/курс", "/free-training", "/новини", "/спонсори", "/en"];
 const results = [];
@@ -68,8 +68,18 @@ async function browserChecks(pw) {
       const page = await ctx.newPage();
       page.on("console", (m) => m.type() === "error" && consoleErrors.push(`${width}:${m.text().slice(0, 90)}`));
       page.on("pageerror", (e) => consoleErrors.push(`${width}:${String(e).slice(0, 90)}`));
+      page.on("response", (r) => r.status() >= 400 && consoleErrors.push(`${width}:HTTP ${r.status()} ${decodeURI(r.url()).slice(0, 70)}`));
       for (const path of PAGES) {
         await page.goto(base + path, { waitUntil: "networkidle" });
+        // Scroll through the page so lazy images and viewport prefetches fire (they can 404).
+        await page.evaluate(async () => {
+          for (let y = 0; y < document.documentElement.scrollHeight; y += 700) {
+            window.scrollTo(0, y);
+            await new Promise((r) => setTimeout(r, 60));
+          }
+          window.scrollTo(0, 0);
+        });
+        await page.waitForTimeout(300);
         const sw = await page.evaluate(() => document.documentElement.scrollWidth);
         if (sw > width) overflow.push(`${path}@${width}(${sw})`);
       }
@@ -115,6 +125,10 @@ try {
   if (flag("--skip-build")) record("next build", "SKIP", "--skip-build");
   else step("next build", "npm", ["run", "build"]);
 
+  // A server that was already running may predate this build (its assets no longer match),
+  // so unless the caller names one with --base / QA_BASE we always test our own on QA_PORT.
+  const baseGiven = args.includes("--base") || Boolean(process.env.QA_BASE);
+  if (!baseGiven) base = `http://localhost:${QA_PORT}`;
   if (!(await reachable(base))) {
     base = `http://localhost:${QA_PORT}`;
     server = spawn("npx", ["next", "start", "-p", QA_PORT], { cwd: ROOT, shell: true, stdio: "ignore" });

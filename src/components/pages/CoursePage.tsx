@@ -55,7 +55,7 @@ export function CoursePage({ locale }: Props) {
             <p className="mt-5">{c.aboutText}</p>
             <p className="mt-4 text-ink-soft">
               {c.dates}{" "}
-              <a href={dojo.phoneHref} className="inline-block whitespace-nowrap py-2 font-semibold text-ai underline underline-offset-4">
+              <a href={dojo.phoneHref} className="inline-block py-2 font-semibold text-ai underline underline-offset-4">
                 {dojo.phone}
               </a>
             </p>

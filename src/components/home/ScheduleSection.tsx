@@ -24,7 +24,7 @@ export function ScheduleSection({ locale }: { locale: Locale }) {
         </h2>
         <p className="mt-5 max-w-[58ch] text-lead text-ink-soft">{c.scheduleLead}</p>
 
-        <nav aria-label={c.whoLabel} className="mt-8 flex gap-x-8 border-b border-ink/15">
+        <nav aria-label={c.whoLabel} className="mt-8 flex flex-wrap gap-x-8 border-b border-ink/15">
           {c.audiences.map((a) => (
             <a
               key={a.id}

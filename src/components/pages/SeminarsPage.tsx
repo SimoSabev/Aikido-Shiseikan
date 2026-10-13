@@ -67,7 +67,7 @@ export function SeminarsPage({ locale }: Props) {
               {c.featured}
             </h2>
             <p className="mt-5 text-ink-soft">{c.featuredText}</p>
-            <Link href={`/post/${SUMMER_POST}`} className={buttonClass("ghost", "mt-7")}>
+            <Link href={`/post/${SUMMER_POST}`} prefetch={false} className={buttonClass("ghost", "mt-7")}>
               {c.read}
             </Link>
           </div>

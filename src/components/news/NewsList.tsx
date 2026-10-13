@@ -28,7 +28,7 @@ function Cover({ post, sizes }: { post: Post; sizes: string }) {
           alt=""
           fill
           sizes={sizes}
-          className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.03]"
         />
       ) : (
         <div className="grid h-full place-items-center">
@@ -60,7 +60,7 @@ function Empty({ locale }: { locale: Locale }) {
       <p className="text-lead">{d.news.empty}</p>
       <p className="mt-3 text-ink-soft">
         {locale === "bg" ? "Програмата и телефонът ни са винаги тук:" : "The schedule and our phone are always here:"}{" "}
-        <a href={dojo.phoneHref} className="inline-block whitespace-nowrap py-2 font-semibold text-ai underline underline-offset-4">
+        <a href={dojo.phoneHref} className="inline-block py-2 font-semibold text-ai underline underline-offset-4">
           {dojo.phone}
         </a>
       </p>
@@ -89,7 +89,7 @@ export function NewsList({ locale, posts, isDateLabelled = false, hasFeatured = 
   return (
     <div lang="bg">
       {first && (
-        <Link href={`/post/${first.slug}`} className="group grid gap-6 border-t border-ink/25 pt-6 lg:grid-cols-12 lg:gap-12">
+        <Link href={`/post/${first.slug}`} prefetch={false} className="group grid gap-6 border-t border-ink/25 pt-6 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <Cover post={first} sizes="(min-width: 1320px) 700px, (min-width: 1024px) 56vw, 100vw" />
           </div>
@@ -106,7 +106,7 @@ export function NewsList({ locale, posts, isDateLabelled = false, hasFeatured = 
       <RevealGroup className={first ? "mt-14" : ""}>
         {rows.map((post) => (
           <RevealItem key={post.id} className="border-t border-ink/15 first:border-ink/25">
-            <Link href={`/post/${post.slug}`} className="group grid gap-4 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8 md:grid-cols-[14rem_1fr]">
+            <Link href={`/post/${post.slug}`} prefetch={false} className="group grid gap-4 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8 md:grid-cols-[14rem_1fr]">
               <Cover post={post} sizes="(min-width: 768px) 224px, (min-width: 640px) 176px, 100vw" />
               <div>
                 <Meta post={post} isDateLabelled={isDateLabelled} />

@@ -43,6 +43,7 @@ export function Hero({ locale }: { locale: Locale }) {
               alt={c.photoAlt}
               fill
               priority
+              fetchPriority="high"
               quality={78}
               sizes="(min-width: 1024px) 120vw, 100vw"
               className="object-cover object-[60%_50%] lg:object-[50%_70%]"
@@ -84,7 +85,7 @@ export function Hero({ locale }: { locale: Locale }) {
             </div>
 
             <div className="mt-4 lg:mt-6">
-              <p className="mb-1 text-[0.8125rem] font-semibold text-ink-soft">{c.slotsLabel}</p>
+              <p className="hero-cell mb-1 text-[0.8125rem] font-semibold text-ink-soft" style={{ "--i": 0 } as CSSProperties}>{c.slotsLabel}</p>
               <NextClassRows locale={locale} />
             </div>
           </div>

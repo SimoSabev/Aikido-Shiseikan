@@ -51,7 +51,7 @@ export function NextClassChip({ locale, isInverted = false }: Props) {
   return (
     <Link
       href={localePath(locale, "/програма")}
-      className={`inline-flex h-11 max-w-full items-center gap-2.5 whitespace-nowrap rounded-[var(--radius-m)] pl-3 pr-5 text-[0.8rem] ring-1 shadow-sm transition sm:gap-3 sm:text-sm ${tone}`}
+      className={`inline-flex min-h-11 max-w-full flex-wrap items-center gap-x-2.5 gap-y-0.5 py-1 rounded-[var(--radius-m)] pl-3 pr-5 text-[0.8rem] ring-1 shadow-sm transition sm:gap-3 sm:text-sm ${tone}`}
     >
       <span className="live-dot h-2.5 w-2.5 rounded-full bg-tide" aria-hidden />
       <span className={isInverted ? "text-tide-light" : "text-ink-soft"}>{inProgress ? when : d.next.label}</span>

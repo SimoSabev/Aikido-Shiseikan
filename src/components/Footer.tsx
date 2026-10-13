@@ -35,10 +35,10 @@ export function Footer({ locale }: Props) {
             target="_blank"
             rel="noopener noreferrer"
             className="block text-[1.3rem] font-semibold leading-snug underline-offset-4 hover:underline"
-            aria-label={`${addr.street}, ${addr.city}. ${d.cta.directions}`}
           >
             {addr.street}
             <span className="block">{addr.city}</span>
+            <span className="sr-only">{`, ${d.cta.directions}`}</span>
           </a>
           <a href={dojo.phoneHref} className="mt-5 inline-block whitespace-nowrap py-2 text-[1.3rem] font-semibold text-ai underline-offset-4 hover:underline">
             {dojo.phone}

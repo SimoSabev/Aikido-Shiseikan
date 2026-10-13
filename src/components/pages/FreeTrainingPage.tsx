@@ -63,7 +63,7 @@ export function FreeTrainingPage({ locale }: Props) {
             </ul>
             <p className="mt-8 text-ink-soft">
               {c.orCall}{" "}
-              <a href={dojo.phoneHref} className="inline-block whitespace-nowrap py-2 font-semibold text-ai underline underline-offset-4">
+              <a href={dojo.phoneHref} className="inline-block py-2 font-semibold text-ai underline underline-offset-4">
                 {d.cta.call}: {dojo.phone}
               </a>
             </p>

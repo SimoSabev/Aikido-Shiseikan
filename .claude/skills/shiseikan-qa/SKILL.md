@@ -7,7 +7,7 @@ description: Use to verify the Shiseikan site before committing or finishing a p
 
 ## Run
 ```bash
-npm run qa                     # everything; starts its own server on :3199 if :3100 is down
+npm run qa                     # everything; builds, then tests its own server on :3199
 node scripts/qa.mjs --skip-build --base http://localhost:3101   # reuse a running server
 ```
 It prints a PASS/FAIL/SKIP table and exits non-zero on FAIL. A SKIP is not a pass: fix the reason (for example set `PLAYWRIGHT_CORE_PATH`, or start the server).
