@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { MapEmbed } from "./MapEmbed";
 import { NextClassLine } from "./NextClassChip";
 import { buttonClass } from "./ui";
 import type { Locale } from "@/lib/site";
@@ -28,42 +29,42 @@ export function Footer({ locale }: Props) {
 
   return (
     <footer id="contact" className="border-t border-ink/12 bg-washi-2">
-      <div className="container-x grid gap-12 pb-14 pt-16 lg:grid-cols-12 lg:gap-16">
-        <address className="not-italic lg:col-span-5">
+      <div className="container-x grid gap-10 pb-12 pt-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-10">
+        <address className="not-italic text-[0.95rem] leading-relaxed text-ink-soft lg:col-span-3">
           <a
             href={dojo.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="block text-[1.3rem] font-semibold leading-snug underline-offset-4 hover:underline"
+            className="block font-semibold text-ink underline-offset-4 hover:underline"
           >
             {addr.street}
             <span className="block">{addr.city}</span>
             <span className="sr-only">{`, ${d.cta.directions}`}</span>
           </a>
-          <a href={dojo.phoneHref} className="mt-5 inline-block whitespace-nowrap py-2 text-[1.3rem] font-semibold text-ai underline-offset-4 hover:underline">
+          <a href={dojo.phoneHref} className="mt-3 inline-block whitespace-nowrap py-2 text-base font-semibold text-ai underline-offset-4 hover:underline">
             {dojo.phone}
           </a>
-          <p className="mt-1 text-ink-soft">
+          <p>
             {dojo.headInstructor[locale]}, {dojo.headInstructor.rank[locale]}
           </p>
-          <p className="mt-4">
-            <a href={`mailto:${dojo.email}`} className="inline-block break-all py-2 text-ink-soft underline-offset-4 hover:text-ink hover:underline">
+          <p>
+            <a href={`mailto:${dojo.email}`} className="inline-block break-all py-2 underline-offset-4 hover:text-ink hover:underline">
               {dojo.email}
             </a>
           </p>
         </address>
 
-        <div className="lg:col-span-4">
-          <p className="max-w-[30ch] text-lead text-ink">{d.footer.statement}</p>
-          <Link href={localePath(locale, "/free-training")} className={buttonClass("primary", "mt-6")}>
+        <div className="lg:col-span-3">
+          <p className="max-w-[30ch] text-ink">{d.footer.statement}</p>
+          <Link href={localePath(locale, "/free-training")} className={buttonClass("primary", "mt-5")}>
             {d.cta.freeClass}
           </Link>
-          <p className="mt-4">
+          <p className="mt-4 text-[0.95rem]">
             <NextClassLine locale={locale} />
           </p>
         </div>
 
-        <nav aria-label={d.footer.explore} className="lg:col-span-3">
+        <nav aria-label={d.footer.explore} className="lg:col-span-2">
           <ul>
             {explore.map((item) => (
               <li key={item.href}>
@@ -74,6 +75,10 @@ export function Footer({ locale }: Props) {
             ))}
           </ul>
         </nav>
+
+        <div className="sm:col-span-2 lg:col-span-4">
+          <MapEmbed locale={locale} />
+        </div>
       </div>
 
       <div className="border-t border-ink/12">

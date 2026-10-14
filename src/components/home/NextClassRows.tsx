@@ -81,7 +81,7 @@ export function NextClassRows({ locale }: { locale: Locale }) {
               className="group flex min-h-[3.75rem] items-center gap-3.5 py-2 pr-1 transition-[background-color,scale] duration-150 ease-[var(--ease-out)] hover:bg-white active:scale-[0.98]"
             >
               <span aria-hidden className={`h-3 w-3 flex-none rounded-[2px] ${kindStyle[kind].dot}`} />
-              <span className="w-[4.2rem] flex-none font-display text-[1.3rem] font-semibold leading-none tracking-[-0.02em] tabular-nums">{u.slot.start}</span>
+              <span className="min-w-[4.6rem] flex-none whitespace-nowrap font-display text-[1.3rem] font-semibold leading-none tracking-[-0.02em] tabular-nums">{u.slot.start}</span>
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block font-semibold">{d.kinds[kind].label}</span>
                 <span className="block text-[0.9rem] text-ink-soft first-letter:uppercase">{whenLabel(locale, u)}</span>

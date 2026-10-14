@@ -71,3 +71,9 @@ Preview server for the night: own `next start -p 3101` (port 3100 is held by ano
 ## P8 Morning report (done)
 - docs/overnight/REPORT.md (Bulgarian): concepts, votes, what was built, before/after, harness, open questions, decisions made on the owner's behalf, preview and rollback commands.
 - Definition of done: harness built, tested 10/10 and used in every phase; winner implemented site-wide; all P7 gates pass (qa ALL PASSED; Lighthouse local Performance 79 to 88 is below the 90 target, explained in the report); gap audit has 0 missing rows; QUESTIONS.md complete (Q1 to Q52); lab removed; 16 commits; nothing deployed or pushed.
+
+## Rework after owner feedback (2026-10-15)
+- Hero rows: class times wrapped ("19:0 / 0") at about 1036 to 1300 px; the time column is now `min-w` plus `whitespace-nowrap`. Verified by script at 1036, 1296, 1440 and 390: no wrapped times.
+- "Path to harmony" section: no longer a giant heavy statement; two-column rhythm like the FAQ, definition first, then the dojo's own statement at a quiet display size (about 1.2 to 1.55 rem, normal weight).
+- Footer: address, phone and email are small; added a Google Maps map. The map loads on one tap (button "Покажи картата"), because the embed sets Google cookies and sends the IP to Google; nothing is requested from Google before the tap (verified). A plain "Отвори в Google Maps" link is always shown. The privacy page now says this (BG and EN).
+- Full `npm run qa`: ALL CHECKS PASSED.

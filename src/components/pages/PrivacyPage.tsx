@@ -21,7 +21,7 @@ const copy = {
       ["За какво ги използваме", "Единствено за да се свържем с вас относно тренировки, групи и курсове. Не изпращаме реклами и не продаваме данни."],
       ["Колко време ги пазим", "До 12 месеца след последния контакт, освен ако не станете член на клуба."],
       ["Вашите права", "Можете да поискате достъп, корекция или изтриване на данните си по всяко време на посочения имейл. Имате право на жалба до Комисията за защита на личните данни."],
-      ["Бисквитки", "Сайтът не задава бисквитки."],
+      ["Бисквитки и карта", "Сайтът не задава бисквитки. Картата на Google Maps във футъра се зарежда едва след като натиснете „Покажи картата“: тогава Google получава вашия IP адрес и може да запише свои бисквитки. Ако не натиснете, нищо не се зарежда от Google."],
     ],
   },
   en: {
@@ -34,7 +34,7 @@ const copy = {
       ["Why we use it", "Only to contact you about classes, groups and courses. We do not send advertising or sell data."],
       ["How long we keep it", "Up to 12 months after our last contact, unless you become a club member."],
       ["Your rights", "You may request access, correction or deletion of your data at any time via the email above, and you may complain to the Bulgarian Commission for Personal Data Protection."],
-      ["Cookies", "This website does not set cookies."],
+      ["Cookies and map", "This website does not set cookies. The Google Maps map in the footer loads only after you press “Show the map”: then Google receives your IP address and may set its own cookies. If you do not press it, nothing is loaded from Google."],
     ],
   },
 } as const;
