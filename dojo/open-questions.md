@@ -86,7 +86,7 @@ Status of all questions below: OPEN, no owner answer yet.
 - Why: first parent question; the 2024 course was "над 16 г.".
 - Default now: "малки деца" and "възрастни", no numbers except the 2025 post date.
 
-**Q13. Неделя: деца и възрастни заедно**
+**Q13. Неделя: смесена група (деца и възрастни заедно)**
 - BG: Как протича неделният час? Родителите ли тренират с децата, или са отделни групи на един татами? От каква възраст са децата?
 - EN: How does the Sunday class work? Parents with kids, or separate groups on one mat? Kids' age?
 - Why: the timetable label is "Малки деца и възрастни".
@@ -349,3 +349,23 @@ Status of all questions below: OPEN, no owner answer yet.
 - EN: The 2024 course video has an audio track. Does anyone speak in it? If so, please send the text so we can add captions or a transcript.
 - Why: accessibility (WCAG 1.2). The clip is 19 seconds and used only in that post.
 - Default now: the video plays with controls and no captions.
+
+## Redesign v3 questions (2026-10-14)
+
+**Q53. Публични източници, които си противоречат**
+- BG: В интернет има различни данни: адрес "бул. Сливница 201" в справочника на AWA (сайтът ползва ул. „Петко Стайнов“ 3), име "Toshko Getov" в AWA и Instagram, отделно доджо "Shiseikan Sofia" със същия инструктор, години на основаване 1995, 2005 или 1998 (Плевен) и 2007 (Варна), летен лагер 4 до 7 юни или 5 до 7 юни 2026. Кое е вярно и искате ли да поправим справочника на AWA?
+- EN: Public sources disagree: address "Bul. Slivnitsa 201" in the AWA directory (the site uses 3 Petko Staynov St.), the name "Toshko Getov" on AWA and Instagram, a separate "Shiseikan Sofia" dojo under the same instructor, founding years 1995, 2005 or 1998 (Pleven) then 2007 (Varna), and summer camp dates 4 to 7 or 5 to 7 June 2026. Which is right, and should the AWA directory be corrected?
+- Why: search engines compare the site with these listings (NAP consistency); the new site prints none of the disputed facts. Source: docs/redesign-v3/research.md §1.
+- Default now: the site keeps ул. „Петко Стайнов“ 3, "Тодор Гетов", no founding year, no Sofia, the camp dates from the dojo's own post.
+
+**Q54. Кой се обажда след заявка?**
+- BG: Кой се обажда на хората, които изпращат формуляра (Сенсей Гетов или друг инструктор), и от кой номер?
+- EN: Who calls the people who send the form (Sensei Getov or another instructor), and from which number?
+- Why: a nervous parent or adult is calmer if they know who will call. The new form says only "Ще ви се обадим на {телефона}" and shows the dojo phone as the other way in.
+- Default now: no name, no deadline (Q34 also open).
+
+**Q55. Сайтът по-рано пишеше "Малки деца"; сега "Деца"**
+- BG: По ваше решение видовете тренировки на сайта са "Деца", "Възрастни" (и "Възрастни сутрин") и "Смесена" (неделя). Флаерът на Wix пише "Малки деца". Да остане ли "Деца" навсякъде, включително в описанието на /програма от Wix?
+- EN: As you decided, the class kinds on the site are "Деца", "Възрастни" (plus "Възрастни сутрин") and "Смесена" (Sunday). The Wix flyer says "Малки деца". Keep "Деца" everywhere? The Wix meta description of /програма still says "малки деца" and stays verbatim for SEO.
+- Why: the meta description is an immutable SEO field.
+- Default now: "Деца" in visible text; the meta description unchanged.

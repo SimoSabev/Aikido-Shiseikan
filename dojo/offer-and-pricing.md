@@ -20,7 +20,7 @@ Status format: `confirmed (source: <path>, <date>)` or `OWNER-CONFIRM (→ Qn)`.
 What is NOT stated anywhere and must not be promised until answered (→ Q1):
 
 - Whether it is one free class per person or per family, and whether a child plus a parent each get one.
-- Whether it applies to every group (kids, morning adults, evening adults, Sunday family) or only some.
+- Whether it applies to every group (kids, morning adults, evening adults, the Sunday mixed class) or only some.
 - Whether booking is required. The site asks the visitor to sign up first, and says the dojo "will call to pick a day".
 - Whether the free class is a "trial class in a regular group" or a special beginners' session.
 - Any condition (age limit, no-show rule, deposit).
@@ -35,7 +35,7 @@ Conservative default used now: the first class is free for the person who signs 
 | Monthly or per-class price, adults | none in any source | OWNER-CONFIRM (→ Q2) |
 | Price, kids | none | OWNER-CONFIRM (→ Q3) |
 | Morning class price (07:00) | none | OWNER-CONFIRM (→ Q2) |
-| Sunday family class price | none | OWNER-CONFIRM (→ Q3) |
+| Sunday mixed class price | none | OWNER-CONFIRM (→ Q3) |
 | Registration, insurance or club-card fee | none | OWNER-CONFIRM (→ Q5) |
 | Price range for JSON-LD `priceRange` | not set in code (correct) | OWNER-CONFIRM (→ Q2). Do not add `priceRange` until prices exist |
 | Beginners' course price, 2024 edition | "Общо 20 занимания - 130лв." (20 classes, 130 лв, over 16 years, Sat 28.09.2024 start) | PAST FACT, confirmed as a 2024 announcement (source: src/content/posts/курс-за-начинаещи.md, published 2024-09-10). Price today: OWNER-CONFIRM (→ Q6) |

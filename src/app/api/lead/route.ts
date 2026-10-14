@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { deliverLead, type Lead } from "@/lib/lead-delivery";
-import { slotById } from "@/content/schedule";
+import { classKinds, slotById } from "@/content/schedule";
 
 const MAX = { name: 80, phone: 30, email: 120 } as const;
 const WINDOW_MS = 10 * 60_000;
@@ -52,6 +52,7 @@ export async function POST(request: Request) {
     email: str(form.get("email"), MAX.email),
     age: str(form.get("age"), 3),
     slot: slotById(str(form.get("slot"), 12)) ? str(form.get("slot"), 12) : "",
+    group: classKinds.find((k) => k === str(form.get("group"), 12)) ?? "",
   };
 
   const phoneOk = /^[+\d][\d\s()-]{5,}$/.test(lead.phone);

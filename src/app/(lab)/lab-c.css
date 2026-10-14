@@ -1,0 +1,98 @@
+/* Direction C, "Поклон": documentary, one grotesk (Golos Text), strict grid, ink and ink-blue. */
+.dir-c {
+  --bg: #f3f4f2;
+  --bg-2: #e7e9e5;
+  --ink: #101418;
+  --ink-soft: #4b525a;
+  --rule: rgb(16 20 24 / 0.16);
+  --accent: #0a3d66;
+  --accent-hover: #072d4c;
+  --on-accent: #fff;
+  --link: #0a3d66;
+  --r: 2px;
+  --field-bg: #fff;
+  --field-border: rgb(16 20 24 / 0.4);
+  --choice-on: #e9eef3;
+  --error: #a3261b;
+  --display-font: var(--f-golos), system-ui, sans-serif;
+  --ui-font: var(--f-golos), system-ui, sans-serif;
+  --body-font: var(--f-golos), system-ui, sans-serif;
+  --bar-h: 72px;
+}
+.c-wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); }
+.c-nav a { position: relative; padding: 0.5rem 0.75rem; color: var(--ink-soft); }
+@media (hover: hover) { .c-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; } }
+
+/* Hero: the headline across the page, one row of offer / action / credentials, then the door opens. */
+.c-hero { padding-top: clamp(1.25rem, 0.75rem + 2vw, 2.75rem); }
+.c-kicker { font-weight: 500; color: var(--ink-soft); }
+.c-h1 { margin-top: 0.5rem; font-weight: 500; font-size: clamp(2.375rem, 1.1rem + 4.8vw, 5.5rem); line-height: 1; letter-spacing: -0.035em; }
+.c-row { display: grid; gap: 1.25rem; margin-top: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); padding-top: 1.25rem; border-top: 1px solid var(--ink); }
+@media (min-width: 64rem) { .c-row { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 2.5rem; } }
+.c-offer-main { font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem); font-weight: 500; line-height: 1.2; }
+.c-offer-sub { margin-top: 0.375rem; color: var(--ink-soft); }
+.c-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+.c-call { font-size: 1rem; color: var(--ink-soft); }
+.c-cred { font-size: 1rem; line-height: 1.55; color: var(--ink-soft); }
+.c-door { position: relative; height: clamp(13rem, 34svh, 30rem); margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); overflow: hidden; background: var(--bg-2); }
+.c-door img { object-fit: cover; object-position: 30% 55%; }
+@media (prefers-reduced-motion: no-preference) {
+  .c-door { animation: c-door 1.2s var(--e-inout) 0.3s backwards; }
+  .c-door img { animation: lab-settle 1.6s var(--e-out) 0.3s backwards; }
+}
+@keyframes c-door { from { clip-path: inset(0 50% 0 50%); } }
+
+/* Next classes, right under the photograph */
+.c-next { padding-block: 2.5rem; border-bottom: 1px solid var(--rule); }
+.c-next-grid { display: grid; gap: 1rem; }
+@media (min-width: 64rem) { .c-next-grid { grid-template-columns: 3fr 9fr; align-items: start; } }
+.c-h3 { font-size: 1.125rem; font-weight: 600; }
+.dir-c .nx-key { align-self: center; width: 10px; height: 10px; margin: 0; }
+.dir-c .nx-time { font-weight: 500; }
+@media (min-width: 64rem) {
+  .c-next-rows .nx-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; }
+  .dir-c .nx-row:last-child { border-bottom: 0; }
+}
+
+/* The week as an agenda */
+.c-week { padding-block: clamp(4rem, 3rem + 4vw, 7rem); }
+.c-h2 { font-weight: 500; font-size: clamp(1.875rem, 1.3rem + 2vw, 3.25rem); line-height: 1.05; letter-spacing: -0.025em; }
+.c-agenda { margin-top: 2.5rem; border-top: 1px solid var(--ink); }
+.c-day-row { display: grid; gap: 0.25rem 2rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+@media (min-width: 48rem) { .c-day-row { grid-template-columns: 14rem 1fr; } }
+.c-day { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); font-weight: 500; letter-spacing: -0.01em; }
+.is-rest .c-day { color: var(--ink-soft); }
+.c-rest { display: flex; align-items: center; min-height: 2.75rem; color: var(--ink-soft); }
+.c-slot {
+  display: grid; grid-template-columns: 10px auto 1fr; align-items: center; gap: 1rem; min-height: 3.25rem;
+  border-top: 1px solid var(--rule); transition: transform 150ms var(--e-out);
+}
+.c-slots li:first-child .c-slot { border-top: 0; }
+.c-slot:active { transform: scale(0.99); }
+@media (min-width: 40rem) { .c-slot { grid-template-columns: 10px 9.5rem 1fr auto; } }
+.c-time { font-weight: 500; font-variant-numeric: tabular-nums; }
+.c-slot-cta { display: none; align-items: center; gap: 0.35rem; font-size: 0.9375rem; font-weight: 500; color: var(--accent); }
+@media (min-width: 40rem) { .c-slot-cta { display: inline-flex; } }
+@media (hover: hover) { .c-slot:hover .c-slot-cta { text-decoration: underline; text-underline-offset: 4px; } }
+.c-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.25rem; font-size: 0.9375rem; color: var(--ink-soft); }
+.c-legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+/* Sign-up: one calm column */
+.c-book { padding-block: clamp(4rem, 3rem + 4vw, 7rem); background: var(--bg-2); }
+.c-book-col { max-width: 46rem; }
+.c-book-lead { margin: 0.75rem 0 2rem; color: var(--ink-soft); }
+.dir-c .bf-input { min-height: 3.75rem; font-size: 1.125rem; }
+
+/* Footer: the address as the headline */
+.c-foot { padding-block: 3.5rem 2rem; border-top: 1px solid var(--ink); font-size: 1rem; }
+.c-foot-address { max-width: 40ch; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; }
+.c-foot-grid { display: grid; gap: 2rem; margin-top: 2.5rem; }
+@media (min-width: 48rem) { .c-foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .c-foot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.c-foot-h { margin-bottom: 0.5rem; font-weight: 600; }
+.c-link { display: flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-weight: 500; color: var(--link) !important; }
+.c-call .c-link { display: inline; }
+.c-hours div { display: grid; grid-template-columns: 2.5rem 1fr; }
+.c-hours dt { font-weight: 600; }
+.c-foot-links a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink-soft); }
+.c-foot-base { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: 0.9375rem; color: var(--ink-soft); }

@@ -34,7 +34,7 @@ interface Dictionary {
   days: Record<Weekday, string>;
   daysShort: Record<Weekday, string>;
   groups: Record<Group, string>;
-  kinds: Record<ClassKind, { label: string }>;
+  kinds: Record<ClassKind, { label: string; note?: string }>;
   morning: string;
   rest: string;
   footer: {
@@ -83,12 +83,12 @@ const bg: Dictionary = {
   },
   days: { 1: "Понеделник", 2: "Вторник", 3: "Сряда", 4: "Четвъртък", 5: "Петък", 6: "Събота", 7: "Неделя" },
   daysShort: { 1: "Пн", 2: "Вт", 3: "Ср", 4: "Чт", 5: "Пт", 6: "Сб", 7: "Нд" },
-  groups: { kids: "Малки деца", adults: "Възрастни", family: "Малки деца и възрастни" },
+  groups: { kids: "Деца", adults: "Възрастни", mixed: "Смесена група" },
   kinds: {
-    kids: { label: "Малки деца" },
+    kids: { label: "Деца" },
     morning: { label: "Възрастни сутрин" },
     adults: { label: "Възрастни" },
-    family: { label: "Деца и възрастни заедно" },
+    mixed: { label: "Смесена", note: "деца и възрастни заедно" },
   },
   morning: "сутрин",
   rest: "Почивен ден",
@@ -142,12 +142,12 @@ const en: Dictionary = {
   },
   days: { 1: "Monday", 2: "Tuesday", 3: "Wednesday", 4: "Thursday", 5: "Friday", 6: "Saturday", 7: "Sunday" },
   daysShort: { 1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri", 6: "Sat", 7: "Sun" },
-  groups: { kids: "Young children", adults: "Adults", family: "Children & adults" },
+  groups: { kids: "Children", adults: "Adults", mixed: "Mixed class" },
   kinds: {
-    kids: { label: "Young children" },
+    kids: { label: "Children" },
     morning: { label: "Adults, morning" },
     adults: { label: "Adults" },
-    family: { label: "Children & adults together" },
+    mixed: { label: "Mixed class", note: "children and adults together" },
   },
   morning: "morning",
   rest: "Rest day",

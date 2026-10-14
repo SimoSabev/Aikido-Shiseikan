@@ -13,7 +13,7 @@ export const kindDot: Record<ClassKind, string> = {
   kids: "bg-kids",
   morning: "bg-morning",
   adults: "bg-adults",
-  family: "bg-family",
+  mixed: "bg-mixed",
 };
 
 /** Every class in the timetable opens the free-class form with that class chosen. */

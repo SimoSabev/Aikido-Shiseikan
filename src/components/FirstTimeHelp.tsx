@@ -52,7 +52,7 @@ const copy = {
 export function ParentsBlock({ locale }: { locale: Locale }) {
   const c = copy[locale];
   const kids = timeLines("kids", locale)[0];
-  const family = timeLines("family", locale)[0];
+  const mixed = timeLines("mixed", locale)[0];
   const midSentence = (days: string) => (locale === "bg" ? days.charAt(0).toLowerCase() + days.slice(1) : days);
 
   return (
@@ -67,7 +67,7 @@ export function ParentsBlock({ locale }: { locale: Locale }) {
               {c.kids}: <strong className="font-semibold">{midSentence(kids.days)}, {kids.time}</strong>.
             </li>
             <li className="py-3">
-              {c.sunday}: <strong className="font-semibold">{midSentence(family.days)}, {family.time}</strong>.
+              {c.sunday}: <strong className="font-semibold">{midSentence(mixed.days)}, {mixed.time}</strong>.
             </li>
             <li className="py-3">{c.sensei}</li>
             <li className="py-3">{c.noCompetition}</li>

@@ -11,7 +11,11 @@ export interface Lead {
   age: string;
   /** Preselected class id, e.g. "3-20:00" (day-start), or "". */
   slot: string;
+  /** Chosen group (kids, adults, morning, mixed), or "" when the visitor left it open. */
+  group: string;
 }
+
+const GROUPS: Record<string, string> = { kids: "Деца", adults: "Възрастни", morning: "Възрастни сутрин", mixed: "Смесена (деца и възрастни)" };
 
 const DAYS = ["", "Понеделник", "Вторник", "Сряда", "Четвъртък", "Петък", "Събота", "Неделя"];
 const slotLabel = (id: string) => {
@@ -29,6 +33,7 @@ function render(lead: Lead): { subject: string; text: string; html: string } {
     ["Телефон", lead.phone],
     ...(lead.email ? ([["Имейл", lead.email]] as [string, string][]) : []),
     ...(lead.age ? ([["Възраст", lead.age]] as [string, string][]) : []),
+    ...(lead.group ? ([["Група", GROUPS[lead.group] ?? lead.group]] as [string, string][]) : []),
     ...(lead.slot ? ([["Избран час", slotLabel(lead.slot)]] as [string, string][]) : []),
     ["Език на сайта", lead.locale.toUpperCase()],
   ];

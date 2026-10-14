@@ -1,0 +1,18 @@
+
+> aikidoshiseikan@0.1.0 qa
+> node scripts/qa.mjs
+
+
+CHECK                                         RESULT  DETAIL
+tsc --noEmit                                  PASS    
+eslint --max-warnings 0                       PASS    
+next build                                    PASS    
+verify-urls 97/97                             PASS    97/97 OK
+no horizontal overflow (7 widths x pages)     PASS    
+no console errors or page errors              PASS    
+reduced-motion shows all content              PASS    
+no-JS shows all content                       PASS    
+avoid-ai-design: 0 P0, 0 P1                   PASS    P0 0, P1 0
+
+ALL CHECKS PASSED (0 skipped)
+EXIT 0

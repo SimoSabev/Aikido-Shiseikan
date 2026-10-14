@@ -34,7 +34,7 @@
   --c-morning: #4fa9d8;
   --c-kids: #0f7a70;
   --c-adults: #005e9d;
-  --c-family: #5b4a9b;
+  --c-mixed: #5b4a9b;
 
   /* radius: nothing soft. Photos, blocks and cards are square; buttons and fields get 2px. */
   --radius-s: 2px;
@@ -84,7 +84,7 @@
   --color-kids: var(--c-kids);
   --color-adults: var(--c-adults);
   --color-morning: var(--c-morning);
-  --color-family: var(--c-family);
+  --color-mixed: var(--c-mixed);
 
   --font-display: var(--font-serif), Georgia, serif;
   --font-sans: var(--font-ui), system-ui, sans-serif;

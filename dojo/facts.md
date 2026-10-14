@@ -87,14 +87,14 @@ Status for the whole table: confirmed (source: src/content/schedule.ts; https://
 | Day | Time | Group |
 |---|---|---|
 | Вторник (Tue) | 07:00 до 08:00 | Възрастни, сутрин |
-| Вторник | 19:00 до 20:00 | Малки деца |
+| Вторник | 19:00 до 20:00 | Деца |
 | Вторник | 20:00 до 21:00 | Възрастни |
 | Сряда (Wed) | 20:00 до 21:00 | Възрастни |
 | Четвъртък (Thu) | 07:00 до 08:00 | Възрастни, сутрин |
-| Четвъртък | 19:00 до 20:00 | Малки деца |
+| Четвъртък | 19:00 до 20:00 | Деца |
 | Четвъртък | 20:00 до 21:00 | Възрастни |
 | Събота (Sat) | 10:00 до 11:00 | Възрастни |
-| Неделя (Sun) | 10:00 до 11:00 | Малки деца и възрастни заедно |
+| Неделя (Sun) | 10:00 до 11:00 | Смесена (деца и възрастни заедно) |
 
 - Nine one-hour classes per week. Rest days in code: Monday and Friday. confirmed (source: src/content/schedule.ts `restDays`, 2026-10-13). "Rest day" as a promise to the public: OWNER-CONFIRM (→ Q16).
 - Time zone: Europe/Sofia. confirmed (source: src/content/schedule.ts, 2026-10-13).

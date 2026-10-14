@@ -5,7 +5,7 @@
  * drives the "next class" chip and JSON-LD.
  */
 
-export type Group = "kids" | "adults" | "family";
+export type Group = "kids" | "adults" | "mixed";
 
 /** ISO weekday: 1 = Monday … 7 = Sunday */
 export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
@@ -27,7 +27,7 @@ export const schedule: readonly ClassSlot[] = [
   { day: 4, start: "19:00", end: "20:00", group: "kids" },
   { day: 4, start: "20:00", end: "21:00", group: "adults" },
   { day: 6, start: "10:00", end: "11:00", group: "adults" },
-  { day: 7, start: "10:00", end: "11:00", group: "family" },
+  { day: 7, start: "10:00", end: "11:00", group: "mixed" },
 ];
 
 export const restDays: readonly Weekday[] = [1, 5];
@@ -92,14 +92,14 @@ export function nextClass(date: Date = new Date()): NextClass {
 }
 
 /** Visual kind of a class — one colour each across the whole site. */
-export type ClassKind = "kids" | "adults" | "morning" | "family";
+export type ClassKind = "kids" | "adults" | "morning" | "mixed";
 
 export function kindOf(slot: ClassSlot): ClassKind {
   if (slot.group === "adults" && slot.morning) return "morning";
   return slot.group;
 }
 
-export const classKinds: readonly ClassKind[] = ["kids", "morning", "adults", "family"];
+export const classKinds: readonly ClassKind[] = ["kids", "morning", "adults", "mixed"];
 
 export interface UpcomingClass {
   slot: ClassSlot;

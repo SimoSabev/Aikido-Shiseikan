@@ -13,14 +13,14 @@ Status of the table: confirmed (source: src/content/schedule.ts; live https://ww
 | Day | Time | Group (BG label in code) | Kind in code |
 |---|---|---|---|
 | Вторник | 07:00 до 08:00 | Възрастни, сутрин | `adults`, `morning: true` |
-| Вторник | 19:00 до 20:00 | Малки деца | `kids` |
+| Вторник | 19:00 до 20:00 | Деца | `kids` |
 | Вторник | 20:00 до 21:00 | Възрастни | `adults` |
 | Сряда | 20:00 до 21:00 | Възрастни | `adults` |
 | Четвъртък | 07:00 до 08:00 | Възрастни, сутрин | `adults`, `morning: true` |
-| Четвъртък | 19:00 до 20:00 | Малки деца | `kids` |
+| Четвъртък | 19:00 до 20:00 | Деца | `kids` |
 | Четвъртък | 20:00 до 21:00 | Възрастни | `adults` |
 | Събота | 10:00 до 11:00 | Възрастни | `adults` |
-| Неделя | 10:00 до 11:00 | Малки деца и възрастни заедно | `family` |
+| Неделя | 10:00 до 11:00 | Смесена (деца и възрастни заедно) | `mixed` |
 
 Each class lasts one hour per the timetable. confirmed (source: src/content/schedule.ts, 2026-10-13). Whether people should arrive earlier, or the hour includes warm-up and tidying: OWNER-CONFIRM (→ Q14).
 
@@ -30,7 +30,9 @@ Superseded timetable: the old Wix EN page listed "Young children 18:00", "Big ki
 
 ## 2. The four groups
 
-### 2.1 Малки деца (kids)
+### 2.1 Деца (kids)
+
+Naming: the owner decided on 2026-10-14 that the kinds are only деца, възрастни (with the morning class as its own colour) and смесена. The Wix flyer label "Малки деца" is no longer used on the site. confirmed (source: owner, docs/redesign-v3-prompt.md, 2026-10-14).
 
 - Времена: вторник и четвъртък, от 19:00 до 20:00. Status: confirmed (source: src/content/schedule.ts; src/components/pages/SchedulePage.tsx, 2026-10-13).
 - Aim in the dojo's words: "Координация, дисциплина и самообладание в игрива, безопасна среда." Status: confirmed as site copy (source: src/content/home.ts, 2026-10-13). Wording was authored by the migration team: OWNER-CONFIRM (→ Q24 for the "безопасна" claim).
@@ -51,10 +53,12 @@ Superseded timetable: the old Wix EN page listed "Young children 18:00", "Big ki
 - Minimum age for the adult group: the 2024 beginners' course was for "над 16 год." Status: confirmed for the 2024 course only (source: src/content/posts/курс-за-начинаещи.md, 2024-09-10). Current rule: OWNER-CONFIRM (→ Q12).
 - Upper age limit: no source states one. Do not write that there is none. OWNER-CONFIRM (→ Q12).
 
-### 2.4 Малки деца и възрастни заедно (family, Sunday)
+### 2.4 Смесена (mixed, Sunday)
+
+Naming: "смесена" (EN "Mixed class"), the Sunday class where children and adults train together. The old label "семейно / family" is wrong and was removed everywhere. confirmed (source: owner, docs/redesign-v3-prompt.md, 2026-10-14).
 
 - Времена: неделя, от 10:00 до 11:00. Status: confirmed (source: src/content/schedule.ts, 2026-10-13).
-- Site copy: "В неделя от 10:00 малките деца тренират заедно с възрастните." Status: confirmed (source: src/components/pages/SchedulePage.tsx; live Wix /програма "Малки деца и Възрастни - 10:00 до 11:00", 2026-10-13).
+- Site copy (v3): "В неделя от 10:00 децата и възрастните тренират заедно." Earlier wording: "В неделя от 10:00 малките деца тренират заедно с възрастните." Status: confirmed (source: src/components/pages/SchedulePage.tsx; live Wix /програма "Малки деца и Възрастни - 10:00 до 11:00", 2026-10-13).
 - What this means in practice (parents training with kids, or kids and adults on the same mat): not stated. OWNER-CONFIRM (→ Q13).
 
 ## 3. What a class looks like
