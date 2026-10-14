@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { FreeClassLink } from "@/components/FreeClassLink";
 import { PageHero } from "@/components/PageHero";
+import type { HeadPlate } from "@/components/PageHero";
 import { NewsList } from "@/components/news/NewsList";
 import { getPosts } from "@/lib/posts";
 import type { Locale } from "@/lib/site";
@@ -11,7 +13,6 @@ const copy = {
   bg: {
     title: "Айкидо Варна: новини и курсове",
     lead: "Курсове за начинаещи, нови групи и семинари в България и чужбина.",
-    photoAlt: "Черно-бяло хвърляне в айкидо, партньорът е във въздуха",
     nav: "Филтър на новините",
     all: "Всички",
     seminars: "Семинари",
@@ -22,7 +23,6 @@ const copy = {
   en: {
     title: "News & courses",
     lead: "Beginners courses, new groups and seminars in Bulgaria and abroad. Posts are published in Bulgarian.",
-    photoAlt: "A black and white aikido throw, the partner in mid-air",
     nav: "News filter",
     all: "All",
     seminars: "Seminars",
@@ -32,25 +32,21 @@ const copy = {
   },
 } as const;
 
+/** The index is pure type; the seminars category hangs one plate in the margin. */
 export function NewsPage({ locale, category }: Props) {
   const c = copy[locale];
   const posts = getPosts().filter((p) => !category || p.categories.includes(category));
   const filters = [
     { href: localePath(locale, "/новини"), label: c.all, isActive: !category },
-    ...(locale === "bg"
-      ? [{ href: "/новини/categories/seminari", label: c.seminars, isActive: category === "seminari" }]
-      : []),
+    ...(locale === "bg" ? [{ href: "/новини/categories/seminari", label: c.seminars, isActive: category === "seminari" }] : []),
   ];
+  const plate: HeadPlate | undefined = category
+    ? { photo: "seminar-seiza-bw", alt: c.catPhotoAlt, focus: "object-[30%_55%]", aspect: "aspect-[3/2]", at: "right" }
+    : undefined;
 
   return (
     <>
-      <PageHero
-        photo={category ? "seminar-seiza-bw" : "hero-throw-bw-2"}
-        alt={category ? c.catPhotoAlt : c.photoAlt}
-        focus={category ? "object-[30%_55%]" : "object-[48%_50%]"}
-        title={category ? c.catTitle : c.title}
-        lead={category ? c.catLead : c.lead}
-      >
+      <PageHero title={category ? c.catTitle : c.title} lead={category ? c.catLead : c.lead} plate={plate}>
         {filters.length > 1 && (
           <nav aria-label={c.nav} className="mt-7 flex flex-wrap gap-x-6">
             {filters.map((f) => (
@@ -66,11 +62,12 @@ export function NewsPage({ locale, category }: Props) {
           </nav>
         )}
       </PageHero>
-      <section className="pb-[var(--major)]" aria-label={category ? c.catTitle : c.title}>
+      <section aria-label={category ? c.catTitle : c.title}>
         <div className="container-x">
-          <NewsList locale={locale} posts={posts} hasFeatured />
+          <NewsList locale={locale} posts={posts} />
         </div>
       </section>
+      <FreeClassLink locale={locale} />
     </>
   );
 }

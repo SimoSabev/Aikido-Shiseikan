@@ -55,7 +55,7 @@ export function NextClassRows({ locale }: { locale: Locale }) {
                 className="group flex min-h-14 items-center gap-4 py-2 transition-[scale] duration-150 ease-[var(--ease-out)] active:scale-[0.99]"
               >
                 <span aria-hidden className="h-8 w-[3px] flex-none bg-hanko" />
-                <time className="time-figure min-w-[4.25rem] flex-none font-display text-[1.625rem] leading-none">{u.slot.start}</time>
+                <time className="time-figure min-w-[4.25rem] flex-none font-serif text-[1.625rem] leading-none">{u.slot.start}</time>
                 <span className="min-w-0 font-ui leading-tight">
                   <span className="block font-semibold underline-offset-4 group-hover:underline">{d.kinds[kindOf(u.slot)].label}</span>
                   <span className="block text-[0.9375rem] text-ink-soft first-letter:uppercase">{whenLabel(locale, u)}</span>

@@ -13,7 +13,7 @@ export function FaqSection({ locale }: { locale: Locale }) {
         <div className="mt-[var(--s-7)] max-w-[52rem] border-t border-sumi">
           {faq[locale].map((item) => (
             <details key={item.id} className="group border-b border-rule">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-[1.25rem] leading-snug [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 font-serif text-[1.25rem] leading-snug [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <Plus size={22} weight="light" aria-hidden className="flex-none text-ink-soft group-open:hidden" />
                 <Minus size={22} weight="light" aria-hidden className="hidden flex-none text-ink-soft group-open:block" />

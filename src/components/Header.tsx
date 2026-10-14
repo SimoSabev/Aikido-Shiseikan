@@ -142,7 +142,7 @@ export function Header({ locale }: Props) {
                   href={item.href}
                   onClick={close}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="flex items-baseline gap-4 py-5 font-display text-3xl text-ink aria-[current=page]:underline aria-[current=page]:decoration-hanko aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+                  className="flex items-baseline gap-4 py-5 font-serif text-3xl text-ink aria-[current=page]:underline aria-[current=page]:decoration-hanko aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
                 >
                   {item.label}
                 </Link>

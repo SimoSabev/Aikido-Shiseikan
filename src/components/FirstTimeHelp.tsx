@@ -1,3 +1,5 @@
+import { ChapterSplit } from "./ChapterHead";
+import { linkClass } from "./ui";
 import type { Locale } from "@/lib/site";
 import { dojo } from "@/lib/site";
 import { timeLines } from "@/lib/schedule-text";
@@ -56,13 +58,10 @@ export function ParentsBlock({ locale }: { locale: Locale }) {
   const midSentence = (days: string) => (locale === "bg" ? days.charAt(0).toLowerCase() + days.slice(1) : days);
 
   return (
-    <section className="pb-16 md:pb-24" aria-labelledby="parents">
-      <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <h2 id="parents" className="text-h2 lg:col-span-4">
-          {c.parentsTitle}
-        </h2>
-        <div className="lg:col-span-8">
-          <ul className="max-w-[62ch] divide-y divide-ink/15 border-y border-ink/25">
+    <section className="py-[var(--major)]" aria-labelledby="parents">
+      <div className="container-x">
+        <ChapterSplit id="parents" title={c.parentsTitle}>
+          <ul className="max-w-[62ch] divide-y divide-rule border-y border-sumi">
             <li className="py-3">
               {c.kids}: <strong className="font-semibold">{midSentence(kids.days)}, {kids.time}</strong>.
             </li>
@@ -75,12 +74,12 @@ export function ParentsBlock({ locale }: { locale: Locale }) {
           </ul>
           <p className="mt-6 max-w-[62ch] text-ink-soft">
             {c.ask}{" "}
-            <a href={dojo.phoneHref} className="inline-block py-2 font-semibold text-ai underline underline-offset-4">
+            <a href={dojo.phoneHref} className={linkClass}>
               {dojo.phone}
             </a>
             .
           </p>
-        </div>
+        </ChapterSplit>
       </div>
     </section>
   );
@@ -90,14 +89,11 @@ export function AikidoWords({ locale }: { locale: Locale }) {
   const c = copy[locale];
 
   return (
-    <section className="pb-16 md:pb-24" aria-labelledby="words">
-      <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <h2 id="words" className="text-h2 lg:col-span-4">
-          {c.wordsTitle}
-        </h2>
-        <div className="lg:col-span-8">
+    <section className="py-[var(--major)]" aria-labelledby="words">
+      <div className="container-x">
+        <ChapterSplit id="words" title={c.wordsTitle}>
           <p className="max-w-[62ch] text-lead text-ink-soft">{c.what}</p>
-          <dl className="mt-8 max-w-[62ch] divide-y divide-ink/15 border-y border-ink/25">
+          <dl className="mt-8 max-w-[62ch] divide-y divide-rule border-y border-sumi">
             {c.words.map(([word, meaning]) => (
               <div key={word} className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-6">
                 <dt className="font-semibold">{word}</dt>
@@ -105,7 +101,7 @@ export function AikidoWords({ locale }: { locale: Locale }) {
               </div>
             ))}
           </dl>
-        </div>
+        </ChapterSplit>
       </div>
     </section>
   );

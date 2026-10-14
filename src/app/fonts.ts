@@ -5,7 +5,7 @@ export const sourceSerif = Source_Serif_4({
   subsets: ["latin", "cyrillic"],
   axes: ["opsz"],
   display: "swap",
-  variable: "--font-serif",
+  variable: "--font-source-serif",
 });
 
 /**
@@ -18,12 +18,12 @@ export const sourceSerifItalic = Source_Serif_4({
   style: "italic",
   display: "swap",
   preload: false,
-  variable: "--font-serif-italic",
+  variable: "--font-source-serif-italic",
 });
 
 /** UI: navigation, buttons, labels, form fields, dates, day names. */
 export const sourceSans = Source_Sans_3({
   subsets: ["latin", "cyrillic"],
   display: "swap",
-  variable: "--font-ui",
+  variable: "--font-source-sans",
 });

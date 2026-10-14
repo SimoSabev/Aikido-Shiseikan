@@ -36,22 +36,16 @@
   --c-adults: #005e9d;
   --c-family: #5b4a9b;
 
-  /* radius: nothing soft. Photos, blocks and cards are square; buttons and fields get 2px. */
+  /* radius: nothing soft. Photos, blocks and cards are square (no token needed); buttons and fields get 2px. */
   --radius-s: 2px;
-  --radius-m: 0;
-  --radius-l: 0;
 
-  /* spacing, 4px base */
-  --s-1: 0.25rem;
-  --s-2: 0.5rem;
-  --s-3: 0.75rem;
+  /* spacing, 4px base (the small steps 4, 8, 12 px are Tailwind's 1, 2, 3) */
   --s-4: 1rem;
   --s-5: 1.5rem;
   --s-6: 2rem;
   --s-7: 3rem;
   --s-8: 4.5rem;
   --s-9: 7rem;
-  --s-10: 11rem;
   --tight: clamp(3rem, 2.5rem + 2vw, 4.5rem);
   --major: clamp(5rem, 4rem + 4vw, 7.5rem);
   --pause: clamp(7rem, 5rem + 8vw, 11rem);
@@ -86,8 +80,8 @@
   --color-morning: var(--c-morning);
   --color-family: var(--c-family);
 
-  --font-display: var(--font-serif), Georgia, serif;
-  --font-sans: var(--font-ui), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-sans: var(--font-source-sans), system-ui, sans-serif;
 
   --text-h1: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem);
   --text-h1--line-height: 1.06;
@@ -101,7 +95,7 @@
 
 /* The interface face: navigation, buttons, labels, form fields, dates. */
 @utility font-ui {
-  font-family: var(--font-ui), system-ui, sans-serif;
+  font-family: var(--font-source-sans), system-ui, sans-serif;
 }
 
 @layer base {
@@ -122,7 +116,7 @@
   body {
     background: var(--washi);
     color: var(--sumi);
-    font-family: var(--font-serif), Georgia, serif;
+    font-family: var(--font-source-serif), Georgia, serif;
     font-size: 1.125rem;
     line-height: 1.65;
     font-optical-sizing: auto;
@@ -139,7 +133,7 @@
   .italic,
   .plate-caption,
   blockquote {
-    font-family: var(--font-serif-italic), var(--font-serif), Georgia, serif;
+    font-family: var(--font-source-serif-italic), var(--font-source-serif), Georgia, serif;
     font-style: italic;
     font-feature-settings: normal;
   }
@@ -147,7 +141,7 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-serif), Georgia, serif;
+    font-family: var(--font-source-serif), Georgia, serif;
     font-weight: 400;
     text-wrap: balance;
   }

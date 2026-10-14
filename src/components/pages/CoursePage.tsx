@@ -1,7 +1,9 @@
+import { ChapterHead, ChapterSplit } from "@/components/ChapterHead";
 import { ContactCard } from "@/components/ContactCard";
 import { LeadForm } from "@/components/LeadForm";
 import { PageHero } from "@/components/PageHero";
 import { TrainedElsewhere } from "@/components/TrainedElsewhere";
+import { linkClass } from "@/components/ui";
 import type { Locale } from "@/lib/site";
 import { dojo } from "@/lib/site";
 
@@ -44,40 +46,40 @@ export function CoursePage({ locale }: Props) {
 
   return (
     <>
-      <PageHero photo="adults-throw-1" alt={c.photoAlt} focus="object-[55%_60%]" title={c.title} lead={c.lead} />
+      <PageHero
+        title={c.title}
+        lead={c.lead}
+        plate={{ photo: "adults-throw-1", alt: c.photoAlt, focus: "object-[55%_60%]", at: "right" }}
+      />
 
-      <section className="pb-14 md:pb-20" aria-labelledby="about-course">
+      <section className="pb-[var(--major)]" aria-labelledby="about-course">
         <div className="container-x">
-          <div className="max-w-[68ch]">
-            <h2 id="about-course" className="text-h2">
-              {c.about}
-            </h2>
-            <p className="mt-5">{c.aboutText}</p>
+          <ChapterSplit id="about-course" title={c.about}>
+            <p>{c.aboutText}</p>
             <p className="mt-4 text-ink-soft">
               {c.dates}{" "}
-              <a href={dojo.phoneHref} className="inline-block py-2 font-semibold text-ai underline underline-offset-4">
+              <a href={dojo.phoneHref} className={linkClass}>
                 {dojo.phone}
               </a>
             </p>
-          </div>
+          </ChapterSplit>
         </div>
       </section>
 
-      <section className="bg-washi-2 py-14 md:py-20" aria-labelledby="course-form">
-        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
-            <h2 id="course-form" className="text-h3">
-              {c.formTitle}
-            </h2>
-            <p className="mb-6 mt-2 max-w-[56ch] text-ink-soft">{c.formLead}</p>
-            <LeadForm locale={locale} kind="course" />
-          </div>
-          <aside className="lg:col-span-5" aria-label={c.contact}>
-            <ContactCard locale={locale} />
-            <div className="mt-8">
-              <TrainedElsewhere locale={locale} />
+      <section className="bg-washi-2 py-[var(--major)]" aria-labelledby="course-form">
+        <div className="container-x">
+          <ChapterHead id="course-form" title={c.formTitle} lead={c.formLead} />
+          <div className="mt-[var(--s-7)] grid gap-12 lg:grid-cols-12 lg:gap-x-12">
+            <div className="lg:col-span-6">
+              <LeadForm locale={locale} kind="course" />
             </div>
-          </aside>
+            <aside className="lg:col-span-5 lg:col-start-8" aria-label={c.contact}>
+              <ContactCard locale={locale} />
+              <div className="mt-8">
+                <TrainedElsewhere locale={locale} />
+              </div>
+            </aside>
+          </div>
         </div>
       </section>
     </>

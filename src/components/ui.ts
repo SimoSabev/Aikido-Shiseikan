@@ -18,3 +18,7 @@ const sizes: Record<Size, string> = {
 export function buttonClass(extra = "", size: Size = "md"): string {
   return [base, sizes[size], extra].filter(Boolean).join(" ");
 }
+
+/** An inline text link: indigo, underlined, a 44px target. Secondary actions are links, never boxes. */
+export const linkClass =
+  "inline-flex min-h-11 items-center font-ui font-semibold text-ai underline underline-offset-4 hover:text-ai-deep";

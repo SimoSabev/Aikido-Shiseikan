@@ -3,7 +3,7 @@
 Why: the owner said the finished site still reads as AI and asked for longevity, tradition, seriousness. Three independent critics (AI-slop critic, traditional aikido teacher, art director) diagnosed it and agreed on most points. Evidence: `docs/overnight/shots/v2-before/`. This file is the reconciled spec. It changes the previously fixed palette, fonts and CTA colour at the owner's request. Everything else in `CLAUDE.md` stays.
 
 ## What read as AI (agreed by all three)
-1. Unbounded (extended geometric, B-shaped Cyrillic) at the same heavy weight for every heading: the "startup free font" look.
+1. The previous display face (extended geometric, B-shaped Cyrillic) at the same heavy weight for every heading: the "startup free font" look.
 2. Cool blue-white ground, bright web blue CTA (#0077b8), a saturated blue sign-up slab, purple-black ink: the Tailwind kit.
 3. Same padding for every section, the same "title left / text right" split four times, alternating white and grey stripes: no pauses, nothing weightier than anything else.
 4. UI-card hero with chevron list rows; pastel calendar widget with rounded tiles and coloured top bars; four-photo "how it works" strip; three-card news grid made of Wix posters; empty-looking map; photos with unrelated colour casts (orange curtain, yellow hall) next to a blue palette.
@@ -12,7 +12,7 @@ Why: the owner said the finished site still reads as AI and asked for longevity,
 ### Fonts (next/font/google, both verified with a Cyrillic subset)
 - **Source Serif 4** (variable, axes opsz): headings, lead, body prose, captions, schedule times. `subsets: ["latin","cyrillic"]`, `axes: ["opsz"]`, `display: "swap"`, `variable: "--font-serif"`.
 - **Source Sans 3** (variable): nav, buttons, labels, form fields, dates, day names. `subsets: ["latin","cyrillic"]`, `variable: "--font-ui"`.
-- Remove Unbounded and Onest. Keep `html lang="bg"` / `en` so Bulgarian letterforms apply. Check Cyrillic italics render; use italic only for the harmony statement and captions.
+- Remove the two previous fonts (the extended display face and the body sans). Keep `html lang="bg"` / `en` so Bulgarian letterforms apply. Check Cyrillic italics render; use italic only for the harmony statement and captions.
 - Scale: H1 `clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem)` / 1.06, weight 400, tracking -0.012em. H2 `clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)` / 1.15, 400. H3 1.375rem / 1.3, 600. Lead 1.3125rem / 1.55. Body 1.125rem (18px) / 1.65, measure 62ch. UI 1rem, 500; buttons 600, tracking +0.01em. Captions and dates 0.9375rem (never below 15px). No heading weight above 600, no uppercase tracking labels, no eyebrow classes. Weekday names small caps with +0.06em. Times: serif 500, 1.625rem, `font-variant-numeric: lining-nums tabular-nums`.
 
 ### Colour tokens (keep the existing variable NAMES where possible, change the values)
@@ -68,3 +68,18 @@ Real photos only, no AI images; all copy, facts, URLs, meta, JSON-LD; the single
 
 ### Risks to check after building
 Cyrillic italic and Bulgarian letterforms under `lang="bg"`; wordmark visibility on paper; kids photos feel severe in monochrome (check with the parent critic); indigo CTA must stay the only filled object per screen; font weight on LCP (preload only the needed weights/subsets); contrast of ink-faint (paper only).
+
+## Result (part B, 2026-10-15, requested by the owner)
+Part B brought every inner page and the remaining components into this system: `PageHero` is now a type-led head (double rule, H1, lead, optional mounted plate), `/програма`, `/курс`, `/free-training`, `/новини` (+ category), posts, `/спонсори`, `/членове`, `/webinar-registration`, `/event-list`, `/events-page`, `/privacy-policy` and the 404 were rebuilt in BG and EN, `prose.css` styles posts, secondary actions are text links, and the OG images, docs and skills were updated. Gates on a production build (own server, port 3102): `npm run qa` ALL CHECKS PASSED (tsc, eslint, verify-urls 97/97, overflow at 7 widths, console, reduced motion, no JS, detector 0 P0 and 0 P1); 200% text size (Chrome `defaultFontSize=32`) on 14 pages at 1280, 1024 and 390: no horizontal overflow; a computed-colour contrast scan of every text node on 14 pages: all pairs pass (lowest: ink-faint on paper 5.04, hanko on paper 5.52, ink-soft on paper-deep 7.29, indigo on paper-deep 8.82, card on indigo 10.72). `git diff HEAD -- src/content/pages.ts src/content/redirects.ts` is empty.
+
+Deviations from the spec above, and why:
+- The double rule sits above the H1 of an inner page (the spec lists "H1, lead, double rule"). A rule above matches the chapter openers and avoids two rules in a row when the first content is a chapter.
+- Compositions vary on purpose: type only (stacked or with the lead beside the title) on `/програма`, `/free-training`, `/новини`, `/спонсори`, `/webinar-registration`, `/privacy-policy`, the 404; a plate in the right margin on `/курс`, the seminars category and the events pages; a plate in the left margin on `/членове`. `/free-training` puts the form first on a paper-deep band, then alternates paper and deep bands (steps use the new `isOnPaper` prop, the rest are wrapped in `bg-washi-2`).
+- Hanko is also used for the 2px underline of the active news filter (it is the same device as the active-nav line).
+- Posters and flyers are identified by an explicit list (`src/lib/post-images.ts`), not by a rule: six Wix files. Documents are shown at up to 46rem wide with no height cap (a height cap made the small lettering unreadable); every other image in a post is a monochrome plate. The one cover that is a photograph (`/post/ролята-на-партньорствата-в-айкидо`) is now a plate with its caption.
+- The news list shows date, title and a one or two line excerpt; the "minutes to read" moved to the post only. `NewsList` now wraps `NewsRows` (one list component for home, news, seminars).
+- Dropped as unused: tokens `--radius-m`, `--radius-l`, `--s-1..3`, `--s-10`; i18n keys `nav.language`, `cta.freeClassShort`, `cta.readMore`, `cta.back`, `next.now`, `daysShort`, `news.category`, `morning`; `nextClass`, `defaultLocale`, the `fill` prop of `Photo`. The theme class `font-display` became `font-serif` and the next/font variables became `--font-source-serif`, `--font-source-serif-italic`, `--font-source-sans`, because the serif is also the body face.
+- OG images use Georgia for the tagline (it has Cyrillic; Source Serif 4 is only a web font here) plus the site's double rule above the paper strip.
+- `WeekSchedule` entries wrap (label under the time) when a timetable entry cannot fit, which is what made 200% text overflow at 390px.
+
+Not done or still open: at 200% text size and a 320px viewport five page combinations (home, `/програма`, `/free-training`, `/en`, the 404) still scroll sideways by 15 to 70px (a long text link with its arrow, the hero button, a nowrap phone number); 200% was required only at 1280, 1024 and 390. Kids photographs in monochrome have not been shown to the parent critic again. Lighthouse was not re-run for the new pages. The footer map is empty in full-page screenshots because the iframe loads lazily near the viewport.

@@ -25,11 +25,11 @@ function Entry({ slot, locale }: { slot: ClassSlot; locale: Locale }) {
   return (
     <Link
       href={bookHref(locale, slot)}
-      className="group inline-flex min-h-11 items-center gap-3 py-1 transition-[translate,scale] duration-150 ease-[var(--ease-out)] active:scale-[0.98]"
+      className="group inline-flex min-h-11 max-w-full flex-wrap items-center gap-x-3 gap-y-1 py-1 transition-[translate,scale] duration-150 ease-[var(--ease-out)] active:scale-[0.98]"
     >
       <span aria-hidden className={`h-2.5 w-2.5 flex-none ${kindDot[kind]}`} />
-      <time className="time-figure font-display text-[1.625rem] leading-none">{slot.start}</time>
-      <span className="font-ui leading-tight">
+      <time className="time-figure whitespace-nowrap font-serif text-[1.625rem] leading-none">{slot.start}</time>
+      <span className="min-w-[7rem] flex-1 basis-0 font-ui leading-tight">
         <span className="block font-semibold underline-offset-4 group-hover:underline">{d.kinds[kind].label}</span>
         <span className="block text-[0.9375rem] text-ink-soft">
           {locale === "bg" ? "до" : "to"} {slot.end}
@@ -67,7 +67,7 @@ export function WeekSchedule({ locale }: { locale: Locale }) {
           const slots = slotsForDay(day);
           return (
             <li key={day} className="grid gap-x-8 gap-y-1 border-t border-rule py-3 first:border-t-0 sm:grid-cols-[9rem_1fr] sm:items-center">
-              <p className={`small-caps font-display text-[1.0625rem] font-semibold ${restDays.includes(day) ? "text-ink-faint" : ""}`}>{d.days[day]}</p>
+              <p className={`small-caps font-serif text-[1.0625rem] font-semibold ${restDays.includes(day) ? "text-ink-faint" : ""}`}>{d.days[day]}</p>
               {slots.length === 0 ? (
                 <p className="min-h-11 content-center italic text-ink-faint">{d.rest}</p>
               ) : (

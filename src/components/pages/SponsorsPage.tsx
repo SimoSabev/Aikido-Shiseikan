@@ -1,6 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
+import { FreeClassLink } from "@/components/FreeClassLink";
 import { PageHero } from "@/components/PageHero";
+import { TextLink } from "@/components/TextLink";
 import type { Locale } from "@/lib/site";
 
 type Props = { locale: Locale };
@@ -22,7 +23,6 @@ const copy = {
   bg: {
     title: "Нашите партньори",
     lead: "Благодарим на партньорите, които подкрепят доджото и семинарите, които организираме.",
-    photoAlt: "Мъж в хакама хвърля партньор пред оранжевата завеса",
     seminarLead: "Организацията на летния семинар през 2026 г. беше подкрепена от Бул Имот, Brevco, Силекс Арт, Plasico IT Superstore, Top Rent-a-Car и ПИАР Петров Строй.",
     seminarLink: "Прочетете за семинара",
     logoOf: "Лого на",
@@ -31,7 +31,6 @@ const copy = {
   en: {
     title: "Our partners",
     lead: "Thank you to the partners who support the dojo and the seminars we organise.",
-    photoAlt: "A man in hakama throws a partner in front of the orange curtain",
     seminarLead: "The 2026 summer seminar was supported by Bul Imot, Brevco, Silex Art, Plasico IT Superstore, Top Rent-a-Car and PR Petrov Stroy.",
     seminarLink: "Read about the seminar (BG)",
     logoOf: "Logo of",
@@ -41,43 +40,45 @@ const copy = {
 
 const SUMMER_POST = "/post/годишен-летен-семинар-по-айкидо-варна-българия";
 
+/** Logos in colour (they are the partners' marks) on card plates of one size, in a ruled grid. */
 export function SponsorsPage({ locale }: Props) {
   const c = copy[locale];
   return (
     <>
-      <PageHero photo="adults-hakama-throw" alt={c.photoAlt} focus="object-[30%_50%]" title={c.title} lead={c.lead} />
-      <section className="pb-14 md:pb-20" aria-label={c.list}>
-        <ul className="container-x grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-4">
-          {partners.map((p) => (
-            <li key={p.logo}>
-              <a
-                href={p.href}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
-                className="group flex aspect-[3/2] items-center justify-center border border-rule-soft bg-card p-6 transition-[border-color] duration-200 ease-[var(--ease-out)] hover:border-ai sm:p-8"
-              >
-                <span className="relative block h-full w-full">
-                  <Image
-                    src={`/media/partners/${p.logo}.png`}
-                    alt={`${c.logoOf} ${p.name}`}
-                    fill
-                    sizes="(min-width: 1320px) 340px, (min-width: 768px) 26vw, 40vw"
-                    className="object-contain"
-                  />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section className="pb-[var(--major)]" aria-label={c.seminarLink}>
+      <PageHero title={c.title} lead={c.lead} isSplit />
+      <section className="pb-[var(--major)]" aria-label={c.list}>
         <div className="container-x">
-          <p className="max-w-[68ch] text-ink-soft">{c.seminarLead}</p>
-          <Link href={SUMMER_POST} prefetch={false} className="mt-2 inline-flex min-h-11 items-center font-semibold text-ai underline underline-offset-4">
-            {c.seminarLink}
-          </Link>
+          <ul className="grid grid-cols-2 border-l border-t border-rule md:grid-cols-3">
+            {partners.map((p) => (
+              <li key={p.logo} className="border-b border-r border-rule">
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  className="group flex aspect-[3/2] items-center justify-center bg-card p-6 transition-colors duration-200 ease-[var(--ease-out)] hover:bg-washi-2 sm:p-10"
+                >
+                  <span className="relative block h-full w-full">
+                    <Image
+                      src={`/media/partners/${p.logo}.png`}
+                      alt={`${c.logoOf} ${p.name}`}
+                      fill
+                      sizes="(min-width: 1320px) 340px, (min-width: 768px) 26vw, 40vw"
+                      className="object-contain"
+                    />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-[var(--s-7)] max-w-[62ch]">
+            <p className="text-ink-soft">{c.seminarLead}</p>
+            <TextLink href={SUMMER_POST} prefetch={false} className="mt-2">
+              {c.seminarLink}
+            </TextLink>
+          </div>
         </div>
       </section>
+      <FreeClassLink locale={locale} />
     </>
   );
 }

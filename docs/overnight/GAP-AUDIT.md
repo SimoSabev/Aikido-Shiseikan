@@ -6,6 +6,9 @@ Statuses: **done**, **partial** (something real ships, the rest is listed under 
 
 Basis. Every status below comes from reading the code and files today. Runtime facts (Lighthouse, 200% text size, `npm run qa` overflow at 7 widths, `verify-urls` 97/97, JSON-LD parsing, motion frames) come from `docs/overnight/LOG.md` and were not re-run in this read-only pass. One claim was re-verified directly: hover gating. In the built CSS (`.next/static/chunks/2ue8mgxu-dxvc.css`) every `:hover` rule sits inside one of two `@media (hover:hover)` blocks (parsed, none outside; `grep -c "hover:hover"` prints 1 only because the file is one minified line), and `globals.css` and `motion.css` contain no raw `:hover` rules. Contrast pairs were computed from the tokens in `globals.css`.
 
+## Design v2 (2026-10-15, requested by the owner)
+The whole site was restyled after this audit (paper, ink, seal; `docs/overnight/DESIGN-V2.md`, `dojo/brand.md`): new tokens and fonts, monochrome photographs on mounted plates, type-led inner pages, no secondary buttons (text links), the CTA button only in header, hero, forms and mobile bar, plus one text link ending each inner page. No row changed status. Where an Evidence cell names old pieces (a button in `NotFoundView.tsx` or `PostPage.tsx`, the photo band of `PageHero`, `NewsList` covers), read it as the same requirement met by the v2 component: the 404 and posts now end in a text link (`FreeClassLink`), `PageHero` is a type head with an optional plate, and the news list has no thumbnails.
+
 ## Summary
 
 | Section | Rows | done | partial | needs-owner | missing |

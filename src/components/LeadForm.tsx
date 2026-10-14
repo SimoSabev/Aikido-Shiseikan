@@ -129,7 +129,7 @@ export function LeadForm({ locale, kind }: Props) {
         className="enter-up flex flex-col items-center border border-rule-soft bg-card p-10 text-center text-ink outline-none"
       >
         <CheckCircle size={64} weight="light" className="text-ai" aria-hidden />
-        <p className="mt-5 font-display text-h3">{c.okTitle}</p>
+        <p className="mt-5 font-serif text-h3">{c.okTitle}</p>
         <p className="mt-3 max-w-sm text-ink-soft">{c.okText}</p>
       </div>
     );
