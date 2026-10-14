@@ -14,7 +14,7 @@ const FAILSAFE_MS = 3000;
 /** True after the first scan: later route changes always animate normally. */
 let hasScanned = false;
 
-const BLOCKS = "[data-reveal]:not([data-in]), [data-ink]:not([data-in])";
+const BLOCKS = "[data-reveal]:not([data-in])";
 
 /**
  * The only JavaScript behind the scroll reveals: one IntersectionObserver (no scroll
@@ -45,8 +45,7 @@ export function RevealObserver() {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const el = entry.target as HTMLElement;
-          // The timetable sets its own diagonal stagger; everything else counts within this batch.
-          if (!el.style.getPropertyValue("--rv-i")) el.style.setProperty("--rv-i", String(Math.min(index++, MAX_STAGGER_INDEX)));
+          el.style.setProperty("--rv-i", String(Math.min(index++, MAX_STAGGER_INDEX)));
           el.setAttribute("data-in", "");
           observer.unobserve(el);
         }

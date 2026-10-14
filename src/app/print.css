@@ -1,0 +1,47 @@
+/*
+ * Print: /програма prints as a plain black-on-white timetable. No header, footer,
+ * bars, forms or photos; every reveal shown; one row per weekday.
+ */
+@media print {
+  header,
+  footer,
+  form,
+  img,
+  [data-photo],
+  [data-print-hide] {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+  main {
+    padding-top: 0 !important;
+  }
+  main *,
+  main *::before,
+  main *::after {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .timetable > li {
+    break-inside: avoid;
+  }
+  /* Buttons mean nothing on paper */
+  a[class*="bg-cta"] {
+    display: none !important;
+  }
+  main section {
+    padding-block: 1rem !important;
+  }
+  a {
+    text-decoration: none;
+  }
+}

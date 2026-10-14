@@ -52,13 +52,13 @@ export function NewsPage({ locale, category }: Props) {
         lead={category ? c.catLead : c.lead}
       >
         {filters.length > 1 && (
-          <nav aria-label={c.nav} className="mt-7 flex flex-wrap gap-2">
+          <nav aria-label={c.nav} className="mt-7 flex flex-wrap gap-x-6">
             {filters.map((f) => (
               <Link
                 key={f.href}
                 href={f.href}
                 aria-current={f.isActive ? "page" : undefined}
-                className="inline-flex min-h-11 items-center rounded-[var(--radius-m)] px-5 text-sm ring-1 ring-ink/20 transition-[box-shadow,background-color,color] duration-150 hover:ring-ink/50 aria-[current=page]:bg-ink aria-[current=page]:text-white aria-[current=page]:ring-ink"
+                className="inline-flex min-h-11 items-center px-1 font-ui text-base font-medium text-ink-soft underline-offset-[6px] transition-colors hover:text-ink hover:underline aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:decoration-hanko"
               >
                 {f.label}
               </Link>
@@ -66,7 +66,7 @@ export function NewsPage({ locale, category }: Props) {
           </nav>
         )}
       </PageHero>
-      <section className="pb-[var(--section)]" aria-label={category ? c.catTitle : c.title}>
+      <section className="pb-[var(--major)]" aria-label={category ? c.catTitle : c.title}>
         <div className="container-x">
           <NewsList locale={locale} posts={posts} hasFeatured />
         </div>

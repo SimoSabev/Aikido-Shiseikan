@@ -1,4 +1,4 @@
-import { kindStyle } from "@/components/WeekSchedule";
+import { kindDot } from "@/components/WeekSchedule";
 import { Reveal } from "@/components/motion/Reveal";
 import { homeContent } from "@/content/home";
 import type { Locale } from "@/lib/site";
@@ -20,7 +20,7 @@ export function AudienceBlocks({ locale }: { locale: Locale }) {
   const d = t(locale);
 
   return (
-    <section className="bg-white py-14 md:py-20" aria-label={homeContent[locale].whoLabel}>
+    <section className="bg-washi-2 py-14 md:py-20" aria-label={homeContent[locale].whoLabel}>
       <div className="container-x">
         <Reveal className="grid gap-10 md:grid-cols-3 md:gap-12">
           {audiences.map((a) => {
@@ -32,13 +32,13 @@ export function AudienceBlocks({ locale }: { locale: Locale }) {
                 <ul className="mt-5 space-y-3">
                   {lines.map((line) => (
                     <li key={`${line.days} ${line.time}`} className="flex items-start gap-3">
-                      <span className={`mt-[0.45rem] h-3 w-3 flex-none rounded-[2px] ${kindStyle[line.kind].dot}`} aria-hidden />
+                      <span className={`mt-[0.6rem] h-2.5 w-2.5 flex-none ${kindDot[line.kind]}`} aria-hidden />
                       <span>
                         <span className="block font-semibold">
                           {line.days},{" "}
                           <span className="whitespace-nowrap tabular-nums">{line.time}</span>
                         </span>
-                        {a.kinds.length > 1 && <span className="text-sm text-ink-soft">{d.kinds[line.kind].label}</span>}
+                        {a.kinds.length > 1 && <span className="text-[0.9375rem] text-ink-soft">{d.kinds[line.kind].label}</span>}
                       </span>
                     </li>
                   ))}

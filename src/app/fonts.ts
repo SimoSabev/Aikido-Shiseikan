@@ -1,16 +1,17 @@
-import { Onest, Unbounded } from "next/font/google";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 
-/** Display — wide, confident, excellent Cyrillic. Headlines only. */
-export const unbounded = Unbounded({
+/** Text, headings, lead, captions, schedule times. Optical size follows the font size. */
+export const sourceSerif = Source_Serif_4({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-unbounded",
+  axes: ["opsz"],
+  style: ["normal", "italic"],
   display: "swap",
+  variable: "--font-serif",
 });
 
-/** Text & UI. */
-export const onest = Onest({
+/** UI: navigation, buttons, labels, form fields, dates, day names. */
+export const sourceSans = Source_Sans_3({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-onest",
   display: "swap",
+  variable: "--font-ui",
 });

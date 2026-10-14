@@ -1,5 +1,4 @@
 import type { Locale } from "@/lib/site";
-import type { PhotoKey } from "./photos";
 import type { ClassKind } from "./schedule";
 
 /**
@@ -20,10 +19,12 @@ export interface Audience {
 export interface FirstClassStep {
   title: string;
   text: string;
-  photo: PhotoKey;
-  /** object-position utility. */
-  focus: string;
-  alt: string;
+}
+
+/** One line of the instructor's imprint: a label and a sourced value. */
+export interface ImprintLine {
+  label: string;
+  value: string;
 }
 
 export interface HomeContent {
@@ -34,9 +35,10 @@ export interface HomeContent {
   audiences: readonly Audience[];
   firstTitle: string;
   firstLead: string;
+  firstPhotoAlt: string;
   steps: readonly FirstClassStep[];
   path: { title: string; statement: string; intro: string };
-  instructor: { name: string; rank: string; text: readonly string[]; photoAlt: string };
+  instructor: { name: string; imprint: readonly ImprintLine[]; photoAlt: string };
   faqTitle: string;
   signUp: { title: string; text: string; callLead: string; objections: readonly string[] };
   newsTitle: string;
@@ -78,37 +80,26 @@ const bg: HomeContent = {
   ],
   firstTitle: "Вашата първа тренировка",
   firstLead: "Не са нужни опит и специална подготовка. Ето как започвате.",
+  firstPhotoAlt: "Празната слънчева зала на доджото, светлина през прозорците",
   steps: [
     {
       title: "Запишете се",
       text: "Оставете име и телефон и ще ви се обадим, за да изберем удобен ден.",
-      photo: "dojo-hall-warm-1",
-      focus: "object-[50%_75%]",
-      alt: "Празната слънчева зала на доджото със светли ивици по татамито",
     },
     {
       // OWNER-CONFIRM (Q7): "кимоно не е нужно" is migration-team copy, not from Wix.
       title: "Елате с удобни дрехи",
       text: "Спортен екип е достатъчен. Кимоно не е нужно за първата тренировка.",
-      photo: "kids-class-hall",
-      focus: "object-[60%_60%]",
-      alt: "Детска група в просторната зала с големи прозорци",
     },
     {
       // OWNER-CONFIRM (Q14): the running order of a first class is DRAFT; "стойка, движение и безопасно падане" is migration-team copy.
       title: "Започваме с основите",
       text: "Стойка, движение и безопасно падане (укеми). Тренирате в двойки с партньор.",
-      photo: "adults-practice-3",
-      focus: "object-[45%_60%]",
-      alt: "Практикуващи на светлото татами, единият е хвърлил партньора си",
     },
     {
       // OWNER-CONFIRM (Q1): terms of the free class and "продължавате в група" are migration-team copy.
       title: "Решете спокойно",
       text: "Първата тренировка е безплатна. Ако ви хареса, продължавате в група.",
-      photo: "adults-seiza-line",
-      focus: "object-[75%_55%]",
-      alt: "Редица практикуващи в сейза в светлата зала на доджото",
     },
   ],
   path: {
@@ -120,11 +111,12 @@ const bg: HomeContent = {
   },
   instructor: {
     name: "Сенсей Тодор Гетов",
-    rank: "VI Дан Айкикай, главен инструктор",
-    // Sourced (dojo/people.md): founder and head instructor, aikido since 1990, AWA member. Years of experience left out (Q44).
-    text: [
-      "Тодор Гетов е основател и главен инструктор на Шисейкан Айкидо Доджо. Практикува айкидо от 1990 г.",
-      "Доджото е част от Aikido World Alliance (AWA).",
+    // Sourced (dojo/people.md): founder and head instructor, VI Dan Aikikai, aikido since 1990, AWA member. Years of experience left out (Q44).
+    imprint: [
+      { label: "Роля", value: "Основател и главен инструктор на Шисейкан Айкидо Доджо" },
+      { label: "Степен", value: "VI Дан Айкикай" },
+      { label: "Практикува айкидо", value: "от 1990 г." },
+      { label: "Доджото", value: "Част от Aikido World Alliance (AWA)" },
     ],
     // OWNER-CONFIRM (Q46): parental consent for the children in this photo; only the file name names a Sensei.
     photoAlt: "Сенсей с детската група в залата на доджото",
@@ -174,34 +166,23 @@ const en: HomeContent = {
   ],
   firstTitle: "Your first class",
   firstLead: "You don’t need experience or special preparation. This is how you start.",
+  firstPhotoAlt: "The empty sunlit dojo hall, light through the windows",
   steps: [
     {
       title: "Sign up",
       text: "Leave your name and phone number and we’ll call to find a day that suits you.",
-      photo: "dojo-hall-warm-1",
-      focus: "object-[50%_75%]",
-      alt: "The empty sunlit dojo hall with bright stripes across the tatami",
     },
     {
       title: "Come in comfortable clothes",
       text: "Sportswear is enough. You don’t need a gi for your first class.",
-      photo: "kids-class-hall",
-      focus: "object-[60%_60%]",
-      alt: "A children’s group in the spacious hall with large windows",
     },
     {
       title: "We start with the basics",
       text: "Posture, movement and safe falling (ukemi). You train in pairs with a partner.",
-      photo: "adults-practice-3",
-      focus: "object-[45%_60%]",
-      alt: "Two people practising on the bright tatami, one has thrown his partner",
     },
     {
       title: "Decide in your own time",
       text: "The first class is free. If you enjoy it, you join a regular group.",
-      photo: "adults-seiza-line",
-      focus: "object-[75%_55%]",
-      alt: "A row of students sitting in seiza in the bright dojo hall",
     },
   ],
   path: {
@@ -212,10 +193,11 @@ const en: HomeContent = {
   },
   instructor: {
     name: "Sensei Todor Getov",
-    rank: "6th Dan Aikikai, head instructor",
-    text: [
-      "Todor Getov is the founder and head instructor of Shiseikan Aikido Dojo. He has practised aikido since 1990.",
-      "The dojo is part of the Aikido World Alliance (AWA).",
+    imprint: [
+      { label: "Role", value: "Founder and head instructor of Shiseikan Aikido Dojo" },
+      { label: "Rank", value: "6th Dan Aikikai" },
+      { label: "Practising aikido", value: "since 1990" },
+      { label: "The dojo", value: "Part of the Aikido World Alliance (AWA)" },
     ],
     photoAlt: "Sensei with the children’s group in the dojo hall",
   },

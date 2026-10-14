@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FindUs } from "@/components/FindUs";
-import { NextClassChip } from "@/components/NextClassChip";
+import { NextClassLine } from "@/components/NextClassLine";
 import { PageHero } from "@/components/PageHero";
 import { TrainedElsewhere } from "@/components/TrainedElsewhere";
 import { WeekSchedule } from "@/components/WeekSchedule";
@@ -38,7 +38,7 @@ export function SchedulePage({ locale }: Props) {
     <>
       <PageHero photo="kids-class-wide" alt={c.photoAlt} focus="object-[50%_68%]" title={c.title} lead={c.lead}>
         <div className="mt-7" data-print-hide="">
-          <NextClassChip locale={locale} />
+          <NextClassLine locale={locale} />
         </div>
       </PageHero>
 
@@ -50,7 +50,7 @@ export function SchedulePage({ locale }: Props) {
           <WeekSchedule locale={locale} />
           <Reveal className="mt-10 flex flex-col items-start gap-5 border-t border-ink/25 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-[44ch] text-lead">{c.freeLine}</p>
-            <Link href={localePath(locale, "/free-training")} className={buttonClass("primary", "flex-none", "lg")}>
+            <Link href={localePath(locale, "/free-training")} className={buttonClass("flex-none", "lg")}>
               {d.cta.freeClass}
             </Link>
           </Reveal>

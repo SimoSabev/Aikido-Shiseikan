@@ -26,7 +26,7 @@ function alternateFor(locale: Locale, pathname: string): string {
   return stripped || "/";
 }
 
-/** Solid washi with a hairline: no blur, no transparency, readable over any section. */
+/** Solid paper with a 1px rule: no blur, no transparency, readable over any section. */
 export function Header({ locale }: Props) {
   const d = t(locale);
   const pathname = usePathname();
@@ -74,7 +74,7 @@ export function Header({ locale }: Props) {
 
   return (
     <header
-      className="fixed inset-x-0 top-[var(--notice-h,0px)] z-50 border-b border-ink/12 bg-washi text-ink"
+      className="fixed inset-x-0 top-[var(--notice-h,0px)] z-50 border-b border-rule bg-washi text-ink"
     >
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-3 sm:gap-6">
         <Logo locale={locale} />
@@ -86,7 +86,7 @@ export function Header({ locale }: Props) {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`relative whitespace-nowrap rounded-[var(--radius-s)] px-3 py-2 text-[0.94rem] text-ink-soft transition-colors hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-3 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:bg-tide after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 aria-[current=page]:after:scale-x-100`}
+                  className="relative whitespace-nowrap px-3 py-2 font-ui text-base font-medium text-ink-soft transition-colors hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-3 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:bg-ink/30 after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 aria-[current=page]:after:bg-hanko"
                 >
                   {item.label}
                 </Link>
@@ -100,18 +100,18 @@ export function Header({ locale }: Props) {
             href={alternatePath}
             hrefLang={otherLocale}
             lang={otherLocale}
-            className="grid h-11 min-w-11 place-items-center rounded-[var(--radius-m)] bg-white/70 px-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft ring-1 ring-ink/10 transition-[color,box-shadow,scale] duration-150 hover:text-ink hover:ring-ink/30 active:scale-[0.97]"
+            className="inline-flex h-11 min-w-11 items-center justify-center px-3 font-ui text-base font-medium text-ink-soft underline-offset-4 transition-colors hover:text-ink hover:underline"
             aria-label={otherLocale === "en" ? "EN, English version" : "BG, Българска версия"}
           >
-            {otherLocale}
+            {otherLocale === "en" ? "EN" : "BG"}
           </Link>
-          <Link href={localePath(locale, "/free-training")} className={buttonClass("primary", "whitespace-nowrap max-sm:hidden", "sm")}>
+          <Link href={localePath(locale, "/free-training")} className={buttonClass("whitespace-nowrap max-sm:hidden", "sm")}>
             {d.cta.freeClass}
           </Link>
           <button
             ref={toggleRef}
             type="button"
-            className="grid h-11 w-11 flex-none place-items-center rounded-[var(--radius-m)] bg-white/70 ring-1 ring-ink/10 transition-[box-shadow,scale] duration-150 hover:ring-ink/30 active:scale-[0.97] xl:hidden"
+            className="grid h-11 w-11 flex-none place-items-center transition-[scale] duration-150 active:scale-[0.97] xl:hidden"
             aria-expanded={isOpen}
             aria-controls="mobile-nav"
             onClick={() => setIsOpen((v) => !v)}
@@ -132,27 +132,27 @@ export function Header({ locale }: Props) {
       <div
         id="mobile-nav"
         hidden={!isOpen}
-        className="mobile-nav h-[calc(100dvh-var(--header-h)-var(--notice-h,0px))] overflow-y-auto overscroll-contain border-t border-ink/5 bg-washi xl:hidden"
+        className="mobile-nav h-[calc(100dvh-var(--header-h)-var(--notice-h,0px))] overflow-y-auto overscroll-contain border-t border-rule bg-washi xl:hidden"
       >
         <nav aria-label={locale === "bg" ? "Мобилна навигация" : "Mobile navigation"} className="container-x py-8">
           <ul className="flex flex-col">
             {items.map((item) => (
-              <li key={item.href} className="border-b border-ink/8">
+              <li key={item.href} className="border-b border-rule">
                 <Link
                   href={item.href}
                   onClick={close}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="flex items-baseline gap-4 py-5 font-display text-3xl text-ink aria-[current=page]:text-ai"
+                  className="flex items-baseline gap-4 py-5 font-display text-3xl text-ink aria-[current=page]:underline aria-[current=page]:decoration-hanko aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <Link href={localePath(locale, "/free-training")} onClick={close} className={buttonClass("primary", "mt-10 w-full")}>
+          <Link href={localePath(locale, "/free-training")} onClick={close} className={buttonClass("mt-10 w-full")}>
             {d.cta.freeClass}
           </Link>
-          <p className="mt-4 text-center text-sm text-ink-soft">{d.cta.reassure}</p>
+          <p className="mt-4 text-center font-ui text-[0.9375rem] text-ink-soft">{d.cta.reassure}</p>
         </nav>
       </div>
     </header>

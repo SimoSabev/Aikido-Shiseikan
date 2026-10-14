@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { NewsCards } from "@/components/news/NewsCards";
-import { buttonClass } from "@/components/ui";
+import { ChapterHead } from "@/components/ChapterHead";
+import { TextLink } from "@/components/TextLink";
+import { NewsRows } from "@/components/news/NewsRows";
 import { homeContent } from "@/content/home";
 import type { Locale } from "@/lib/site";
 import { localePath } from "@/lib/site";
@@ -15,9 +15,9 @@ import { ScheduleSection } from "./ScheduleSection";
 import { SignUpBand } from "./SignUpBand";
 
 /**
- * Home, concept "hall": the photograph and the offer, then one schedule, the
- * first class in four steps, the dojo's own words, the instructor, questions,
- * the sign-up band, news and the gallery.
+ * Home, design v2 "paper, ink, seal": the sheet and the photograph, then the printed week, the
+ * first class on a deeper paper, the dojo's own words alone on the page, the instructor, questions,
+ * the sign-up, the news as a ruled list and the gallery. Every section has its own composition.
  */
 export function HomePage({ locale }: { locale: Locale }) {
   const d = t(locale);
@@ -32,19 +32,15 @@ export function HomePage({ locale }: { locale: Locale }) {
       <FaqSection locale={locale} />
       <SignUpBand locale={locale} />
 
-      <section className="py-[var(--section)]" aria-labelledby="news">
+      <section className="pb-[var(--tight)] pt-[var(--major)]" aria-labelledby="news">
         <div className="container-x">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 id="news" className="text-h2">
-              {homeContent[locale].newsTitle}
-            </h2>
-            <Link href={localePath(locale, "/новини")} className={buttonClass("ghost")}>
-              {d.cta.allNews}
-            </Link>
+          <ChapterHead id="news" title={homeContent[locale].newsTitle} />
+          <div className="mt-[var(--s-7)]">
+            <NewsRows locale={locale} limit={3} />
           </div>
-          <div className="mt-12">
-            <NewsCards locale={locale} limit={3} />
-          </div>
+          <TextLink href={localePath(locale, "/новини")} className="mt-4">
+            {d.cta.allNews}
+          </TextLink>
         </div>
       </section>
 

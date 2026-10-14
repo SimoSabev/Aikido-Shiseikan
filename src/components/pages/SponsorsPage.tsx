@@ -54,7 +54,7 @@ export function SponsorsPage({ locale }: Props) {
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="group flex aspect-[3/2] items-center justify-center rounded-[var(--radius-m)] bg-white p-6 ring-1 ring-ink/10 transition-[box-shadow] duration-200 ease-[var(--ease-out)] hover:ring-ai/50 sm:p-8"
+                className="group flex aspect-[3/2] items-center justify-center border border-rule-soft bg-card p-6 transition-[border-color] duration-200 ease-[var(--ease-out)] hover:border-ai sm:p-8"
               >
                 <span className="relative block h-full w-full">
                   <Image
@@ -70,7 +70,7 @@ export function SponsorsPage({ locale }: Props) {
           ))}
         </ul>
       </section>
-      <section className="pb-[var(--section)]" aria-label={c.seminarLink}>
+      <section className="pb-[var(--major)]" aria-label={c.seminarLink}>
         <div className="container-x">
           <p className="max-w-[68ch] text-ink-soft">{c.seminarLead}</p>
           <Link href={SUMMER_POST} prefetch={false} className="mt-2 inline-flex min-h-11 items-center font-semibold text-ai underline underline-offset-4">

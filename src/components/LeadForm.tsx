@@ -57,7 +57,7 @@ const copy = {
     },
     privacy: "С изпращането се съгласявате данните ви да бъдат използвани само за връзка с вас.",
     privacyLink: "Политика за поверителност",
-    required: "задължително",
+    optional: "по желание",
   },
   en: {
     firstName: "First name",
@@ -77,13 +77,16 @@ const copy = {
     },
     privacy: "By sending this you agree that we use your details only to contact you.",
     privacyLink: "Privacy policy",
-    required: "required",
+    optional: "optional",
   },
 } as const;
 
+/** Ruled field: a 56px line, no box. The focus ring is the global indigo outline. */
 const field =
-  "mt-2 block w-full rounded-[var(--radius-s)] border-0 bg-white px-4 py-3.5 text-base text-ink ring-1 ring-ink-faint/70 " +
-  "placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-tide-deep";
+  "mt-1 block min-h-14 w-full rounded-none border-0 border-b border-sumi/60 bg-transparent px-0 py-3 font-ui text-base text-ink " +
+  "placeholder:text-ink-soft focus:border-sumi";
+const label = "block font-ui text-base font-medium";
+const optionalMark = "font-normal text-ink-soft";
 
 export function LeadForm({ locale, kind }: Props) {
   const c = copy[locale];
@@ -123,9 +126,9 @@ export function LeadForm({ locale, kind }: Props) {
         ref={statusRef}
         role="status"
         tabIndex={-1}
-        className="enter-up flex flex-col items-center rounded-[var(--radius-m)] bg-white p-10 text-center text-ink ring-1 ring-ink/8 outline-none"
+        className="enter-up flex flex-col items-center border border-rule-soft bg-card p-10 text-center text-ink outline-none"
       >
-        <CheckCircle size={64} weight="light" className="text-kids" aria-hidden />
+        <CheckCircle size={64} weight="light" className="text-ai" aria-hidden />
         <p className="mt-5 font-display text-h3">{c.okTitle}</p>
         <p className="mt-3 max-w-sm text-ink-soft">{c.okText}</p>
       </div>
@@ -133,9 +136,9 @@ export function LeadForm({ locale, kind }: Props) {
   }
 
   return (
-    <form action={formAction} className="rounded-[var(--radius-m)] bg-white p-6 text-ink ring-1 ring-ink/8 sm:p-10">
+    <form action={formAction} className="text-ink">
       <noscript>
-        <p className="mb-6 rounded-[var(--radius-s)] bg-washi px-4 py-3">
+        <p className="mb-6 border-y border-rule py-3 font-ui">
           {locale === "bg" ? "Формулярът работи с JavaScript. Обадете ни се на " : "The form needs JavaScript. Please call us on "}
           <a href={dojo.phoneHref} className="font-semibold underline underline-offset-4">
             {dojo.phone}
@@ -143,7 +146,7 @@ export function LeadForm({ locale, kind }: Props) {
         </p>
       </noscript>
       {chosen && (
-        <p className="mb-6 rounded-[var(--radius-s)] bg-washi px-4 py-3 text-[0.98rem]">
+        <p className="mb-8 border-y border-rule py-3 font-ui">
           {locale === "bg" ? "Избран час: " : "Chosen class: "}
           <strong className="font-semibold">
             {d.days[chosen.day]} {chosen.start}, {d.kinds[kindOf(chosen)].label}
@@ -151,22 +154,22 @@ export function LeadForm({ locale, kind }: Props) {
           <input type="hidden" name="slot" value={slotId(chosen)} />
         </p>
       )}
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block text-sm font-medium">
-          {c.firstName} <span className="text-ink-faint">({c.required})</span>
+      <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        <label className={label}>
+          {c.firstName}
           <input name="firstName" defaultValue={v.firstName} required autoComplete="given-name" autoCapitalize="words" maxLength={80} className={field} />
         </label>
-        <label className="block text-sm font-medium">
-          {c.lastName}
+        <label className={label}>
+          {c.lastName} <span className={optionalMark}>({c.optional})</span>
           <input name="lastName" defaultValue={v.lastName} autoComplete="family-name" autoCapitalize="words" maxLength={80} className={field} />
         </label>
-        <label className="block text-sm font-medium">
-          {c.phone} <span className="text-ink-faint">({c.required})</span>
+        <label className={label}>
+          {c.phone}
           <input name="phone" defaultValue={v.phone} type="tel" required autoComplete="tel" inputMode="tel" maxLength={30} className={field} />
         </label>
         {kind === "free-training" ? (
-          <label className="block text-sm font-medium">
-            {c.age} <span className="text-ink-faint">({c.required})</span>
+          <label className={label}>
+            {c.age}
             <input
               name="age"
               defaultValue={v.age}
@@ -182,8 +185,8 @@ export function LeadForm({ locale, kind }: Props) {
             />
           </label>
         ) : (
-          <label className="block text-sm font-medium">
-            {c.email} <span className="text-ink-faint">({c.required})</span>
+          <label className={label}>
+            {c.email}
             <input name="email" defaultValue={v.email} type="email" required autoComplete="email" maxLength={120} className={field} />
           </label>
         )}
@@ -198,7 +201,7 @@ export function LeadForm({ locale, kind }: Props) {
       </div>
 
       {state.status === "error" && (
-        <p ref={errorRef} role="alert" tabIndex={-1} className="enter-fade mt-6 rounded-[var(--radius-s)] bg-hanko/8 px-4 py-3 text-[0.95rem] text-hanko outline-none">
+        <p ref={errorRef} role="alert" tabIndex={-1} className="enter-fade mt-8 border-l-[3px] border-hanko py-1 pl-4 font-ui outline-none">
           {c.errors[state.error ?? "generic"]}{" "}
           <a href={dojo.phoneHref} className="whitespace-nowrap font-semibold underline underline-offset-4">
             {dojo.phone}
@@ -206,11 +209,11 @@ export function LeadForm({ locale, kind }: Props) {
         </p>
       )}
 
-      <button type="submit" disabled={isPending} className={buttonClass("primary", "mt-8 w-full disabled:opacity-60 sm:w-auto")}>
+      <button type="submit" disabled={isPending} className={buttonClass("mt-8 w-full disabled:opacity-60 sm:w-auto", "lg")}>
         {isPending ? c.sending : kind === "free-training" ? d.cta.freeClass : c.submitCourse}
       </button>
 
-      <p className="mt-6 text-xs leading-relaxed text-ink-faint">
+      <p className="mt-6 max-w-[56ch] font-ui text-[0.9375rem] leading-relaxed text-ink-soft">
         {c.privacy}{" "}
         <Link href={localePath(locale, "/privacy-policy")} className="underline underline-offset-2">
           {c.privacyLink}

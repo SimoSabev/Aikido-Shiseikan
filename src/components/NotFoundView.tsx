@@ -20,7 +20,7 @@ export function NotFoundView({ locale }: { locale: Locale }) {
   return (
     <PageHero photo="kids-class-hall" alt={photoAlt[locale]} focus="object-[60%_60%]" title={d.notFound.title} lead={d.notFound.body}>
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
-        <Link href={localePath(locale, "/free-training")} className={buttonClass("primary", "", "lg")}>
+        <Link href={localePath(locale, "/free-training")} className={buttonClass("", "lg")}>
           {d.cta.freeClass}
         </Link>
         <Link href={localePath(locale, "/")} className={linkClass}>

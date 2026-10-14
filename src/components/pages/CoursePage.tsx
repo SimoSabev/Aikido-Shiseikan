@@ -63,7 +63,7 @@ export function CoursePage({ locale }: Props) {
         </div>
       </section>
 
-      <section className="bg-white py-14 md:py-20" aria-labelledby="course-form">
+      <section className="bg-washi-2 py-14 md:py-20" aria-labelledby="course-form">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <h2 id="course-form" className="text-h3">

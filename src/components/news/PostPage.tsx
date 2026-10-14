@@ -23,7 +23,7 @@ function Neighbour({ post, direction }: { post: Post; direction: "older" | "newe
       href={`/post/${post.slug}`}
       className={`group block border-t border-ink/25 py-5 ${isOlder ? "" : "sm:text-right"}`}
     >
-      <span className={`flex items-center gap-2 text-sm font-semibold text-ink-soft ${isOlder ? "" : "sm:justify-end"}`}>
+      <span className={`flex items-center gap-2 font-ui text-[0.9375rem] font-semibold text-ink-soft ${isOlder ? "" : "sm:justify-end"}`}>
         {isOlder && <ArrowLeft size={16} weight="bold" aria-hidden />}
         {isOlder ? "По-стара публикация" : "По-нова публикация"}
         {!isOlder && <ArrowRight size={16} weight="bold" aria-hidden />}
@@ -51,8 +51,8 @@ export function PostPage({ post }: Props) {
             <CaretLeft size={16} weight="bold" aria-hidden />
             {d.nav.news}
           </Link>
-          <h1 className="mt-3 text-h2">{post.title}</h1>
-          <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-ink-soft">
+          <h1 className="mt-3 text-h1">{post.title}</h1>
+          <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 font-ui text-[0.9375rem] text-ink-soft">
             <span>
               {d.news.published}: <time dateTime={post.published}>{formatDate(post.published, "bg")}</time>
             </span>
@@ -76,7 +76,7 @@ export function PostPage({ post }: Props) {
               aria-label={post.title}
               playsInline
               preload="none"
-              className="aspect-[16/9] w-full max-w-[46rem] rounded-[var(--radius-m)] bg-ink object-cover"
+              className="aspect-[16/9] w-full max-w-[46rem] bg-ink object-cover"
             />
           ) : (
             cover && (
@@ -87,7 +87,7 @@ export function PostPage({ post }: Props) {
                 height={cover.height}
                 priority
                 sizes="(min-width: 768px) 736px, 100vw"
-                className="h-auto max-h-[70svh] w-auto max-w-full rounded-[var(--radius-m)] ring-1 ring-ink/10"
+                className="h-auto max-h-[70svh] w-auto max-w-full border border-rule-soft bg-washi-2 p-2.5"
               />
             )
           )}
@@ -100,14 +100,14 @@ export function PostPage({ post }: Props) {
 
         <aside className="mt-14 max-w-[68ch] border-t border-ink/25 pt-6" aria-label={d.cta.freeClass}>
           <p className="font-display text-h3">Първата тренировка е безплатна.</p>
-          <Link href="/free-training" className={buttonClass("primary", "mt-5", "lg")}>
+          <Link href="/free-training" className={buttonClass("mt-5", "lg")}>
             {d.cta.freeClass}
           </Link>
         </aside>
       </div>
 
       {(older || newer) && (
-        <nav aria-label="Други публикации" className="border-t border-ink/12 bg-white py-10 md:py-14">
+        <nav aria-label="Други публикации" className="border-t border-rule bg-washi-2 py-10 md:py-14">
           <div className="container-x grid gap-x-12 sm:grid-cols-2">
             {older ? <Neighbour post={older} direction="older" /> : <span />}
             {newer && <Neighbour post={newer} direction="newer" />}

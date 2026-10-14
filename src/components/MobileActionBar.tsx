@@ -63,15 +63,16 @@ export function MobileActionBar({ locale }: { locale: Locale }) {
     <div
       inert={!isShown}
       data-print-hide=""
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-ink/12 bg-washi px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] transition-transform duration-300 ease-[var(--ease-out)] motion-reduce:transition-none sm:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-washi px-[var(--gutter)] pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] transition-transform duration-300 ease-[var(--ease-out)] motion-reduce:transition-none sm:hidden ${
         isShown ? "translate-y-0" : "translate-y-full"
       }`}
     >
-      <div className="flex gap-2">
-        <a href={dojo.phoneHref} className={buttonClass("ghost", "flex-none px-5")} aria-label={`${d.cta.call} ${dojo.phone}`}>
-          <Phone size={20} weight="regular" aria-hidden />
+      <div className="flex items-center gap-4">
+        <a href={dojo.phoneHref} className="inline-flex min-h-14 flex-none items-center gap-2 font-ui font-semibold text-ai" aria-label={`${d.cta.call} ${dojo.phone}`}>
+          <Phone size={22} weight="light" aria-hidden />
+          {d.cta.call}
         </a>
-        <Link href={isHome ? "#zapishi-se" : localePath(locale, "/free-training")} className={buttonClass("primary", "min-w-0 flex-1 text-center leading-tight")}>
+        <Link href={isHome ? "#zapishi-se" : localePath(locale, "/free-training")} className={buttonClass("min-w-0 flex-1 text-center leading-tight")}>
           {d.cta.freeClass}
         </Link>
       </div>
