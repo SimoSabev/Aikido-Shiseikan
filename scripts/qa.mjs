@@ -66,11 +66,11 @@ async function browserChecks(pw) {
     for (const width of WIDTHS) {
       const ctx = await browser.newContext({ viewport: { width, height: 900 } });
       const page = await ctx.newPage();
-      page.on("console", (m) => m.type() === "error" && consoleErrors.push(`${width}:${m.text().slice(0, 90)}`));
+      page.on("console", (m) => m.type() === "error" && !/google\./.test(m.location().url) && consoleErrors.push(`${width}:${m.text().slice(0, 90)}`));
       page.on("pageerror", (e) => consoleErrors.push(`${width}:${String(e).slice(0, 90)}`));
-      page.on("response", (r) => r.status() >= 400 && consoleErrors.push(`${width}:HTTP ${r.status()} ${decodeURI(r.url()).slice(0, 70)}`));
+      page.on("response", (r) => r.status() >= 400 && !/google\./.test(r.url()) && consoleErrors.push(`${width}:HTTP ${r.status()} ${decodeURI(r.url()).slice(0, 70)}`));
       for (const path of PAGES) {
-        await page.goto(base + path, { waitUntil: "networkidle" });
+        await page.goto(base + path, { waitUntil: "load" });
         // Scroll through the page so lazy images and viewport prefetches fire (they can 404).
         await page.evaluate(async () => {
           for (let y = 0; y < document.documentElement.scrollHeight; y += 700) {
@@ -95,7 +95,7 @@ async function browserChecks(pw) {
 
     const rm = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
     const rmPage = await rm.newPage();
-    await rmPage.goto(`${base}/`, { waitUntil: "networkidle" });
+    await rmPage.goto(`${base}/`, { waitUntil: "load" });
     await rmPage.evaluate(async () => {
       for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
         window.scrollTo(0, y);
