@@ -44,7 +44,7 @@ export function PrivacyPage({ locale }: Props) {
   return (
     <>
       <PageHero photo="dojo-hall-warm-1" alt={c.photoAlt} focus="object-[50%_75%]" title={c.title} lead={c.updated} />
-      <section className="pb-[var(--section)]" aria-label={c.title}>
+      <section className="pb-[var(--major)]" aria-label={c.title}>
         <div className="container-x">
           <div className="max-w-[68ch]">
             {c.sections.map(([h, p]) => (

@@ -34,3 +34,22 @@ export function Photo({ name, alt, sizes, className, imgClassName, priority, fil
     </div>
   );
 }
+
+type PlateProps = PhotoProps & {
+  /** A factual caption below the plate (the alt text, never an invented name). */
+  caption?: string;
+  /** Classes for the <figure>: grid placement and margins. `className` styles the photo itself (aspect ratio). */
+  figureClassName?: string;
+};
+
+/** A mounted plate: the photograph on a card-coloured mat with a hairline, caption in italic below. */
+export function Plate({ caption, figureClassName, ...photo }: PlateProps) {
+  return (
+    <figure className={figureClassName}>
+      <div className="plate">
+        <Photo {...photo} />
+      </div>
+      {caption && <figcaption className="plate-caption">{caption}</figcaption>}
+    </figure>
+  );
+}

@@ -1,22 +1,20 @@
-type Variant = "primary" | "ghost";
 type Size = "sm" | "md" | "lg";
 
+/**
+ * The one filled object on a screen: indigo cloth, card-colour text, square-ish (2px),
+ * no shadow. Pressing moves it a pixel. Secondary actions are TextLink, never a second box.
+ */
 const base =
-  "inline-flex items-center justify-center gap-2.5 rounded-[var(--radius-m)] font-semibold " +
-  "[transition:background-color_150ms_ease,color_150ms_ease,box-shadow_150ms_ease,scale_120ms_var(--ease-out)] " +
-  "select-none active:scale-[0.97] focus-visible:outline-offset-4";
+  "inline-flex items-center justify-center gap-2.5 rounded-[var(--radius-s)] bg-cta font-ui font-semibold tracking-[0.01em] text-white " +
+  "[transition:background-color_150ms_ease,translate_120ms_var(--ease-out),scale_120ms_var(--ease-out)] " +
+  "select-none hover:bg-cta-hover active:translate-y-px active:scale-[0.98] focus-visible:outline-offset-4";
 
 const sizes: Record<Size, string> = {
-  sm: "min-h-11 px-5 text-[0.94rem]",
-  md: "min-h-12 px-6 text-[0.98rem]",
-  lg: "min-h-14 px-8 text-[1.06rem]",
+  sm: "min-h-11 px-5 text-base",
+  md: "min-h-14 px-7 text-[1.0625rem]",
+  lg: "min-h-14 px-9 text-[1.125rem]",
 };
 
-const variants: Record<Variant, string> = {
-  primary: "bg-cta text-white hover:bg-cta-hover",
-  ghost: "text-ink ring-1 ring-ink/20 hover:ring-ink/50 hover:bg-white",
-};
-
-export function buttonClass(variant: Variant = "primary", extra = "", size: Size = "md"): string {
-  return [base, sizes[size], variants[variant], extra].filter(Boolean).join(" ");
+export function buttonClass(extra = "", size: Size = "md"): string {
+  return [base, sizes[size], extra].filter(Boolean).join(" ");
 }

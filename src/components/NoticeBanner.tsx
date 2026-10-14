@@ -17,9 +17,9 @@ export function NoticeBanner({ locale }: { locale: Locale }) {
       <div
         role="status"
         data-print-hide=""
-        className="fixed inset-x-0 top-0 z-[55] flex h-[var(--notice-h)] items-center border-b border-ink/12 bg-mist"
+        className="fixed inset-x-0 top-0 z-[55] flex h-[var(--notice-h)] items-center border-b border-rule bg-washi-2"
       >
-        <p className="container-x line-clamp-2 text-[0.95rem] font-semibold leading-snug text-ink">{notice[locale]}</p>
+        <p className="container-x line-clamp-2 font-ui text-base font-semibold leading-snug text-ink">{notice[locale]}</p>
       </div>
     </>
   );

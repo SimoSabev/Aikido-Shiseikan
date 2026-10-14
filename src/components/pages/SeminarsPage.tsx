@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Media";
 import { NewsList } from "@/components/news/NewsList";
-import { buttonClass } from "@/components/ui";
+import { TextLink } from "@/components/TextLink";
 import { getPosts } from "@/lib/posts";
 import type { Locale } from "@/lib/site";
 import { localePath } from "@/lib/site";
@@ -60,21 +60,21 @@ export function SeminarsPage({ locale }: Props) {
             name="seminar-group-1"
             alt={c.groupAlt}
             sizes="(min-width: 1320px) 760px, (min-width: 1024px) 58vw, 100vw"
-            className="aspect-[2/1] rounded-[var(--radius-m)] lg:col-span-7"
+            className="aspect-[2/1] lg:col-span-7"
           />
           <div className="lg:col-span-5">
             <h2 id="summer-seminar" className="text-h2">
               {c.featured}
             </h2>
             <p className="mt-5 text-ink-soft">{c.featuredText}</p>
-            <Link href={`/post/${SUMMER_POST}`} prefetch={false} className={buttonClass("ghost", "mt-7")}>
+            <TextLink href={`/post/${SUMMER_POST}`} prefetch={false} className="mt-5">
               {c.read}
-            </Link>
+            </TextLink>
           </div>
         </div>
       </section>
 
-      <section className="pb-[var(--section)]" aria-labelledby="seminar-list">
+      <section className="pb-[var(--major)]" aria-labelledby="seminar-list">
         <div className="container-x">
           <h2 id="seminar-list" className="mb-8 text-h2">
             {c.more}

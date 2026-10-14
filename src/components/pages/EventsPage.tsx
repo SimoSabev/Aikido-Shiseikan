@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
-import { buttonClass } from "@/components/ui";
+import { TextLink } from "@/components/TextLink";
 import type { Locale } from "@/lib/site";
 import { dojo, localePath } from "@/lib/site";
 
@@ -35,15 +34,11 @@ export function EventsPage({ locale }: Props) {
   return (
     <>
       <PageHero photo="adults-practice-3" alt={c.photoAlt} focus="object-[45%_60%]" title={c.title} lead={c.lead} />
-      <section className="pb-[var(--section)]" aria-label={c.title}>
+      <section className="pb-[var(--major)]" aria-label={c.title}>
         <div className="container-x">
-          <div className="flex max-w-[46rem] flex-wrap gap-3">
-            <Link href={localePath(locale, "/webinar-registration")} className={buttonClass("ghost")}>
-              {c.seminars}
-            </Link>
-            <Link href={localePath(locale, "/новини")} className={buttonClass("ghost")}>
-              {c.news}
-            </Link>
+          <div className="flex max-w-[46rem] flex-wrap gap-x-8">
+            <TextLink href={localePath(locale, "/webinar-registration")}>{c.seminars}</TextLink>
+            <TextLink href={localePath(locale, "/новини")}>{c.news}</TextLink>
           </div>
           <p className="mt-8 text-ink-soft">
             {c.callLead}{" "}

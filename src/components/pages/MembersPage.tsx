@@ -36,7 +36,7 @@ export function MembersPage({ locale }: Props) {
   return (
     <>
       <PageHero photo="dojo-hall-warm-2" alt={c.photoAlt} focus="object-[50%_78%]" title={c.title} lead={c.lead} />
-      <section className="pb-[var(--section)]" aria-labelledby="members-contact">
+      <section className="pb-[var(--major)]" aria-labelledby="members-contact">
         <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <h2 id="members-contact" className="text-h3">

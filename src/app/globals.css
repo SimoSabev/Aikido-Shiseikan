@@ -1,58 +1,72 @@
 @import "tailwindcss";
 @import "./motion.css";
+@import "./prose.css";
+@import "./print.css";
 
 /*
- * Shiseikan — "Aizome" (藍染, Japanese indigo dyeing).
- * Brand palette kept from the Wix site & logo; traditional cues come from
- * indigo cloth, sumi ink and sashiko stitching, modern cues from type & grid.
+ * Shiseikan, "paper, ink, seal" (design v2, docs/overnight/DESIGN-V2.md).
+ * A printed publication: warm paper, sumi ink, indigo cloth for actions, and one
+ * vermilion seal mark. Source Serif 4 for reading, Source Sans 3 for the interface.
+ * avoid-ai-design-ignore-file: SD1 (owner-decided: a paper ground and ONE 3px seal red, used only for the next-class mark, the active nav line and the "next class" words; not a terracotta accent system)
  */
 :root {
-  /* brand */
-  --sumi: #281a39; /* ink — primary text, dark grounds (16:1 on white) */
-  --sumi-2: #3a2c4d;
-  --ink-soft: #4f4560; /* secondary text (8.9:1) */
-  --ink-faint: #6b6275; /* tertiary text (5.3:1) */
-  --ai: #005e9d; /* indigo — links, adults (6.8:1 on white) */
-  --ai-deep: #0b2f52; /* deep indigo cloth */
-  --cta: #0077b8; /* action blue (4.9:1 with white text) */
-  --cta-hover: #00609a;
-  --sora: #6ab7dc; /* sky — morning classes; text only on dark */
-  --mist: #bde9fb;
-  --washi: #f4f7f9; /* cool paper ground */
-  --washi-2: #e8eef2;
-  --white: #ffffff;
+  /* paper and ink */
+  --washi: #f3eee3; /* paper: the ground (ink 14.7:1) */
+  --washi-2: #e9e1d1; /* paper-deep: bands, forms, footer (ink 13.1:1) */
+  --card: #faf7f0; /* mat, plate frames, text on indigo */
+  --sumi: #1e1b22; /* ink */
+  --ink-soft: #4a4540; /* secondary text (8.2:1 on paper, 7.3:1 on paper-deep) */
+  --ink-faint: #6b645b; /* tertiary text, on paper only (5.0:1) */
+  --rule: rgb(30 27 34 / 0.22); /* hairlines */
+  --rule-soft: rgb(30 27 34 / 0.14); /* plate borders */
+  --select: #d6dde6;
 
-  /* schedule — one colour per kind of class */
-  /* One cool gamut: sky, teal, indigo, violet.
-     Blocks use the light tint with near-black text (14.5-15.5:1) and the strong
-     colour as a top band, so times read instantly and kinds still read apart. */
-  --c-morning: #4fa9d8; /* sky: adults, morning */
-  --c-morning-tint: #e4f3fb;
-  --c-kids: #0f7a70; /* teal: young children */
-  --c-kids-tint: #dff3ef;
-  --c-adults: #005e9d; /* indigo: adults (evening / Saturday) */
-  --c-adults-tint: #e1eaf6;
-  --c-family: #5b4a9b; /* violet: children + adults together */
-  --c-family-tint: #ece8f7;
+  /* indigo cloth: every action and link */
+  --ai: #1f3b5a;
+  --ai-deep: #16293f;
+  --cta: #1f3b5a;
+  --cta-hover: #16293f;
 
-  /* One small radius, like the edge of a tatami: no soft SaaS cards. */
+  /* the seal */
+  --hanko: #a8392b;
+
+  /* schedule: one colour per kind, only ever a 10px square beside the label */
+  --c-morning: #4fa9d8;
+  --c-kids: #0f7a70;
+  --c-adults: #005e9d;
+  --c-family: #5b4a9b;
+
+  /* radius: nothing soft. Photos, blocks and cards are square; buttons and fields get 2px. */
   --radius-s: 2px;
-  --radius-m: 4px;
-  --radius-l: 4px;
+  --radius-m: 0;
+  --radius-l: 0;
+
+  /* spacing, 4px base */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: 7rem;
+  --s-10: 11rem;
+  --tight: clamp(3rem, 2.5rem + 2vw, 4.5rem);
+  --major: clamp(5rem, 4rem + 4vw, 7.5rem);
+  --pause: clamp(7rem, 5rem + 8vw, 11rem);
+  --gutter: clamp(1.25rem, 0.9rem + 1.5vw, 2rem);
+  --header-h: 76px;
 
   /* Strong ease-out for UI. The three below are for the slow hero entrance only (see motion.css). */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-sweep: cubic-bezier(0.45, 0, 0.25, 1); /* the veil: slow start, long visible travel */
-  --ease-settle: cubic-bezier(0.25, 0.46, 0.45, 0.94); /* the photo, ink fill: long visible tail */
-  --ease-rise: cubic-bezier(0.33, 0.9, 0.25, 1); /* hero type and cells */
-  --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.75rem);
-  --section: clamp(4.5rem, 3rem + 5vw, 8.5rem);
-  --header-h: 76px;
+  --ease-settle: cubic-bezier(0.25, 0.46, 0.45, 0.94); /* the photo: long visible tail */
+  --ease-rise: cubic-bezier(0.33, 0.9, 0.25, 1); /* hero type */
 }
 
 @theme inline {
   --color-sumi: var(--sumi);
-  --color-sumi-2: var(--sumi-2);
   --color-ink: var(--sumi);
   --color-ink-soft: var(--ink-soft);
   --color-ink-faint: var(--ink-faint);
@@ -60,41 +74,34 @@
   --color-ai-deep: var(--ai-deep);
   --color-cta: var(--cta);
   --color-cta-hover: var(--cta-hover);
-  --color-sora: var(--sora);
-  --color-mist: var(--mist);
   --color-washi: var(--washi);
   --color-washi-2: var(--washi-2);
+  --color-card: var(--card);
+  --color-white: var(--card); /* text on indigo is card colour, never pure white */
+  --color-hanko: var(--hanko);
+  --color-rule: var(--rule);
+  --color-rule-soft: var(--rule-soft);
   --color-kids: var(--c-kids);
   --color-adults: var(--c-adults);
   --color-morning: var(--c-morning);
   --color-family: var(--c-family);
-  --color-kids-tint: var(--c-kids-tint);
-  --color-adults-tint: var(--c-adults-tint);
-  --color-morning-tint: var(--c-morning-tint);
-  --color-family-tint: var(--c-family-tint);
-  /* legacy aliases used by inner pages */
-  --color-tide-deep: var(--ai);
-  --color-tide: #008bc6;
-  --color-tide-light: var(--sora);
-  --color-tide-mist: var(--mist);
-  --color-paper: var(--washi);
-  --color-paper-2: var(--washi-2);
-  --color-dusk: var(--sumi);
-  --color-hanko: #b4483a;
 
-  --font-display: var(--font-unbounded), system-ui, sans-serif;
-  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-display: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-ui), system-ui, sans-serif;
 
-  --text-hero: clamp(2.5rem, 1.1rem + 5.4vw, 6.2rem);
-  --text-hero--line-height: 0.98;
-  --text-h1: clamp(2rem, 1.3rem + 2.8vw, 3.8rem);
-  --text-h1--line-height: 1.05;
-  --text-h2: clamp(1.65rem, 1.2rem + 1.8vw, 2.8rem);
-  --text-h2--line-height: 1.1;
-  --text-h3: clamp(1.1rem, 1.02rem + 0.4vw, 1.4rem);
-  --text-h3--line-height: 1.25;
-  --text-lead: clamp(1.075rem, 1rem + 0.3vw, 1.25rem);
-  --text-lead--line-height: 1.6;
+  --text-h1: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem);
+  --text-h1--line-height: 1.06;
+  --text-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.3;
+  --text-lead: 1.3125rem;
+  --text-lead--line-height: 1.55;
+}
+
+/* The interface face: navigation, buttons, labels, form fields, dates. */
+@utility font-ui {
+  font-family: var(--font-ui), system-ui, sans-serif;
 }
 
 @layer base {
@@ -115,23 +122,42 @@
   body {
     background: var(--washi);
     color: var(--sumi);
-    font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-family: var(--font-serif), Georgia, serif;
+    font-size: 1.125rem;
     line-height: 1.65;
+    font-optical-sizing: auto;
+    /* Upright Cyrillic in the standard shapes: the fonts' Bulgarian (locl) alternates turn
+       т, и, п into the cursive m, u, n forms even in roman, which reads as handwriting. */
+    font-feature-settings: "locl" 0;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Italic is its own (lazily loaded) family and keeps the Bulgarian forms, which are the
+     correct ones for Bulgarian italic. */
+  em,
+  i,
+  .italic,
+  .plate-caption,
+  blockquote {
+    font-family: var(--font-serif-italic), var(--font-serif), Georgia, serif;
+    font-style: italic;
+    font-feature-settings: normal;
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.025em;
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 400;
     text-wrap: balance;
   }
 
+  h1 {
+    letter-spacing: -0.012em;
+  }
+
   h3 {
-    letter-spacing: -0.01em;
+    font-weight: 600;
   }
 
   p {
@@ -156,24 +182,14 @@
   }
 
   ::selection {
-    background: var(--mist);
+    background: var(--select);
     color: var(--sumi);
   }
 
   :focus-visible {
     outline: 2px solid var(--cta);
     outline-offset: 3px;
-    border-radius: 4px;
-  }
-
-  .on-dark :focus-visible,
-  .on-dusk :focus-visible {
-    outline-color: var(--mist); /* 5.5:1 on indigo, 12:1 on ink */
-  }
-  /* ...but the white form card inside a dark band is a light ground again */
-  .on-dark form :focus-visible,
-  .on-dusk form :focus-visible {
-    outline-color: var(--cta);
+    border-radius: 2px;
   }
 
   img {
@@ -185,131 +201,62 @@
 @layer components {
   .container-x {
     width: 100%;
-    max-width: 1320px;
+    max-width: 1200px;
     margin-inline: auto;
     padding-inline: var(--gutter);
   }
 
-  /* Small section label — sentence case, indigo, no rule */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+  /* Chapter opening: a double rule (3px, 4px gap, 1px) above a section's H2. The only ornament. */
+  .chapter-rule {
+    display: block;
+    box-sizing: border-box;
+    height: 8px;
+    border-top: 3px solid var(--sumi);
+    border-bottom: 1px solid var(--sumi);
+  }
+
+  /* Weekday names and similar: small capitals with a little air. */
+  .small-caps {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.06em;
+  }
+
+  /* Times: lining, tabular figures in the serif. */
+  .time-figure {
+    font-variant-numeric: lining-nums tabular-nums;
+    font-weight: 500;
+  }
+
+  /* A mounted plate: a card-coloured mat with a hairline, then a factual caption below. */
+  .plate {
+    background: var(--card);
+    padding: 10px;
+    border: 1px solid var(--rule-soft);
+  }
+  .plate-caption {
+    margin-top: 0.75rem;
+    max-width: 62ch;
     font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--ai);
-  }
-  .on-dark .eyebrow,
-  .on-dusk .eyebrow {
-    color: var(--sora);
-  }
-
-  /* Sashiko — running-stitch line, the traditional divider */
-  .sashiko {
-    background-image: linear-gradient(90deg, currentColor 0 10px, transparent 10px 18px);
-    background-size: 18px 2px;
-    background-repeat: repeat-x;
-    height: 2px;
-  }
-
-  /* Prose for migrated Wix content (blog posts, long pages) */
-  .prose-shiseikan {
-    max-width: 68ch;
-    font-size: 1.0625rem;
-  }
-  .prose-shiseikan > * + * {
-    margin-top: 1.1em;
-  }
-  .prose-shiseikan h2 {
-    font-size: var(--text-h3);
-    margin-top: 2.2em;
-  }
-  .prose-shiseikan h3 {
-    font-size: 1.1rem;
-    margin-top: 1.8em;
-  }
-  .prose-shiseikan a {
-    color: var(--ai);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .prose-shiseikan ul {
-    list-style: none;
-    padding: 0;
-  }
-  .prose-shiseikan ul li {
-    position: relative;
-    padding-left: 1.4rem;
-  }
-  .prose-shiseikan ul li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.72em;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    background: var(--ai);
-  }
-  .prose-shiseikan blockquote {
-    padding: 0.25rem 0 0.25rem 1.5rem;
-    font-size: 1.2rem;
-    color: var(--ai-deep);
-    background: linear-gradient(var(--mist), var(--mist)) left 0.35em / 1px calc(100% - 0.7em) no-repeat;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink-soft);
   }
 }
 
-/* Migrated posts: figures with readable captions, galleries as a tight grid */
-.post-body .post-figure {
-  margin-block: 2rem;
+/*
+ * Photography: every real dojo photograph is black and white with a touch of warmth, so the
+ * unrelated colour casts of the original files read as one set. Posters and flyers are
+ * documents, not photographs: they are never inside a [data-photo] wrapper and stay untouched.
+ */
+[data-photo] {
+  background: var(--washi-2);
 }
-.post-body .post-figure img {
-  border-radius: var(--radius-m);
+[data-photo] img {
+  filter: grayscale(1) sepia(0.12) contrast(1.06) brightness(0.98);
 }
-.post-body figcaption {
-  margin-top: 0.6rem;
-  max-width: 62ch;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  color: var(--ink-soft);
-}
-.post-body .post-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: 0.6rem;
-  margin-block: 2rem;
-}
-.post-body .post-gallery .post-figure {
-  margin: 0;
-}
-.post-body .post-gallery img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-s);
-}
-
-/* Live "next class" dot: the ring's keyframes; it only runs twice (see motion.css) */
-.live-dot {
-  position: relative;
-}
-.live-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: rgb(106 183 220 / 0.6);
-  opacity: 0;
-}
-@keyframes pulse-ring {
-  from {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  to {
-    transform: scale(2.4);
-    opacity: 0;
-  }
+/* The footer map gets the same treatment as the photographs. */
+.map-frame iframe {
+  filter: grayscale(1) contrast(0.95);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -327,66 +274,5 @@
 @media (max-width: 639px) {
   html {
     scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
-  }
-}
-
-/*
- * Print: /програма prints as a plain black-on-white timetable. No header,
- * footer, bars, forms or photos; every reveal shown; the week as the grid.
- */
-@media print {
-  header,
-  footer,
-  form,
-  img,
-  [data-photo],
-  [data-print-hide] {
-    display: none !important;
-  }
-  body {
-    background: #fff;
-    color: #000;
-    font-size: 11pt;
-  }
-  main {
-    padding-top: 0 !important;
-  }
-  main *,
-  main *::before,
-  main *::after {
-    color: #000 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    --tw-ring-shadow: 0 0 #0000 !important;
-  }
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    clip-path: none !important;
-  }
-  .schedule-grid {
-    display: grid !important;
-    border: 1px solid #000;
-  }
-  .schedule-days {
-    display: none !important;
-  }
-  .schedule-grid > li {
-    break-inside: avoid;
-    border-color: #000 !important;
-  }
-  .schedule-grid [data-ink] {
-    border: 1px solid #000 !important;
-  }
-  /* Buttons mean nothing on paper */
-  a[class*="bg-cta"],
-  a[class*="ring-ink/20"] {
-    display: none !important;
-  }
-  main section {
-    padding-block: 1rem !important;
-  }
-  a {
-    text-decoration: none;
   }
 }

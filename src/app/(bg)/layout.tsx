@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
-import { onest, unbounded } from "../fonts";
+import { sourceSans, sourceSerif, sourceSerifItalic } from "../fonts";
 import { SiteShell } from "@/components/SiteShell";
 import { SITE_URL } from "@/lib/site";
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f7f9",
+  themeColor: "#f3eee3",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 
 export default function BgRootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="bg" className={`${unbounded.variable} ${onest.variable}`}>
+    <html lang="bg" className={`${sourceSerif.variable} ${sourceSerifItalic.variable} ${sourceSans.variable}`}>
       <body>
         <SiteShell locale="bg">{children}</SiteShell>
       </body>

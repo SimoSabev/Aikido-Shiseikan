@@ -48,16 +48,3 @@ export function RevealItem({ children, className, as: Tag = "li" }: { children: 
     </Tag>
   );
 }
-
-/**
- * Timetable block. Only its tint layer fills in downward, like ink soaking cloth
- * (a clip-path on ::before in motion.css): the text and the colour band are always readable.
- * The tint colour comes from the kind's `--ink-tint` (see kindStyle in WeekSchedule).
- */
-export function InkFill({ children, className, index = 0 }: { children: ReactNode; className?: string; index?: number }) {
-  return (
-    <div data-ink="" className={className} style={{ "--rv-i": index } as CSSProperties}>
-      {children}
-    </div>
-  );
-}

@@ -18,7 +18,7 @@ export function SiteShell({ locale, children }: Props) {
     <>
       <a
         href="#main"
-        className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-[var(--radius-m)] bg-ink px-5 py-3 text-sm font-semibold text-white focus:translate-y-0"
+        className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-[var(--radius-s)] bg-ink px-5 py-3 font-ui text-base font-semibold text-white focus:translate-y-0"
       >
         {d.skip}
       </a>

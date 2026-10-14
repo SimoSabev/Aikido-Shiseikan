@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { buttonClass } from "@/components/ui";
+import { TextLink } from "@/components/TextLink";
 import type { Post } from "@/lib/posts";
 import { formatDate, summary } from "@/lib/posts";
 import type { Locale } from "@/lib/site";
@@ -42,7 +42,7 @@ function Cover({ post, sizes }: { post: Post; sizes: string }) {
 function Meta({ post, isDateLabelled }: { post: Post; isDateLabelled: boolean }) {
   const d = t("bg");
   return (
-    <p className="flex flex-wrap items-center gap-x-4 text-sm text-ink-faint">
+    <p className="flex flex-wrap items-center gap-x-4 font-ui text-[0.9375rem] text-ink-soft">
       <time dateTime={post.published}>
         {isDateLabelled && `${d.news.published}: `}
         {formatDate(post.published, "bg")}
@@ -64,13 +64,9 @@ function Empty({ locale }: { locale: Locale }) {
           {dojo.phone}
         </a>
       </p>
-      <div className="mt-4 flex flex-wrap gap-3">
-        <Link href={localePath(locale, "/новини")} className={buttonClass("ghost")}>
-          {d.cta.allNews}
-        </Link>
-        <Link href={localePath(locale, "/програма")} className={buttonClass("ghost")}>
-          {d.cta.seeSchedule}
-        </Link>
+      <div className="mt-4 flex flex-wrap gap-x-8">
+        <TextLink href={localePath(locale, "/новини")}>{d.cta.allNews}</TextLink>
+        <TextLink href={localePath(locale, "/програма")}>{d.cta.seeSchedule}</TextLink>
       </div>
     </div>
   );
@@ -95,7 +91,7 @@ export function NewsList({ locale, posts, isDateLabelled = false, hasFeatured = 
           </div>
           <div className="lg:col-span-5 lg:self-center">
             <Meta post={first} isDateLabelled={isDateLabelled} />
-            <h2 className="mt-3 font-display text-[clamp(1.35rem,1.05rem+1.1vw,2rem)] font-medium leading-[1.15] tracking-[-0.02em] text-balance transition-colors group-hover:text-ai">
+            <h2 className="mt-3 font-display text-[clamp(1.35rem,1.05rem+1.1vw,2rem)] leading-[1.15] text-balance transition-colors group-hover:text-ai">
               {first.title}
             </h2>
             <p className="mt-4 text-ink-soft">{summary(first, 200)}</p>

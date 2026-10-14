@@ -7,7 +7,7 @@
  * Big and slow: the home hero entrance only (about 1.8s, once). Everything else is light.
  */
 
-/* ---- Home hero entrance (components/home/Hero.tsx, NextClassRows.tsx) ---- */
+/* ---- Home hero entrance (components/home/Hero.tsx, NextClassLine.tsx) ---- */
 
 .hero-photo {
   background: var(--washi-2);
@@ -88,9 +88,9 @@
   }
 }
 
-/* Without scripting the next-class rows are never filled in: hide the empty placeholder rows. */
+/* Without scripting the next-class lines are never filled in: hide the empty placeholders. */
 @media (scripting: none) {
-  .rows-placeholder {
+  .next-placeholder {
     display: none;
   }
 }
@@ -141,11 +141,6 @@
     animation: faq-in 0.2s var(--ease-out) backwards;
   }
 
-  /* The one ambient motion: a live dot, two pulses (under 5s), then still. */
-  .live-dot::after {
-    animation: pulse-ring 2.4s var(--ease-out) 2;
-  }
-
   /* Mobile menu: opens in 200ms, closes instantly (the hidden attribute). */
   /* Keyboard-opened menu appears at once (no motion on keyboard actions). */
   :root:has(header button:focus-visible) .mobile-nav:not([hidden]) {
@@ -187,33 +182,5 @@
   }
   html:not([data-rv-ready]) [data-reveal]:not([data-in]) {
     animation: rv-failsafe 0.01s linear 3s forwards;
-  }
-
-  /* Schedule ink: only the tint layer fills in, text and the colour band stay readable. */
-  [data-ink] {
-    position: relative;
-    isolation: isolate;
-    background-color: transparent;
-  }
-  [data-ink]::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background-color: var(--ink-tint);
-    transition: clip-path 400ms var(--ease-settle);
-    transition-delay: calc(min(var(--rv-i, 0), 6) * 40ms);
-  }
-  [data-ink]:not([data-in])::before {
-    clip-path: inset(0 0 100% 0);
-  }
-  html:not([data-rv-ready]) [data-ink]:not([data-in])::before {
-    animation: ink-failsafe 0.01s linear 3s forwards;
-  }
-}
-@keyframes ink-failsafe {
-  to {
-    clip-path: inset(0);
   }
 }

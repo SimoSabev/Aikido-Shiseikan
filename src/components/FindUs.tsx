@@ -41,7 +41,7 @@ export function FindUs({ locale, isCompact = false, children }: Props) {
   const addr = dojo.address[locale];
 
   return (
-    <section className={isCompact ? "py-14 md:py-20" : "py-[var(--section)]"} aria-labelledby="find-us">
+    <section className={isCompact ? "py-14 md:py-20" : "py-[var(--major)]"} aria-labelledby="find-us">
       <div className="container-x grid gap-8 lg:grid-cols-12 lg:gap-16">
         <h2 id="find-us" className={`${isCompact ? "text-h3" : "text-h2"} lg:col-span-4`}>
           {c.title}
