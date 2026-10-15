@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { marked } from "marked";
 import { publicImageSize } from "./image-size";
+import { isDocumentImage } from "./post-images";
 
 export interface Post {
   id: string;
@@ -61,10 +62,14 @@ const IMG_ONLY_PARAGRAPH = /<p>((?:\s*<img\s+[^>]*?\/?>)+)\s*<\/p>/g;
 const IMG = /<img\s+([^>]*?)\/?>/g;
 const GALLERY = /<div class="post-gallery">[\s\S]*?<\/div>/g;
 const CAPTION = /<figcaption>[\s\S]*?<\/figcaption>/g;
-const FIGURE = /<figure class="post-figure" data-src="([^"]*)">[\s\S]*?<\/figure>/g;
+const FIGURE = /<figure class="post-figure [^"]*" data-src="([^"]*)">[\s\S]*?<\/figure>/g;
 const attr = (attrs: string, name: string) => attrs.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? "";
 
-/** An image in a paragraph of images becomes a figure; the title (or else the alt) is shown as the caption. */
+/**
+ * An image in a paragraph of images becomes a figure; the title (or else the alt) is shown as the
+ * caption. A photograph sits on a mounted plate inside a [data-photo] wrapper (the site's
+ * monochrome treatment); a poster or flyer sits on a paper-deep mat, untouched.
+ */
 function toFigure(attrs: string): string {
   const src = attr(attrs, "src");
   const alt = attr(attrs, "alt");
@@ -72,7 +77,9 @@ function toFigure(attrs: string): string {
   const size = publicImageSize(src);
   const dims = size ? ` width="${size.width}" height="${size.height}"` : "";
   const img = `<img src="${src}" alt="${alt}"${dims} loading="lazy" decoding="async">`;
-  return `<figure class="post-figure" data-src="${src}">${img}${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
+  const isDocument = isDocumentImage(src);
+  const mat = isDocument ? `<div class="plate">${img}</div>` : `<div class="plate"><div data-photo>${img}</div></div>`;
+  return `<figure class="post-figure ${isDocument ? "is-document" : "is-photo"}" data-src="${src}">${mat}${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
 }
 
 /**

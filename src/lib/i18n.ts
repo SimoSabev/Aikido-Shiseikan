@@ -35,7 +35,6 @@ interface Dictionary {
   daysShort: Record<Weekday, string>;
   groups: Record<Group, string>;
   kinds: Record<ClassKind, { label: string; note?: string }>;
-  morning: string;
   rest: string;
   footer: {
     explore: string;
@@ -90,7 +89,6 @@ const bg: Dictionary = {
     adults: { label: "Възрастни" },
     mixed: { label: "Смесена", note: "деца и възрастни заедно" },
   },
-  morning: "сутрин",
   rest: "Почивен ден",
   footer: {
     explore: "Разгледайте",
@@ -149,7 +147,6 @@ const en: Dictionary = {
     adults: { label: "Adults" },
     mixed: { label: "Mixed class", note: "children and adults together" },
   },
-  morning: "morning",
   rest: "Rest day",
   footer: {
     explore: "Explore",

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { PageHero } from "@/components/PageHero";
 import type { Locale } from "@/lib/site";
 import { dojo } from "@/lib/site";
@@ -14,7 +15,6 @@ const copy = {
   bg: {
     title: "Политика за поверителност",
     updated: "Последна актуализация: октомври 2026 г.",
-    photoAlt: "Празната слънчева зала на доджото със светли ивици по татамито",
     sections: [
       ["Кой обработва данните", `Шисейкан Айкидо Доджо, Варна. Контакт: ${dojo.email}, ${dojo.phone}.`],
       ["Какви данни събираме", "Име, фамилия, телефон, имейл и възраст, само когато ги изпратите чрез формулярите за записване."],
@@ -27,7 +27,6 @@ const copy = {
   en: {
     title: "Privacy policy",
     updated: "Last updated: October 2026",
-    photoAlt: "The empty sunlit dojo hall with bright stripes across the tatami",
     sections: [
       ["Who processes the data", `Shiseikan Aikido Dojo, Varna. Contact: ${dojo.email}, ${dojo.phone}.`],
       ["What we collect", "First name, last name, phone, email and age, only when you send them through the sign-up forms."],
@@ -39,19 +38,20 @@ const copy = {
   },
 } as const;
 
+/** A plain reading page: a type-only head, then the policy in the prose layout with a hairline over each heading. */
 export function PrivacyPage({ locale }: Props) {
   const c = copy[locale];
   return (
     <>
-      <PageHero photo="dojo-hall-warm-1" alt={c.photoAlt} focus="object-[50%_75%]" title={c.title} lead={c.updated} />
+      <PageHero title={c.title} lead={c.updated} />
       <section className="pb-[var(--major)]" aria-label={c.title}>
         <div className="container-x">
-          <div className="max-w-[68ch]">
+          <div className="prose-shiseikan prose-ruled">
             {c.sections.map(([h, p]) => (
-              <section key={h} className="border-t border-ink/15 py-6 first:border-ink/25">
-                <h2 className="text-h3">{h}</h2>
-                <p className="mt-3 text-ink-soft">{p}</p>
-              </section>
+              <Fragment key={h}>
+                <h2>{h}</h2>
+                <p className="text-ink-soft">{p}</p>
+              </Fragment>
             ))}
           </div>
         </div>

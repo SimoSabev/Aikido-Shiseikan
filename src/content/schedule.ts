@@ -68,29 +68,6 @@ function toMinutes(hhmm: string): number {
   return h * 60 + m;
 }
 
-export interface NextClass {
-  slot: ClassSlot;
-  /** 0 = today, 1 = tomorrow, … */
-  daysAhead: number;
-  inProgress: boolean;
-}
-
-/** Next (or currently running) class relative to `date`, in Sofia time. */
-export function nextClass(date: Date = new Date()): NextClass {
-  const now = sofiaNow(date);
-  for (let ahead = 0; ahead < 8; ahead++) {
-    const day = (((now.day - 1 + ahead) % 7) + 1) as Weekday;
-    for (const slot of slotsForDay(day)) {
-      const endsLater = toMinutes(slot.end) > now.minutes;
-      if (ahead > 0 || endsLater) {
-        const inProgress = ahead === 0 && toMinutes(slot.start) <= now.minutes;
-        return { slot, daysAhead: ahead, inProgress };
-      }
-    }
-  }
-  return { slot: schedule[0], daysAhead: 0, inProgress: false };
-}
-
 /** Visual kind of a class — one colour each across the whole site. */
 export type ClassKind = "kids" | "adults" | "morning" | "mixed";
 

@@ -9,28 +9,22 @@ type PhotoProps = {
   className?: string;
   imgClassName?: string;
   priority?: boolean;
-  fill?: boolean;
 };
 
-export function Photo({ name, alt, sizes, className, imgClassName, priority, fill }: PhotoProps) {
+export function Photo({ name, alt, sizes, className, imgClassName, priority }: PhotoProps) {
   const p = photos[name];
-  const image = fill ? (
-    <Image src={p.src} alt={alt} fill sizes={sizes} quality={85} priority={priority} className={`object-cover ${imgClassName ?? ""}`} />
-  ) : (
-    <Image
-      src={p.src}
-      alt={alt}
-      width={p.width}
-      height={p.height}
-      sizes={sizes}
-      quality={85}
-      priority={priority}
-      className={`h-full w-full object-cover ${imgClassName ?? ""}`}
-    />
-  );
   return (
     <div data-photo="" className={`relative overflow-hidden ${className ?? ""}`}>
-      {image}
+      <Image
+        src={p.src}
+        alt={alt}
+        width={p.width}
+        height={p.height}
+        sizes={sizes}
+        quality={85}
+        priority={priority}
+        className={`h-full w-full object-cover ${imgClassName ?? ""}`}
+      />
     </div>
   );
 }
@@ -42,11 +36,13 @@ type PlateProps = PhotoProps & {
   figureClassName?: string;
 };
 
-/** A photograph with a factual caption below it. Square corners, no mat. */
+/** A mounted plate: the photograph on a card-coloured mat with a hairline, caption in italic below. */
 export function Plate({ caption, figureClassName, ...photo }: PlateProps) {
   return (
     <figure className={figureClassName}>
-      <Photo {...photo} />
+      <div className="plate">
+        <Photo {...photo} />
+      </div>
       {caption && <figcaption className="plate-caption">{caption}</figcaption>}
     </figure>
   );

@@ -1,10 +1,10 @@
-import { Check } from "@phosphor-icons/react/dist/ssr";
 import { FindUs } from "@/components/FindUs";
 import { AikidoWords, ParentsBlock } from "@/components/FirstTimeHelp";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { PageHero } from "@/components/PageHero";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FirstSteps } from "@/components/home/FirstSteps";
+import { linkClass } from "@/components/ui";
 import type { Locale } from "@/lib/site";
 import { dojo } from "@/lib/site";
 import { t } from "@/lib/i18n";
@@ -20,7 +20,6 @@ const copy = {
   bg: {
     title: "Запишете се за безплатна тренировка",
     lead: "Първата тренировка е безплатна. Елате, вижте залата и решете спокойно.",
-    photoAlt: "Жена и млад мъж упражняват хват за китка на татамито",
     points: [
       "Без опит и без специална подготовка",
       "Удобни спортни дрехи, кимоно не е нужно",
@@ -32,7 +31,6 @@ const copy = {
   en: {
     title: "Book your free class",
     lead: "The first class is free. Come, see the dojo and decide in your own time.",
-    photoAlt: "A woman and a young man practising a wrist grab on the tatami",
     points: [
       "No experience or special fitness needed",
       "Comfortable sportswear, no gi required",
@@ -43,43 +41,50 @@ const copy = {
   },
 } as const;
 
+/**
+ * Form first: a type-only head with the lead set beside the title, then the ruled form on a deep
+ * band. The rest alternates paper and deep: steps, parents, words, FAQ, how to find us.
+ */
 export function FreeTrainingPage({ locale }: Props) {
   const c = copy[locale];
   const d = t(locale);
 
   return (
     <>
-      <PageHero photo="adults-wrist-grab" alt={c.photoAlt} focus="object-[55%_45%]" title={c.title} lead={c.lead} />
+      <PageHero title={c.title} lead={c.lead} isSplit />
 
-      <section id="zapishi-se" className="scroll-mt-24 pb-16 md:pb-24" aria-label={d.cta.freeClass}>
-        <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <ul className="space-y-3">
+      <section id="zapishi-se" className="scroll-mt-24 bg-washi-2 py-[var(--major)]" aria-label={d.cta.freeClass}>
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-12">
+          <div className="lg:col-span-7">
+            <BookingForm locale={locale} kind="free-training" />
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <ul className="border-t border-sumi font-ui">
               {c.points.map((p) => (
-                <li key={p} className="flex gap-3 text-ink-soft">
-                  <Check size={20} weight="bold" className="mt-1 flex-none text-ai" aria-hidden />
+                <li key={p} className="border-b border-rule py-2.5">
                   {p}
                 </li>
               ))}
             </ul>
-            <FirstSteps locale={locale} className="mt-10" />
             <p className="mt-8 text-ink-soft">
               {c.orCall}{" "}
-              <a href={dojo.phoneHref} className="inline-block py-2 font-semibold text-ai underline underline-offset-4">
+              <a href={dojo.phoneHref} className={linkClass}>
                 {d.cta.call}: {dojo.phone}
               </a>
             </p>
           </div>
-          <div className="lg:col-span-7">
-            <BookingForm locale={locale} kind="free-training" />
-          </div>
         </div>
       </section>
 
-      <ParentsBlock locale={locale} />
+      <section className="py-[var(--section)]"><div className="container-x max-w-[48rem]"><FirstSteps locale={locale} /></div></section>
+      <div className="bg-washi-2">
+        <ParentsBlock locale={locale} />
+      </div>
       <AikidoWords locale={locale} />
-      <FaqSection locale={locale} />
-      <FindUs locale={locale} isCompact />
+      <div className="bg-washi-2">
+        <FaqSection locale={locale} />
+      </div>
+      <FindUs locale={locale} />
     </>
   );
 }

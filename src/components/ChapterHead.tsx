@@ -22,3 +22,21 @@ export function ChapterHead({ id, title, lead, className = "" }: Props) {
     </header>
   );
 }
+
+/**
+ * A section with a marginal heading: the ink rule across the page, the H2 in the left columns and
+ * the content to its right (stacked on phones).
+ */
+export function ChapterSplit({ id, title, children }: { id: string; title: ReactNode; children: ReactNode }) {
+  return (
+    <>
+      <div aria-hidden className="chapter-rule" />
+      <div className="mt-5 grid gap-8 lg:grid-cols-12 lg:gap-x-12">
+        <h2 id={id} className="text-h2 lg:col-span-4">
+          {title}
+        </h2>
+        <div className="lg:col-span-7 lg:col-start-6">{children}</div>
+      </div>
+    </>
+  );
+}

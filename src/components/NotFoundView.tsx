@@ -1,41 +1,51 @@
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { PageHero } from "./PageHero";
-import { buttonClass } from "./ui";
 import type { Locale } from "@/lib/site";
 import { dojo, localePath } from "@/lib/site";
 import { t } from "@/lib/i18n";
 
-const photoAlt = {
-  bg: "Детска група в просторната зала с големи прозорци",
-  en: "A children’s group in the spacious hall with large windows",
-} as const;
+const callLead = { bg: "Обадете ни се", en: "Call us" } as const;
 
-const callLead = { bg: "Или се обадете на", en: "Or call" } as const;
-
-/** A kind, plain 404: say what happened, offer home, the schedule, the phone and the one button. */
+/**
+ * A kind, quiet 404: say what happened, then four ways on as a ruled index: home, the schedule,
+ * the phone and the one text link to the free class. No button, no photograph.
+ */
 export function NotFoundView({ locale }: { locale: Locale }) {
   const d = t(locale);
-  const linkClass = "inline-flex min-h-11 items-center font-semibold text-ai underline underline-offset-4";
+  const rowClass = "group flex min-h-14 items-center justify-between gap-6 py-3 text-lead underline-offset-4 hover:underline";
+  const arrow = (
+    <ArrowRight size={20} weight="light" aria-hidden className="flex-none text-ai transition-transform duration-150 ease-[var(--ease-out)] group-hover:translate-x-0.5" />
+  );
+  const row = (href: string, label: string) => (
+    <li key={href} className="border-b border-rule">
+      <Link href={href} className={rowClass}>
+        {label}
+        {arrow}
+      </Link>
+    </li>
+  );
 
   return (
-    <PageHero photo="kids-class-hall" alt={photoAlt[locale]} focus="object-[60%_60%]" title={d.notFound.title} lead={d.notFound.body}>
-      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
-        <Link href={localePath(locale, "/free-training")} className={buttonClass("", "lg")}>
-          {d.cta.freeClass}
-        </Link>
-        <Link href={localePath(locale, "/")} className={linkClass}>
-          {d.notFound.home}
-        </Link>
-        <Link href={localePath(locale, "/програма")} className={linkClass}>
-          {d.cta.seeSchedule}
-        </Link>
-      </div>
-      <p className="mt-6 text-ink-soft">
-        {callLead[locale]}{" "}
-        <a href={dojo.phoneHref} className="inline-block py-2 font-semibold text-ai underline underline-offset-4">
-          {dojo.phone}
-        </a>
-      </p>
-    </PageHero>
+    <>
+      <PageHero title={d.notFound.title} lead={d.notFound.body} />
+      <section className="pb-[var(--major)]" aria-label={d.notFound.title}>
+        <div className="container-x">
+          <ul className="max-w-[40rem] border-t border-sumi">
+            {row(localePath(locale, "/"), d.notFound.home)}
+            {row(localePath(locale, "/програма"), d.cta.seeSchedule)}
+            <li className="border-b border-rule">
+              <a href={dojo.phoneHref} className={rowClass}>
+                <span>
+                  {callLead[locale]}: <span className="whitespace-nowrap">{dojo.phone}</span>
+                </span>
+                {arrow}
+              </a>
+            </li>
+            {row(localePath(locale, "/free-training"), d.cta.freeClass)}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

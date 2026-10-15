@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { MapPin, Phone } from "@phosphor-icons/react/dist/ssr";
+import { ChapterSplit } from "./ChapterHead";
+import { linkClass } from "./ui";
 import type { Locale } from "@/lib/site";
 import { dojo } from "@/lib/site";
 import { t } from "@/lib/i18n";
@@ -21,11 +23,11 @@ const copy = {
 
 type Props = {
   locale: Locale;
-  /** Smaller heading and tighter spacing for a block inside a longer page. */
-  isCompact?: boolean;
   /** Anything that belongs with the phone number, shown under the help line. */
   children?: ReactNode;
 };
+
+const row = "grid gap-1 border-b border-rule py-4 sm:grid-cols-[9rem_1fr] sm:gap-6";
 
 /**
  * Only what the sources confirm: the address with hall and floor (src/lib/site.ts),
@@ -35,47 +37,36 @@ type Props = {
  * OWNER-CONFIRM (Q19): parking. OWNER-CONFIRM (Q20): public transport and a landmark.
  * OWNER-CONFIRM (Q22): full name of "ССБ" and whether the map pin is the door.
  */
-export function FindUs({ locale, isCompact = false, children }: Props) {
+export function FindUs({ locale, children }: Props) {
   const c = copy[locale];
   const d = t(locale);
   const addr = dojo.address[locale];
 
   return (
-    <section className={isCompact ? "py-14 md:py-20" : "py-[var(--major)]"} aria-labelledby="find-us">
-      <div className="container-x grid gap-8 lg:grid-cols-12 lg:gap-16">
-        <h2 id="find-us" className={`${isCompact ? "text-h3" : "text-h2"} lg:col-span-4`}>
-          {c.title}
-        </h2>
-        <div className="lg:col-span-8">
+    <section className="py-[var(--major)]" aria-labelledby="find-us">
+      <div className="container-x">
+        <ChapterSplit id="find-us" title={c.title}>
           <address className="not-italic">
-            <dl className="border-t border-ink/25">
-              <div className="grid gap-1 border-b border-ink/15 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
-                <dt className="font-semibold text-ink-soft">{c.address}</dt>
+            <dl className="border-t border-sumi">
+              <div className={row}>
+                <dt className="font-ui text-ink-soft">{c.address}</dt>
                 <dd>
-                  <span className="flex items-start gap-3 text-[1.1rem] font-semibold">
-                    <MapPin size={22} weight="regular" aria-hidden className="mt-1 flex-none text-ai" />
+                  <span className="flex items-start gap-3 text-[1.1rem]">
+                    <MapPin size={22} weight="light" aria-hidden className="mt-1 flex-none text-ink-soft" />
                     <span>
                       {addr.street}, {addr.city}
                     </span>
                   </span>
-                  <a
-                    href={dojo.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-flex min-h-11 items-center pl-9 font-semibold text-ai underline underline-offset-4"
-                  >
+                  <a href={dojo.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${linkClass} pl-9`}>
                     {d.cta.directions}
                   </a>
                 </dd>
               </div>
-              <div className="grid gap-1 border-b border-ink/15 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
-                <dt className="font-semibold text-ink-soft">{c.phone}</dt>
+              <div className={row}>
+                <dt className="font-ui text-ink-soft">{c.phone}</dt>
                 <dd>
-                  <a
-                    href={dojo.phoneHref}
-                    className="inline-flex min-h-11 items-center gap-3 whitespace-nowrap text-[1.1rem] font-semibold text-ai underline-offset-4 hover:underline"
-                  >
-                    <Phone size={22} weight="regular" aria-hidden className="flex-none" />
+                  <a href={dojo.phoneHref} className={`${linkClass} gap-3 whitespace-nowrap text-[1.1rem]`}>
+                    <Phone size={22} weight="light" aria-hidden className="flex-none" />
                     {dojo.phone}
                   </a>
                 </dd>
@@ -84,7 +75,7 @@ export function FindUs({ locale, isCompact = false, children }: Props) {
           </address>
           <p className="mt-4 max-w-[52ch] text-ink-soft">{c.help}</p>
           {children}
-        </div>
+        </ChapterSplit>
       </div>
     </section>
   );

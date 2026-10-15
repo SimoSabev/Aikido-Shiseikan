@@ -1,5 +1,7 @@
+import { FreeClassLink } from "@/components/FreeClassLink";
 import { PageHero } from "@/components/PageHero";
 import { TextLink } from "@/components/TextLink";
+import { linkClass } from "@/components/ui";
 import type { Locale } from "@/lib/site";
 import { dojo, localePath } from "@/lib/site";
 
@@ -33,21 +35,23 @@ export function EventsPage({ locale }: Props) {
   const c = copy[locale];
   return (
     <>
-      <PageHero photo="adults-practice-3" alt={c.photoAlt} focus="object-[45%_60%]" title={c.title} lead={c.lead} />
-      <section className="pb-[var(--major)]" aria-label={c.title}>
-        <div className="container-x">
-          <div className="flex max-w-[46rem] flex-wrap gap-x-8">
-            <TextLink href={localePath(locale, "/webinar-registration")}>{c.seminars}</TextLink>
-            <TextLink href={localePath(locale, "/новини")}>{c.news}</TextLink>
-          </div>
-          <p className="mt-8 text-ink-soft">
-            {c.callLead}{" "}
-            <a href={dojo.phoneHref} className="inline-block py-2 font-semibold text-ai underline underline-offset-4">
-              {dojo.phone}
-            </a>
-          </p>
+      <PageHero
+        title={c.title}
+        lead={c.lead}
+        plate={{ photo: "adults-practice-3", alt: c.photoAlt, focus: "object-[45%_60%]", aspect: "aspect-[4/3]", at: "right" }}
+      >
+        <div className="mt-6 flex flex-wrap gap-x-8">
+          <TextLink href={localePath(locale, "/webinar-registration")}>{c.seminars}</TextLink>
+          <TextLink href={localePath(locale, "/новини")}>{c.news}</TextLink>
         </div>
-      </section>
+        <p className="mt-4 text-ink-soft">
+          {c.callLead}{" "}
+          <a href={dojo.phoneHref} className={linkClass}>
+            {dojo.phone}
+          </a>
+        </p>
+      </PageHero>
+      <FreeClassLink locale={locale} />
     </>
   );
 }

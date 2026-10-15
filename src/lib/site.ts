@@ -2,7 +2,6 @@ export const SITE_URL = "https://www.aikidoshiseikan.com";
 
 export type Locale = "bg" | "en";
 export const locales: readonly Locale[] = ["bg", "en"];
-export const defaultLocale: Locale = "bg";
 
 /** Business facts — single source of truth for UI, footer and JSON-LD. */
 export const dojo = {

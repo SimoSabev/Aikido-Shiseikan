@@ -1,6 +1,8 @@
-import Link from "next/link";
+import { ChapterSplit } from "@/components/ChapterHead";
 import { ContactCard } from "@/components/ContactCard";
+import { FreeClassLink } from "@/components/FreeClassLink";
 import { PageHero } from "@/components/PageHero";
+import { TextLink } from "@/components/TextLink";
 import type { Locale } from "@/lib/site";
 import { localePath } from "@/lib/site";
 
@@ -30,36 +32,28 @@ const copy = {
   },
 } as const;
 
+/** A plate of the empty hall hangs in the left margin; the contact facts follow as a ruled list. */
 export function MembersPage({ locale }: Props) {
   const c = copy[locale];
-  const linkClass = "inline-flex min-h-11 items-center font-semibold text-ai underline underline-offset-4";
   return (
     <>
-      <PageHero photo="dojo-hall-warm-2" alt={c.photoAlt} focus="object-[50%_78%]" title={c.title} lead={c.lead} />
+      <PageHero
+        title={c.title}
+        lead={c.lead}
+        plate={{ photo: "dojo-hall-warm-1", alt: c.photoAlt, focus: "object-[50%_75%]", aspect: "aspect-[3/2]", at: "left" }}
+      />
       <section className="pb-[var(--major)]" aria-labelledby="members-contact">
-        <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <h2 id="members-contact" className="text-h3">
-              {c.contact}
-            </h2>
-            <ul className="mt-5 space-y-1">
-              <li>
-                <Link href={localePath(locale, "/програма")} className={linkClass}>
-                  {c.schedule}
-                </Link>
-              </li>
-              <li>
-                <Link href={localePath(locale, "/новини")} className={linkClass}>
-                  {c.news}
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className="lg:col-span-7">
+        <div className="container-x">
+          <ChapterSplit id="members-contact" title={c.contact}>
             <ContactCard locale={locale} />
-          </div>
+            <div className="mt-6 flex flex-wrap gap-x-8">
+              <TextLink href={localePath(locale, "/програма")}>{c.schedule}</TextLink>
+              <TextLink href={localePath(locale, "/новини")}>{c.news}</TextLink>
+            </div>
+          </ChapterSplit>
         </div>
       </section>
+      <FreeClassLink locale={locale} />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { linkClass } from "./ui";
 import type { Locale } from "@/lib/site";
 import { dojo } from "@/lib/site";
 
@@ -15,8 +16,8 @@ export function TrainedElsewhere({ locale }: { locale: Locale }) {
   const c = copy[locale];
   return (
     <p className="text-lead">
-      <span className="font-semibold">{c.lead}</span>{" "}
-      <a href={dojo.phoneHref} className="inline-block py-2 font-semibold text-ai underline underline-offset-4">
+      {c.lead}{" "}
+      <a href={dojo.phoneHref} className={linkClass}>
         {c.call}, {dojo.phone}
       </a>
     </p>
