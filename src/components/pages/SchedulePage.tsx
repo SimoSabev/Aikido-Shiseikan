@@ -1,6 +1,6 @@
 import { FindUs } from "@/components/FindUs";
 import { FreeClassLink } from "@/components/FreeClassLink";
-import { NextClassLine } from "@/components/NextClassLine";
+import { NextClasses } from "@/components/schedule/NextClasses";
 import { PageHero } from "@/components/PageHero";
 import { TrainedElsewhere } from "@/components/TrainedElsewhere";
 import { WeekSchedule } from "@/components/WeekSchedule";
@@ -33,7 +33,7 @@ export function SchedulePage({ locale }: Props) {
     <>
       <PageHero title={c.title} lead={c.lead}>
         <div className="mt-7" data-print-hide="">
-          <NextClassLine locale={locale} />
+          <NextClasses locale={locale} className="max-w-[36rem]" />
         </div>
       </PageHero>
 
