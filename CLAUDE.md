@@ -5,7 +5,7 @@ This file is for THIS repo. It overrides the generic parent `C:\Users\User\CLAUD
 ## What this is
 Bespoke Next.js site for Shiseikan Aikido Dojo, Varna, Bulgaria. It replaces a Wix site 1:1 on URLs (BG at root with Cyrillic slugs, EN under `/en`, posts BG-only). Not yet deployed; DNS still points at Wix. Goal: the best dojo site in Bulgaria, serious and traditional but modern, very readable, with one unmistakable action: book the free first class.
 
-Stack: Next.js 16.4 App Router + Turbopack (two root layouts via route groups `src/app/(bg)` and `src/app/(en)`), React 19.3, Tailwind v4 (`@theme inline` tokens in `src/app/globals.css`, motion in `src/app/motion.css`, reading styles in `prose.css`, plain CSS plus one IntersectionObserver leaf), Source Serif 4 + Source Sans 3 via `next/font`, Phosphor icons.
+Stack: Next.js 16.4 App Router + Turbopack (two root layouts via route groups `src/app/(bg)` and `src/app/(en)`), React 19.3, Tailwind v4 (`@theme inline` tokens in `src/app/globals.css`, motion in `src/app/motion.css`, reading styles in `prose.css`, form and next-class styles in `booking.css`, plain CSS plus one IntersectionObserver leaf), Golos Text via `next/font`, Phosphor icons.
 
 ## Commands
 ```bash
@@ -15,6 +15,9 @@ npm run qa                          # every gate: tsc, eslint, build, verify-url
 node scripts/qa.mjs --skip-build --base http://localhost:3101
 node scripts/verify-urls.mjs http://localhost:3101       # must say 97/97 OK
 node .claude/skills/avoid-ai-design/scripts/detect.mjs src   # 0 P0, 0 P1
+node scripts/flows.mjs --base http://localhost:3101       # ?slot= flows, keyboard form, rate limit, phone bar
+node scripts/shots.mjs <dir> --base http://localhost:3101 --fold   # screenshots at 1440 and 390
+node scripts/frames.mjs <dir> --base http://localhost:3101        # hero entrance frames for motion review
 python scripts/contact-sheet.py public/media/photos <out_dir>   # photo contact sheets
 ```
 Preview config for the desktop app is `.claude/launch.json` (`shiseikan`, port 3100, production start).
@@ -28,16 +31,16 @@ Preview config for the desktop app is `.claude/launch.json` (`shiseikan`, port 3
 - Install tooling for other editors; only Claude Code skills and plugins (the owner deleted other tools' folders on purpose).
 
 ## Owner's fixed decisions (do not undo)
-- Design v2 "paper, ink, seal" (owner's request, 2026-10-15; spec `docs/overnight/DESIGN-V2.md`, rules `dojo/brand.md`). It replaced the earlier palette, fonts and CTA colour.
-- Light design only; the real dojo photo (black and white) is the hero; no gradients or dark washes over photos.
-- "Modern but traditional". No ticket cards, ensō rings, stat strips, ghost kanji, glow buttons, pills everywhere, em dashes in copy, or an eyebrow on every section.
-- Motion: big and slow only in the entrance of the first home section; elsewhere light reveals, press feedback, hover. Transform, opacity, clip-path only; respect `prefers-reduced-motion`; no-JS shows the final state.
-- Schedule colours, one per class kind: kids teal `#0f7a70`, morning sky `#4fa9d8`, adults indigo `#005e9d`, family violet `#5b4a9b`; only as a 10px key square beside the label, never a tinted block; text is always sumi.
-- Palette: paper `#f3eee3` (ground), paper-deep `#e9e1d1` (bands), card `#faf7f0` (mats), sumi `#1e1b22` (ink), indigo cloth `#1f3b5a` (the CTA and every link, hover `#16293f`), hanko `#a8392b` (only the next-class mark, the active-nav underline, the "next class" words). Fonts: Source Serif 4 (headings, text) + Source Sans 3 (interface). Radius 0, buttons and fields 2px. No shadows, gradients or ring outlines.
-- Every dojo photograph is monochrome on a mounted plate; posters and flyers are documents (unfiltered, inside their post on a paper-deep mat). Chapters open with a double rule, never an eyebrow.
-- Logo: original Wix wordmark `public/media/brand/wordmark.png` (+ light variant). Never re-typeset.
+- Redesign v3 "Поклон" (owner's brief `docs/redesign-v3-prompt.md`, chosen by the critic panel 2026-10-15; system `docs/redesign-v3/DECISION.md`, rules `dojo/brand.md`). It replaced design v2 "paper, ink, seal" (`docs/overnight/DESIGN-V2.md`, history only).
+- Light design only; a real dojo photo (black and white) in the first screen; no gradients at all, not even scrims over photos; no shadows.
+- The home first screen: a headline that names the dojo's teacher ("Айкидо във Варна, при Сенсей Тодор Гетов."), the dojo name in the visible text, the offer for children and adults, the one button with the phone, the confirmed credentials, the seiza photograph, the next classes one tap from the form.
+- "Modern but traditional". No ticket cards, ensō rings, stat strips, ghost kanji, glow buttons, pills everywhere, em dashes in copy, or an eyebrow on every section. Sections open with one 1px ink rule.
+- Motion: big and slow only in the entrance of the first home section (settled by about 1.2s); elsewhere light reveals, press feedback, hover. Transform, opacity, clip-path only; respect `prefers-reduced-motion`; no-JS shows the final state.
+- Class kinds: only **деца** (kids teal `#0f7a70`), **възрастни** (adults indigo `#005e9d`, morning class sky `#4fa9d8`) and **смесена** (mixed violet `#5b4a9b`, the Sunday class, EN "Mixed class"). Never "family" or "семейно". Squares or 4px bars beside written labels; light tints only in the next-class rows and the chosen group.
+- Palette: paper `#f3f4f2`, paper-2 `#e8eae6`, ink `#101418`, action `#0a3d66` (the button and every link, hover `#072d4c`), logo blue `#005e9d` (small marks only). Font: Golos Text only, no italics. Radius: photos square, buttons and fields 2px.
+- Logo: original Wix wordmark `public/media/brand/wordmark.png` and wave mark. Never re-typeset.
 - One CTA label: **Запиши се безплатно** (EN **Book your free class**).
-- Lead form delivers to `shiseikan.dojo.varna@gmail.com` (Resend not provisioned yet). `?slot=` preselect must keep working from hero cells and timetable blocks.
+- Lead form (`src/components/booking/BookingForm.tsx`) delivers to `shiseikan.dojo.varna@gmail.com` (Resend not provisioned yet). `?slot=` preselect must keep working from the next-class rows and the timetable.
 
 ## Where the facts live
 `dojo/` is the single knowledge base (start at `dojo/README.md`). Every fact is `confirmed (source: ...)` or `OWNER-CONFIRM`. The schedule's code source of truth is `src/content/schedule.ts`. Migration decisions and go-live checklist: `docs/MIGRATION.md`. Research: `docs/research/`. Overnight work log: `docs/overnight/` (PLAN, LOG, QUESTIONS, GAP-AUDIT, REPORT).

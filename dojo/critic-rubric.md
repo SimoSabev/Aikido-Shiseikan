@@ -10,7 +10,7 @@ Used by the project critic agents (`.claude/agents/*-critic.md`) and for self-ch
 | 4 | Seriousness and tradition | Respectful to aikido, credible, nothing gimmicky |
 | 5 | Modernity and craft | Distinctive composition, rhythm, typography; no template tells |
 | 6 | Motion quality | Motivated, slow where it should be, never in the way, reduced-motion safe |
-| 7 | Trust | Real photos, the instructor's credentials, founded 1995, affiliation, real schedule |
+| 7 | Trust | Real photos, the instructor's confirmed credentials, affiliation, real schedule (no founding year until Q43 is answered) |
 | 8 | Mobile ergonomics | Thumb reach, tap targets at least 44px, no fixed element covering content |
 | 9 | Performance and accessibility | LCP image prioritised, little client JS, landmarks, focus, labels |
 | 10 | Fit for parents and for adults | Both audiences feel addressed and reassured |

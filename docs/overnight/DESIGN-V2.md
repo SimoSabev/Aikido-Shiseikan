@@ -1,5 +1,7 @@
 # Design v2: paper, ink, seal (decided 2026-10-15)
 
+> Superseded on 2026-10-15 by redesign v3 "Поклон" (`docs/redesign-v3/DECISION.md`, `dojo/brand.md`). Kept as history.
+
 Why: the owner said the finished site still reads as AI and asked for longevity, tradition, seriousness. Three independent critics (AI-slop critic, traditional aikido teacher, art director) diagnosed it and agreed on most points. Evidence: `docs/overnight/shots/v2-before/`. This file is the reconciled spec. It changes the previously fixed palette, fonts and CTA colour at the owner's request. Everything else in `CLAUDE.md` stays.
 
 ## What read as AI (agreed by all three)

@@ -17,6 +17,23 @@ Re-read this after any context summary. Branch `redesign-v3`.
 - Work happens in a git worktree in the scratchpad (branch `redesign-v3`) because the other session kept editing the main folder. Its final v2 state will be merged in when it stops.
 - Next: P3 shell and home in direction C.
 
+## Merge (2026-10-15)
+- The other session finished design v2 part B on `main` and went offline. The worktree work was merged: v3 kept its shell, home, tokens, fonts, timetable and form; inner pages, posts, OG images and docs came from `main`. The folder itself is now on `redesign-v3`; the scratchpad worktree is removed. Valid before screenshots were taken from the final v2 build (`shots/before/`).
+
+## P3 Shell and home
+- Done: Golos Text, v3 tokens under the old names (every page reads them), header with phone sheet, footer (address headline, hours from the timetable, map, AWA), hero (headline with the teacher, offer for children and adults, button with phone, credentials, the seiza photograph; phone fold with photo strip and two next classes), next-class strip, the dojo's words beside the audiences, agenda timetable, instructor, FAQ, sign-up with what happens next (form first on phones), news, mirrored gallery. Lab route removed.
+
+## P4 Inner pages
+- Done: every inner page reads the v3 system; quieter inner H1, steps beside the free-training form, "смесена" wording in the parents block, icon call button so the phone bar CTA fits one line.
+
+## P5 Motion
+- Done: frame captures (`frames/`, `scripts/frames.mjs`), motion-reviewer pass, fixes: door opens from a slit with ease-out, offer and button at 0.35 to 0.56s, settled by about 1.2s, reveals 350ms, radio dot never from scale(0), keyboard-opened menu without motion.
+
+## P6 QA
+- Done: `npm run qa` all PASS (97/97), `scripts/flows.mjs` all PASS, seo-guardian PASS, Lighthouse mobile home and /програма: Accessibility 100, SEO 100, CLS 0 (performance 78 to 81, lowered by the local Kaspersky script injection). After screenshots in `shots/after/`.
+
+## P7 Report
+- Done: `REPORT.md` (Bulgarian). `CLAUDE.md`, `dojo/brand.md`, the brand and schedule skills, the rubric and the photo map describe v3.
+
 ## Open problems
-- The other session ("Overnight redesign prompt") is still committing design v2 to `main` in the shared folder; v3 must be merged onto its final state.
-- The first "before" screenshots were invalid (a stale server served the page without CSS) and were deleted; retake from the final v2 state.
+- None blocking. Owner questions Q53 to Q55 added; Q1, Q7, Q12, Q34, Q43, Q46 still open.
