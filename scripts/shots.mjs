@@ -40,13 +40,13 @@ try {
       await page.waitForTimeout(2200);
       if (fold) await page.screenshot({ path: join(out, `${slug(path)}-${vp.name}-fold.png`) });
       await page.evaluate(async () => {
-        for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
           window.scrollTo(0, y);
-          await new Promise((r) => setTimeout(r, 80));
+          await new Promise((r) => setTimeout(r, 140));
         }
         window.scrollTo(0, 0);
       });
-      await page.waitForTimeout(600);
+      await page.waitForTimeout(1200);
       await page.screenshot({ path: join(out, `${slug(path)}-${vp.name}.png`), fullPage: true });
       console.log(`${slug(path)}-${vp.name}`);
     }

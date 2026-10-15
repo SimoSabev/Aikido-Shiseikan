@@ -19,7 +19,7 @@ export function MapEmbed({ locale }: { locale: Locale }) {
   return (
     <div>
       <div className="plate map-frame">
-        <div className="relative aspect-[4/3] bg-washi">
+        <div className="relative aspect-[4/3] bg-washi-2">
           <iframe title={c.title} src={src} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0" />
         </div>
       </div>

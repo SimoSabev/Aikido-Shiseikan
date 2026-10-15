@@ -59,7 +59,7 @@ const bg: HomeContent = {
     // dojo/faq.md 1.3: "Не са нужни опит и специална подготовка" is shipped copy.
     audience: "За деца и възрастни. Не са нужни опит и специална подготовка.",
     // dojo/people.md: VI Dan Aikikai and practising since 1990 are confirmed; AWA membership is confirmed (facts.md §6).
-    credentials: "VI дан Айкикай, практикува айкидо от 1990 г. Шисейкан е част от Aikido World Alliance.",
+    credentials: "VI дан Айкикай, практикува айкидо от 1990 г. Шисейкан е част от Aikido World Alliance.",
     phoneLead: "или се обадете на",
     slotsLabel: "Най-близки тренировки",
     photoAlt: "Дълга редица практикуващи в сейза на татамито по време на семинар",
@@ -123,7 +123,7 @@ const bg: HomeContent = {
     imprint: [
       { label: "Роля", value: "Основател и главен инструктор на Шисейкан Айкидо Доджо" },
       { label: "Степен", value: "VI дан Айкикай" },
-      { label: "Практикува айкидо", value: "от 1990 г." },
+      { label: "Практикува айкидо", value: "от 1990 г." },
       { label: "Организация", value: "Aikido World Alliance (AWA), основана от Шихан Андрю Сато, VII дан Айкикай" },
     ],
     // OWNER-CONFIRM (Q46): parental consent for the children in this photo; only the file name names a Sensei.

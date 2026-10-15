@@ -40,13 +40,13 @@ const bg: BookingCopy = {
     },
     phone: {
       label: "Телефон",
-      hint: "Ще ви се обадим на него, за да изберем ден.",
+      hint: "Ще ви се обадим на него.",
       error: "Проверете телефона, например 0888 123 456.",
       input: { type: "tel", autoComplete: "tel", inputMode: "tel", maxLength: 30 },
     },
     age: {
       label: "Възраст",
-      hint: "На детето или вашата, с цифри.",
+      hint: "На детето или вашата.",
       error: "Напишете възраст с цифри, например 8 или 35.",
       input: { type: "text", inputMode: "numeric", maxLength: 2, autoComplete: "off", enterKeyHint: "send" },
     },
@@ -84,13 +84,13 @@ const en: BookingCopy = {
     },
     phone: {
       label: "Phone",
-      hint: "We will call you on it to choose a day.",
+      hint: "We will call you on it.",
       error: "Please check the phone number, for example 0888 123 456.",
       input: { type: "tel", autoComplete: "tel", inputMode: "tel", maxLength: 30 },
     },
     age: {
       label: "Age",
-      hint: "The child’s or yours, in numbers.",
+      hint: "The child’s or yours.",
       error: "Please write the age in numbers, for example 8 or 35.",
       input: { type: "text", inputMode: "numeric", maxLength: 2, autoComplete: "off", enterKeyHint: "send" },
     },

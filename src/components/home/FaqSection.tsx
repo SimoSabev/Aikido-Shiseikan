@@ -7,7 +7,7 @@ import type { Locale } from "@/lib/site";
 /** Native details elements: no script, answers from confirmed lines only (src/content/faq.ts). */
 export function FaqSection({ locale }: { locale: Locale }) {
   return (
-    <section className="py-[var(--section)]" aria-labelledby="faq">
+    <section className="pb-[var(--section)]" aria-labelledby="faq">
       <div className="container-x">
         <ChapterHead id="faq" title={homeContent[locale].faqTitle} />
         <div className="mt-[var(--s-7)] max-w-[52rem] border-t border-rule">

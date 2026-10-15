@@ -11,7 +11,7 @@ export function Instructor({ locale }: { locale: Locale }) {
   const c = homeContent[locale].instructor;
 
   return (
-    <section className="py-[var(--section)]" aria-labelledby="sensei">
+    <section className="pb-[var(--section)]" aria-labelledby="sensei">
       <div className="container-x grid items-start gap-x-16 gap-y-10 lg:grid-cols-12">
         <Reveal className="lg:col-span-6">
           <div aria-hidden className="chapter-rule" />
