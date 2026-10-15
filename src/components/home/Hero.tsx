@@ -27,7 +27,7 @@ export function Hero({ locale }: { locale: Locale }) {
   return (
     <section className="flex flex-col pt-[var(--header-h)]" aria-labelledby="hero-title">
       <div className="container-x pt-5 lg:pt-12">
-        <p className="hero-in text-[1.0625rem] font-medium text-ink-soft" style={delay(0.1)}>
+        <p className="hero-in text-[1.0625rem] font-medium text-ink-soft" style={delay(0.05)}>
           {c.kicker}
         </p>
         <h1 id="hero-title" className="mt-2 text-h1 font-medium">
@@ -41,12 +41,12 @@ export function Hero({ locale }: { locale: Locale }) {
         </h1>
 
         <div className="mt-5 grid gap-x-10 gap-y-5 border-t border-sumi pt-5 lg:mt-9 lg:grid-cols-3 lg:pt-6">
-          <div className="hero-up" style={delay(0.55)}>
+          <div className="hero-up" style={delay(0.35)}>
             <p className="text-[clamp(1.375rem,1.15rem+0.8vw,1.75rem)] font-medium leading-tight tracking-[-0.015em] text-ai">{c.offer}</p>
             <p className="mt-2 max-w-[34ch] text-ink-soft">{c.audience}</p>
           </div>
 
-          <div className="hero-up" style={delay(0.65)}>
+          <div className="hero-up" style={delay(0.42)}>
             <Link href="#zapishi-se" data-hero-cta="" className="btn btn-lg w-full sm:w-auto">
               {d.cta.freeClass}
             </Link>
@@ -58,13 +58,13 @@ export function Hero({ locale }: { locale: Locale }) {
             </p>
           </div>
 
-          <div className="hero-up max-lg:order-last" style={delay(0.75)}>
+          <div className="hero-up max-lg:order-last" style={delay(0.49)}>
             <p className="max-w-[36ch] text-[1.0625rem] leading-relaxed">
               {c.credentials}
             </p>
           </div>
 
-          <div className="hero-up lg:hidden" style={delay(0.85)}>
+          <div className="hero-up lg:hidden" style={delay(0.56)}>
             <p className="mb-2 text-[0.9375rem] font-medium text-ink-soft">{c.slotsLabel}</p>
             <NextClasses locale={locale} limit={2} />
           </div>

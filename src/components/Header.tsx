@@ -40,6 +40,7 @@ export function Header({ locale }: Props) {
   const d = t(locale);
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [isKeyboard, setIsKeyboard] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const close = () => setIsOpen(false);
 
@@ -82,7 +83,7 @@ export function Header({ locale }: Props) {
   return (
     <header className="fixed inset-x-0 top-[var(--notice-h,0px)] z-50 border-b border-rule bg-washi text-ink">
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-4">
-        <Logo locale={locale} />
+        <Logo locale={locale} isEager />
 
         <nav aria-label={locale === "bg" ? "Основна навигация" : "Main navigation"} className="hidden lg:block">
           <ul className="flex items-center">
@@ -115,7 +116,11 @@ export function Header({ locale }: Props) {
             className="grid h-11 w-11 flex-none place-items-center transition-transform duration-150 ease-[var(--ease-out)] active:scale-95 lg:hidden"
             aria-expanded={isOpen}
             aria-controls="mobile-nav"
-            onClick={() => setIsOpen((v) => !v)}
+            onClick={(e) => {
+              // A click with detail 0 came from the keyboard: open without motion.
+              setIsKeyboard(e.detail === 0);
+              setIsOpen((v) => !v);
+            }}
           >
             <span className="sr-only">{isOpen ? d.nav.close : d.nav.menu}</span>
             {isOpen ? <X size={26} weight="light" aria-hidden /> : <List size={26} weight="light" aria-hidden />}
@@ -126,6 +131,7 @@ export function Header({ locale }: Props) {
       <div
         id="mobile-nav"
         hidden={!isOpen}
+        data-kbd={isKeyboard || undefined}
         className="mobile-nav h-[calc(100dvh-var(--header-h)-var(--notice-h,0px))] overflow-y-auto overscroll-contain bg-washi lg:hidden"
       >
         <nav aria-label={locale === "bg" ? "Мобилна навигация" : "Mobile navigation"} className="container-x pb-[calc(2rem+env(safe-area-inset-bottom,0px))] pt-4">

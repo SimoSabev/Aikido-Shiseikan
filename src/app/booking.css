@@ -151,13 +151,17 @@
   height: 0.625rem;
   border-radius: 50%;
   background: var(--ai);
-  transform: scale(0);
-  transition: transform 150ms var(--ease-out);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 150ms var(--ease-out),
+    opacity 150ms var(--ease-out);
 }
 .bf-choice input:checked {
   border-color: var(--ai);
 }
 .bf-choice input:checked::before {
+  opacity: 1;
   transform: scale(1);
 }
 .bf-choice input:focus-visible {

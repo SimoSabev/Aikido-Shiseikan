@@ -3,7 +3,7 @@
  *
  * The NATURAL style of every element is its FINAL style: keyframes carry only the `from` state
  * and use `backwards` fill, so reduced motion, no JS and "animation finished" render the same.
- * Big and slow only in the home hero, once, done by about 1.5s; everywhere else light.
+ * Big and slow only in the home hero, once, done by about 1.2s; everywhere else light.
  * Curves and timings: docs/redesign-v3/research.md §4 (Emil Kowalski's rules).
  */
 
@@ -23,10 +23,12 @@
     opacity: 0;
   }
 }
-/* The photograph opens from the centre like a sliding door (fusuma). */
+/* The photograph opens from the centre like a sliding door (fusuma). It starts as a narrow open
+   slit, never closed, so the picture is painted from the first frame (LCP) and on phones the top
+   of the page is never an empty band. */
 @keyframes door {
   from {
-    clip-path: inset(0 50% 0 50%);
+    clip-path: inset(0 42% 0 42%);
   }
 }
 @keyframes settle {
@@ -82,18 +84,18 @@
     animation: fade 0.5s var(--ease-out) var(--d, 0s) backwards;
   }
   .hero-door {
-    animation: door 1.2s var(--ease-in-out) 0.25s backwards;
+    animation: door 1.1s var(--ease-expo) backwards;
   }
   .hero-door img {
-    animation: settle 1.5s var(--ease-out) 0.25s backwards;
+    animation: settle 1.2s var(--ease-out) backwards;
   }
 
   /* ---- Inner pages: title and lead settle in on load ---- */
   .page-in {
-    animation: up 0.5s var(--ease-out) 0.05s backwards;
+    animation: up 0.35s var(--ease-out) 0.05s backwards;
   }
   .page-in-lead {
-    animation: up 0.5s var(--ease-out) 0.12s backwards;
+    animation: up 0.35s var(--ease-out) 0.1s backwards;
   }
 
   .enter-up {
@@ -107,10 +109,11 @@
     animation: faq-in 0.2s var(--ease-out) backwards;
   }
 
-  /* Phone menu: the sheet unrolls in 300ms, items follow; it closes at once (hidden attribute). */
-  :root:has(header button:focus-visible) .mobile-nav:not([hidden]),
-  :root:has(header button:focus-visible) .mobile-nav:not([hidden]) li {
-    animation: none;
+  /* Phone menu: the sheet unrolls in 300ms, items follow; it closes at once (hidden attribute).
+     Opened from the keyboard (data-kbd, set in Header.tsx) it appears at once. */
+  .mobile-nav[data-kbd],
+  .mobile-nav[data-kbd] li {
+    animation: none !important;
   }
   .mobile-nav:not([hidden]) {
     animation: sheet 0.3s var(--ease-drawer) backwards;
@@ -134,9 +137,9 @@
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   [data-reveal] {
     transition:
-      opacity 500ms var(--ease-out),
-      transform 500ms var(--ease-out);
-    transition-delay: calc(var(--rv-delay, 0s) + min(var(--rv-i, 0), 4) * 60ms);
+      opacity 350ms var(--ease-out),
+      transform 350ms var(--ease-out);
+    transition-delay: calc(var(--rv-delay, 0s) + min(var(--rv-i, 0), 3) * 40ms);
   }
   [data-reveal]:not([data-in]) {
     opacity: 0;
