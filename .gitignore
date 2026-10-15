@@ -57,3 +57,6 @@ next-env.d.ts
 
 # but keep the names-only template
 !.env.example
+
+# Vercel CLI link and its local env (OIDC token)
+/.vercel
