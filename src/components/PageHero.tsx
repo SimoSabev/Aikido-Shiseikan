@@ -25,8 +25,8 @@ type Props = {
 };
 
 /**
- * Inner-page head, type first: a double rule, the H1 in the serif, a lead. Without a plate it is
- * pure type; with one, a mounted monochrome plate hangs in the margin on desktop and sits under
+ * Inner-page head, type first: the ink rule, the H1, a lead. Without a plate it is
+ * pure type; with one, a monochrome photograph hangs in the margin on desktop and sits under
  * the lead on phones. 96px above (below the fixed header) and 72px below, from the spacing tokens.
  * The title and lead settle in with a CSS animation; the text is in the HTML and visible without JS.
  */
@@ -41,7 +41,7 @@ export function PageHero({ title, lead, children, plate, isSplit = false }: Prop
         <div aria-hidden className="chapter-rule" />
         <div className={`mt-[var(--s-6)] grid gap-x-12 gap-y-8 ${isSideBySide ? "lg:grid-cols-12" : ""}`}>
           <div className={isSideBySide ? `lg:col-span-7 ${at === "left" && hasSidePlate ? "lg:col-start-6" : ""}` : "max-w-[46rem]"}>
-            <h1 className="page-in text-h1">{title}</h1>
+            <h1 className="page-in text-[clamp(2.25rem,1.4rem+3vw,4rem)] font-medium leading-[1.04]">{title}</h1>
             {!isSplit && lead && <div className="page-in-lead mt-5 max-w-[52ch] text-lead text-ink-soft">{lead}</div>}
             {!isSplit && children}
           </div>

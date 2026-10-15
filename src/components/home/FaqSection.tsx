@@ -5,9 +5,9 @@ import { faq } from "@/content/faq";
 import type { Locale } from "@/lib/site";
 
 /** Native details elements: no script, answers from confirmed lines only (src/content/faq.ts). */
-export function FaqSection({ locale }: { locale: Locale }) {
+export function FaqSection({ locale, className = "pb-[var(--section)]" }: { locale: Locale; className?: string }) {
   return (
-    <section className="pb-[var(--section)]" aria-labelledby="faq">
+    <section className={className} aria-labelledby="faq">
       <div className="container-x">
         <ChapterHead id="faq" title={homeContent[locale].faqTitle} />
         <div className="mt-[var(--s-7)] max-w-[52rem] border-t border-rule">

@@ -67,12 +67,15 @@ export function MobileActionBar({ locale }: { locale: Locale }) {
         isShown ? "translate-y-0" : "translate-y-full"
       }`}
     >
-      <div className="flex items-center gap-4">
-        <a href={dojo.phoneHref} className="inline-flex min-h-14 flex-none items-center gap-2 font-ui font-semibold text-ai" aria-label={`${d.cta.call} ${dojo.phone}`}>
-          <Phone size={22} weight="light" aria-hidden />
-          {d.cta.call}
+      <div className="flex items-center gap-3">
+        <a
+          href={dojo.phoneHref}
+          className="grid size-14 flex-none place-items-center rounded-[var(--radius-s)] border border-ai/40 text-ai transition-transform duration-150 ease-[var(--ease-out)] active:scale-95"
+          aria-label={`${d.cta.call} ${dojo.phone}`}
+        >
+          <Phone size={24} weight="light" aria-hidden />
         </a>
-        <Link href={isHome ? "#zapishi-se" : localePath(locale, "/free-training")} className={buttonClass("min-w-0 flex-1 text-center leading-tight")}>
+        <Link href={isHome ? "#zapishi-se" : localePath(locale, "/free-training")} className={buttonClass("min-w-0 flex-1 whitespace-nowrap")}>
           {d.cta.freeClass}
         </Link>
       </div>

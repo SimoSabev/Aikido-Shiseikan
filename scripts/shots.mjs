@@ -27,7 +27,7 @@ const VIEWPORTS = [
   { name: "390", width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
 ];
 
-const slug = (path) => (path === "/" ? "home" : decodeURI(path).replace(/^\/|\/$/g, "").replace(/[/?=&]+/g, "_"));
+const slug = (path) => (path === "/" ? "home" : decodeURI(path).replace(/^\/|\/$/g, "").replace(/[/?=&:]+/g, "_"));
 
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });

@@ -13,7 +13,7 @@ import { timeLines } from "@/lib/schedule-text";
 const copy = {
   bg: {
     parentsTitle: "Ако водите дете",
-    sunday: "Малките деца тренират заедно с възрастните",
+    sunday: "Смесената група, деца и възрастни заедно",
     kids: "Детската група тренира",
     sensei: "Деца и възрастни тренират със Сенсей Тодор Гетов, VI дан Айкикай.",
     noCompetition: "Обучението не акцентува към боя и състезателния принцип.",
@@ -32,7 +32,7 @@ const copy = {
   },
   en: {
     parentsTitle: "If you bring a child",
-    sunday: "Young children train together with the adults",
+    sunday: "The mixed class, children and adults together",
     kids: "The children’s group trains",
     sensei: "Children and adults train with Sensei Todor Getov, 6th Dan Aikikai.",
     noCompetition: "Training does not emphasise fighting or competition.",
