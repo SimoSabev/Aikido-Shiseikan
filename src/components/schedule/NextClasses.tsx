@@ -35,15 +35,15 @@ function whenLabel(locale: Locale, { slot, daysAhead }: UpcomingClass): string {
  * Server HTML and the first client render show placeholders of the same height, so nothing jumps;
  * without JS the placeholders hide and a schedule link shows. Styled through the nx-* classes.
  */
-export function NextClasses({ locale, className = "" }: { locale: Locale; className?: string }) {
+export function NextClasses({ locale, className = "", limit = 3 }: { locale: Locale; className?: string; limit?: number }) {
   const d = t(locale);
   const stamp = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const rows = stamp === 0 ? undefined : nextPerAudience(new Date(stamp * MINUTE));
+  const rows = stamp === 0 ? undefined : nextPerAudience(new Date(stamp * MINUTE)).slice(0, limit);
 
   return (
     <div className={`nx ${className}`}>
       <ul aria-hidden={!rows} className={rows ? "nx-list" : "nx-list next-placeholder"}>
-        {(rows ?? [undefined, undefined, undefined]).map((u, i) => (
+        {(rows ?? Array.from({ length: limit }, () => undefined)).map((u, i) => (
           <li key={i} className="nx-row" style={{ "--i": i } as CSSProperties} data-kind={u ? kindOf(u.slot) : undefined}>
             {u && (
               <Link href={`${localePath(locale, "/free-training")}?slot=${encodeURIComponent(slotId(u.slot))}`} className="nx-link">

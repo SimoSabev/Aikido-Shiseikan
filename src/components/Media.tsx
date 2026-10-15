@@ -42,13 +42,11 @@ type PlateProps = PhotoProps & {
   figureClassName?: string;
 };
 
-/** A mounted plate: the photograph on a card-coloured mat with a hairline, caption in italic below. */
+/** A photograph with a factual caption below it. Square corners, no mat. */
 export function Plate({ caption, figureClassName, ...photo }: PlateProps) {
   return (
     <figure className={figureClassName}>
-      <div className="plate">
-        <Photo {...photo} />
-      </div>
+      <Photo {...photo} />
       {caption && <figcaption className="plate-caption">{caption}</figcaption>}
     </figure>
   );

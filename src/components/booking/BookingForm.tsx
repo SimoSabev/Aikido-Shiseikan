@@ -9,7 +9,6 @@ import { kindOf, slotById, slotId } from "@/content/schedule";
 import type { Locale } from "@/lib/site";
 import { dojo, localePath } from "@/lib/site";
 import { t } from "@/lib/i18n";
-import { timeLines } from "@/lib/schedule-text";
 import { bookingCopy, type FieldName } from "./booking-copy";
 
 export type BookingKind = "free-training" | "course";
@@ -159,11 +158,6 @@ export function BookingForm({ locale, kind }: Props) {
                 <span className="bf-choice-body">
                   <span className="bf-choice-title">{d.kinds[k].label}</span>
                   {d.kinds[k].note && <span className="bf-choice-note">{d.kinds[k].note}</span>}
-                  <span className="bf-choice-time">
-                    {timeLines(k, locale)
-                      .map((l) => `${l.days}, ${l.time}`)
-                      .join("; ")}
-                  </span>
                 </span>
               </label>
             ))}

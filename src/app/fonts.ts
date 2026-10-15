@@ -1,17 +1,12 @@
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { Golos_Text } from "next/font/google";
 
-/** Text, headings, lead, captions, schedule times. Optical size follows the font size. */
-export const sourceSerif = Source_Serif_4({
+/**
+ * One family for the whole site (redesign v3, docs/redesign-v3/DECISION.md): Golos Text by
+ * ParaType, drawn for Cyrillic. Hierarchy comes from size and weight, never from a second face.
+ */
+export const golos = Golos_Text({
   subsets: ["latin", "cyrillic"],
-  axes: ["opsz"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
   display: "swap",
-  variable: "--font-serif",
-});
-
-/** UI: navigation, buttons, labels, form fields, dates, day names. */
-export const sourceSans = Source_Sans_3({
-  subsets: ["latin", "cyrillic"],
-  display: "swap",
-  variable: "--font-ui",
+  variable: "--font-golos",
 });

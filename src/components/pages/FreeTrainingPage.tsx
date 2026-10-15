@@ -1,10 +1,10 @@
 import { Check } from "@phosphor-icons/react/dist/ssr";
 import { FindUs } from "@/components/FindUs";
 import { AikidoWords, ParentsBlock } from "@/components/FirstTimeHelp";
-import { LeadForm } from "@/components/LeadForm";
+import { BookingForm } from "@/components/booking/BookingForm";
 import { PageHero } from "@/components/PageHero";
 import { FaqSection } from "@/components/home/FaqSection";
-import { FirstClassSteps } from "@/components/home/FirstClassSteps";
+import { FirstSteps } from "@/components/home/FirstSteps";
 import type { Locale } from "@/lib/site";
 import { dojo } from "@/lib/site";
 import { t } from "@/lib/i18n";
@@ -62,6 +62,7 @@ export function FreeTrainingPage({ locale }: Props) {
                 </li>
               ))}
             </ul>
+            <FirstSteps locale={locale} className="mt-10" />
             <p className="mt-8 text-ink-soft">
               {c.orCall}{" "}
               <a href={dojo.phoneHref} className="inline-block py-2 font-semibold text-ai underline underline-offset-4">
@@ -70,12 +71,11 @@ export function FreeTrainingPage({ locale }: Props) {
             </p>
           </div>
           <div className="lg:col-span-7">
-            <LeadForm locale={locale} kind="free-training" />
+            <BookingForm locale={locale} kind="free-training" />
           </div>
         </div>
       </section>
 
-      <FirstClassSteps locale={locale} />
       <ParentsBlock locale={locale} />
       <AikidoWords locale={locale} />
       <FaqSection locale={locale} />

@@ -2,43 +2,45 @@
 @import "./motion.css";
 @import "./prose.css";
 @import "./print.css";
+@import "./booking.css";
 
 /*
- * Shiseikan, "paper, ink, seal" (design v2, docs/overnight/DESIGN-V2.md).
- * A printed publication: warm paper, sumi ink, indigo cloth for actions, and one
- * vermilion seal mark. Source Serif 4 for reading, Source Sans 3 for the interface.
- * avoid-ai-design-ignore-file: SD1 (owner-decided: a paper ground and ONE 3px seal red, used only for the next-class mark, the active nav line and the "next class" words; not a terracotta accent system)
+ * Shiseikan, redesign v3 "Поклон" (docs/redesign-v3/DECISION.md).
+ * A documentary page: light grey paper, ink, one ink-blue for every action, the logo's blue for
+ * small marks, one grotesk (Golos Text). No gradients, no shadows, photographs square.
+ * Token NAMES are kept from earlier versions (washi, sumi, ai, cta) so every page reads them.
  */
 :root {
-  /* paper and ink */
-  --washi: #f3eee3; /* paper: the ground (ink 14.7:1) */
-  --washi-2: #e9e1d1; /* paper-deep: bands, forms, footer (ink 13.1:1) */
-  --card: #faf7f0; /* mat, plate frames, text on indigo */
-  --sumi: #1e1b22; /* ink */
-  --ink-soft: #4a4540; /* secondary text (8.2:1 on paper, 7.3:1 on paper-deep) */
-  --ink-faint: #6b645b; /* tertiary text, on paper only (5.0:1) */
-  --rule: rgb(30 27 34 / 0.22); /* hairlines */
-  --rule-soft: rgb(30 27 34 / 0.14); /* plate borders */
-  --select: #d6dde6;
+  --washi: #f3f4f2; /* paper, the ground (ink 16.8:1) */
+  --washi-2: #e8eae6; /* paper-2: the form band and quiet blocks (ink 15.3:1) */
+  --card: #fbfbfa; /* fields and anything that holds input */
+  --sumi: #101418; /* ink */
+  --ink-soft: #454c54; /* secondary text (7.9:1 on paper, 7.2:1 on paper-2 and the tints) */
+  --ink-faint: #5d646c; /* tertiary text, paper only (5.6:1) */
+  --rule: rgb(16 20 24 / 0.16); /* hairlines */
+  --rule-strong: #101418; /* the 1px ink rule that opens a section */
+  --select: #d5e2ee;
 
-  /* indigo cloth: every action and link */
-  --ai: #1f3b5a;
-  --ai-deep: #16293f;
-  --cta: #1f3b5a;
-  --cta-hover: #16293f;
+  /* the one action colour and the logo's blue for small marks */
+  --ai: #0a3d66;
+  --ai-deep: #072d4c;
+  --cta: #0a3d66;
+  --cta-hover: #072d4c;
+  --logo-blue: #005e9d;
+  --error: #a3261b;
 
-  /* the seal */
-  --hanko: #a8392b;
-
-  /* schedule: one colour per kind, only ever a 10px square beside the label */
-  --c-morning: #4fa9d8;
+  /* schedule: one colour per kind; a 10px square or 4px bar beside the label, light tints for rows */
   --c-kids: #0f7a70;
+  --c-morning: #4fa9d8;
   --c-adults: #005e9d;
   --c-mixed: #5b4a9b;
+  --t-kids: #e2f1ef;
+  --t-morning: #e5f2fa;
+  --t-adults: #e0ebf4;
+  --t-mixed: #ebe8f4;
 
-  /* radius: nothing soft. Photos, blocks and cards are square; buttons and fields get 2px. */
   --radius-s: 2px;
-  --radius-m: 0;
+  --radius-m: 2px;
   --radius-l: 0;
 
   /* spacing, 4px base */
@@ -49,20 +51,21 @@
   --s-5: 1.5rem;
   --s-6: 2rem;
   --s-7: 3rem;
-  --s-8: 4.5rem;
-  --s-9: 7rem;
-  --s-10: 11rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --section: clamp(4rem, 3rem + 4vw, 7rem);
+  --pause: clamp(6rem, 4rem + 6vw, 10rem);
+  /* earlier names, same rhythm */
   --tight: clamp(3rem, 2.5rem + 2vw, 4.5rem);
-  --major: clamp(5rem, 4rem + 4vw, 7.5rem);
-  --pause: clamp(7rem, 5rem + 8vw, 11rem);
+  --major: var(--section);
   --gutter: clamp(1.25rem, 0.9rem + 1.5vw, 2rem);
-  --header-h: 76px;
+  --header-h: 72px;
 
-  /* Strong ease-out for UI. The three below are for the slow hero entrance only (see motion.css). */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-sweep: cubic-bezier(0.45, 0, 0.25, 1); /* the veil: slow start, long visible travel */
-  --ease-settle: cubic-bezier(0.25, 0.46, 0.45, 0.94); /* the photo: long visible tail */
-  --ease-rise: cubic-bezier(0.33, 0.9, 0.25, 1); /* hero type */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
@@ -74,34 +77,34 @@
   --color-ai-deep: var(--ai-deep);
   --color-cta: var(--cta);
   --color-cta-hover: var(--cta-hover);
+  --color-logo: var(--logo-blue);
+  --color-error: var(--error);
   --color-washi: var(--washi);
   --color-washi-2: var(--washi-2);
   --color-card: var(--card);
-  --color-white: var(--card); /* text on indigo is card colour, never pure white */
-  --color-hanko: var(--hanko);
+  --color-white: #ffffff;
   --color-rule: var(--rule);
-  --color-rule-soft: var(--rule-soft);
   --color-kids: var(--c-kids);
   --color-adults: var(--c-adults);
   --color-morning: var(--c-morning);
   --color-mixed: var(--c-mixed);
 
-  --font-display: var(--font-serif), Georgia, serif;
-  --font-sans: var(--font-ui), system-ui, sans-serif;
+  --font-sans: var(--font-golos), system-ui, sans-serif;
+  --font-display: var(--font-golos), system-ui, sans-serif;
 
-  --text-h1: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem);
-  --text-h1--line-height: 1.06;
-  --text-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
-  --text-h2--line-height: 1.15;
+  --text-h1: clamp(2.375rem, 1.1rem + 4.8vw, 5.5rem);
+  --text-h1--line-height: 1;
+  --text-h2: clamp(1.875rem, 1.3rem + 2vw, 3.25rem);
+  --text-h2--line-height: 1.05;
   --text-h3: 1.375rem;
-  --text-h3--line-height: 1.3;
-  --text-lead: 1.3125rem;
-  --text-lead--line-height: 1.55;
+  --text-h3--line-height: 1.25;
+  --text-lead: 1.375rem;
+  --text-lead--line-height: 1.45;
 }
 
-/* The interface face: navigation, buttons, labels, form fields, dates. */
+/* The interface face is the same family; the utility stays for clarity of intent. */
 @utility font-ui {
-  font-family: var(--font-ui), system-ui, sans-serif;
+  font-family: var(--font-golos), system-ui, sans-serif;
 }
 
 @layer base {
@@ -115,6 +118,7 @@
   a,
   button,
   summary,
+  label,
   [role="button"] {
     touch-action: manipulation;
   }
@@ -122,35 +126,34 @@
   body {
     background: var(--washi);
     color: var(--sumi);
-    font-family: var(--font-serif), Georgia, serif;
+    font-family: var(--font-golos), system-ui, sans-serif;
     font-size: 1.125rem;
-    line-height: 1.65;
-    font-optical-sizing: auto;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-serif), Georgia, serif;
-    font-weight: 400;
+    font-weight: 500;
     text-wrap: balance;
   }
-
   h1 {
-    letter-spacing: -0.012em;
+    letter-spacing: -0.035em;
   }
-
+  h2 {
+    letter-spacing: -0.025em;
+  }
   h3 {
     font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   p {
     text-wrap: pretty;
   }
 
-  /* Large text sizes and long Cyrillic words: break instead of overflowing, and let grid
-     children shrink below their content width (WCAG 1.4.4 text resize, 1.4.10 reflow). */
+  /* Large text and long Cyrillic words: break instead of overflowing (WCAG 1.4.4, 1.4.10). */
   h1,
   h2,
   h3,
@@ -172,7 +175,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--cta);
+    outline: 2px solid var(--logo-blue);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -181,65 +184,129 @@
     max-width: 100%;
     height: auto;
   }
+
+  address {
+    font-style: normal;
+  }
 }
 
 @layer components {
   .container-x {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1240px;
     margin-inline: auto;
-    padding-inline: var(--gutter);
+    padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
   }
 
-  /* Chapter opening: a double rule (3px, 4px gap, 1px) above a section's H2. The only ornament. */
+  /* A section opens with one 1px ink rule. The only ornament on the site. */
   .chapter-rule {
     display: block;
-    box-sizing: border-box;
-    height: 8px;
-    border-top: 3px solid var(--sumi);
-    border-bottom: 1px solid var(--sumi);
+    height: 0;
+    border-top: 1px solid var(--rule-strong);
   }
 
-  /* Weekday names and similar: small capitals with a little air. */
+  /* Weekday names: kept as plain text in this system. */
   .small-caps {
-    font-variant-caps: small-caps;
-    letter-spacing: 0.06em;
+    font-weight: 500;
   }
 
-  /* Times: lining, tabular figures in the serif. */
+  /* Times: lining, tabular figures. */
   .time-figure {
     font-variant-numeric: lining-nums tabular-nums;
     font-weight: 500;
   }
 
-  /* A mounted plate: a card-coloured mat with a hairline, then a factual caption below. */
+  /* A photograph with a factual caption below; square, no mat. */
   .plate {
-    background: var(--card);
-    padding: 10px;
-    border: 1px solid var(--rule-soft);
+    background: var(--washi-2);
   }
   .plate-caption {
-    margin-top: 0.75rem;
+    margin-top: 0.625rem;
     max-width: 62ch;
-    font-size: 0.95rem;
-    font-style: italic;
+    font-size: 0.9375rem;
     line-height: 1.5;
     color: var(--ink-soft);
   }
+
+  /* The one filled object on a screen. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: var(--cta);
+    color: #fff;
+    font-family: var(--font-golos), system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color 150ms ease,
+      transform 150ms var(--ease-out);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .btn:focus-visible {
+    outline-offset: 4px;
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      background: var(--cta-hover);
+    }
+  }
+  .btn-lg {
+    min-height: 3.5rem;
+    padding: 0 1.75rem;
+    font-size: 1.0625rem;
+  }
+
+  /* Class kinds: one colour each. */
+  [data-kind="kids"] {
+    --k: var(--c-kids);
+    --kt: var(--t-kids);
+  }
+  [data-kind="morning"] {
+    --k: var(--c-morning);
+    --kt: var(--t-morning);
+  }
+  [data-kind="adults"] {
+    --k: var(--c-adults);
+    --kt: var(--t-adults);
+  }
+  [data-kind="mixed"] {
+    --k: var(--c-mixed);
+    --kt: var(--t-mixed);
+  }
+  .kind-square {
+    display: inline-block;
+    flex: none;
+    width: 10px;
+    height: 10px;
+    background: var(--k);
+  }
 }
 
-/*
- * Photography: every real dojo photograph is black and white with a touch of warmth, so the
- * unrelated colour casts of the original files read as one set. Posters and flyers are
- * documents, not photographs: they are never inside a [data-photo] wrapper and stay untouched.
- */
+/* Photography: every real dojo photograph in one black and white treatment, so the unrelated
+   colour casts of the original files read as one set. Posters and flyers are documents and are
+   never inside a [data-photo] wrapper. */
 [data-photo] {
   background: var(--washi-2);
 }
 [data-photo] img {
-  filter: grayscale(1) sepia(0.12) contrast(1.06) brightness(0.98);
+  filter: grayscale(1) contrast(1.05);
 }
-/* The footer map gets the same treatment as the photographs. */
 .map-frame iframe {
   filter: grayscale(1) contrast(0.95);
 }
@@ -255,7 +322,7 @@
   }
 }
 
-/* Keep focused fields clear of the fixed mobile action bar (WCAG 2.4.11) */
+/* Keep focused fields clear of the fixed mobile action bar (WCAG 2.4.11). */
 @media (max-width: 639px) {
   html {
     scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));

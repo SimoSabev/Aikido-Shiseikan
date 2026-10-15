@@ -1,39 +1,37 @@
-import { ChapterHead } from "@/components/ChapterHead";
-import { Plate } from "@/components/Media";
+import { Photo } from "@/components/Media";
 import { Reveal } from "@/components/motion/Reveal";
 import { homeContent } from "@/content/home";
 import type { Locale } from "@/lib/site";
 
 /**
- * A mounted plate hanging a little into the left margin, and the imprint as a definition list of
- * sourced lines only. No years of experience (Q44), no invented names.
+ * The teacher: the name large, the imprint as a definition list of sourced lines only (no years of
+ * experience, Q44), and the group photograph beside it with a factual caption.
  */
 export function Instructor({ locale }: { locale: Locale }) {
   const c = homeContent[locale].instructor;
 
   return (
-    <section className="py-[var(--tight)]" aria-labelledby="sensei">
-      <div className="container-x grid items-end gap-12 lg:grid-cols-12 lg:gap-x-12">
-        <Reveal className="lg:col-span-5 lg:-ml-[var(--gutter)]">
-          <Plate
-            name="kids-group-sensei"
-            alt={c.photoAlt}
-            caption={c.photoAlt}
-            sizes="(min-width: 1200px) 480px, (min-width: 1024px) 40vw, 100vw"
-            className="aspect-[4/3]"
-            imgClassName="object-[45%_55%]"
-          />
-        </Reveal>
-        <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.1}>
-          <ChapterHead id="sensei" title={c.name} />
-          <dl className="mt-[var(--s-6)] border-t border-sumi">
+    <section className="py-[var(--section)]" aria-labelledby="sensei">
+      <div className="container-x grid items-start gap-x-16 gap-y-10 lg:grid-cols-12">
+        <Reveal className="lg:col-span-6">
+          <div aria-hidden className="chapter-rule" />
+          <h2 id="sensei" className="mt-5 text-h2">
+            {c.name}
+          </h2>
+          <dl className="mt-8 border-t border-rule">
             {c.imprint.map((line) => (
-              <div key={line.label} className="grid gap-x-6 border-b border-rule py-3 sm:grid-cols-[11rem_1fr]">
-                <dt className="font-ui text-ink-soft">{line.label}</dt>
-                <dd>{line.value}</dd>
+              <div key={line.label} className="grid gap-x-6 border-b border-rule py-3.5 sm:grid-cols-[11rem_1fr]">
+                <dt className="text-ink-soft">{line.label}</dt>
+                <dd className="font-medium">{line.value}</dd>
               </div>
             ))}
           </dl>
+        </Reveal>
+        <Reveal as="div" className="lg:col-span-6" delay={0.08}>
+          <figure>
+            <Photo name="kids-group-sensei" alt={c.photoAlt} sizes="(min-width: 1240px) 580px, (min-width: 1024px) 48vw, 100vw" className="aspect-[4/3]" imgClassName="object-[45%_55%]" />
+            <figcaption className="plate-caption">{c.photoAlt}</figcaption>
+          </figure>
         </Reveal>
       </div>
     </section>

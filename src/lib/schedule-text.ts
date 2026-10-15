@@ -1,5 +1,5 @@
 import type { ClassKind, Weekday } from "@/content/schedule";
-import { kindOf, schedule } from "@/content/schedule";
+import { kindOf, schedule, weekdays } from "@/content/schedule";
 import type { Locale } from "./site";
 import { t } from "./i18n";
 
@@ -32,4 +32,24 @@ export function timeLines(kind: ClassKind, locale: Locale): TimeLine[] {
       const names = days.toSorted((a, b) => a - b).map((day, i) => (i === 0 || locale === "en" ? d.days[day] : d.days[day].toLowerCase()));
       return { kind, days: joinDays(names, locale), time };
     });
+}
+
+export interface DayHours {
+  day: Weekday;
+  /** "Вт" */
+  label: string;
+  /** "07:00, 19:00, 20:00" */
+  times: string;
+}
+
+/** Class days with their start times, straight from the timetable (the footer's hours). */
+export function hoursByDay(locale: Locale): DayHours[] {
+  const d = t(locale);
+  return weekdays.flatMap((day) => {
+    const starts = schedule
+      .filter((s) => s.day === day)
+      .map((s) => s.start)
+      .toSorted();
+    return starts.length ? [{ day, label: d.daysShort[day], times: starts.join(", ") }] : [];
+  });
 }

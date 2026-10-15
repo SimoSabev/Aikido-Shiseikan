@@ -1,5 +1,5 @@
 import { ContactCard } from "@/components/ContactCard";
-import { LeadForm } from "@/components/LeadForm";
+import { BookingForm } from "@/components/booking/BookingForm";
 import { PageHero } from "@/components/PageHero";
 import { TrainedElsewhere } from "@/components/TrainedElsewhere";
 import type { Locale } from "@/lib/site";
@@ -70,7 +70,7 @@ export function CoursePage({ locale }: Props) {
               {c.formTitle}
             </h2>
             <p className="mb-6 mt-2 max-w-[56ch] text-ink-soft">{c.formLead}</p>
-            <LeadForm locale={locale} kind="course" />
+            <BookingForm locale={locale} kind="course" />
           </div>
           <aside className="lg:col-span-5" aria-label={c.contact}>
             <ContactCard locale={locale} />

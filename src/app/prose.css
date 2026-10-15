@@ -1,4 +1,4 @@
-/* Long text: migrated Wix posts and pages. Serif body at 18px, indigo links, square bullets. */
+/* Long text: migrated Wix posts and pages. Body at 18px, ink-blue links, square bullets. Golos has no italic, so nothing here is set italic. */
 @layer components {
   .prose-shiseikan {
     max-width: 62ch;
@@ -41,8 +41,8 @@
   .prose-shiseikan blockquote {
     padding: 0.25rem 0 0.25rem 1.5rem;
     border-left: 1px solid var(--sumi);
-    font-size: 1.2rem;
-    font-style: italic;
+    font-size: 1.25rem;
+    font-weight: 500;
     color: var(--ink-soft);
   }
 }
@@ -56,7 +56,6 @@
   margin-top: 0.6rem;
   max-width: 62ch;
   font-size: 0.9375rem;
-  font-style: italic;
   line-height: 1.5;
   color: var(--ink-soft);
 }

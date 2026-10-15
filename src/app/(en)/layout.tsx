@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
-import { sourceSans, sourceSerif } from "../fonts";
+import { golos } from "../fonts";
 import { SiteShell } from "@/components/SiteShell";
 import { SITE_URL } from "@/lib/site";
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3eee3",
+  themeColor: "#f3f4f2",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 
 export default function EnRootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sourceSerif.variable} ${sourceSans.variable}`}>
+    <html lang="en" className={golos.variable}>
       <body>
         <SiteShell locale="en">{children}</SiteShell>
       </body>

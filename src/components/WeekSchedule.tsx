@@ -1,20 +1,12 @@
 import Link from "next/link";
-import type { ClassKind, ClassSlot } from "@/content/schedule";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import type { ClassSlot } from "@/content/schedule";
 import { classKinds, kindOf, restDays, slotId, slotsForDay, weekdays } from "@/content/schedule";
 import type { Locale } from "@/lib/site";
 import { localePath } from "@/lib/site";
 import { t } from "@/lib/i18n";
 
-/**
- * One colour per kind of class, the same everywhere on the site. It only ever appears as a
- * 10px square beside the class name: the label always sits next to it, colour is never the cue.
- */
-export const kindDot: Record<ClassKind, string> = {
-  kids: "bg-kids",
-  morning: "bg-morning",
-  adults: "bg-adults",
-  mixed: "bg-mixed",
-};
+const bookLabel = { bg: "Запази този час", en: "Book this class" } as const;
 
 /** Every class in the timetable opens the free-class form with that class chosen. */
 const bookHref = (locale: Locale, slot: ClassSlot) => `${localePath(locale, "/free-training")}?slot=${encodeURIComponent(slotId(slot))}`;
@@ -22,31 +14,38 @@ const bookHref = (locale: Locale, slot: ClassSlot) => `${localePath(locale, "/fr
 function Entry({ slot, locale }: { slot: ClassSlot; locale: Locale }) {
   const d = t(locale);
   const kind = kindOf(slot);
+  const note = d.kinds[kind].note;
   return (
     <Link
       href={bookHref(locale, slot)}
-      className="group inline-flex min-h-11 items-center gap-3 py-1 transition-[translate,scale] duration-150 ease-[var(--ease-out)] active:scale-[0.98]"
+      data-kind={kind}
+      className="group grid min-h-[3.25rem] grid-cols-[10px_auto_1fr] items-center gap-x-4 py-2 transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.99] sm:grid-cols-[10px_9rem_1fr_auto]"
     >
-      <span aria-hidden className={`h-2.5 w-2.5 flex-none ${kindDot[kind]}`} />
-      <time className="time-figure font-display text-[1.625rem] leading-none">{slot.start}</time>
-      <span className="font-ui leading-tight">
-        <span className="block font-semibold underline-offset-4 group-hover:underline">{d.kinds[kind].label}</span>
-        <span className="block text-[0.9375rem] text-ink-soft">
-          {locale === "bg" ? "до" : "to"} {slot.end}
-        </span>
+      <span aria-hidden className="kind-square" />
+      <time className="time-figure whitespace-nowrap">
+        {slot.start} {locale === "bg" ? "до" : "to"} {slot.end}
+      </time>
+      <span className="leading-snug">
+        <span className="font-medium">{d.kinds[kind].label}</span>
+        {note && <span className="text-ink-soft">, {note}</span>}
+      </span>
+      <span className="col-span-full inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-ai max-sm:hidden sm:col-span-1">
+        <span className="underline-offset-4 group-hover:underline">{bookLabel[locale]}</span>
+        <ArrowRight size={16} weight="light" aria-hidden className="transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5" />
       </span>
     </Link>
   );
 }
 
-function Legend({ locale }: { locale: Locale }) {
+export function KindLegend({ locale, className = "" }: { locale: Locale; className?: string }) {
   const d = t(locale);
   return (
-    <ul aria-label={locale === "bg" ? "Видове тренировки" : "Class types"} className="mt-6 flex flex-wrap gap-x-8 gap-y-2 font-ui text-[0.9375rem] text-ink-soft">
+    <ul aria-label={locale === "bg" ? "Видове тренировки" : "Class types"} className={`flex flex-wrap gap-x-8 gap-y-2 text-[0.9375rem] text-ink-soft ${className}`}>
       {classKinds.map((k) => (
-        <li key={k} className="inline-flex items-center gap-2">
-          <span aria-hidden className={`h-2.5 w-2.5 flex-none ${kindDot[k]}`} />
+        <li key={k} data-kind={k} className="inline-flex items-center gap-2">
+          <span aria-hidden className="kind-square" />
           {d.kinds[k].label}
+          {d.kinds[k].note && `, ${d.kinds[k].note}`}
         </li>
       ))}
     </ul>
@@ -54,26 +53,27 @@ function Legend({ locale }: { locale: Locale }) {
 }
 
 /**
- * The week as a printed notice: one ruled row per weekday, the day in small capitals, the classes
- * inline after it. No fills, no tiles. Every class is a 44px link that books itself.
+ * The week as an agenda: one ruled row per weekday, the classes as lines under it, each a 44px+
+ * link that books itself. The kind colour is a 10px square beside a written label, never the cue.
  */
 export function WeekSchedule({ locale }: { locale: Locale }) {
   const d = t(locale);
 
   return (
     <div>
-      <ol className="timetable border-y border-sumi">
+      <ol className="timetable border-t border-sumi">
         {weekdays.map((day) => {
           const slots = slotsForDay(day);
+          const isRest = restDays.includes(day);
           return (
-            <li key={day} className="grid gap-x-8 gap-y-1 border-t border-rule py-3 first:border-t-0 sm:grid-cols-[9rem_1fr] sm:items-center">
-              <p className={`small-caps font-display text-[1.0625rem] font-semibold ${restDays.includes(day) ? "text-ink-faint" : ""}`}>{d.days[day]}</p>
+            <li key={day} className="grid gap-x-8 gap-y-1 border-b border-rule py-3 md:grid-cols-[13rem_1fr] md:py-4">
+              <p className={`pt-1 text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] font-medium tracking-[-0.01em] ${isRest ? "text-ink-faint" : ""}`}>{d.days[day]}</p>
               {slots.length === 0 ? (
-                <p className="min-h-11 content-center italic text-ink-faint">{d.rest}</p>
+                <p className="flex min-h-11 items-center text-ink-faint">{d.rest}</p>
               ) : (
-                <ul className="flex flex-wrap gap-x-10 gap-y-1">
+                <ul>
                   {slots.map((slot) => (
-                    <li key={`${slot.start}-${slot.group}`}>
+                    <li key={slot.start} className="border-rule [&:not(:first-child)]:border-t">
                       <Entry slot={slot} locale={locale} />
                     </li>
                   ))}
@@ -83,7 +83,7 @@ export function WeekSchedule({ locale }: { locale: Locale }) {
           );
         })}
       </ol>
-      <Legend locale={locale} />
+      <KindLegend locale={locale} className="mt-5" />
     </div>
   );
 }

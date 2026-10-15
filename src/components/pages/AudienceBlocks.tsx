@@ -1,4 +1,3 @@
-import { kindDot } from "@/components/WeekSchedule";
 import { Reveal } from "@/components/motion/Reveal";
 import { homeContent } from "@/content/home";
 import type { Locale } from "@/lib/site";
@@ -11,7 +10,7 @@ const oneHour = {
 } as const;
 
 /**
- * Deca, Vazrastni, Semeyno: who trains when. Titles and sentences come from the
+ * Deca, Vazrastni, Smesena: who trains when. Titles and sentences come from the
  * home content, the times from schedule.ts, so nothing here is a second copy.
  * OWNER-CONFIRM (Q12): ages per group are not printed.
  */
@@ -20,7 +19,7 @@ export function AudienceBlocks({ locale }: { locale: Locale }) {
   const d = t(locale);
 
   return (
-    <section className="bg-washi-2 py-14 md:py-20" aria-label={homeContent[locale].whoLabel}>
+    <section className="bg-washi-2 py-14 md:py-20" aria-label={homeContent[locale].path.audiencesLabel}>
       <div className="container-x">
         <Reveal className="grid gap-10 md:grid-cols-3 md:gap-12">
           {audiences.map((a) => {
@@ -31,8 +30,8 @@ export function AudienceBlocks({ locale }: { locale: Locale }) {
                 <p className="mt-2 text-ink-soft">{a.sentence}</p>
                 <ul className="mt-5 space-y-3">
                   {lines.map((line) => (
-                    <li key={`${line.days} ${line.time}`} className="flex items-start gap-3">
-                      <span className={`mt-[0.6rem] h-2.5 w-2.5 flex-none ${kindDot[line.kind]}`} aria-hidden />
+                    <li key={`${line.days} ${line.time}`} data-kind={line.kind} className="flex items-start gap-3">
+                      <span className="kind-square mt-[0.6rem]" aria-hidden />
                       <span>
                         <span className="block font-semibold">
                           {line.days},{" "}
