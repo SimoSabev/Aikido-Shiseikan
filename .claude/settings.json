@@ -17,7 +17,6 @@
     ],
     "deny": [
       "Bash(git push *)",
-      "Bash(vercel deploy *)",
       "Bash(vercel --prod *)",
       "Bash(rm -rf *)",
       "Bash(rm -fr *)",

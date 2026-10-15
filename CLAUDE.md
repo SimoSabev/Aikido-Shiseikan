@@ -23,7 +23,7 @@ python scripts/contact-sheet.py public/media/photos <out_dir>   # photo contact 
 Preview config for the desktop app is `.claude/launch.json` (`shiseikan`, port 3100, production start).
 
 ## Hard limits (never)
-- Deploy, create Vercel projects, provision Resend, post/email/message anyone, buy anything, touch the live Wix site, touch anything outside this folder.
+- Deploy to production, add domains, provision Resend, post/email/message anyone, buy anything, touch the live Wix site, touch anything outside this folder. Exception (owner, 2026-10-15): a protected Vercel **preview** deployment (Vercel Authentication on, no domain, no `--prod`) when the owner asks for one in chat.
 - Change any URL, slug, page title, meta description, canonical, hreflang or Wix-derived JSON-LD fact. `src/content/pages.ts` meta strings stay verbatim. The H1 may change; the dojo name stays in the visible text.
 - Invent facts (prices, ages, years, ranks, names, reviews, testimonials, member counts, certifications). Use a marked placeholder instead (see below).
 - Use AI-generated images as dojo photos (many Wix library files are AI-generated). Only `public/media/photos/*` after checking `dojo/photos.md`.
@@ -62,7 +62,7 @@ Marking an unknown: put `// OWNER-CONFIRM: <what>` in code, show the most conser
 
 ## Project settings (`.claude/settings.json`)
 - Allowed without asking: `npm run build`, `npm run qa`, `npx tsc`, `npx eslint`, `node scripts/*`, the detector, `python scripts/contact-sheet.py`, and `git add/commit/status/diff/log`.
-- Denied: `git push`, `vercel deploy`, `vercel --prod`, `rm -rf`, editing or writing `.env*`.
+- Denied: `git push`, `vercel --prod`, `rm -rf`, editing or writing `.env*`. `vercel deploy` (a protected preview, `.vercelignore` keeps the upload small) only when the owner asks.
 - One `PostToolUse` hook (`scripts/hooks/post-edit.mjs`, offline, instant): after an edit to `src/content/pages.ts`, `src/content/redirects.ts`, `sitemap*` or `robots*` it reminds you to run the seo guard (exit 2, non-blocking).
 
 ## Windows and shell notes

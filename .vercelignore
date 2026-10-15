@@ -1,0 +1,9 @@
+# Preview deployments upload only what the build needs (media-archive and docs are over 1 GB).
+/*
+!/src
+!/public
+!/package.json
+!/package-lock.json
+!/next.config.ts
+!/next-env.d.ts
+!/tsconfig.json
