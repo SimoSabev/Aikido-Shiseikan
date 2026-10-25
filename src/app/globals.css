@@ -3,41 +3,47 @@
 @import "./prose.css";
 @import "./print.css";
 @import "./booking.css";
+@import "./schedule.css";
 
 /*
- * Shiseikan, redesign v3 "Поклон" (docs/redesign-v3/DECISION.md).
- * A documentary page: light grey paper, ink, one ink-blue for every action, the logo's blue for
- * small marks, one grotesk (Golos Text). No gradients, no shadows, photographs square.
+ * Shiseikan, redesign v3.1 (docs/redesign-v3/DECISION.md, addendum 2026-10-25).
+ * Light, cool paper and the logo's own blues: the deep blue of "AIKIDO DOJO" for every action and
+ * link, the wave blue for large type, marks and the sign-up band, the sky blue for tints.
+ * One grotesk (Golos Text). No gradients, no shadows, photographs square.
  * Token NAMES are kept from earlier versions (washi, sumi, ai, cta) so every page reads them.
  */
 :root {
-  --washi: #f3f4f2; /* paper, the ground (ink 16.8:1) */
-  --washi-2: #e8eae6; /* paper-2: the form band and quiet blocks (ink 15.3:1) */
-  --card: #fbfbfa; /* fields and anything that holds input */
-  --sumi: #101418; /* ink */
-  --ink-soft: #454c54; /* secondary text (7.9:1 on paper, 7.2:1 on paper-2 and the tints) */
-  --ink-faint: #5d646c; /* tertiary text, paper only (5.6:1) */
-  --rule: rgb(16 20 24 / 0.16); /* hairlines */
-  --rule-strong: #101418; /* the 1px ink rule that opens a section */
-  --select: #d5e2ee;
+  --washi: #f5f8fa; /* paper, a cool white (ink 16.1:1) */
+  --washi-2: #e8f1f7; /* paper-2: a pale logo blue for quiet blocks (ink 15.1:1) */
+  --card: #ffffff; /* fields, cards that hold input or classes */
+  --sumi: #0e1c2b; /* ink, a deep navy */
+  --ink-soft: #3e4c5c; /* secondary text (8.2:1 on paper, 7.7:1 on paper-2, 6.7:1+ on tints) */
+  --ink-faint: #5a6878; /* tertiary text (5.3:1 on paper) */
+  --rule: rgb(14 28 43 / 0.14); /* hairlines */
+  --rule-strong: #0e1c2b; /* the 1px ink rule that opens a section */
+  --select: #cfe6f4;
 
-  /* the one action colour and the logo's blue for small marks */
-  --ai: #0a3d66;
-  --ai-deep: #072d4c;
-  --cta: #0a3d66;
-  --cta-hover: #072d4c;
-  --logo-blue: #005e9d;
+  /* the logo's blues: deep for actions and links, wave for large type and marks, sky for tints */
+  --ai: #00589a; /* 6.9:1 on paper, white on it 7.3:1 */
+  --ai-deep: #004a84;
+  --cta: #00589a;
+  --cta-hover: #004a84;
+  --logo-blue: #0088c0; /* wave blue: large text, bars, focus ring, never small text */
+  --sky: #68b0d8;
+  --band: #00589a; /* the solid sign-up band */
+  --on-band: #ffffff;
+  --on-band-soft: #cfe6f4; /* 5.7:1 on the band */
   --error: #a3261b;
 
-  /* schedule: one colour per kind; a 10px square or 4px bar beside the label, light tints for rows */
+  /* schedule: one colour per kind, with a tint strong enough to read as colour */
   --c-kids: #0f7a70;
   --c-morning: #4fa9d8;
   --c-adults: #005e9d;
   --c-mixed: #5b4a9b;
-  --t-kids: #e2f1ef;
-  --t-morning: #e5f2fa;
-  --t-adults: #e0ebf4;
-  --t-mixed: #ebe8f4;
+  --t-kids: #d6efec;
+  --t-morning: #d9edf9;
+  --t-adults: #d7e6f3;
+  --t-mixed: #e4def4;
 
   --radius-s: 2px;
   --radius-m: 2px;
@@ -78,6 +84,10 @@
   --color-cta: var(--cta);
   --color-cta-hover: var(--cta-hover);
   --color-logo: var(--logo-blue);
+  --color-sky: var(--sky);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-on-band-soft: var(--on-band-soft);
   --color-error: var(--error);
   --color-washi: var(--washi);
   --color-washi-2: var(--washi-2);
@@ -178,6 +188,13 @@
     outline: 2px solid var(--logo-blue);
     outline-offset: 3px;
     border-radius: 2px;
+  }
+  /* On the solid blue band the ring turns white (the wave blue would vanish there). */
+  .bg-band :focus-visible {
+    outline-color: #fff;
+  }
+  .bg-band .bg-card :focus-visible {
+    outline-color: var(--logo-blue);
   }
 
   img {

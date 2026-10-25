@@ -1,80 +1,101 @@
+"use client";
+
 import Link from "next/link";
+import type { CSSProperties } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
-import type { ClassSlot } from "@/content/schedule";
-import { classKinds, kindOf, restDays, slotId, slotsForDay, weekdays } from "@/content/schedule";
+import type { ClassKind, ClassSlot, Weekday } from "@/content/schedule";
+import { kindOf, slotId, slotsForDay, sofiaWeekday, weekdays } from "@/content/schedule";
 import type { Locale } from "@/lib/site";
 import { localePath } from "@/lib/site";
 import { t } from "@/lib/i18n";
 
-const bookLabel = { bg: "Запази този час", en: "Book this class" } as const;
+/** What a visitor filters by: the audience, not the colour. Adults include the morning class. */
+type Filter = "all" | "kids" | "adults" | "mixed";
+const FILTERS: readonly Filter[] = ["all", "kids", "adults", "mixed"];
+const inFilter = (kind: ClassKind, filter: Filter) => filter === "all" || kind === filter || (filter === "adults" && kind === "morning");
 
-/** Every class in the timetable opens the free-class form with that class chosen. */
+const copy = {
+  bg: { all: "Всички", kids: "Деца", adults: "Възрастни", mixed: "Смесена", today: "Днес", none: "Няма тренировка", book: "Запази" },
+  en: { all: "All", kids: "Children", adults: "Adults", mixed: "Mixed", today: "Today", none: "No class", book: "Book" },
+} as const;
+
+/** Today in Varna, read only after hydration (0 on the server), refreshed every minute. */
+const subscribe = (onChange: () => void) => {
+  const id = window.setInterval(onChange, 60_000);
+  return () => window.clearInterval(id);
+};
+const getToday = () => sofiaWeekday();
+const getServerToday = () => 0;
+
 const bookHref = (locale: Locale, slot: ClassSlot) => `${localePath(locale, "/free-training")}?slot=${encodeURIComponent(slotId(slot))}`;
 
-function Entry({ slot, locale }: { slot: ClassSlot; locale: Locale }) {
+function ClassCard({ slot, locale }: { slot: ClassSlot; locale: Locale }) {
   const d = t(locale);
   const kind = kindOf(slot);
   const note = d.kinds[kind].note;
   return (
-    <Link
-      href={bookHref(locale, slot)}
-      data-kind={kind}
-      className="group grid min-h-[3.25rem] grid-cols-[10px_auto_1fr] items-center gap-x-4 py-2 transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.99] sm:grid-cols-[10px_9rem_1fr_auto]"
-    >
-      <span aria-hidden className="kind-square" />
-      <time className="time-figure whitespace-nowrap">
-        {slot.start} {locale === "bg" ? "до" : "to"} {slot.end}
-      </time>
-      <span className="leading-snug">
-        <span className="font-medium">{d.kinds[kind].label}</span>
-        {note && <span className="text-ink-soft">, {note}</span>}
+    <Link href={bookHref(locale, slot)} data-kind={kind} className="wk-card group">
+      <span className="wk-time">
+        <time>{slot.start}</time>
+        <span className="wk-end">
+          {locale === "bg" ? "до" : "to"} {slot.end}
+        </span>
       </span>
-      <span className="col-span-full inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-ai max-sm:hidden sm:col-span-1">
-        <span className="underline-offset-4 group-hover:underline">{bookLabel[locale]}</span>
-        <ArrowRight size={16} weight="light" aria-hidden className="transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5" />
+      <span className="wk-kind">{d.kinds[kind].label}</span>
+      {note && <span className="wk-note">{note}</span>}
+      <span className="wk-book">
+        {copy[locale].book}
+        <ArrowRight size={18} weight="bold" aria-hidden className="transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5" />
       </span>
     </Link>
   );
 }
 
-export function KindLegend({ locale, className = "" }: { locale: Locale; className?: string }) {
-  const d = t(locale);
-  return (
-    <ul aria-label={locale === "bg" ? "Видове тренировки" : "Class types"} className={`flex flex-wrap gap-x-8 gap-y-2 text-[0.9375rem] text-ink-soft ${className}`}>
-      {classKinds.map((k) => (
-        <li key={k} data-kind={k} className="inline-flex items-center gap-2">
-          <span aria-hidden className="kind-square" />
-          {d.kinds[k].label}
-          {d.kinds[k].note && `, ${d.kinds[k].note}`}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /**
- * The week as an agenda: one ruled row per weekday, the classes as lines under it, each a 44px+
- * link that books itself. The kind colour is a 10px square beside a written label, never the cue.
+ * The week, built to be understood at a glance. A row of audience buttons narrows it to one group;
+ * desktop shows seven day columns of colour cards (the time large, the group named, one tap books it),
+ * phones show one row per class with the rest days last. Today is marked. Without JS every class shows.
  */
 export function WeekSchedule({ locale }: { locale: Locale }) {
+  const c = copy[locale];
   const d = t(locale);
+  const [filter, setFilter] = useState<Filter>("all");
+  const today = useSyncExternalStore(subscribe, getToday, getServerToday) as Weekday | 0;
+  // Desktop: rest days get a narrow column so the class columns have room.
+  const columns = { "--wk-cols": weekdays.map((day) => (slotsForDay(day).length ? "minmax(0,1fr)" : "minmax(0,0.6fr)")).join(" ") } as CSSProperties;
 
   return (
-    <div>
-      <ol className="timetable border-t border-sumi">
+    <div className="wk">
+      <div role="group" aria-label={locale === "bg" ? "Покажи тренировките за" : "Show classes for"} className="wk-filters" data-print-hide="">
+        {FILTERS.map((f) => (
+          <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} data-kind={f === "all" ? undefined : f} className="wk-filter">
+            {f !== "all" && <span aria-hidden className="kind-square" />}
+            {c[f]}
+          </button>
+        ))}
+      </div>
+
+      <ol className="timetable wk-grid" style={columns}>
         {weekdays.map((day) => {
-          const slots = slotsForDay(day);
-          const isRest = restDays.includes(day);
+          const all = slotsForDay(day);
+          const slots = all.filter((s) => inFilter(kindOf(s), filter));
+          const isToday = today === day;
           return (
-            <li key={day} className="grid gap-x-8 gap-y-1 border-b border-rule py-3 md:grid-cols-[13rem_1fr] md:py-4">
-              <p className={`pt-1 text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] font-medium tracking-[-0.01em] ${isRest ? "text-ink-faint" : ""}`}>{d.days[day]}</p>
-              {slots.length === 0 ? (
-                <p className="flex min-h-11 items-center text-ink-faint">{d.rest}</p>
+            <li key={day} className="wk-day" data-today={isToday || undefined} data-rest={all.length === 0 || undefined}>
+              <p className="wk-day-name">
+                <span>{d.days[day]}</span>
+                {isToday && <span className="wk-today">{c.today}</span>}
+              </p>
+              {all.length === 0 ? (
+                <p className="wk-empty">{d.rest}</p>
+              ) : slots.length === 0 ? (
+                <p className="wk-empty">{c.none}</p>
               ) : (
-                <ul>
+                <ul className="wk-cards">
                   {slots.map((slot) => (
-                    <li key={slot.start} className="border-rule [&:not(:first-child)]:border-t">
-                      <Entry slot={slot} locale={locale} />
+                    <li key={slot.start}>
+                      <ClassCard slot={slot} locale={locale} />
                     </li>
                   ))}
                 </ul>
@@ -83,7 +104,7 @@ export function WeekSchedule({ locale }: { locale: Locale }) {
           );
         })}
       </ol>
-      <KindLegend locale={locale} className="mt-5" />
+
     </div>
   );
 }

@@ -10,7 +10,6 @@ import { FaqSection } from "./FaqSection";
 import { Gallery } from "./Gallery";
 import { Hero } from "./Hero";
 import { Instructor } from "./Instructor";
-import { NextStrip } from "./NextStrip";
 import { ScheduleSection } from "./ScheduleSection";
 import { SignUpBand } from "./SignUpBand";
 
@@ -26,7 +25,6 @@ export function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       <Hero locale={locale} />
-      <NextStrip locale={locale} />
       <AikidoSection locale={locale} />
       <ScheduleSection locale={locale} />
       <Instructor locale={locale} />

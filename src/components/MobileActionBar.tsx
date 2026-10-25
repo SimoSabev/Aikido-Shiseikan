@@ -13,7 +13,7 @@ import { t } from "@/lib/i18n";
 const HERO_CTA = "[data-hero-cta]";
 const FORM_TARGETS = "#zapishi-se, form";
 /** Pages that already are the sign-up form: the bar would only cover it. */
-const FORM_PAGES = /\/(free-training|курс)\/?$/;
+const FORM_PAGES = /\/(free-training|курс|програма)\/?$/;
 
 /**
  * Phones: the call + sign-up bar. It never repeats the hero button: it slides

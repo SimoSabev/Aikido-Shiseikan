@@ -9,9 +9,9 @@ Full rules: `dojo/brand.md`. Tokens: `src/app/globals.css`. Decision and reasoni
 
 ## Non-negotiables
 - Redesign v3 "Поклон", chosen 2026-10-15 on the owner's brief. It replaced design v2 "paper, ink, seal" (history only).
-- Light only. Paper `#f3f4f2`, paper-2 `#e8eae6`, ink `#101418`, ONE action colour `#0a3d66` (hover `#072d4c`) for the button and every link, logo blue `#005e9d` only for small marks (focus ring, active nav). No gradients at all (not even scrims over photos), no shadows.
+- Light only. Paper `#f5f8fa`, paper-2 `#e8f1f7`, ink `#0e1c2b`, ONE action colour `#00589a` (hover `#004a84`) for the button, every link and the solid sign-up band, logo wave blue `#0088c0` and sky `#68b0d8` only for marks (offer bar, today's column, focus ring), never text. No gradients at all (not even scrims over photos), no shadows.
 - Type: Golos Text only (400/500/600, `--font-golos`). No italics, no second display face.
-- The home first screen names the dojo and the teacher, carries the offer, the one button with the phone and the credentials (VI дан Айкикай, from 1990, AWA) in one ruled row, and shows the seiza photograph.
+- The home first screen names the dojo and the teacher, carries the offer, the one button with the phone and the credentials (VI дан Айкикай, from 1990, AWA) in one ruled row, and shows our photograph of the throw under the 合氣道 scroll (`throw-bw-7` portrait on desktop, `hero-throw-bw-1` landscape on phones).
 - Schedule kinds: деца (teal `#0f7a70`), възрастни (indigo `#005e9d`), възрастни сутрин (sky `#4fa9d8`), смесена (violet `#5b4a9b`). Never "family" or "семейно". Squares or 4px bars beside written labels; light tints only in the next-class rows and the chosen group.
 - One CTA label: **Запиши се безплатно** / **Book your free class**. Secondary actions are `TextLink` / `linkClass`.
 - Sections open with one 1px ink rule (`ChapterHead`, `ChapterSplit`, `PageHero`); no eyebrows on every section.

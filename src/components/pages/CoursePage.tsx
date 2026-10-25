@@ -70,7 +70,7 @@ export function CoursePage({ locale }: Props) {
         <div className="container-x">
           <ChapterHead id="course-form" title={c.formTitle} lead={c.formLead} />
           <div className="mt-[var(--s-7)] grid gap-12 lg:grid-cols-12 lg:gap-x-12">
-            <div className="lg:col-span-6">
+            <div className="rounded-[var(--radius-s)] border-t-4 border-ai bg-card p-5 sm:p-8 lg:col-span-6">
               <BookingForm locale={locale} kind="course" />
             </div>
             <aside className="lg:col-span-5 lg:col-start-8" aria-label={c.contact}>

@@ -9,7 +9,11 @@
   gap: 0.5rem;
 }
 .nx-row {
+  display: flex;
   min-height: 3.5rem;
+}
+.nx-row > * {
+  flex: 1;
 }
 .nx-link {
   display: flex;

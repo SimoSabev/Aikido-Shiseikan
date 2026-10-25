@@ -107,3 +107,8 @@ export function slotId(slot: ClassSlot): string {
 export function slotById(id: string): ClassSlot | undefined {
   return schedule.find((s) => slotId(s) === id);
 }
+
+/** The weekday in Varna right now (1 = Monday … 7 = Sunday), for marking "today" in the timetable. */
+export function sofiaWeekday(date: Date = new Date()): Weekday {
+  return sofiaNow(date).day;
+}

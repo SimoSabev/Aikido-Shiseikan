@@ -4,7 +4,6 @@ import { BookingForm } from "@/components/booking/BookingForm";
 import { PageHero } from "@/components/PageHero";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FirstSteps } from "@/components/home/FirstSteps";
-import { linkClass } from "@/components/ui";
 import type { Locale } from "@/lib/site";
 import { dojo } from "@/lib/site";
 import { t } from "@/lib/i18n";
@@ -41,16 +40,16 @@ export function FreeTrainingPage({ locale }: Props) {
     <>
       <PageHero title={c.title} lead={c.lead} isSplit />
 
-      <section id="zapishi-se" className="scroll-mt-24 border-t border-sumi bg-washi-2 py-[var(--section)]" aria-label={d.cta.freeClass}>
+      <section id="zapishi-se" className="scroll-mt-24 bg-band py-[var(--section)] text-on-band" aria-label={d.cta.freeClass}>
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-x-12">
-          <div className="lg:col-span-7">
+          <div className="rounded-[var(--radius-s)] bg-card p-5 text-ink sm:p-8 lg:col-span-7">
             <BookingForm locale={locale} kind="free-training" />
           </div>
           <div className="lg:col-span-4 lg:col-start-9">
-            <FirstSteps locale={locale} />
-            <p className="mt-6 text-ink-soft">
+            <FirstSteps locale={locale} onBand />
+            <p className="mt-6 text-on-band-soft">
               {c.orCall}{" "}
-              <a href={dojo.phoneHref} className={linkClass}>
+              <a href={dojo.phoneHref} className="inline-flex min-h-11 items-center font-semibold text-on-band underline underline-offset-4">
                 {d.cta.call}: {dojo.phone}
               </a>
             </p>

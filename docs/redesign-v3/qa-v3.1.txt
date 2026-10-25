@@ -1,0 +1,23 @@
+
+CHECK                                         RESULT  DETAIL
+tsc --noEmit                                  PASS    
+eslint --max-warnings 0                       PASS    
+next build                                    PASS    
+verify-urls 97/97                             PASS    97/97 OK
+no horizontal overflow (7 widths x pages)     PASS    
+no console errors or page errors              PASS    
+reduced-motion shows all content              PASS    
+no-JS shows all content                       PASS    
+avoid-ai-design: 0 P0, 0 P1                   PASS    P0 0, P1 0
+
+ALL CHECKS PASSED (0 skipped)
+PASS  ?slot= from next-class rows (1440)  (/free-training?slot=2-19:00 -> "Избран час: Вторник, 19:00")
+PASS  ?slot= from timetable (1440)  (/free-training?slot=2-07:00 -> "Избран час: Вторник, 07:00")
+PASS  ?slot= from hero rows (390)  (/free-training?slot=2-19:00 -> "Избран час: Вторник, 19:00")
+PASS  ?slot= from timetable (390)  (/free-training?slot=2-07:00 -> "Избран час: Вторник, 07:00")
+PASS  tab order: group, name, phone, age, then send  (group > firstName > phone > age > Запиши се безплатно > или се обадете: +359 888 > Политика за поверителнос > Обади се: +359 888 00556)
+PASS  empty submit shows inline errors and focuses the first  (3 errors, focus on firstName)
+PASS  wrong phone is flagged when the field is left
+PASS  filled submit shows an outcome with the phone, focused  (Заявката не се изпрати. Опитайте отново или ни се обадете: +359 888 005561)
+PASS  API answers 429 after repeated requests  (502,502,502,502,429,429)
+PASS  phone bar hidden beside the hero button, shown after it

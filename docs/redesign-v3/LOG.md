@@ -37,3 +37,10 @@ Re-read this after any context summary. Branch `redesign-v3`.
 
 ## Open problems
 - None blocking. Owner questions Q53 to Q55 added; Q1, Q7, Q12, Q34, Q43, Q46 still open.
+
+## v3.1 (2026-10-25, overnight, owner's request)
+- Owner: change the seiza hero photo, the schedule is bad (make it modern, easy, professional), use saturated colour like the logo.
+- Next.js 16.4.0 had critical security advisories (builds failed every other run with a security fatal error): upgraded to 16.4.3 (commit `36014ff`).
+- Logo-blue palette, throw photograph in the hero (unroll entrance), filterable timetable (`WeekSchedule.tsx`, new `schedule.css`), solid blue sign-up band on home and /free-training, white form card on /курс, NextStrip removed (the hero carries the next classes).
+- Critics: slop-critic and mobile-conversion-critic. Applied: narrow rest-day columns, transparent day columns under an ink rule, no duplicate legend, next classes right under the hero button, credentials under a hairline, rest days last and filters in one row on phones, phone bar hidden on /програма.
+- QA: `npm run qa` all PASS (97/97), `scripts/flows.mjs` all PASS, filter buttons checked in Chrome (all 9, Деца 2, Възрастни 6, Смесена 1). Results `qa-v3.1.txt`, screenshots `shots/v3.1/`.
