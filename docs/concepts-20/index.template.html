@@ -1,0 +1,129 @@
+<title>Шисейкан: 20 концепции</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a picker list beside one large live viewer; on phones the list, then the viewer. */
+:root {
+  --bg: #f5f8fa; --panel: #ffffff; --line: rgb(14 28 43 / 0.14); --fg: #0e1c2b; --soft: #3e4c5c;
+  --accent: #00589a; --accent-hover: #004a84; --mark: #0088c0; --sel: #e8f1f7;
+  --font: "Golos Text", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b1724; --panel: #102236; --line: rgb(220 232 245 / 0.16); --fg: #e8f0f7; --soft: #a9b9c9; --accent: #5fb3e6; --accent-hover: #8ccaf0; --mark: #68b0d8; --sel: #16304a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0b1724; --panel: #102236; --line: rgb(220 232 245 / 0.16); --fg: #e8f0f7; --soft: #a9b9c9; --accent: #5fb3e6; --accent-hover: #8ccaf0; --mark: #68b0d8; --sel: #16304a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font); }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { padding-block: 20px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+header.top h1 { margin: 0; font-size: clamp(1.4rem, 1rem + 1.4vw, 2rem); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+header.top p { margin: 0; color: var(--soft); max-width: 70ch; }
+.app { display: grid; gap: 16px; padding-block: 16px 24px; }
+@media (min-width: 1100px) { .app { grid-template-columns: 340px minmax(0, 1fr); align-items: start; } }
+.list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 1100px) { .list { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px); overflow-y: auto; padding-right: 4px; } }
+@media (min-width: 640px) and (max-width: 1099px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.item button { width: 100%; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: start; text-align: left; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: inherit; font: inherit; cursor: pointer; min-height: 44px; }
+.item button:hover { border-color: var(--accent); }
+.item button[aria-current="true"] { border-color: var(--accent); background: var(--sel); box-shadow: inset 4px 0 0 var(--accent); }
+.item button:focus-visible, .bar a:focus-visible, .bar button:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.thumb { width: 112px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); display: block; max-width: 100%; }
+.meta { min-width: 0; display: grid; gap: 2px; }
+.num { font-size: 0.8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.name { font-weight: 600; line-height: 1.25; }
+.tag { font-size: 0.875rem; color: var(--soft); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.viewer { display: grid; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.bar h2 { margin: 0; font-size: 1.25rem; font-weight: 600; min-width: 0; }
+.bar p { margin: 0; color: var(--soft); flex-basis: 100%; max-width: 80ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.seg button, .step { min-height: 40px; padding: 0 14px; border: 0; background: var(--panel); color: var(--fg); font: inherit; font-weight: 500; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.step { border: 1px solid var(--line); border-radius: 4px; }
+.open { color: var(--accent); font-weight: 600; text-underline-offset: 3px; min-height: 40px; display: inline-flex; align-items: center; }
+.open:hover { color: var(--accent-hover); }
+.stage { background: var(--sel); border: 1px solid var(--line); border-radius: 4px; padding: 0; display: flex; justify-content: center; overflow: hidden; }
+.stage iframe { display: block; width: 100%; height: min(82vh, 980px); border: 0; background: #fff; }
+.stage.phone { padding: 16px 0; }
+.stage.phone iframe { width: 390px; max-width: 100%; height: min(78vh, 844px); border: 1px solid var(--line); }
+footer.note { padding-block: 8px 28px; color: var(--soft); font-size: 0.875rem; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) { .item button { transition: border-color 0.15s ease, background-color 0.15s ease; } }
+</style>
+
+<header class="top wrap">
+  <h1>Шисейкан Айкидо Доджо: 20 концепции за целия сайт</h1>
+  <p>Всяка концепция е цял сайт с различна архитектура: начало, програма, курс, записване, Сенсей и доджото, новини и контакти. Изберете концепция вляво. Прегледайте я като на компютър или като на телефон, или я отворете на цял екран.</p>
+</header>
+
+<main class="app wrap">
+  <ol class="list" id="list" aria-label="Концепции"></ol>
+  <section class="viewer" aria-live="polite">
+    <div class="bar">
+      <h2 id="vname"></h2>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Изглед">
+          <button type="button" id="vDesk" aria-pressed="true">Компютър</button>
+          <button type="button" id="vPhone" aria-pressed="false">Телефон</button>
+        </div>
+        <button type="button" class="step" id="prev" aria-label="Предишна концепция">Назад</button>
+        <button type="button" class="step" id="next" aria-label="Следваща концепция">Напред</button>
+        <a class="open" id="vopen" href="#" target="_blank" rel="noopener">Отвори на цял екран</a>
+      </div>
+      <p id="vtag"></p>
+    </div>
+    <div class="stage" id="stage"><iframe id="frame" title="Концепция" loading="eager"></iframe></div>
+  </section>
+</main>
+
+<footer class="note wrap">
+  <p>Всички снимки са цветни снимки от сайта на доджото. Текстовете и фактите са само потвърдените. Формулярите в концепциите не изпращат нищо.</p>
+</footer>
+
+<script>
+const CONCEPTS = /*DATA*/[];
+const list = document.getElementById("list");
+const frame = document.getElementById("frame");
+const stage = document.getElementById("stage");
+let current = 0;
+
+CONCEPTS.forEach((c, i) => {
+  const li = document.createElement("li");
+  li.className = "item";
+  const b = document.createElement("button");
+  b.type = "button";
+  b.innerHTML = `<img class="thumb" src="${c.thumb}" alt="" loading="lazy"><span class="meta"><span class="num">${String(i + 1).padStart(2, "0")}</span><span class="name"></span><span class="tag"></span></span>`;
+  b.querySelector(".name").textContent = c.name;
+  b.querySelector(".tag").textContent = c.tagline;
+  b.addEventListener("click", () => show(i, true));
+  li.appendChild(b);
+  list.appendChild(li);
+});
+
+function show(i, fromList) {
+  current = (i + CONCEPTS.length) % CONCEPTS.length;
+  const c = CONCEPTS[current];
+  frame.src = c.file;
+  document.getElementById("vname").textContent = `${String(current + 1).padStart(2, "0")} · ${c.name}`;
+  document.getElementById("vtag").textContent = c.tagline;
+  document.getElementById("vopen").href = c.file;
+  list.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === current ? "true" : "false"));
+  try { history.replaceState(null, "", "#c" + String(current + 1).padStart(2, "0")); } catch (e) {}
+  if (fromList && window.innerWidth < 1100) stage.scrollIntoView({ block: "start" });
+}
+
+function setMode(phone) {
+  stage.classList.toggle("phone", phone);
+  document.getElementById("vDesk").setAttribute("aria-pressed", String(!phone));
+  document.getElementById("vPhone").setAttribute("aria-pressed", String(phone));
+}
+document.getElementById("vDesk").addEventListener("click", () => setMode(false));
+document.getElementById("vPhone").addEventListener("click", () => setMode(true));
+document.getElementById("prev").addEventListener("click", () => show(current - 1));
+document.getElementById("next").addEventListener("click", () => show(current + 1));
+
+const m = /^#c(\d{2})$/.exec(location.hash || "");
+show(m ? Math.max(0, Math.min(CONCEPTS.length - 1, Number(m[1]) - 1)) : 0);
+if (window.innerWidth < 640) setMode(true);
+</script>
