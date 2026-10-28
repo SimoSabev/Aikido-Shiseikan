@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0e1c2b">
+<title>09 · Вестник · Шисейкан</title>
+<meta name="description" content="Шисейкан Айкидо Доджо, Варна: айкидо при Сенсей Тодор Гетов. Първата тренировка е безплатна. За деца и възрастни.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --ink:#0e1c2b; --paper:#efe9dc; --paper2:#e4dccb; --paper3:#f8f5ee;
+  --link:#00589a; --link-h:#004a84; --spot:#0088c0; --sky:#68b0d8;
+  --mute:#46515f; --mute-ink:#b7c3d0; --err:#a3231f;
+  --serif:"PT Serif",Georgia,"Times New Roman",serif;
+  --sans:"Fira Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --cjk:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","MS Mincho",serif;
+  --gut:clamp(16px,4vw,40px);
+  --lk:var(--link); --focus:var(--link);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;hyphens:auto}
+img{max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--lk);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-thickness .15s,color .15s}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:50;background:var(--paper);color:var(--ink);padding:0 20px;min-height:48px;display:flex;align-items:center;font-weight:600;border:2px solid var(--ink)}
+.skip:focus{top:12px}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--gut)}
+.ink{background:var(--ink);color:var(--paper);--lk:var(--sky);--focus:var(--sky)}
+.mute{color:var(--mute)}.ink .mute{color:var(--mute-ink)}
+.sm{font-size:13px;line-height:1.45}
+.serif{font-family:var(--serif)}
+
+/* type ladder: 72 / 32 / 22 / 16 / 13 */
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.25rem,1rem + 4vw,4.5rem);line-height:1.05;hyphens:auto}
+h2{font-size:clamp(1.625rem,1.2rem + 1.2vw,2rem);line-height:1.15}
+h3{font-size:clamp(1.125rem,1rem + .5vw,1.375rem);line-height:1.25}
+p{text-wrap:pretty}
+.deck{font-size:clamp(1.125rem,1rem + .5vw,1.375rem);line-height:1.45;max-width:46ch}
+.label{display:flex;align-items:center;gap:10px;font:600 13px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lk)}
+.label::before{content:"";width:9px;height:9px;background:var(--spot);flex:none}
+.flag{margin-bottom:14px}
+hr.dbl{border:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:1px;margin:0;width:100%}
+.ink hr.dbl{border-color:var(--sky)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;background:var(--link);color:#fff;font:600 16px/1.2 var(--sans);text-decoration:none;border:1px solid var(--link);cursor:pointer;transition:background .15s,transform .12s;text-align:center}
+.btn:hover{background:var(--link-h);border-color:var(--link-h);text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn.full{display:flex;width:100%}
+.ink .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.ink .btn:hover{background:#fff;border-color:#fff}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.tel{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+/* masthead */
+.mast{border-bottom:0;position:relative}
+.mast-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding-block:14px}
+.ear{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:76px;max-width:270px;padding:8px 16px;border:1px solid rgba(239,233,220,.4);text-decoration:none;color:var(--paper);text-align:center;transition:background .15s,border-color .15s}
+.ear:hover{background:rgba(239,233,220,.08);border-color:var(--paper);text-decoration:none}
+.ear-l{justify-self:start}.ear-r{justify-self:end}
+.ear b{font:700 17px/1.25 var(--serif);text-wrap:balance}
+.ear .sm{letter-spacing:.12em;text-transform:uppercase;color:var(--mute-ink);font-weight:500}
+.brand{display:block;background:var(--paper);padding:8px 14px;width:240px;height:68px}
+.brand img{display:block;width:100%;height:100%;object-fit:contain}
+.mast-cta{display:none}
+.dateline{border-top:1px solid rgba(239,233,220,.28);min-height:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:20px;font:500 13px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);padding-block:6px}
+.dateline .dl-r{color:var(--mute-ink)}
+.dateline [lang=ja]{font-family:var(--cjk);letter-spacing:.2em;font-size:15px;color:var(--paper)}
+.dl-m{display:none;flex-basis:100%;text-transform:none;letter-spacing:0;font-weight:400;color:var(--mute-ink)}
+.mast::after{content:"";display:block;height:5px;border-top:3px solid var(--sky);border-bottom:1px solid var(--sky);transform-origin:0 50%}
+
+/* section strip */
+.strip{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--ink)}
+.strip-in{display:flex;align-items:stretch;gap:4px}
+.strip ul{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;flex:1;margin-inline:-6px}
+.strip ul::-webkit-scrollbar{display:none}
+.strip li{flex:none;scroll-snap-align:start}
+.nl-s{display:none}
+.strip a.n{position:relative;display:flex;align-items:center;min-height:44px;padding:0 14px;color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap}
+.strip a.n::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--ease)}
+.strip a.n:hover::after{transform:scaleX(1)}
+.strip a.n[aria-current=page]{background:var(--ink);color:var(--paper)}
+.strip a.n[aria-current=page]::after{display:none}
+.strip .s-r{display:flex;align-items:center;gap:18px;flex:none}
+.strip .s-r .btn{min-height:44px;padding:0 18px}
+.strip .en{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--mute);font-weight:500;text-decoration:none}
+
+/* views */
+.view{padding-block:clamp(28px,4vw,56px) clamp(40px,6vw,88px)}
+.vhead{max-width:60rem;margin-bottom:clamp(24px,3vw,40px)}
+.vhead .deck{margin-top:18px}
+h1:focus{outline:none}
+
+/* front page */
+.front{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.lead{grid-column:1/9;padding-right:clamp(20px,2.4vw,36px);border-right:1px solid var(--ink)}
+.rail{grid-column:9/13;padding-left:clamp(20px,2.4vw,36px);display:flex;flex-direction:column;gap:22px}
+.lead .deck{margin-top:18px}
+.lead-cta{display:none;margin-top:20px;gap:6px}
+.ph{position:relative}
+.ph img{display:block;width:100%;object-fit:cover;border:1px solid var(--ink);background:var(--paper2)}
+.ph figcaption{font-size:13px;line-height:1.4;color:var(--mute);padding-top:7px;max-width:70ch}
+.ink .ph img{border-color:var(--paper)}
+.r167 img{aspect-ratio:16/7}.r32 img{aspect-ratio:3/2}.r43 img{aspect-ratio:4/3}.r219 img{aspect-ratio:21/9}.r11 img{aspect-ratio:1/1}
+.lead .ph{margin-top:26px}
+.lede{columns:2 17rem;column-gap:36px;column-rule:1px solid var(--ink);margin-top:22px}
+.lede p+p{margin-top:.8em}
+.lede a{font-weight:500}
+.rail h2{font-size:clamp(1.625rem,1.2rem + 1vw,2rem)}
+.rail .block{display:flex;flex-direction:column;gap:10px}
+.nx{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.nx a{display:grid;grid-template-columns:7.6rem 1fr;gap:12px;align-items:center;min-height:50px;padding:6px 4px;border-bottom:1px solid var(--ink);color:var(--ink);text-decoration:none;transition:background .15s}
+.nx a:hover{background:var(--paper2)}
+.nx .w{font:700 17px/1.2 var(--serif);font-variant-numeric:tabular-nums}
+.nx .k{font-size:15px;line-height:1.3}
+.creds{border:1px solid var(--ink);padding:16px 18px;background:var(--paper3)}
+.creds p{margin-top:6px}
+
+.sec{padding-block:clamp(36px,5vw,72px)}
+.sec-t{padding-block:clamp(24px,3vw,40px)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px}
+.col{display:grid;grid-template-rows:auto auto auto 1fr auto;row-gap:14px;padding-inline:clamp(18px,2.2vw,34px);border-left:1px solid var(--ink)}
+.col:first-child{padding-left:0;border-left:0}.col:last-child{padding-right:0}
+@supports (grid-template-rows:subgrid){.col{grid-row:span 5;grid-template-rows:subgrid}}
+.col p.dc::first-letter{font-family:var(--serif);font-weight:700;color:var(--link);-webkit-initial-letter:3;initial-letter:3;margin-right:.12em}
+@supports not (initial-letter:3){.col p.dc::first-letter{float:left;font-size:3.4em;line-height:.8;padding:.06em .1em 0 0}}
+.col .more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+.quote{padding-block:clamp(40px,6vw,88px)}
+.quote-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,4vw,56px) 32px;align-items:end}
+.quote blockquote{grid-column:1/9;margin:0}
+.quote blockquote p{font:400 clamp(1.5rem,1rem + 1.7vw,2.5rem)/1.25 var(--serif);text-wrap:balance}
+.quote cite{display:block;margin-top:18px;font-style:normal;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute-ink)}
+.quote .side{grid-column:9/13;display:flex;flex-direction:column;gap:12px;border-left:1px solid rgba(239,233,220,.35);padding-left:28px}
+
+.two{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 32px;align-items:start}
+.two .a{grid-column:1/6}.two .b{grid-column:6/13;display:flex;flex-direction:column;gap:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s;margin-top:24px;border-top:3px solid var(--ink)}
+.steps li{counter-increment:s;padding:18px 22px 6px;border-left:1px solid var(--ink)}
+.steps li:first-child{border-left:0;padding-left:0}
+.steps li::before{content:counter(s);display:block;font:700 clamp(2rem,1.5rem + 1.4vw,2.5rem)/1 var(--serif);color:var(--link);margin-bottom:10px}
+.steps h3{margin-bottom:6px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;margin-top:22px;border-top:3px solid var(--ink)}
+details{border-bottom:1px solid var(--ink)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:10px 4px;cursor:pointer;list-style:none;font:700 clamp(1.0625rem,1rem + .4vw,1.25rem)/1.3 var(--serif);transition:background .15s}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 28px/1 var(--sans);color:var(--link);flex:none;width:24px;text-align:center}
+details[open] summary::after{content:"\2013"}
+summary:hover{background:var(--paper2)}
+details p{padding:2px 40px 18px 4px;max-width:60ch}
+.news3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;border-top:3px solid var(--ink)}
+.news3 article{padding:16px clamp(16px,2vw,30px) 10px;border-left:1px solid var(--ink);display:flex;flex-direction:column;gap:8px}
+.news3 article:first-child{padding-left:0;border-left:0}
+.news3 time,.nl time{font:500 13px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.news3 h3 a,.nl h3 a{text-decoration:none;color:var(--ink)}
+.news3 h3 a:hover,.nl h3 a:hover{text-decoration:underline;color:var(--link)}
+.partners{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink);background:var(--paper3);margin-top:20px}
+.partners[data-all]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.partners[data-teaser]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.partners li{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.partners a,.partners span.p{display:flex;align-items:center;justify-content:center;height:96px;padding:14px 20px;transition:background .15s}
+.partners a:hover{background:#fff}
+.partners img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain}
+.row-h{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* programme */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fb{min-height:48px;padding:0 20px;background:transparent;border:1px solid var(--ink);color:var(--ink);font:500 16px/1 var(--sans);cursor:pointer;transition:background .15s,color .15s,transform .12s}
+.fb:hover{background:var(--paper2)}
+.fb:active{transform:scale(.97)}
+.fb[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.week-w{container-type:inline-size;margin-top:18px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+.day{padding:0 12px 14px;border-left:1px solid var(--ink);min-width:0}
+.day:first-child{border-left:0;padding-left:0}.day:last-child{padding-right:0}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:52px;font:700 clamp(1rem,.6rem + 1vw,1.25rem)/1.2 var(--serif)}
+.day.today .dh{background:var(--ink);color:var(--paper);margin-inline:-12px;padding-inline:12px}
+.day.today:first-child .dh{margin-left:0;padding-left:12px}
+.tg{font:600 13px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.day ul{display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.cls a{display:flex;flex-direction:column;gap:2px;min-height:68px;padding:10px 12px 10px 16px;border:1px solid var(--ink);border-left-width:6px;background:var(--paper3);color:var(--ink);text-decoration:none;transition:background .15s,color .15s,transform .12s}
+.cls a:hover{background:#fff}
+.cls a:active{transform:scale(.98)}
+.cls .tm{font:700 clamp(1rem,.7rem + .7vw,1.25rem)/1.2 var(--serif);font-variant-numeric:tabular-nums}
+.cls .kd{font-size:14px;line-height:1.3}
+.cls[data-kind=deca] a{border-left-color:var(--spot)}
+.cls[data-kind=vazr] a{border-left-color:var(--ink)}
+.cls[data-kind=sutrin] a{border-left-color:var(--sky)}
+.cls[data-kind=mix] a{border-left-style:double;border-left-width:8px;border-left-color:var(--ink)}
+.cls.picked a{background:var(--link);color:#fff;border-color:var(--link)}
+.rest{font-size:14px;color:var(--mute);padding-top:12px}
+.none{font-size:14px;color:var(--mute);padding:10px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:block;width:6px;height:16px;border:1px solid var(--ink)}
+@container (max-width:960px){
+  .week{grid-template-columns:1fr}
+  .day{display:grid;grid-template-columns:7.4rem 1fr;gap:0 14px;padding:12px 0;border-left:0;border-top:1px solid var(--ink)}
+  .day:first-child{border-top:0}
+  .day:last-child{padding-right:0}
+  .dh{align-items:flex-start;flex-direction:column;justify-content:flex-start;gap:6px;min-height:0;padding-top:4px}
+  .day.today .dh{margin-inline:0;padding:6px 8px;align-self:start}
+  .day ul{padding-top:0}
+  .rest,.none{padding-top:4px}
+}
+
+/* course, form, pages */
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 36px;align-items:start}
+.split .a{grid-column:1/8;display:flex;flex-direction:column;gap:16px}
+.split .b{grid-column:8/13;display:flex;flex-direction:column;gap:24px}
+.panel .mute{color:var(--mute-ink)}
+.panel .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.panel .btn:hover{background:#fff;border-color:#fff}
+.panel{background:var(--ink);color:var(--paper);--lk:var(--sky);--focus:var(--sky);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px}
+.panel .big{font:700 clamp(1.625rem,1.2rem + 1.4vw,2rem)/1.15 var(--serif)}
+.panel .big a{color:var(--paper);text-decoration-color:var(--sky)}
+form{display:flex;flex-direction:column;gap:20px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-weight:600}
+.fld .opt{font-weight:400;color:var(--mute)}
+input,select{font:400 16px/1.4 var(--sans);color:var(--ink);background:var(--paper3);border:1px solid var(--ink);border-radius:0;min-height:52px;padding:0 14px;width:100%;transition:border-color .15s,background .15s}
+input:hover,select:hover{background:#fff}
+input:focus-visible,select:focus-visible{outline:3px solid var(--link);outline-offset:2px;background:#fff}
+input[aria-invalid=true]{border:2px solid var(--err);background:#fdf3f1}
+.err{display:flex;gap:8px;color:var(--err);font-size:15px;font-weight:500;line-height:1.4}
+.err::before{content:"!";flex:none;width:20px;height:20px;background:var(--err);color:#fff;font:700 14px/20px var(--sans);text-align:center}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.slot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 14px;border:1px solid var(--link);background:var(--paper3)}
+.slot strong{font-family:var(--serif)}
+.lnk{background:none;border:0;padding:0 4px;min-height:44px;color:var(--link);font:500 16px/1 var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lnk:hover{text-decoration-thickness:2px}
+.ok{border:3px solid var(--ink);padding:clamp(22px,3vw,36px);background:var(--paper3);display:flex;flex-direction:column;gap:12px}
+.ok h2{font-size:clamp(1.625rem,1.2rem + 1.2vw,2rem)}
+.ok:focus{outline:none}
+dl.imp{border-top:3px solid var(--ink)}
+dl.imp div{display:grid;grid-template-columns:9rem 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--ink)}
+dl.imp dt{font:600 13px/1.6 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--link)}
+dl.imp dd{font-size:16px}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;border-top:3px solid var(--ink);margin-top:20px}
+.gloss div{display:grid;grid-template-columns:7.5rem 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--ink)}
+.gloss dt{font:700 20px/1.3 var(--serif)}
+.gloss dd{font-size:16px}
+.nl{display:flex;flex-direction:column;border-top:3px solid var(--ink);margin-top:20px}
+.nl article{display:grid;grid-template-columns:10rem 1fr;gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--ink)}
+.nl article>div{display:flex;flex-direction:column;gap:6px}
+.strip3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.kj{font-family:var(--cjk);font-size:28px;line-height:1.2;letter-spacing:.1em;color:var(--link)}
+.cnt{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 32px}
+.cnt .a{grid-column:1/7}.cnt .b{grid-column:7/13}
+.cnt address{font-style:normal}
+.quiet{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px;font-size:15px}
+.quiet a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute)}
+.note-t{padding:16px 18px;border:1px solid var(--ink);background:var(--paper3);max-width:60ch}
+:target.note-t{border:3px solid var(--link)}
+.cta-band{padding-block:clamp(32px,4vw,52px)}
+.cta-band .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.cta-band h2{max-width:20ch}
+.cta-band .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px}
+html[data-now=zapis] .cta-band{display:none}
+footer.ink{padding-block:40px calc(32px + env(safe-area-inset-bottom))}
+.foot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 32px}
+.foot .f1{grid-column:1/6}.foot .f2{grid-column:6/10}.foot .f3{grid-column:10/13}
+.foot .brand{width:190px;height:54px;padding:6px 12px;margin-bottom:16px}
+.foot a{display:flex;align-items:center;min-height:44px}
+.foot p{margin-bottom:6px}
+.foot address{font-style:normal}
+.foot ul a{font-weight:500}
+
+/* motion: rest state is visible; motion only when allowed */
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rise16{from{transform:translateY(16px)}to{transform:none}}
+@keyframes rise12{from{transform:translateY(12px)}to{transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .mast::after{animation:draw .7s var(--ease) both}
+  .view h1{animation:rise16 .6s var(--ease) .1s both}
+  @supports (animation-timeline:view()){
+    .rv{animation:rise12 linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  }
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.001ms!important;animation:none!important}
+}
+
+.dock{display:none}
+/* tablet */
+@media (max-width:1080px){
+  .split,.two,.cnt,.foot,.quote-g{grid-template-columns:minmax(0,1fr)}
+  .mast-row{grid-template-columns:auto 1fr;}
+  .ear-l{display:none}
+  .ear-r{justify-self:end}
+  .strip .s-r .tel{display:none}
+  .two .a{grid-column:1/-1}.two .b{grid-column:1/-1}
+  .split .a,.split .b{grid-column:1/-1}
+  .cnt .a,.cnt .b{grid-column:1/-1}
+  .quote blockquote,.quote .side{grid-column:1/-1}
+  .quote .side{border-left:0;padding-left:0;border-top:1px solid rgba(239,233,220,.35);padding-top:20px}
+  .foot .f1,.foot .f2,.foot .f3{grid-column:1/-1}
+}
+/* phone */
+@media (max-width:860px){
+  .partners[data-all],.partners[data-teaser]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .front{display:block}
+  .lead{border-right:0;padding-right:0}
+  .rail{padding-left:0;margin-top:32px;padding-top:26px;border-top:3px solid var(--ink)}
+  .lead-cta{display:flex;flex-direction:column}
+  .lede{columns:1;column-rule:0}
+  .cols3{display:block;margin-top:20px}
+  .col{display:flex;flex-direction:column;padding:22px 0;border-left:0;border-top:1px solid var(--ink);gap:12px}
+  .col:first-child{border-top:0;padding-top:0}.col:last-child{padding-bottom:0}
+  .steps{display:block}
+  .steps li{border-left:0;padding:16px 0 12px;border-top:1px solid var(--ink)}
+  .steps li:first-child{border-top:0}
+  .faq{display:block}
+  .news3{display:block}
+  .news3 article{border-left:0;padding:16px 0;border-top:1px solid var(--ink)}
+  .news3 article:first-child{border-top:0}
+  .gloss{display:block}
+  .nl article{grid-template-columns:1fr}
+  .strip3{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .mast-row{grid-template-columns:auto 1fr;gap:12px;padding-block:10px}
+  .ear{display:none}
+  .brand{width:148px;height:44px;padding:5px 9px}
+  .mast-cta{display:inline-flex;justify-self:end;min-height:48px;padding:0 16px;font-size:15px}
+  .dateline .dl-r{display:none}
+  .dl-m{display:block}
+  .dateline{justify-content:flex-start}
+  .strip .s-r .btn{display:none}
+  .strip .en{display:none}
+  .nl-l{display:none}.nl-s{display:inline}
+  .f2{grid-template-columns:1fr}
+  dl.imp div{grid-template-columns:1fr;gap:0}
+  .gloss div{grid-template-columns:6.2rem 1fr}
+  .btn.full-m{display:flex;width:100%}
+}
+@media (max-width:720px){
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  html[data-now=zapis] body{padding-bottom:0}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:3px solid var(--sky)}
+  html[data-now=zapis] .dock{display:none}
+  .dock .btn{flex:1;min-height:48px;padding:0 12px;font-size:15px}
+  .dock .dt{flex:none;display:flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:0 16px;border:1px solid rgba(239,233,220,.55);color:var(--paper);font-weight:600;text-decoration:none}
+  .dock .dt:active{transform:scale(.97)}
+}
+@media (max-width:420px){
+  .strip a.n{padding:0 12px}
+  .strip a.n::after{left:12px;right:12px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#glavno">Към съдържанието</a>
+
+<header class="mast ink">
+  <div class="wrap">
+    <div class="mast-row">
+      <a class="ear ear-l" href="#zapis" id="ear-l"><span class="sm">Първа стъпка</span><b>Първата тренировка е безплатна.</b></a>
+      <a class="brand" href="#nachalo" aria-label="Шисейкан Айкидо Доджо, към първа страница"><img src="../assets/brand/wordmark.png" width="1600" height="455" alt="Shiseikan Aikido Dojo"></a>
+      <a class="ear ear-r" href="#programa" id="ear-r" data-next="1"><span class="sm">Следваща тренировка</span><b>Вижте програмата</b></a>
+      <a class="btn mast-cta" href="#zapis">Запиши се безплатно</a>
+    </div>
+    <div class="dateline">
+      <span><span class="dl-city">Варна</span><span id="dl-date"></span></span>
+      <span class="dl-r"><span lang="ja">合氣道</span> &nbsp; Шисейкан Айкидо Доджо</span>
+      <span class="dl-m">Първата тренировка е безплатна.<span id="dl-next"></span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="strip" aria-label="Раздели">
+  <div class="wrap strip-in">
+    <ul>
+      <li><a class="n" href="#nachalo" data-nav="nachalo"><span class="nl-l">Първа страница</span><span class="nl-s">Начало</span></a></li>
+      <li><a class="n" href="#programa" data-nav="programa">Програма</a></li>
+      <li><a class="n" href="#kurs" data-nav="kurs">Курс</a></li>
+      <li><a class="n" href="#zapis" data-nav="zapis">Запис</a></li>
+      <li><a class="n" href="#sensei" data-nav="sensei">Сенсей и доджото</a></li>
+      <li><a class="n" href="#novini" data-nav="novini">Новини</a></li>
+      <li><a class="n" href="#kontakti" data-nav="kontakti">Контакти</a></li>
+    </ul>
+    <div class="s-r">
+      <a class="tel" href="tel:+359888005561">+359 888 005561</a>
+      <a class="btn" href="#zapis">Запиши се безплатно</a>
+      <a class="en" href="#nachalo" lang="en" aria-disabled="true" title="Английската версия не е част от концепцията">EN</a>
+    </div>
+  </div>
+</nav>
+
+<main id="glavno">
+
+<!-- 1. НАЧАЛО -->
+<section id="nachalo" class="view" data-view data-title="Първа страница">
+  <div class="wrap">
+    <div class="front">
+      <div class="lead">
+        <h1 tabindex="-1">Айкидо във Варна, при Сенсей Тодор Гетов.</h1>
+        <p class="deck">Първата тренировка е безплатна. За деца и възрастни. Не са нужни опит и специална подготовка.</p>
+        <div class="lead-cta">
+          <a class="btn full" href="#zapis">Запиши се безплатно</a>
+          <a class="tel" href="tel:+359888005561">Обади се: +359 888 005561</a>
+        </div>
+        <figure class="ph r167">
+          <img src="../assets/photos/adults-practice-1.webp" width="1800" height="1198" alt="Практикуващ над партньор след хвърляне" style="object-position:40% 55%" fetchpriority="high">
+          <figcaption aria-hidden="true">Практикуващ над партньор след хвърляне</figcaption>
+        </figure>
+        <div class="lede">
+          <p>Шисейкан Айкидо Доджо тренира във Варна. Главен инструктор е Тодор Гетов, VI дан Айкикай, който практикува айкидо от 1990 г.</p>
+          <p>Айкидо е традиционно японско бойно изкуство, създадено от О’Сенсей Морихей Уешиба. <a href="#sensei">Повече за Сенсей и доджото</a>.</p>
+        </div>
+      </div>
+      <aside class="rail" aria-label="Първата тренировка">
+        <div class="block">
+          <h2>Първата тренировка е безплатна.</h2>
+          <p>Елате, вижте залата и решете спокойно. Кимоно не е нужно.</p>
+          <a class="btn full" href="#zapis">Запиши се безплатно</a>
+          <a class="tel" href="tel:+359888005561">Обади се: +359 888 005561</a>
+        </div>
+        <div class="block">
+          <hr class="dbl">
+          <h3>Следващи тренировки</h3>
+          <div class="nx" data-next="3">
+            <a href="#zapis" data-slot="Вторник 07:00, Възрастни сутрин" data-group="sutrin"><span class="w">Вт, 07:00</span><span class="k">Възрастни сутрин</span></a>
+            <a href="#zapis" data-slot="Вторник 19:00, Деца" data-group="deca"><span class="w">Вт, 19:00</span><span class="k">Деца</span></a>
+            <a href="#zapis" data-slot="Вторник 20:00, Възрастни" data-group="vazr"><span class="w">Вт, 20:00</span><span class="k">Възрастни</span></a>
+          </div>
+          <a class="more" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600" href="#programa">Виж цялата програма</a>
+        </div>
+        <div class="creds">
+          <span class="label">Сенсей</span>
+          <p>VI дан Айкикай, практикува айкидо от 1990 г. Шисейкан е част от Aikido World Alliance.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <hr class="dbl">
+    <div class="row-h" style="margin-top:26px"><h2>Кой тренира при нас</h2><a href="#programa" class="tel">Виж програмата</a></div>
+    <div class="cols3">
+      <article class="col rv">
+        <figure class="ph r32"><img loading="lazy" decoding="async" src="../assets/photos/kids-class-wide.webp" width="1800" height="1350" alt="Деца се покланят в голямата зала" style="object-position:60% 65%"><figcaption aria-hidden="true">Деца се покланят в голямата зала</figcaption></figure>
+        <h3>Деца</h3>
+        <p class="dc">Координация, дисциплина и самообладание. Децата тренират във вторник и четвъртък от 19:00 до 20:00, а всяка тренировка е един час. Първата е безплатна.</p>
+        <a class="more" href="#programa" data-filter="deca">Часове за деца</a>
+      </article>
+      <article class="col rv">
+        <figure class="ph r32"><img loading="lazy" decoding="async" src="../assets/photos/adults-wrist-grab.webp" width="1800" height="1198" alt="Двама практикуващи упражняват хват за китка" style="object-position:55% 50%"><figcaption aria-hidden="true">Двама практикуващи упражняват хват за китка</figcaption></figure>
+        <h3>Възрастни</h3>
+        <p class="dc">Сутрешни, вечерни и уикенд тренировки за поддържане на форма и техника. Сутрин във вторник и четвъртък от 07:00, вечер от 20:00, в събота от 10:00. Не са нужни опит и специална подготовка.</p>
+        <a class="more" href="#programa" data-filter="vazr">Часове за възрастни</a>
+      </article>
+      <article class="col rv">
+        <figure class="ph r32"><img loading="lazy" decoding="async" src="../assets/photos/kids-ukemi-help.webp" width="1800" height="1350" alt="По-голям ученик помага на дете при падане" style="object-position:55% 40%"><figcaption aria-hidden="true">По-голям ученик помага на дете при падане</figcaption></figure>
+        <h3>Смесена</h3>
+        <p class="dc">В неделя от 10:00 децата и възрастните тренират заедно. Тренировката е един час. Спортен екип е достатъчен, а кимоно не е нужно за първата тренировка.</p>
+        <a class="more" href="#programa" data-filter="mix">Неделната тренировка</a>
+      </article>
+    </div>
+  </div>
+
+  <div class="quote ink">
+    <div class="wrap">
+      <hr class="dbl" style="margin-bottom:clamp(28px,4vw,52px)">
+      <div class="quote-g">
+        <blockquote class="rv">
+          <p>„Обучението в айкидо не акцентува към боя и състезателния принцип. Подпомагат се лидерските умения, работата в екип и вземането на решения, за които се носи отговорност.“</p>
+          <cite>Из философията на доджото</cite>
+        </blockquote>
+        <div class="side">
+          <p>Бойните знания развиват защитните навици и поведението в житейски ситуации.</p>
+          <a href="#sensei" class="tel">Философията на доджото</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="two">
+      <div class="a rv">
+        <figure class="ph r32"><img loading="lazy" decoding="async" src="../assets/photos/kids-group-sensei.webp" width="1800" height="1198" alt="Сенсей с детската група в залата" style="object-position:45% 55%"><figcaption aria-hidden="true">Сенсей с детската група в залата</figcaption></figure>
+      </div>
+      <div class="b rv">
+        <h2>Сенсей Тодор Гетов</h2>
+        <p class="deck">Основател и главен инструктор на Шисейкан Айкидо Доджо. VI дан Айкикай, практикува айкидо от 1990 г.</p>
+        <p>Обучението е насочено към „стабилна техническа основа и дългосрочен напредък в практиката“, както го описва самото доджо. Шисейкан е част от Aikido World Alliance (AWA), основана през 2005 г. от Шихан Андрю Сато, VII дан Айкикай.</p>
+        <p><a class="tel" href="#sensei">Сенсей и доджото</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap sec-t">
+    <hr class="dbl">
+    <h2 style="margin-top:26px">Как става първата тренировка</h2>
+    <ol class="steps">
+      <li><h3>Изпращате заявка</h3><p>Име, телефон и възраст. Можете да изберете и час от програмата.</p></li>
+      <li><h3>Обаждаме се</h3><p>Ще ви се обадим, за да изберем удобен ден и група.</p></li>
+      <li><h3>Идвате с удобни дрехи</h3><p>Спортен екип е достатъчен. Кимоно не е нужно за първата тренировка.</p></li>
+      <li><h3>Решавате спокойно</h3><p>Първата тренировка е безплатна. Ако ви хареса, продължавате в група.</p></li>
+    </ol>
+  </div>
+
+  <div class="wrap sec">
+    <div class="row-h"><h2>Често задавани въпроси</h2></div>
+    <div class="faq">
+      <div>
+        <details><summary>Какво да облека на първата тренировка?</summary><p>Достатъчен е спортен екип. Кимоно не е нужно за първата тренировка.</p></details>
+        <details><summary>Трябва ли да съм във форма или гъвкав?</summary><p>Не. Не са нужни опит и специална подготовка. Заниманията развиват координация, гъвкавост и издръжливост.</p></details>
+        <details><summary>Наистина ли първата тренировка е безплатна?</summary><p>Първата тренировка е безплатна. Елате, вижте залата и решете спокойно.</p></details>
+      </div>
+      <div>
+        <details><summary>Защо няма състезания?</summary><p>Обучението в айкидо не акцентува към боя и състезателния принцип. Подпомагат се лидерските умения, работата в екип и вземането на решения, за които се носи отговорност.</p></details>
+        <details><summary>Как да се запиша?</summary><p>Попълнете <a href="#zapis">формуляра</a> или се обадете на <a href="tel:+359888005561">+359 888 005561</a>. Ще ви се обадим, за да изберем удобен ден.</p></details>
+        <details><summary>Мога ли първо да се обадя?</summary><p>Да. Обадете се на <a href="tel:+359888005561">+359 888 005561</a>. Това е телефонът на главния инструктор Тодор Гетов.</p></details>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap sec-t">
+    <hr class="dbl">
+    <div class="row-h" style="margin-top:26px"><h2>Новини и семинари</h2><a class="tel" href="#novini">Всички новини</a></div>
+    <div class="news3">
+      <article class="rv"><time datetime="2026-07-14">14 юли 2026</time><h3><a href="#statia">Годишен Летен семинар по Айкидо – Варна, България (5–7 юни 2026)</a></h3></article>
+      <article class="rv"><time datetime="2026-06-23">23 юни 2026</time><h3><a href="#novini">Ролята на партньорствата в айкидо</a></h3></article>
+      <article class="rv"><time datetime="2025-10-12">12 октомври 2025</time><h3><a href="#novini">Нов Курс за начинаещи - малки и големи</a></h3></article>
+    </div>
+  </div>
+
+  <div class="wrap sec-t">
+    <div class="row-h"><h3>Партньори</h3><a class="tel" href="#kontakti">Всички партньори</a></div>
+    <ul class="partners" data-teaser="5">
+<li><a href="https://toprentacar.bg/" target="_blank" rel="noopener noreferrer" aria-label="Top Rent-a-Car (нов раздел)"><img src="../assets/partners/top-rent-a-car.png" width="200" height="90" alt="Top Rent-a-Car" loading="lazy" decoding="async"></a></li>
+<li><a href="https://bulimot.imot.bg/" target="_blank" rel="noopener noreferrer" aria-label="Бул Имот (нов раздел)"><img src="../assets/partners/bul-imot.png" width="200" height="90" alt="Бул Имот" loading="lazy" decoding="async"></a></li>
+<li><a href="https://www.silexart.com/" target="_blank" rel="noopener noreferrer" aria-label="Силекс Арт (нов раздел)"><img src="../assets/partners/silex-art.png" width="200" height="90" alt="Силекс Арт" loading="lazy" decoding="async"></a></li>
+<li><a href="https://plasico.bg/" target="_blank" rel="noopener noreferrer" aria-label="Plasico IT Superstore (нов раздел)"><img src="../assets/partners/plasico.png" width="200" height="90" alt="Plasico IT Superstore" loading="lazy" decoding="async"></a></li>
+<li><a href="https://enterpryzeconsulting.com/" target="_blank" rel="noopener noreferrer" aria-label="Enterpryze Consulting (нов раздел)"><img src="../assets/partners/enterpryze-consulting.png" width="200" height="90" alt="Enterpryze Consulting" loading="lazy" decoding="async"></a></li>
+</ul>
+  </div>
+</section>
+
+<!-- 2. ПРОГРАМА -->
+<section id="programa" class="view" data-view data-title="Програма">
+  <div class="wrap">
+    <header class="vhead">
+      <h1 tabindex="-1">Програмата за седмицата</h1>
+      <p class="deck">Всяка тренировка е един час. Понеделник и петък са почивни дни. Изберете час и той се записва във формуляра.</p>
+    </header>
+    <div class="filters" role="group" aria-label="Покажи по група">
+      <button type="button" class="fb" data-f="all" aria-pressed="true">Всички</button>
+      <button type="button" class="fb" data-f="deca" aria-pressed="false">Деца</button>
+      <button type="button" class="fb" data-f="vazr" aria-pressed="false">Възрастни</button>
+      <button type="button" class="fb" data-f="sutrin" aria-pressed="false">Възрастни сутрин</button>
+      <button type="button" class="fb" data-f="mix" aria-pressed="false">Смесена</button>
+    </div>
+    <p class="sm mute" id="f-status" role="status">Показани са всички тренировки.</p>
+    <div class="week-w">
+      <div class="week" id="week">
+        <div class="day" data-d="0"><h2 class="dh">Понеделник</h2><p class="rest">Почивен ден</p></div>
+        <div class="day" data-d="1"><h2 class="dh">Вторник</h2><ul>
+          <li class="cls" data-kind="sutrin" data-d="1" data-t="07:00"><a href="#zapis" data-slot="Вторник 07:00, Възрастни сутрин" data-group="sutrin"><span class="tm">07:00–08:00</span><span class="kd">Възрастни сутрин</span></a></li>
+          <li class="cls" data-kind="deca" data-d="1" data-t="19:00"><a href="#zapis" data-slot="Вторник 19:00, Деца" data-group="deca"><span class="tm">19:00–20:00</span><span class="kd">Деца</span></a></li>
+          <li class="cls" data-kind="vazr" data-d="1" data-t="20:00"><a href="#zapis" data-slot="Вторник 20:00, Възрастни" data-group="vazr"><span class="tm">20:00–21:00</span><span class="kd">Възрастни</span></a></li>
+        </ul></div>
+        <div class="day" data-d="2"><h2 class="dh">Сряда</h2><ul>
+          <li class="cls" data-kind="vazr" data-d="2" data-t="20:00"><a href="#zapis" data-slot="Сряда 20:00, Възрастни" data-group="vazr"><span class="tm">20:00–21:00</span><span class="kd">Възрастни</span></a></li>
+        </ul></div>
+        <div class="day" data-d="3"><h2 class="dh">Четвъртък</h2><ul>
+          <li class="cls" data-kind="sutrin" data-d="3" data-t="07:00"><a href="#zapis" data-slot="Четвъртък 07:00, Възрастни сутрин" data-group="sutrin"><span class="tm">07:00–08:00</span><span class="kd">Възрастни сутрин</span></a></li>
+          <li class="cls" data-kind="deca" data-d="3" data-t="19:00"><a href="#zapis" data-slot="Четвъртък 19:00, Деца" data-group="deca"><span class="tm">19:00–20:00</span><span class="kd">Деца</span></a></li>
+          <li class="cls" data-kind="vazr" data-d="3" data-t="20:00"><a href="#zapis" data-slot="Четвъртък 20:00, Възрастни" data-group="vazr"><span class="tm">20:00–21:00</span><span class="kd">Възрастни</span></a></li>
+        </ul></div>
+        <div class="day" data-d="4"><h2 class="dh">Петък</h2><p class="rest">Почивен ден</p></div>
+        <div class="day" data-d="5"><h2 class="dh">Събота</h2><ul>
+          <li class="cls" data-kind="vazr" data-d="5" data-t="10:00"><a href="#zapis" data-slot="Събота 10:00, Възрастни" data-group="vazr"><span class="tm">10:00–11:00</span><span class="kd">Възрастни</span></a></li>
+        </ul></div>
+        <div class="day" data-d="6"><h2 class="dh">Неделя</h2><ul>
+          <li class="cls" data-kind="mix" data-d="6" data-t="10:00"><a href="#zapis" data-slot="Неделя 10:00, Смесена" data-group="mix"><span class="tm">10:00–11:00</span><span class="kd">Смесена, деца и възрастни заедно</span></a></li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="legend" aria-label="Означения">
+      <span><i style="border-left:6px solid var(--spot)"></i>Деца</span>
+      <span><i style="border-left:6px solid var(--ink)"></i>Възрастни</span>
+      <span><i style="border-left:6px solid var(--sky)"></i>Възрастни сутрин</span>
+      <span><i style="border-left:8px double var(--ink)"></i>Смесена</span>
+    </div>
+    <div class="two" style="margin-top:36px">
+      <div class="a"><p class="deck">Не сте сигурни коя група е за вас? Обадете се и ще ви насочим.</p></div>
+      <div class="b" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 28px"><a class="btn" href="#zapis">Запиши се безплатно</a><a class="tel" href="tel:+359888005561">Обади се: +359 888 005561</a></div>
+    </div>
+    <figure class="ph r219" style="margin-top:36px"><img loading="lazy" decoding="async" src="../assets/photos/adults-hakama-throw.webp" width="1800" height="1198" alt="Хвърляне в хакама на татамито в залата на доджото" style="object-position:30% 50%"><figcaption aria-hidden="true">Хвърляне в хакама на татамито в залата на доджото</figcaption></figure>
+  </div>
+</section>
+
+<!-- 3. КУРС -->
+<section id="kurs" class="view" data-view data-title="Курс за начинаещи">
+  <div class="wrap">
+    <div class="split">
+      <div class="a">
+        <h1 tabindex="-1">Курс за начинаещи</h1>
+        <p class="deck">Курсът е подходящ за жени и мъже без опит в Айкидо и не изисква специални физически способности.</p>
+        <p>След завършване на курса участниците могат да продължат обучението си в редовните занимания към клуба.</p>
+        <p>Спортен екип е достатъчен. Кимоно не е нужно за първата тренировка, а първата тренировка е безплатна.</p>
+        <div class="panel" style="margin-top:12px">
+          <h2 class="big">За датите на следващия курс се обадете на <a href="tel:+359888005561">+359 888 005561</a>.</h2>
+          <p>Това е телефонът на главния инструктор Тодор Гетов.</p>
+          <div><a class="btn" href="#zapis">Запиши се безплатно</a></div>
+        </div>
+        <p class="sm mute">Обявата на доджото: <a href="#novini">Нов Курс за начинаещи - малки и големи, 12 октомври 2025</a>.</p>
+      </div>
+      <div class="b">
+        <figure class="ph r43"><img loading="lazy" decoding="async" src="../assets/photos/adults-practice-2.webp" width="1800" height="1198" alt="Техника за ръка отблизо" style="object-position:50% 45%"><figcaption aria-hidden="true">Техника за ръка отблизо</figcaption></figure>
+        <div>
+          <hr class="dbl">
+          <h3 style="margin-top:18px">Подходящ за всеки</h3>
+          <p style="margin-top:6px">Не са нужни опит и специална подготовка. Заниманията развиват координация, гъвкавост и издръжливост.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ЗАПИС -->
+<section id="zapis" class="view" data-view data-title="Безплатна тренировка">
+  <div class="wrap">
+    <header class="vhead">
+      <h1 tabindex="-1">Безплатна тренировка</h1>
+      <p class="deck">Първата тренировка е безплатна. Оставете име, телефон и възраст и ще ви се обадим.</p>
+    </header>
+    <div class="split">
+      <div class="a">
+        <form id="form" action="#zapis" method="get" aria-describedby="priv-line">
+          <div class="slot" id="slot-box" hidden>
+            <span>Избран час: <strong id="slot-text"></strong></span>
+            <button type="button" class="lnk" id="slot-clear">Изчисти</button>
+          </div>
+          <input type="hidden" name="slot" id="slot-val">
+          <div class="fld">
+            <label for="f-name">Име</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" aria-describedby="e-name">
+            <p class="err" id="e-name" hidden></p>
+          </div>
+          <div class="f2">
+            <div class="fld">
+              <label for="f-phone">Телефон</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="088 800 5561" aria-describedby="e-phone">
+              <p class="err" id="e-phone" hidden></p>
+            </div>
+            <div class="fld">
+              <label for="f-age">Възраст</label>
+              <input id="f-age" name="age" type="number" inputmode="numeric" min="3" max="99" required aria-describedby="e-age">
+              <p class="err" id="e-age" hidden></p>
+            </div>
+          </div>
+          <div class="fld">
+            <label for="f-group">Група <span class="opt">(по желание)</span></label>
+            <select id="f-group" name="group">
+              <option value="">Още не знам</option>
+              <option value="deca">Деца</option>
+              <option value="vazr">Възрастни</option>
+              <option value="sutrin">Възрастни сутрин</option>
+              <option value="mix">Смесена, деца и възрастни заедно</option>
+            </select>
+          </div>
+          <button class="btn full" type="submit">Запиши се безплатно</button>
+          <p class="sm mute" id="priv-line">Използваме данните само за да се свържем с вас. <a href="#poveritelnost">Политика за поверителност</a></p>
+        </form>
+        <div class="ok" id="ok" role="status" tabindex="-1" hidden>
+          <h2>Благодарим! Ще ви се обадим на <span id="ok-phone"></span>.</h2>
+          <p id="ok-slot" hidden></p>
+          <p class="sm mute">(Концепция: заявката не се изпраща.)</p>
+          <div><button type="button" class="btn line" id="ok-again">Нова заявка</button></div>
+        </div>
+      </div>
+      <div class="b">
+        <div>
+          <hr class="dbl">
+          <h2 style="margin-top:18px">Какво следва</h2>
+          <ol class="steps" style="border-top:0;margin-top:8px">
+            <li style="padding-left:0;border-left:0"><h3>Изпращате заявка</h3><p>Име, телефон и възраст. Можете да изберете и час от програмата.</p></li>
+            <li style="padding-left:0;border-left:0"><h3>Обаждаме се</h3><p>Ще ви се обадим, за да изберем удобен ден и група.</p></li>
+            <li style="padding-left:0;border-left:0"><h3>Идвате с удобни дрехи</h3><p>Спортен екип е достатъчен. Кимоно не е нужно за първата тренировка.</p></li>
+            <li style="padding-left:0;border-left:0"><h3>Решавате спокойно</h3><p>Първата тренировка е безплатна. Ако ви хареса, продължавате в група.</p></li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>Предпочитате да се обадите?</h3>
+          <p class="big"><a href="tel:+359888005561">+359 888 005561</a></p>
+          <p class="sm mute">Телефонът на главния инструктор Тодор Гетов.</p>
+        </div>
+        <figure class="ph r219"><img loading="lazy" decoding="async" src="../assets/photos/dojo-hall-warm-2.webp" width="1600" height="722" alt="Слънчевата зала на доджото с татами" style="object-position:50% 80%"><figcaption aria-hidden="true">Слънчевата зала на доджото с татами</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. СЕНСЕЙ И ДОДЖОТО -->
+<section id="sensei" class="view" data-view data-title="Сенсей и доджото">
+  <div class="wrap">
+    <header class="vhead">
+      <h1 tabindex="-1">Сенсей Тодор Гетов и Шисейкан Айкидо Доджо</h1>
+      <p class="deck">Тодор Гетов е главен инструктор на Шисейкан Айкидо Доджо, VI дан Айкикай. Практикува айкидо от 1990 г.</p>
+    </header>
+    <div class="front">
+      <div class="lead">
+        <figure class="ph r167"><img loading="lazy" decoding="async" src="../assets/photos/adults-seiza-line.webp" width="1800" height="1198" alt="Редица практикуващи в сейза пред инструктора" style="object-position:75% 55%"><figcaption aria-hidden="true">Редица практикуващи в сейза пред инструктора</figcaption></figure>
+        <div class="lede">
+          <p>Обучението е насочено към „стабилна техническа основа и дългосрочен напредък в практиката“, както го описва самото доджо.</p>
+          <p>Айкидо е традиционно японско бойно изкуство, създадено от О’Сенсей Морихей Уешиба.</p>
+          <p>Обучението в айкидо не акцентува към боя и състезателния принцип. Подпомагат се лидерските умения, работата в екип и вземането на решения, за които се носи отговорност.</p>
+          <p>Бойните знания развиват защитните навици и поведението в житейски ситуации.</p>
+        </div>
+      </div>
+      <aside class="rail" aria-label="Справка за инструктора">
+        <h2>Справка</h2>
+        <dl class="imp">
+          <div><dt>Роля</dt><dd>Основател и главен инструктор на Шисейкан Айкидо Доджо</dd></div>
+          <div><dt>Степен</dt><dd>VI дан Айкикай</dd></div>
+          <div><dt>Практикува</dt><dd>От 1990 г.</dd></div>
+          <div><dt>Организация</dt><dd>Aikido World Alliance (AWA)</dd></div>
+        </dl>
+        <p><span class="kj" lang="ja">合氣道</span></p>
+        <p class="sm mute">Айкидо. В името Шисейкан „сей“ е 誠, искреност.</p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <hr class="dbl">
+    <div class="two" style="margin-top:28px">
+      <div class="a rv"><h2>Линията на Aikido World Alliance</h2>
+        <figure class="ph"  style="max-width:380px;margin-top:22px"><img loading="lazy" decoding="async" src="../assets/photos/shihan-sato-1.webp" width="759" height="900" alt="Шихан Андрю Сато пред калиграфия" style="object-position:45% 35%;aspect-ratio:4/5"><figcaption aria-hidden="true">Шихан Андрю Сато пред калиграфия</figcaption></figure>
+      </div>
+      <div class="b rv">
+        <p>AWA е основана през 2005 г. от Шихан Андрю Сато, VII дан Айкикай. Шихан Сато започва айкидо през 1977 г. при Шихан Фумио Тойода и преподава в Kiku Matsu Dojo, Чикаго.</p>
+        <p>Леонардо Х. Саканаши, VI дан Айкикай (2020, Хомбу Доджо), води CDA Aikikai от 2012 г.</p>
+        <p>В публикацията за семинара доджото пише, че AWA е „една от малкото организации в САЩ с пряка връзка с Айкикай Хомбу Доджо в Токио“ и има „над 50 доджо по света“.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap sec-t">
+    <div class="two">
+      <div class="a rv">
+        <span class="kj" lang="ja">道場</span>
+        <h2 style="margin-top:8px">Залата</h2>
+        <p style="margin-top:12px">Доджото е залата за тренировки, където се тренира на татами. Ето как изглежда без хора.</p>
+      </div>
+      <div class="b rv">
+        <figure class="ph r167"><img loading="lazy" decoding="async" src="../assets/photos/dojo-hall-warm-1.webp" width="1445" height="722" alt="Празната зала, светлина по татамито" style="object-position:50% 75%"><figcaption aria-hidden="true">Празната зала, светлина по татамито</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap sec-t">
+    <div class="two">
+      <div class="a rv">
+        <h2>Етикет и думи</h2>
+        <p style="margin-top:12px">Няколко думи, които ще чуете в залата. Не е нужно да ги знаете преди първата тренировка.</p>
+        <figure class="ph r32" style="margin-top:18px"><img loading="lazy" decoding="async" src="../assets/photos/kids-seiza-row.webp" width="1800" height="1195" alt="Редица деца в сейза" style="object-position:60% 60%"><figcaption aria-hidden="true">Редица деца в сейза</figcaption></figure>
+      </div>
+      <div class="b rv">
+        <dl class="gloss" style="grid-template-columns:1fr;margin-top:0">
+          <div><dt>Рей</dt><dd>Поклон</dd></div>
+          <div><dt>Сейза</dt><dd>Седеж на колене</dd></div>
+          <div><dt>Укеми</dt><dd>Падане</dd></div>
+          <div><dt>Уке и наге</dt><dd>Партньорите: уке получава техниката, наге я изпълнява</dd></div>
+          <div><dt>Кейкоги</dt><dd>Тренировъчно облекло</dd></div>
+          <div><dt>Хакама</dt><dd>Широк панталон, който носят някои практикуващи над кейкоги</dd></div>
+          <div><dt>Татами</dt><dd>Постелката, на която се тренира</dd></div>
+          <div><dt>Доджо</dt><dd>Залата за тренировки</dd></div>
+          <div><dt>Сенсей</dt><dd>Учител</dd></div>
+          <div><dt>Шихан</dt><dd>Старши учител</dd></div>
+          <div><dt>О’Сенсей</dt><dd>Морихей Уешиба, основателят на айкидо</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. НОВИНИ -->
+<section id="novini" class="view" data-view data-title="Новини и семинари">
+  <div class="wrap">
+    <header class="vhead">
+      <h1 tabindex="-1">Новини и семинари</h1>
+    </header>
+    <div class="split" style="align-items:start">
+      <div class="a">
+        <article>
+          <time class="sm mute" datetime="2026-07-14" style="letter-spacing:.1em;text-transform:uppercase;font-weight:500">14 юли 2026</time>
+          <h2 style="margin-top:8px"><a href="#statia" style="color:var(--ink);text-decoration:none">Годишен Летен семинар по Айкидо – Варна, България (5–7 юни 2026)</a></h2>
+          <p class="deck" style="margin-top:12px">От 5 до 7 юни 2026 г. Шисейкан Айкидо Доджо (AWA) посрещна гости от цял свят на годишния си международен летен лагер във Варна, с Shihan Andrew Sato, Leonardo Sakanashi и Тодор Гетов.</p>
+          <p style="margin-top:10px"><a class="tel" href="#statia">Прочети</a></p>
+        </article>
+      </div>
+      <div class="b">
+        <figure class="ph r167"><img loading="lazy" decoding="async" src="../assets/photos/seminar-group-2.webp" width="1800" height="830" alt="Групова снимка от семинар"><figcaption aria-hidden="true">Групова снимка от семинар</figcaption></figure>
+      </div>
+    </div>
+    <div class="nl">
+      <article><time datetime="2026-06-23">23 юни 2026</time><div><h3>Ролята на партньорствата в айкидо</h3></div></article>
+      <article><time datetime="2025-10-12">12 октомври 2025</time><div><h3>Нов Курс за начинаещи - малки и големи</h3><p><a href="#kurs">Към курса за начинаещи</a></p></div></article>
+      <article><time datetime="2025-09-05">5 септември 2025</time><div><h3>Искате да се научите да се защитавате...? Елате и вижте какво предлага Айкидо за вас!</h3></div></article>
+      <article><time datetime="2025-03-06">6 март 2025</time><div><h3>Запишете детето си в група за начинаещи по Айкидо!</h3></div></article>
+      <article><time datetime="2025-01-25">25 януари 2025</time><div><h3>30 години Шисейкан Айкидо Доджо</h3><p>Летен лагер и инструкторски семинар Шихан А. Сато (7.дан) - 25 години в България.</p></div></article>
+      <article><time datetime="2024-11-17">17 ноември 2024</time><div><h3>Семинар в Гърция (7-10.11.2024 г.)</h3><p>Семинар със залите „Budo Life“ и „The Dojo Athens“.</p></div></article>
+      <article><time datetime="2024-10-24">24 октомври 2024</time><div><h3>Нова група за начинаещи</h3><p>Запишете се за нашата нова група за начинаещи. Вторник и четвъртък от 7:00.</p></div></article>
+    </div>
+    <p class="sm mute" style="margin-top:14px">Заглавията и датите са от публикациите на доджото. Тук са показани само известните откъси.</p>
+    <div class="strip3">
+      <figure class="ph r43"><img loading="lazy" decoding="async" src="../assets/photos/seminar-practice-2.webp" width="1800" height="830" alt="Двойки тренират на семинар"><figcaption aria-hidden="true">Двойки тренират на семинар</figcaption></figure>
+      <figure class="ph r43"><img loading="lazy" decoding="async" src="../assets/photos/seminar-group-sensei.webp" width="1600" height="1197" alt="Група от семинар пред олтара"><figcaption aria-hidden="true">Група от семинар пред олтара</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6б. СТАТИЯ -->
+<section id="statia" class="view" data-view data-parent="novini" data-title="Летен семинар">
+  <div class="wrap">
+    <div class="split">
+      <div class="a">
+        <p class="label flag">Новини и семинари</p>
+        <h1 tabindex="-1">Годишен Летен семинар по Айкидо – Варна, България (5–7 юни 2026)</h1>
+        <p class="sm mute"><time datetime="2026-07-14">Публикувано на 14 юли 2026</time></p>
+        <p class="deck">От 5 до 7 юни 2026 г. Шисейкан Айкидо Доджо (AWA) посрещна гости от цял свят на годишния си международен летен лагер във Варна, с Shihan Andrew Sato, Leonardo Sakanashi и Тодор Гетов.</p>
+        <p><a class="tel" href="#novini">Назад към новините</a></p>
+      </div>
+      <div class="b">
+        <figure class="ph r43"><img loading="lazy" decoding="async" src="../assets/photos/seminar-seiza-color.webp" width="1800" height="1202" alt="Редица практикуващи в сейза на семинар" style="object-position:25% 55%"><figcaption aria-hidden="true">Редица практикуващи в сейза на семинар</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. КОНТАКТИ -->
+<section id="kontakti" class="view" data-view data-title="Контакти и партньори">
+  <div class="wrap">
+    <header class="vhead">
+      <h1 tabindex="-1">Контакти и партньори</h1>
+    </header>
+    <div class="cnt">
+      <div class="a">
+        <dl class="imp">
+          <div><dt>Адрес</dt><dd><address>ул. „Петко Стайнов“ 3, ССБ „Успех“, ет. 4, Варна</address></dd></div>
+          <div><dt>Телефон</dt><dd><a class="tel" href="tel:+359888005561">+359 888 005561</a></dd></div>
+          <div><dt>Имейл</dt><dd><a href="mailto:shiseikan.dojo.varna@gmail.com">shiseikan.dojo.varna@gmail.com</a></dd></div>
+          <div><dt>Часове</dt><dd>Вторник, сряда, четвъртък, събота и неделя. Понеделник и петък: почивен ден. <a href="#programa">Виж програмата</a>.</dd></div>
+        </dl>
+        <p style="margin-top:20px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=43.228467%2C27.897263" target="_blank" rel="noopener noreferrer">Отвори в Google Maps<span class="vh"> (нов раздел)</span></a></p>
+        <div class="quiet">
+          <a href="#chlenove">Вход за членове</a>
+          <a href="#poveritelnost">Политика за поверителност</a>
+        </div>
+      </div>
+      <div class="b">
+        <figure class="ph r43"><img loading="lazy" decoding="async" src="../assets/photos/adults-practice-4.webp" width="1800" height="1198" alt="Момиче със син колан хвърля партньор, групата наблюдава" style="object-position:55% 55%"><figcaption aria-hidden="true">Момиче със син колан хвърля партньор, групата наблюдава</figcaption></figure>
+      </div>
+    </div>
+    <div class="sec-t" style="margin-top:20px">
+      <hr class="dbl">
+      <h2 style="margin-top:26px">Партньори</h2>
+      <ul class="partners" data-all="1">
+<li><a href="https://toprentacar.bg/" target="_blank" rel="noopener noreferrer" aria-label="Top Rent-a-Car (нов раздел)"><img src="../assets/partners/top-rent-a-car.png" width="200" height="90" alt="Top Rent-a-Car" loading="lazy" decoding="async"></a></li>
+<li><a href="https://bulimot.imot.bg/" target="_blank" rel="noopener noreferrer" aria-label="Бул Имот (нов раздел)"><img src="../assets/partners/bul-imot.png" width="200" height="90" alt="Бул Имот" loading="lazy" decoding="async"></a></li>
+<li><a href="https://www.silexart.com/" target="_blank" rel="noopener noreferrer" aria-label="Силекс Арт (нов раздел)"><img src="../assets/partners/silex-art.png" width="200" height="90" alt="Силекс Арт" loading="lazy" decoding="async"></a></li>
+<li><a href="https://plasico.bg/" target="_blank" rel="noopener noreferrer" aria-label="Plasico IT Superstore (нов раздел)"><img src="../assets/partners/plasico.png" width="200" height="90" alt="Plasico IT Superstore" loading="lazy" decoding="async"></a></li>
+<li><a href="https://enterpryzeconsulting.com/" target="_blank" rel="noopener noreferrer" aria-label="Enterpryze Consulting (нов раздел)"><img src="../assets/partners/enterpryze-consulting.png" width="200" height="90" alt="Enterpryze Consulting" loading="lazy" decoding="async"></a></li>
+<li><span class="p"><img src="../assets/partners/pr-petrov-stroy.png" width="200" height="90" alt="ПИАР Петров Строй" loading="lazy" decoding="async"></span></li>
+<li><a href="https://brevcoservices.com/" target="_blank" rel="noopener noreferrer" aria-label="Brevco (нов раздел)"><img src="../assets/partners/brevco.png" width="200" height="90" alt="Brevco" loading="lazy" decoding="async"></a></li>
+<li><span class="p"><img src="../assets/partners/fly-ticket.png" width="200" height="90" alt="Fly Ticket" loading="lazy" decoding="async"></span></li>
+<li><a href="https://clickandrent.bg/" target="_blank" rel="noopener noreferrer" aria-label="Click &amp; Rent (нов раздел)"><img src="../assets/partners/click-and-rent.png" width="200" height="90" alt="Click &amp; Rent" loading="lazy" decoding="async"></a></li>
+</ul>
+    </div>
+    <div class="cnt" style="margin-top:36px">
+      <div class="a">
+        <div class="note-t" id="poveritelnost" tabindex="-1">
+          <h3>Политика за поверителност</h3>
+          <p style="margin-top:6px">Използваме данните само за да се свържем с вас.</p>
+        </div>
+      </div>
+      <div class="b">
+        <div class="note-t" id="chlenove" tabindex="-1">
+          <h3>Вход за членове</h3>
+          <p style="margin-top:6px">В тази концепция няма вход. Страницата за членове не е част от показаното.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="cta-band ink" aria-label="Първата тренировка">
+  <div class="wrap">
+    <hr class="dbl" style="margin-bottom:clamp(24px,3vw,36px)">
+    <div class="in">
+      <h2>Първата тренировка е безплатна.</h2>
+      <div class="acts"><a class="btn" href="#zapis">Запиши се безплатно</a><a class="tel" href="tel:+359888005561">Обади се: +359 888 005561</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="ink">
+  <div class="wrap">
+    <div class="foot">
+      <div class="f1">
+        <a class="brand" href="#nachalo" aria-label="Към първа страница"><img src="../assets/brand/wordmark.png" width="1600" height="455" alt="Shiseikan Aikido Dojo"></a>
+        <p>Шисейкан Айкидо Доджо, Варна. Айкидо при Сенсей Тодор Гетов.</p>
+        <p class="sm mute">Част от Aikido World Alliance. Концепция 09, Вестник.</p>
+      </div>
+      <div class="f2">
+        <address>
+          <p>ул. „Петко Стайнов“ 3, ССБ „Успех“, ет. 4, Варна</p>
+          <a href="tel:+359888005561">+359 888 005561</a>
+          <a href="mailto:shiseikan.dojo.varna@gmail.com">shiseikan.dojo.varna@gmail.com</a>
+        </address>
+      </div>
+      <div class="f3">
+        <ul>
+          <li><a href="#chlenove">Вход за членове</a></li>
+          <li><a href="#poveritelnost">Политика за поверителност</a></li>
+          <li><a href="#nachalo" lang="en" aria-disabled="true">EN</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="dock ink"><a class="btn" href="#zapis">Запиши се безплатно</a><a class="dt" href="tel:+359888005561">Обади се</a></div>
+
+<script>
+(function(){
+  'use strict';
+  var d=document, root=d.documentElement;
+  var $=function(s,r){return (r||d).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DAYS=['Понеделник','Вторник','Сряда','Четвъртък','Петък','Събота','Неделя'];
+  var KIND={deca:'Деца',vazr:'Възрастни',sutrin:'Възрастни сутрин',mix:'Смесена'};
+
+  /* ---------- Sofia time ---------- */
+  function sofia(){
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Sofia',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    var o={};p.forEach(function(x){o[x.type]=x.value});
+    var w=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(o.weekday);
+    return {d:w<0?0:w,m:(+o.hour)*60+(+o.minute)};
+  }
+  var now=sofia();
+
+  /* dateline */
+  try{
+    var s=new Intl.DateTimeFormat('bg-BG',{timeZone:'Europe/Sofia',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()).replace(/\s*г\.$/,'');
+    $('#dl-date').textContent=' · '+s;
+  }catch(e){}
+
+  /* ---------- schedule from the DOM ---------- */
+  var sched=$$('.cls').map(function(li){
+    var t=li.getAttribute('data-t').split(':');
+    var a=li.querySelector('a');
+    return {d:+li.getAttribute('data-d'),m:(+t[0])*60+(+t[1]),time:li.getAttribute('data-t'),kind:li.getAttribute('data-kind'),slot:a.getAttribute('data-slot')};
+  });
+  function upcoming(n){
+    var cur=now.d*1440+now.m;
+    return sched.map(function(c){var v=c.d*1440+c.m;var diff=(v-cur+10080)%10080;if(diff===0)diff=10080;return {c:c,diff:diff,days:Math.floor((c.m+c.d*1440-(now.d*1440))/1440)}})
+      .sort(function(a,b){return a.diff-b.diff}).slice(0,n);
+  }
+  function dayWord(c){
+    var off=(c.d-now.d+7)%7;
+    if(off===0&&c.m>now.m)return 'Днес';
+    if(off===1)return 'Утре';
+    return DAYS[c.d];
+  }
+  function short(c){var w=dayWord(c);return ({'Понеделник':'Пн','Вторник':'Вт','Сряда':'Ср','Четвъртък':'Чт','Петък':'Пт','Събота':'Сб','Неделя':'Нд'})[w]||w}
+  function mk(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function renderNext(){
+    var list=upcoming(3);
+    $$('[data-next="3"]').forEach(function(box){
+      box.textContent='';
+      list.forEach(function(x){
+        var a=mk('a');a.href='#zapis';a.setAttribute('data-slot',x.c.slot);a.setAttribute('data-group',x.c.kind);
+        a.appendChild(mk('span','w',short(x.c)+', '+x.c.time));a.appendChild(mk('span','k',KIND[x.c.kind]));
+        box.appendChild(a);
+      });
+    });
+    var f=list[0];
+    var er=$('#ear-r');
+    if(f&&er){er.textContent='';er.appendChild(mk('span','sm','Следваща тренировка'));er.appendChild(mk('b','',dayWord(f.c)+', '+f.c.time+' · '+KIND[f.c.kind]));
+      er.href='#zapis';er.setAttribute('data-slot',f.c.slot);er.setAttribute('data-group',f.c.kind)}
+    var dn=$('#dl-next');if(f)dn.textContent=' Следваща: '+dayWord(f.c).toLowerCase()+', '+f.c.time+', '+KIND[f.c.kind].toLowerCase()+'.';
+  }
+  renderNext();
+
+  /* today marker */
+  $$('.day').forEach(function(day){
+    if(+day.getAttribute('data-d')===now.d){
+      day.classList.add('today');
+      var h=$('.dh',day);h.appendChild(mk('span','tg','Днес'));
+    }
+  });
+
+  /* ---------- filter ---------- */
+  var cur='all';
+  function setFilter(f){
+    cur=f;
+    $$('.fb').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-f')===f?'true':'false')});
+    var shown=0;
+    $$('.cls').forEach(function(li){
+      var k=li.getAttribute('data-kind');
+      var ok=f==='all'||k===f||(f==='vazr'&&k==='sutrin');
+      li.hidden=!ok;if(ok)shown++;
+    });
+    $$('.day').forEach(function(day){
+      var ul=$('ul',day);if(!ul)return;
+      var any=$$('.cls',ul).some(function(li){return !li.hidden});
+      var n=$('.none',day);
+      if(!any){if(!n){n=mk('p','none','Няма тренировки');day.appendChild(n)}}else if(n){n.remove()}
+    });
+    $('#f-status').textContent=f==='all'?'Показани са всички тренировки ('+shown+').':'Показани тренировки: '+shown+'. Група: '+(f==='vazr'?'Възрастни, вечер и сутрин':KIND[f])+'.';
+  }
+  d.addEventListener('click',function(e){
+    var fb=e.target.closest('.fb');
+    if(fb){setFilter(fb.getAttribute('data-f'));return}
+    var lf=e.target.closest('[data-filter]');
+    if(lf)setFilter(lf.getAttribute('data-filter'));
+    var sl=e.target.closest('[data-slot]');
+    if(sl)setSlot(sl.getAttribute('data-slot'),sl.getAttribute('data-group'));
+  });
+
+  /* ---------- slot / form ---------- */
+  var form=$('#form'),box=$('#slot-box'),sel=$('#f-group');
+  function showForm(){var ok=$('#ok');if(ok.hidden)return;form.reset();touched={};['name','phone','age'].forEach(function(n){$('#f-'+n).removeAttribute('aria-invalid');$('#e-'+n).hidden=true});ok.hidden=true;form.hidden=false}
+  function setSlot(text,group){showForm();
+    $('#slot-text').textContent=text;$('#slot-val').value=text;box.hidden=!text;
+    if(group)sel.value=group;
+    $$('.cls').forEach(function(li){li.classList.toggle('picked',li.querySelector('a').getAttribute('data-slot')===text)});
+  }
+  $('#slot-clear').addEventListener('click',function(){setSlot('','');sel.value='';$('#f-name').focus()});
+
+  var PHONE=/^(?:\+359|00359|0)8[7-9]\d{7}$/;
+  var rules={
+    name:function(v){return v.trim().length>=2?'':'Моля, въведете името си.'},
+    phone:function(v){return PHONE.test(v.replace(/[\s\-().]/g,''))?'':'Въведете телефон във вид 08xx xxx xxx или +359 8xx xxx xxx.'},
+    age:function(v){var n=Number(v);return v.trim()!==''&&Number.isInteger(n)&&n>=3&&n<=99?'':'Въведете възраст от 3 до 99 години.'}
+  };
+  var touched={};
+  function check(name){
+    var inp=$('#f-'+name),err=$('#e-'+name),msg=rules[name](inp.value);
+    if(msg){inp.setAttribute('aria-invalid','true');err.textContent=msg;err.hidden=false}
+    else{inp.removeAttribute('aria-invalid');err.hidden=true;err.textContent=''}
+    return !msg;
+  }
+  form.noValidate=true;
+  Object.keys(rules).forEach(function(n){
+    var inp=$('#f-'+n);
+    inp.addEventListener('blur',function(){touched[n]=true;check(n)});
+    inp.addEventListener('input',function(){if(touched[n])check(n)});
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var bad=null;
+    Object.keys(rules).forEach(function(n){touched[n]=true;if(!check(n)&&!bad)bad=$('#f-'+n)});
+    if(bad){bad.focus();return}
+    $('#ok-phone').textContent=$('#f-phone').value.trim();
+    var s=$('#slot-val').value,os=$('#ok-slot');
+    if(s){os.textContent='Избран час: '+s+'.';os.hidden=false}else os.hidden=true;
+    form.hidden=true;var ok=$('#ok');ok.hidden=false;ok.focus();
+  });
+  $('#ok-again').addEventListener('click',function(){
+    form.reset();touched={};setSlot('','');
+    ['name','phone','age'].forEach(function(n){$('#f-'+n).removeAttribute('aria-invalid');$('#e-'+n).hidden=true});
+    $('#ok').hidden=true;form.hidden=false;$('#f-name').focus();
+  });
+
+  /* ---------- router ---------- */
+  var views=$$('[data-view]'),home=$('#nachalo'),shown=null;
+  function apply(view){
+    views.forEach(function(v){v.hidden=v!==view});
+    var id=view.id,par=view.getAttribute('data-parent')||id;
+    $$('[data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===par){a.setAttribute('aria-current','page');try{a.scrollIntoView({inline:'center',block:'nearest',behavior:'instant'})}catch(e){}}else a.removeAttribute('aria-current')});
+    root.setAttribute('data-now',id);
+    d.title=(id==='nachalo'?'':view.getAttribute('data-title')+' · ')+'09 · Вестник · Шисейкан';
+  }
+  function route(first){
+    var h=decodeURIComponent(location.hash.slice(1));
+    var t=h?d.getElementById(h):null;
+    var view=t?(t.hasAttribute('data-view')?t:t.closest('[data-view]')):null;
+    if(!view){view=home;t=null}
+    var changed=view!==shown;
+    var run=function(){
+      apply(view);shown=view;
+      if(t&&t!==view){t.scrollIntoView({behavior:'instant',block:'start'});if(t.tabIndex===-1)t.focus({preventScroll:true})}
+      else{window.scrollTo({top:0,left:0,behavior:'instant'});if(!first){var h1=$('h1',view);if(h1)h1.focus({preventScroll:true})}}
+    };
+    if(!changed&&!first){run();return}
+    if(!first&&!reduce&&d.startViewTransition)d.startViewTransition(run);else run();
+  }
+  addEventListener('hashchange',function(){route(false)});
+  setFilter('all');
+  route(true);
+})();
+</script>
+</body>
+</html>

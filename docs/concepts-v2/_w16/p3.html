@@ -1,0 +1,237 @@
+<script>
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  var KIND = { deca: 'Деца', adult: 'Възрастни', morning: 'Възрастни сутрин', mixed: 'Смесена' };
+  var DAY = ['Неделя', 'Понеделник', 'Вторник', 'Сряда', 'Четвъртък', 'Петък', 'Събота'];
+  var WEEK = 7 * 1440;
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function mk(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  function init() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---- time in Europe/Sofia ---- */
+    function sofiaNow() {
+      var map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      try {
+        var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Sofia', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+        var o = {};
+        parts.forEach(function (p) { o[p.type] = p.value; });
+        return { dow: map[o.weekday], min: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+      } catch (e) {
+        var d = new Date();
+        return { dow: d.getDay(), min: d.getHours() * 60 + d.getMinutes() };
+      }
+    }
+    function startOf(dow, time) {
+      var t = time.split(':');
+      return ((dow + 6) % 7) * 1440 + parseInt(t[0], 10) * 60 + parseInt(t[1], 10);
+    }
+    function parseSlot(key) {
+      var p = key.split('-');
+      return { dow: parseInt(p[0], 10), time: p[1], kind: p[2] };
+    }
+    function label(s) { return DAY[s.dow] + ' ' + s.time; }
+
+    /* ---- slots, today, next ---- */
+    var slotEls = $$('.week .slot');
+    var slots = slotEls.map(function (el) {
+      var s = parseSlot(el.getAttribute('data-slot'));
+      s.el = el;
+      s.start = startOf(s.dow, s.time);
+      return s;
+    });
+    var now = sofiaNow();
+    var nowStart = ((now.dow + 6) % 7) * 1440 + now.min;
+    var ordered = slots.slice().sort(function (a, b) {
+      return ((a.start - nowStart + WEEK) % WEEK) - ((b.start - nowStart + WEEK) % WEEK);
+    });
+
+    $$('.week .day').forEach(function (d) {
+      if (parseInt(d.getAttribute('data-dow'), 10) === now.dow) {
+        d.setAttribute('data-today', '');
+        var sm = $('small', d);
+        if (sm) sm.hidden = false;
+      }
+    });
+    if (ordered.length) {
+      ordered[0].el.classList.add('is-next');
+      ordered[0].el.insertBefore(mk('span', 'sr', 'Следващ час. '), ordered[0].el.firstChild);
+      $('#legend').hidden = false;
+    }
+
+    var list = $('#nextlist');
+    if (list && ordered.length) {
+      list.textContent = '';
+      ordered.slice(0, 3).forEach(function (s, i) {
+        var li = mk('li');
+        var a = mk('a', 'nx' + (i === 0 ? ' is-next' : ''));
+        a.href = '#zapis';
+        a.setAttribute('data-slot', s.dow + '-' + s.time + '-' + s.kind);
+        var dot = mk('span', 'dot'); dot.setAttribute('aria-hidden', 'true');
+        a.appendChild(dot);
+        a.appendChild(mk('span', 'when', label(s)));
+        a.appendChild(mk('span', 'kind', (i === 0 ? 'Следващ час, ' : '') + KIND[s.kind]));
+        a.appendChild(mk('span', 'go', 'Избери час'));
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      $('#next-title').textContent = 'Следващи тренировки';
+    }
+
+    /* ---- programme filter ---- */
+    var filterBtns = $$('#filters button');
+    function setFilter(f) {
+      filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-f') === f)); });
+      slots.forEach(function (s) {
+        var show = f === 'all' || s.kind === f || (f === 'adult' && s.kind === 'morning');
+        s.el.parentNode.hidden = !show;
+      });
+      $$('.week .day').forEach(function (d) {
+        var none = $('.nonef', d);
+        if (!none) return;
+        var any = $$('li', d).some(function (li) { return !li.hidden; });
+        none.hidden = any;
+      });
+    }
+    filterBtns.forEach(function (b) {
+      b.addEventListener('click', function () { setFilter(b.getAttribute('data-f')); });
+    });
+    $$('[data-filter]').forEach(function (a) {
+      a.addEventListener('click', function () { setFilter(a.getAttribute('data-filter')); });
+    });
+
+    /* ---- chosen class + form ---- */
+    var form = $('#zapis-form');
+    var chosen = $('#chosen');
+    var chosenText = $('#chosen-text');
+    var fSlot = $('#f-slot');
+    var fGroup = $('#f-group');
+    var current = '';
+
+    function selectSlot(key) {
+      current = key || '';
+      fSlot.value = current;
+      slotEls.forEach(function (el) {
+        var on = !!current && el.getAttribute('data-slot') === current;
+        el.classList.toggle('selected', on);
+        if (on) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
+      });
+      if (current) {
+        var s = parseSlot(current);
+        chosenText.textContent = 'Избран час: ' + label(s) + ', ' + KIND[s.kind];
+        chosen.hidden = false;
+        fGroup.value = s.kind;
+      } else {
+        chosen.hidden = true;
+        chosenText.textContent = '';
+      }
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[data-slot]') : null;
+      if (a) selectSlot(a.getAttribute('data-slot'));
+    });
+    $('#chosen-clear').addEventListener('click', function () { selectSlot(''); fGroup.focus(); });
+
+    form.noValidate = true;
+    var fields = {
+      name: { el: $('#f-name'), wrap: $('#w-name'), err: $('#e-name'), check: function (v) { return v.trim().length >= 2 ? '' : 'Моля, напишете името си.'; } },
+      phone: { el: $('#f-phone'), wrap: $('#w-phone'), err: $('#e-phone'), check: function (v) {
+        var p = v.replace(/[\s\-().\/]/g, '');
+        return (/^08\d{8}$/.test(p) || /^(\+|00)359\d{9}$/.test(p)) ? '' : 'Въведете телефон като 08xx xxx xxx или +359 xxx xxx xxx.';
+      } },
+      age: { el: $('#f-age'), wrap: $('#w-age'), err: $('#e-age'), check: function (v) {
+        var n = Number(v);
+        return (v.trim() !== '' && isFinite(n) && n % 1 === 0 && n >= 3 && n <= 99) ? '' : 'Възрастта трябва да е число от 3 до 99.';
+      } }
+    };
+    function show(f, msg) {
+      f.err.textContent = msg;
+      f.err.hidden = !msg;
+      f.wrap.classList.toggle('bad', !!msg);
+      if (msg) f.el.setAttribute('aria-invalid', 'true'); else f.el.removeAttribute('aria-invalid');
+    }
+    Object.keys(fields).forEach(function (k) {
+      var f = fields[k];
+      f.el.addEventListener('blur', function () { if (f.el.value !== '') show(f, f.check(f.el.value)); });
+      f.el.addEventListener('input', function () { if (f.el.getAttribute('aria-invalid')) show(f, f.check(f.el.value)); });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var first = null;
+      Object.keys(fields).forEach(function (k) {
+        var f = fields[k], msg = f.check(f.el.value);
+        show(f, msg);
+        if (msg && !first) first = f.el;
+      });
+      if (first) { first.focus(); return; }
+      $('#done-text').textContent = 'Ще ви се обадим на ' + fields.phone.el.value.trim() + '.';
+      form.hidden = true;
+      var done = $('#done');
+      done.hidden = false;
+      done.focus({ preventScroll: true });
+    });
+    $('#again').addEventListener('click', function () {
+      form.reset();
+      selectSlot('');
+      Object.keys(fields).forEach(function (k) { show(fields[k], ''); });
+      $('#done').hidden = true;
+      form.hidden = false;
+      fields.name.el.focus();
+    });
+
+    /* ---- phone menu ---- */
+    var rail = $('#rail'), btn = $('#menu-btn');
+    function setMenu(open) {
+      rail.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    btn.addEventListener('click', function () { setMenu(!rail.classList.contains('open')); });
+    $$('#sheet a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && rail.classList.contains('open')) { setMenu(false); btn.focus(); }
+    });
+
+    /* ---- current chapter in the rail ---- */
+    var links = {};
+    $$('.nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    if ('IntersectionObserver' in window) {
+      var cur = null;
+      var navIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var a = links[en.target.getAttribute('data-nav')];
+          if (!a || a === cur) return;
+          if (cur) cur.removeAttribute('aria-current');
+          a.setAttribute('aria-current', 'true');
+          cur = a;
+        });
+      }, { rootMargin: '-35% 0px -60% 0px' });
+      $$('section[data-nav]').forEach(function (s) { navIO.observe(s); });
+
+      /* ---- apertures open when they come into view ---- */
+      var apIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { var ap = $('.ap', en.target); if (ap) ap.classList.add('in'); apIO.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px 12% 0px', threshold: 0.1 });
+      $$('.apf').forEach(function (f) { if (!reduce) apIO.observe(f); else $('.ap', f).classList.add('in'); });
+    } else {
+      $$('.ap').forEach(function (ap) { ap.classList.add('in'); });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>

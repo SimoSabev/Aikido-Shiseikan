@@ -1,0 +1,581 @@
+{
+ "chosen": [
+  {
+   "num": "12",
+   "slug": "tri-znaka",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\12-tri-znaka.html",
+   "name_bg": "Три знака",
+   "tagline_bg": "Три плътни панела в тъмно, средно и светло синьо са трите знака 合氣道: всеки е вход към две части на сайта, а името на изкуството е самата структура на страницата.",
+   "fonts": "Prata (заглавия) + Noto Serif JP 900 (само кандзи) + Manrope (текст)",
+   "colors": "мастило #0e1c2b (панел 合), дълбоко синьо #00589a (панел 氣), небесно #68b0d8 (панел 道), вълна #0088c0 като 3px шев между панелите, хартия #f4f1ea за четивните страници",
+   "theme": "mixed",
+   "scores": {
+    "visual_system": 8.5,
+    "modern_original": 8,
+    "dojo_fit": 8.5,
+    "clarity": 8.5,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "The hero photos are still small on desktop (about 160px). Enlarging them further would push the panels past the 900px fold.",
+    "At 390 the 氣 and 道 bands have no photo, so the phone home is mostly type and kanji. Only the Sensei band has a picture.",
+    "The Sensei page has no portrait of Сенсей alone, because the pack has none. It uses the seiza line plus the seminar photo.",
+    "The 3-column philosophy row on the Сенсей page is a mild equal-columns tell.",
+    "Without JS the form cannot submit (only a noscript note), which the brief allows for concepts.",
+    "I did not run the router, the class-to-form preselect or the validation in a browser. Those checks come from reading the JS, and no bugs showed beyond the two I fixed.",
+    "I could not delete the leftover folder docs/concepts-v2/shots/12tmp, because the command was denied. It holds the builder's and my temporary view screenshots and can be removed."
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "03",
+   "slug": "cianotipiya",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\03-cianotipiya.html",
+   "name_bg": "Цианотипия",
+   "tagline_bg": "Доджото като каталог: снимките са цианотипни плочи с регистрационни кръстове и номера, които „проявяват“ образа си при влизане, а с един клик се връщат в истински цвят.",
+   "fonts": "Source Serif 4 600 + Fira Sans 400/500/600",
+   "colors": "хартия #f1f4f2 (фон); прусско мастило #0b2f4f (текст, тъмен блок); светъл тон на плочата #cfe4ef (панели, избрано); действие #00589a (бутон и връзки); вълна #0088c0 (рамки и кръстове)",
+   "theme": "light",
+   "scores": {
+    "visual_system": 8.5,
+    "modern_original": 8,
+    "dojo_fit": 8,
+    "clarity": 9,
+    "booking_path": 8.5,
+    "craft": 8.5,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "The metadata column ('Раздел', 'Степен' and so on) is quiet and repeats on every section, so a few home sections read as the same left-column plus body rhythm. It is on-system for a catalogue, but dense rhythm variation is limited",
+    "Cold duotone still mutes the warm hall on adults and seminar plates, and the kids photos stay in orange colour next to the blue ones, so the home page can look slightly split between cold and warm plates",
+    "Home news teaser rows are plain titles with no 'Прочети' links or article view, and the news list has no in-page article view",
+    "Kind markers in the timetable are 10px squares that look similar (ink, wave, outline, split), so the written label carries the meaning; selecting a class does not highlight the cloned row in the home 'Следващи тренировки' list",
+    "Form, filter and router were verified only by reading the JS, not run in a live browser; the other six views are not covered by shot.mjs"
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "07",
+   "slug": "tablo",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\07-tablo.html",
+   "name_bg": "Табло",
+   "tagline_bg": "Сайтът е гарова табелна дъска: седмицата е линия на времето от 06 до 22 часа, всяка тренировка е точно часова лента, а вермилионова стрелка показва сега и всяка лента се записва сама.",
+   "fonts": "Jost 500/600 + Fira Sans 400/500",
+   "colors": "paper #f3f2ec (ground); ink #0e1c2b (structure, rules, Смесена hatch); action #00589a (Възрастни, CTA); wave-ish #0a90c8 (Деца) and sky #68b0d8 (Възрастни сутрин); vermilion #d23a1f (now-needle only)",
+   "theme": "light",
+   "scores": {
+    "visual_system": 8.5,
+    "modern_original": 8,
+    "dojo_fit": 8,
+    "clarity": 8.5,
+    "booking_path": 9,
+    "craft": 8,
+    "phone": 8.5
+   },
+   "verdict": "strong",
+   "remaining": [
+    "The 1440 board is mostly empty ruler (eight one-hour bars). That is the concept's accepted risk, and it reads as a station board, but the bars sit small on the grid.",
+    "Below the board, the home page is a fairly conventional stack of rows, photos and text (audience, philosophy, Sensei, steps, FAQ, news). The system carries through the ruler rules, Jost numerals and 2px keylines, but the signature appears only in the board and the ticker.",
+    "Warm orange-curtain photos (Sensei group, hakama throw) sit next to the cool paper and blue palette with only a keyline, not a deliberate cool treatment.",
+    "Outside 06:00 to 22:00 the needle is clamped to the 22 edge and labelled with the real time. It stays visible but is a compromise.",
+    "Contacts and Dojo are single-column, text-led views with some large empty areas on desktop.",
+    "Header and tick sizes were not re-checked at 1040 to 1280 widths beyond overflow and clipping tests (all zero).",
+    "The news view has no \"Прочети\" article view; the pack makes it optional and no bodies are known."
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "01",
+   "slug": "hartiya",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\01-hartiya.html",
+   "name_bg": "Хартия",
+   "tagline_bg": "Топла страница от васи хартия с една огромна синя серифна дума, портретна снимка, окачена от горния ръб като свитък, и единствен вермилионов печат ханко с 誠 до безплатната тренировка.",
+   "fonts": "Cormorant Garamond 500/600 + Manrope 400/600/700 (Noto Serif JP 700 само за 誠 и 合氣道)",
+   "colors": "washi #f1ead9 (основа), fibre #e6dcc6 (панел на формата), ink #0e1c2b (текст), action #00589a (бутон, връзки, думата Айкидо), wave #0088c0 (1px вертикална линия при колона 5, фокус), ханко #b23a22 (само печатът)",
+   "theme": "light",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 8,
+    "dojo_fit": 8,
+    "clarity": 8.5,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "Warm paper with a serif can still read slightly boutique; blue identity is limited to the headline word, links and the CTA by spec",
+    "Nav is a solid bar, so the portrait hangs from the nav rule and not from y=0 as the spec says",
+    "Mid-page sections lean on repeating sticky-head plus 8-column body, which is calm but a little uniform in the long Sensei section",
+    "Warm-curtain photos (hall, seiza line) stay brownish under multiply; honest to the source but not as clean as the hero",
+    "Pale-blue wordmark has low presence on the warm ground (original logo cannot be changed)",
+    "Rest days stay visible under every programme filter",
+    "Entrance animation and the right-edge marker were only checked from code and final-state screenshots, not live; nav at 1000-1100px is tight, only reasoned from CSS"
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "14",
+   "slug": "plakat",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\14-plakat.html",
+   "name_bg": "Плакат",
+   "tagline_bg": "Черен и костен плакат с огромен лек кондензиран шрифт, висока снимка зад края на заглавието и един плътен син монолит във всеки лист, който винаги носи единственото действие.",
+   "fonts": "Oswald 300/400 (заглавия) + Literata 400/600 (текст) + Noto Serif JP (само 合氣道, 道場, 誠)",
+   "colors": "черно #0a0a0b (основа), кост #f0ece2 (текст, бутон, един светъл лист), син монолит #00589a (само блокът с действието, hover #004a84), вълна #0088c0 (2px линии, номера), небе #68b0d8 (връзки), сиво #8f8f8a (етикети)",
+   "theme": "dark",
+   "scores": {
+    "visual_system": 8.5,
+    "modern_original": 8,
+    "dojo_fit": 8.5,
+    "clarity": 8.5,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8.5
+   },
+   "verdict": "strong",
+   "remaining": [
+    "Seven near-identical blue monoliths with the same kanji repeat the signature a lot; consistent with the spec but verging on repetition down the long scroll",
+    "News items are not links and there is no article view, so the news area is read-only",
+    "Several 13px uppercase grey labels (dates, definition terms) are small though they pass AA",
+    "Hero 1440 has a fairly empty band between the headline and the lead text; deliberate negative space but could be tightened",
+    "Oswald light with a black ground is the closest the page gets to a gym or MMA tone; mitigated by weight 300, sentence case, Literata text and the bone sheets"
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "05",
+   "slug": "kontakten-list",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\05-kontakten-list.html",
+   "name_bg": "Контактен лист",
+   "tagline_bg": "Доджото като фотографски контактен лист върху светла маса: кадри с маркери за рязане, номера и синя химикалка, която избира вашия час, и лупа, която увеличава кадъра, който посочите.",
+   "fonts": "Rubik (300 to 600, headlines and UI) + Literata (400 to 600, body)",
+   "colors": "light-table grey #e3e8eb (ground), white mats #ffffff around every photo, ink #0e1c2b (type, crop marks, film reel), selection blue #00589a (CTA, links, brackets, closing band), wave #0088c0 and sky #68b0d8 (frame numbers, highlighter strip on picked labels)",
+   "theme": "light",
+   "scores": {
+    "visual_system": 8.5,
+    "modern_original": 8,
+    "dojo_fit": 8,
+    "clarity": 8.5,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8.5
+   },
+   "verdict": "strong",
+   "remaining": [
+    "Interactions were checked by careful reading and by screenshots of the static states. Loupe swap, picking a class, validation and the success state were not run in a browser, since browser tools are forbidden.",
+    "News items 2 to 5 are titles only, with no 'Прочети' link or article view, because the pack has no bodies. They look thin but are honest.",
+    "The contact sheet is sparse: address, details, partner logos, privacy. It has no photo.",
+    "Rubik light with Literata is competent but not strongly characterful. The grey ground plus white mats is quiet. The blue identity is carried mainly by the nav reel, the CTA and the blue band.",
+    "Photo mosaic risk from the spec: the orange curtain repeats across the thumbnail row and audience frames.",
+    "The phone sticky nav relies on a fixed -70px offset. It was not checked on a real device with a dynamic browser toolbar.",
+    "Stale scratch folders shots/_05-* and shots/_dbg could not be deleted (rm denied)."
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "15",
+   "slug": "sin-plan",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\15-sin-plan.html",
+   "name_bg": "Син план",
+   "tagline_bg": "Всяка снимка е синьо дуотонно чертежно платно с един правоъгълник в истински цвят, който се отваря при посочване или докосване, а светлите листове на формата и програмата стоят върху тъмна основа.",
+   "fonts": "Spectral (300/400/600) + Sofia Sans (400/500/600)",
+   "colors": "ground #0b1a29 (page and panels); duotone ramp #0e1c2b to #00589a to #cfe7f5 (all photos); text #eaf3f9 and muted #a8bfd0; sky #68b0d8 (links, focus, marks); light sheet #eaf3f9 with #00589a action (form, course, partners)",
+   "theme": "dark",
+   "scores": {
+    "visual_system": 8.5,
+    "modern_original": 8,
+    "dojo_fit": 8.5,
+    "clarity": 8.5,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "Windows on the kids hall and course photos still land partly on the orange curtain; it is the real room, but it is the warmest, least blue spot",
+    "Not tested: duotone filter cost on a slow phone, real touch devices, Firefox and Safari",
+    "Corner marks on every figure and the Виж в цвят button repeated ten times are a little mechanical",
+    "News list entries are text only, with no Прочети link or article view",
+    "Lineage section leaves some empty space to the right of the text on desktop",
+    "Windows are hand-tuned percentages tied to the current figure aspect and will drift at unusual widths between 820 and 1100px"
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "17",
+   "slug": "tatami",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\17-tatami.html",
+   "name_bg": "Татами",
+   "tagline_bg": "Графитен под на доджо от плочки татами с тъмносини кантове: плочките са менюто, седмицата е ред от седем вертикални татами, а понеделник и петък са празни, затъмнени почивни плочки.",
+   "fonts": "Geologica 300/500 (заглавия) + Fira Sans 400/500 (текст)",
+   "colors": "графит #121416 (под) и плочка #1a1d20 с линия #2b3035; текст #eef0f1 и приглушен #9aa3ab; небесно #68b0d8 (само действие и интерактивност); кант (heri) #00589a по дългите страни, избран час в пълно #00589a с бял текст",
+   "theme": "dark",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 8,
+    "dojo_fit": 8,
+    "clarity": 8.5,
+    "booking_path": 9,
+    "craft": 8,
+    "phone": 8.5
+   },
+   "verdict": "strong",
+   "remaining": [
+    "Strict 2:1 modules and the exact pinwheel are only approximate: the tablet width falls back to simple stacked mats, and the plan nav has to switch to its 2-column form between 1040 and 1199px.",
+    "The home page is a long stack of similar bordered mats. Rhythm comes only from mat size and photo crops, with no second signature moment after the hero, and no tatami weave texture.",
+    "Mat text is small (15 to 17px) inside wide mats, so some text mats at 1440 look sparse.",
+    "The 'Днес' badge uses the sky colour although it is not interactive, which breaks the spec's rule that sky means pressable.",
+    "News items have no Прочети link or article view because no bodies are confirmed. The news list is plain.",
+    "The page looks somewhat like concept 08 (Суров ред, bordered modules) and a little like 07 (Табло). Only the heri edges, the floor-plan nav and the 1:2 mats are its own."
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "13",
+   "slug": "dve-vrati",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\13-dve-vrati.html",
+   "name_bg": "Две врати",
+   "tagline_bg": "Две врати, деца и възрастни, свързани от синя шева с безплатната тренировка, и един заглавен ред, който сменя цвета си точно там, където двете половини се срещат.",
+   "fonts": "Wix Madefor Display 500/800 + Source Serif 4 400/600",
+   "colors": "Небесносиньо #68b0d8 (врата Деца), мастило #0e1c2b (врата Възрастни), костен #f1eee4 (общата част), синьо на действието #00589a (шевът, бутонът, Смесена), вълна #0088c0 (3px кант)",
+   "theme": "mixed",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 7.5,
+    "dojo_fit": 8,
+    "clarity": 8.5,
+    "booking_path": 9,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "Home below the doors is still a fairly conventional stack of alternating bone, paper and blue sections (lede, Sensei, philosophy, steps, FAQ, news, partners). It is disciplined but carries little of the split or seam language beyond the colour grounds.",
+    "Warm orange-curtain photos on bone and paper grounds (Sensei home photo, Сенсей page hero) are framed only by a plain crop. There is no deliberate cool treatment.",
+    "News items have no 'Прочети' article views (optional in the brief). The list is read-only.",
+    "Audience-page forms sit alone in a wide empty column at 1440. 'Какво следва' could sit beside them.",
+    "Wix Madefor Display plus Source Serif is competent but not unusual. The identity relies on the split, not on the type.",
+    "The temporary folder docs/concepts-v2/shots/13t could not be removed: rm -r was denied by the permission classifier. It needs manual deletion."
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "08",
+   "slug": "surov-red",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\08-surov-red.html",
+   "name_bg": "Суров ред",
+   "tagline_bg": "Светла страница като счетоводна книга: всяко парче съдържание е поле с дебела рамка, заглавията стоят върху линията, а в първия екран има заявка за безплатна тренировка.",
+   "fonts": "Unbounded 500/600/700 + Literata 400/500/600",
+   "colors": "Суров лист #e9e7df (основа); мастило #0e1c2b (текст, 3px линии, обърнати клетки); синьо #00589a (един плътен блок на лист, бутонът); небесно #68b0d8 (hover, избран час, днес); вълна #0088c0 (фокус)",
+   "theme": "light",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 8,
+    "dojo_fit": 8,
+    "clarity": 9,
+    "booking_path": 9,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "390 page is very long (about 19000px) because of the home plus six full sheets, the 12 glossary terms stacked one per row and repeated partner logos",
+    "Philosophy, instructor and class-hours text still repeat between home and N° 05 and N° 07 (required by the brief)",
+    "Mid-page areas could not be judged visually, only the fold screenshots are legible; judged from code",
+    "Everything is ink-and-paper with one blue block per sheet, which is safe and a little cold; warmth rests on the photos",
+    "Unbounded and Literata not tested offline (fallback Arial Black is wider)"
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "20",
+   "slug": "kadri",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\20-kadri.html",
+   "name_bg": "Кадри",
+   "tagline_bg": "Една закована фотография на доджото сменя сцената с всяко изречение, като кратък филм от прага до поканата, и приключва направо във формата за безплатната тренировка.",
+   "fonts": "Piazzolla 500 (заглавия) + Manrope 400/500/600/700 (текст)",
+   "colors": "Мастило #0e1c2b (основа и плосък слой върху снимките), кост #f1ede2 (текст), небесно #68b0d8 (бутон, брояч, връзки), вълна #0088c0 (2px линия за напредък), действие #00589a (избран час)",
+   "theme": "dark",
+   "scores": {
+    "visual_system": 8.5,
+    "modern_original": 8,
+    "dojo_fit": 8.5,
+    "clarity": 9,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "Scroll-pinned geometry (dwell, wipe timing, slide-over of the final form) is verified by calculation only. shot.mjs captures only scroll 0, so I could not watch the live pin.",
+    "Inner views (Програма, Курс, Сенсей, Новини, Контакти) are competent but quieter than the film: dark slab-over-photo header plus lists, with little signature carried over.",
+    "Home after the film (philosophy, FAQ, news, partners) is conventional dark bands.",
+    "At 390 the header has no CTA; the booking button is in the menu and in the scenes only.",
+    "The wipe is only the new photo's clip-path; the planned 1.04 scale of the outgoing photo is not implemented.",
+    "Scenes 2, 4 and 5 keep the slab at left bottom and partly cover subjects (a real art-direction pass per photo is still open)."
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "06",
+   "slug": "ploskosti",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\06-ploskosti.html",
+   "name_bg": "Плоскости",
+   "tagline_bg": "Синьото от логото става самата страница: плоски цветни полета в съотношение 62/38, една огромна бяла дума АЙКИДО и истинската снимка, опряна плътно в ръба на плоскостта, без карти и сенки.",
+   "fonts": "Montserrat 700/800/900 (заглавия, главни букви) + Fira Sans 400/500/600 (текст)",
+   "colors": "действие #00589a (доминантна плоскост, бял текст); небесно #68b0d8 (плоскост, текст в мастило); вълна #0088c0 (само веднъж, голям текст); хартия #f5f8fa и #e8f1f7; мастило #0e1c2b (подвал, часове Смесена)",
+   "theme": "mixed",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 7,
+    "dojo_fit": 8,
+    "clarity": 9,
+    "booking_path": 9,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "Layout is a strict 62/38 split in all seven sections. It is coherent, but on a long scroll it can feel repetitive; only the hero has a type-scale jump across the plane edge.",
+    "The wave-blue philosophy plane with ink text is about 4.3:1, passing only because the text is 24px. It is fine for the large type used, but it is the weakest contrast on the page.",
+    "News list is read-only: no Прочети link or article view (optional in the brief).",
+    "390 page is still about 16.2k px long and close to the screenshot limit. The glossary and partner grid are the natural places to trim further.",
+    "Without JS the form is visible but not functional (a note says so). The 62/38 colour-field look is distinctive but sits near a bold sports or startup brand; the photos and restrained copy keep it serious."
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "16",
+   "slug": "fener",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\16-fener.html",
+   "name_bg": "Фенер",
+   "tagline_bg": "Тъмна нощна страница, в която снимките се отварят като процеп на шоджи, докато скролвате, а единственото топло нещо е бутонът с цвят на ламповa хартия.",
+   "fonts": "Lora 500/600 (заглавия) + Manrope 400-700 (текст)",
+   "colors": "нощ #080f17 (фон), панел #0e1824 (форма, ховър), текст #e5ecf2, приглушен #98aab8, лампова хартия #f3d9a4 (само бутонът за запис), небесно #68b0d8 (връзки, фокус), рамка #0088c0 (1px рамки на снимките), избрано #00589a",
+   "theme": "dark",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 8,
+    "dojo_fit": 8,
+    "clarity": 8.5,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "The aperture signature is strongest in motion; in stills most apertures read as framed 4:5 or 2:3 photos, not narrow slits (they were kept wider so the dojo stays visible)",
+    "Phone has no persistent CTA while scrolling, only the menu and the section CTAs, because the spec forbids a fixed bottom bar and the top bar has no room for the full label",
+    "Dark page remains calm and sparse by design; Lora/Manrope load states were not seen offline",
+    "Rail logo box (light tile) is the brightest object next to the lamp button",
+    "News items without a known excerpt have no Прочети link, so the list is slightly inconsistent"
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "11",
+   "slug": "horizont",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\11-horizont.html",
+   "name_bg": "Хоризонт",
+   "tagline_bg": "Във всяка секция тъмната нощ стои над светлата хартия, разделени от синя линия на хоризонта, а снимките я прекрачват, докато часовете се четат като дни по самата линия.",
+   "fonts": "Onest 800 (заглавия и етикети) + Literata 400 (текст)",
+   "colors": "нощ #0e1c2b (горни ленти); хартия #f3f6f8 (долни ленти); хоризонтна линия #0088c0; небе #68b0d8 (само върху нощта); действие #00589a (бутон и връзки на хартията)",
+   "theme": "mixed",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 7.5,
+    "dojo_fit": 8,
+    "clarity": 8.5,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "The hero photo is small: 5 of 12 columns, so the first screen is carried by the 84px H1 more than by the image.",
+    "Doджото and Курс have a quiet empty paper area under the left-hand photo. It is intentional negative space but a little dead.",
+    "The FAQ band is plain, with its right three columns empty.",
+    "The timetable cells are still modest in size for the main booking tool at 1440. Day ticks plus 19px times read well but could be bolder.",
+    "On phones the timetable shows one day at a time through the day strip, so the week is not visible at a glance. This follows the spec.",
+    "News items are not clickable, so there is no article view. The brief calls it optional.",
+    "Submit, filter, menu sheet and the class-to-form flow were verified by reading the code and a syntax check only, since no browser interaction is allowed."
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "09",
+   "slug": "vestnik",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\09-vestnik.html",
+   "name_bg": "Вестник",
+   "tagline_bg": "Първа страница на вестник в синьо-черно мастило върху хартия, с уши и дателайн за днешната дата: водещата новина е Сенсей и безплатната първа тренировка, а разделите са като вестникарски секции.",
+   "fonts": "PT Serif + Fira Sans",
+   "colors": "Ink #0e1c2b (masthead, quote band, footer); newsprint #efe9dc (page); action blue #00589a (links, CTA); spot #0088c0 (label squares, class bars); sky #68b0d8 (double rules and links on ink)",
+   "theme": "mixed",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 7.5,
+    "dojo_fit": 8,
+    "clarity": 8.5,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "Still reads as a tidy editorial template in the lower half of the home page: three equal secondary columns and plain news teasers have little of the front-page density or hierarchy the spec promises",
+    "The article view (statia) is only a title, a date and the known excerpt, so it is thin",
+    "The 5-view hash router and form flows were verified by reading the JS plus per-view screenshots via temporary hash copies, not by driving clicks in a browser",
+    "Kanji fall back to system fonts (no third Google font)",
+    "Leftover temporary screenshot folders could not be deleted (rm denied): docs/concepts-v2/shots/09tkontakti, 09tkurs, 09tmp, 09tprograma, 09tsensei, 09tzapis. Safe to delete by hand.",
+    "Small spec deviations kept: section labels use #00589a text, masthead is about 120px"
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "02",
+   "slug": "reshetka",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\02-reshetka.html",
+   "name_bg": "Решетка",
+   "tagline_bg": "Швейцарска решетка в студено бяло и мастилено синьо, където единствената украса са огромни сини номера от 01 до 07, срязани наполовина от линията на всеки раздел, а снимката излиза извън ръба на екрана.",
+   "fonts": "Manrope 800 + Sofia Sans 400/600",
+   "colors": "Студено бяло #fbfcfd (фон); мастило #0e1c2b (целият текст); сигнално синьо #00589a (номера, бутон, връзки); вълново синьо #0088c0 (решетъчни линии с чертички, фокус); небесно #68b0d8 (активно състояние, ред, избран час); сива линия #c9d3da",
+   "theme": "light",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 7.5,
+    "dojo_fit": 8,
+    "clarity": 8.5,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "Still a restrained, quiet Swiss layout. The only boldness is the numerals and the photo bleed, and there is no strong second moment after the hero.",
+    "Many photos keep the warm orange curtain unframed against the cool white ground. Spec says untouched, but it is the main source of the 'corporate with a warm photo' feeling.",
+    "The left label column ('Кой тренира', 'Въпроси', 'Родословие') leaves large empty areas on desktop. This is intentional Swiss whitespace but a little sparse.",
+    "Six of the eight news items are title-only, so the news list looks thin.",
+    "The hero photo is a fairly ordinary crop; no scale or tension games beyond the right-edge bleed.",
+    "The timetable still has no strong day-column hairlines. It reads as tinted cells on white, not as a full table."
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "10",
+   "slug": "sashiko",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\10-sashiko.html",
+   "name_bg": "Сашико",
+   "tagline_bg": "Индиго и небоядисан памук като счетоводна книга: всяка линия е бод, избраният час се отбелязва с кръстат бод, а разделите са книжни разделители по десния ръб.",
+   "fonts": "Literata (заглавия, opsz 72) + Fira Sans (текст) + Noto Serif JP (само 誠, 合氣道, 道場)",
+   "colors": "индиго #0f2340 (тъмна основа), кинари памук #ece6d6 (четене), мастило #0e1c2b (текст върху памук), небесен бод #68b0d8 (конецът), действие #00589a (бутон върху памук)",
+   "theme": "mixed",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 7.5,
+    "dojo_fit": 8.5,
+    "clarity": 8.5,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "Home is still a long one-voice ledger: every section opens with the same note column, rule and 40px H2, so the page only varies in density, with no second grid-breaking moment",
+    "Stitch frames in sky on bright cloth are barely visible on some photos, so the signature reads mostly through the rules and the timetable",
+    "Contact view is plain: it has no CTA in the body, only the header and footer",
+    "Hero layout at 1000 to 1200px was not screenshot-checked (H1 may wrap to 5 or 6 lines)",
+    "Only the home view is covered by the screenshot tool; the other views were checked through temporary copies, and the router, filter, preselect and validation by reading the JS, not by running a browser flow"
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "18",
+   "slug": "hronika",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\18-hronika.html",
+   "name_bg": "Хроника",
+   "tagline_bg": "Почти черен фотоесей с кадри до ръба на екрана и лепкава лява колона във вид на клапа за филм, която сменя сцената и часа, докато скролвате към безплатната тренировка.",
+   "fonts": "Fira Sans (700 заглавия, 500 надписи с таблични цифри) + Source Serif 4 (400, текст 18px)",
+   "colors": "Почти черен #0f0f10 (основа), лента #1a1a1c, текст #ecebe7, небесно #68b0d8 (само таймкодове), действие #00589a с 1px небесна линия, #0088c0 лента за избран час",
+   "theme": "dark",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 7.5,
+    "dojo_fit": 8.5,
+    "clarity": 8.5,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "Only the slate and the near-black ground are distinctive; body bands are still quiet text lists, so it reads as a competent editorial photo essay rather than Siteinspire-level",
+    "Source Serif 4 shows Bulgarian locl letterforms (д, т, и, з look cursive) at 18px; correct for Bulgarian typography but may feel unfamiliar, left as is",
+    "Left 220px column is empty beside the content except for the small sticky slate",
+    "News list has only titles, dates and the known excerpts; no in-page article view",
+    "Warm orange-curtain photos on near-black remain the main risk; framing is by crop only, no treatment",
+    "The success state is plain text in a rule-bordered box"
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "04",
+   "slug": "sadarzhanie",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\04-sadarzhanie.html",
+   "name_bg": "Съдържание",
+   "tagline_bg": "Сайтът е книжно съдържание: седем големи сериф реда, които се наводняват в синьо и показват истинска снимка, следваща показалеца. Всеки ред е глава на сайта, а първата тренировка е на един допир.",
+   "fonts": "Playfair Display 600 + Fira Sans 400/500/600",
+   "colors": "хартия #fcfcfc (основа), мастило #0e1c2b (текст, линии, избрано), синьо #00589a (наводнение при посочване, бутон, връзки), небесно #68b0d8 (3px маркер), тъмно синьо #004a84 (hover на бутон)",
+   "theme": "light",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 7,
+    "dojo_fit": 8,
+    "clarity": 8,
+    "booking_path": 8,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "acceptable",
+   "remaining": [
+    "Hover, accordion, filter, preselect and validation were verified by careful code reading only (shot.mjs loads the page and does not interact).",
+    "Home below the index is competent but quiet: sections share a similar rhythm and blue appears mostly on touch, so first-glance memorability rests on the index and flood hover; the pointer-photo index is a known agency pattern.",
+    "Touch devices get sticky :hover flood after closing an accordion row (cosmetic).",
+    "Chapter views have few photos (Контакти has none, to avoid reusing the index photos); partners list is a plain grid.",
+    "Hero idle photo at 1440 is small (frame, not a hero image) so the dojo is seen mainly through type until the pointer moves."
+   ],
+   "rounds": 1
+  },
+  {
+   "num": "19",
+   "slug": "dvoyna-zala",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\19-dvoyna-zala.html",
+   "name_bg": "Двойна зала",
+   "tagline_bg": "Тъмен разделен екран: лявата половина никога не се скролва и държи снимката, следващия час, изчислен по часа във Варна, и бутона за безплатна тренировка. Дясната е страницата, която четете.",
+   "fonts": "Sofia Sans 800 (заглавия) + Literata (текст)",
+   "colors": "Мастилен фон #0b1622, панел #101f30, текст #eaeef1, действие #00589a с бяла дума и сива рамка #68b0d8, цветове на групите като 4px ленти (#3fbfae, #68b0d8, #a9d6ee, #a898e0)",
+   "theme": "dark",
+   "scores": {
+    "visual_system": 8,
+    "modern_original": 7.5,
+    "dojo_fit": 8,
+    "clarity": 8.5,
+    "booking_path": 8.5,
+    "craft": 8,
+    "phone": 8
+   },
+   "verdict": "strong",
+   "remaining": [
+    "The right column is deliberately plain (rule, H2, text) and the 4-step list plus FAQ accordion are familiar patterns, so the pane is the only truly distinctive move; nothing in the column is as memorable as the pane",
+    "The first 1440 screen shows two identical CTAs side by side (pane dock and hero), kept because the spec asks for both, but it dilutes the signature slightly",
+    "Panorama pane photos (hall) crop to a floor slice in the tall pane; honest but the weakest of the nine",
+    "Pane 1100-1279 px was fixed by CSS only and not viewed in a screenshot (shot.mjs renders 1440 and 390 only); the dock actions wrap to two rows there",
+    "The long mobile page (about 14000 px) has no in-page section index besides the Меню sheet"
+   ],
+   "rounds": 1
+  }
+ ]
+}

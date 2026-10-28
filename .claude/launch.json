@@ -12,6 +12,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["docs/concepts-20/tools/serve.mjs"],
       "port": 4000
+    },
+    {
+      "name": "concepts-v2",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["docs/concepts-v2/tools/serve.mjs"],
+      "port": 5000
     }
   ]
 }

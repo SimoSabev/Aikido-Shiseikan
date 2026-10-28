@@ -1,0 +1,131 @@
+<title>Шисейкан: 20 концепции v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a picker list beside one large live viewer; on phones the list, then the viewer. */
+:root {
+  --bg: #f5f8fa; --panel: #ffffff; --line: rgb(14 28 43 / 0.14); --fg: #0e1c2b; --soft: #3e4c5c;
+  --accent: #00589a; --accent-hover: #004a84; --mark: #0088c0; --sel: #e8f1f7;
+  --font: "Golos Text", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b1724; --panel: #102236; --line: rgb(220 232 245 / 0.16); --fg: #e8f0f7; --soft: #a9b9c9; --accent: #5fb3e6; --accent-hover: #8ccaf0; --mark: #68b0d8; --sel: #16304a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0b1724; --panel: #102236; --line: rgb(220 232 245 / 0.16); --fg: #e8f0f7; --soft: #a9b9c9; --accent: #5fb3e6; --accent-hover: #8ccaf0; --mark: #68b0d8; --sel: #16304a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font); }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { padding-block: 20px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+header.top h1 { margin: 0; font-size: clamp(1.4rem, 1rem + 1.4vw, 2rem); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+header.top p { margin: 0; color: var(--soft); max-width: 70ch; }
+.app { display: grid; gap: 16px; padding-block: 16px 24px; }
+@media (min-width: 1100px) { .app { grid-template-columns: 340px minmax(0, 1fr); align-items: start; } }
+.list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 1100px) { .list { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px); overflow-y: auto; padding-right: 4px; } }
+@media (min-width: 640px) and (max-width: 1099px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.item button { width: 100%; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: start; text-align: left; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: inherit; font: inherit; cursor: pointer; min-height: 44px; }
+.item button:hover { border-color: var(--accent); }
+.item button[aria-current="true"] { border-color: var(--accent); background: var(--sel); box-shadow: inset 4px 0 0 var(--accent); }
+.item button:focus-visible, .bar a:focus-visible, .bar button:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.thumb { width: 112px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); display: block; max-width: 100%; }
+.meta { min-width: 0; display: grid; gap: 2px; }
+.num { font-size: 0.8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.name { font-weight: 600; line-height: 1.25; }
+.tag { font-size: 0.875rem; color: var(--soft); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.spec { display: block; font-size: 0.75rem; color: var(--soft); margin-top: 2px; }
+.viewer { display: grid; gap: 10px; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.bar h2 { margin: 0; font-size: 1.25rem; font-weight: 600; min-width: 0; }
+.bar p { margin: 0; color: var(--soft); flex-basis: 100%; max-width: 80ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.seg button, .step { min-height: 40px; padding: 0 14px; border: 0; background: var(--panel); color: var(--fg); font: inherit; font-weight: 500; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.step { border: 1px solid var(--line); border-radius: 4px; }
+.open { color: var(--accent); font-weight: 600; text-underline-offset: 3px; min-height: 40px; display: inline-flex; align-items: center; }
+.open:hover { color: var(--accent-hover); }
+.stage { background: var(--sel); border: 1px solid var(--line); border-radius: 4px; padding: 0; display: flex; justify-content: center; overflow: hidden; }
+.stage iframe { display: block; width: 100%; height: min(82vh, 980px); border: 0; background: #fff; }
+.stage.phone { padding: 16px 0; }
+.stage.phone iframe { width: 390px; max-width: 100%; height: min(78vh, 844px); border: 1px solid var(--line); }
+footer.note { padding-block: 8px 28px; color: var(--soft); font-size: 0.875rem; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) { .item button { transition: border-color 0.15s ease, background-color 0.15s ease; } }
+</style>
+
+<header class="top wrap">
+  <h1>Шисейкан Айкидо Доджо: 20 концепции за целия сайт</h1>
+  <p>Всяка концепция е цял сайт с различна архитектура: начало, програма, курс, записване, Сенсей и доджото, новини и контакти. Изберете концепция вляво. Прегледайте я като на компютър или като на телефон, или я отворете на цял екран.</p>
+</header>
+
+<main class="app wrap">
+  <ol class="list" id="list" aria-label="Концепции"></ol>
+  <section class="viewer" aria-live="polite">
+    <div class="bar">
+      <h2 id="vname"></h2>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Изглед">
+          <button type="button" id="vDesk" aria-pressed="true">Компютър</button>
+          <button type="button" id="vPhone" aria-pressed="false">Телефон</button>
+        </div>
+        <button type="button" class="step" id="prev" aria-label="Предишна концепция">Назад</button>
+        <button type="button" class="step" id="next" aria-label="Следваща концепция">Напред</button>
+        <a class="open" id="vopen" href="#" target="_blank" rel="noopener">Отвори на цял екран</a>
+      </div>
+      <p id="vtag"></p>
+    </div>
+    <div class="stage" id="stage"><iframe id="frame" title="Концепция" loading="eager"></iframe></div>
+  </section>
+</main>
+
+<footer class="note wrap">
+  <p>Всички снимки са цветни снимки от сайта на доджото. Текстовете и фактите са само потвърдените. Формулярите в концепциите не изпращат нищо.</p>
+</footer>
+
+<script>
+const CONCEPTS = [{"num": "12", "name": "Три знака", "tagline": "Три плътни панела в тъмно, средно и светло синьо са трите знака 合氣道: всеки е вход към две части на сайта, а името на изкуството е самата структура на страницата.", "file": "concepts/12-tri-znaka.html", "thumb": "assets/thumbs/12-tri-znaka.webp", "fonts": "Prata (заглавия) + Noto Serif JP 900 (само кандзи) + Manrope (текст)", "colors": "мастило #0e1c2b (панел 合), дълбоко синьо #00589a (панел 氣), небесно #68b0d8 (панел 道), вълна #0088c0 като 3px шев между панелите, хартия #f4f1ea за четивните страници"}, {"num": "03", "name": "Цианотипия", "tagline": "Доджото като каталог: снимките са цианотипни плочи с регистрационни кръстове и номера, които „проявяват“ образа си при влизане, а с един клик се връщат в истински цвят.", "file": "concepts/03-cianotipiya.html", "thumb": "assets/thumbs/03-cianotipiya.webp", "fonts": "Source Serif 4 600 + Fira Sans 400/500/600", "colors": "хартия #f1f4f2 (фон); прусско мастило #0b2f4f (текст, тъмен блок); светъл тон на плочата #cfe4ef (панели, избрано); действие #00589a (бутон и връзки); вълна #0088c0 (рамки и кръстове)"}, {"num": "07", "name": "Табло", "tagline": "Сайтът е гарова табелна дъска: седмицата е линия на времето от 06 до 22 часа, всяка тренировка е точно часова лента, а вермилионова стрелка показва сега и всяка лента се записва сама.", "file": "concepts/07-tablo.html", "thumb": "assets/thumbs/07-tablo.webp", "fonts": "Jost 500/600 + Fira Sans 400/500", "colors": "paper #f3f2ec (ground); ink #0e1c2b (structure, rules, Смесена hatch); action #00589a (Възрастни, CTA); wave-ish #0a90c8 (Деца) and sky #68b0d8 (Възрастни сутрин); vermilion #d23a1f (now-needle only)"}, {"num": "01", "name": "Хартия", "tagline": "Топла страница от васи хартия с една огромна синя серифна дума, портретна снимка, окачена от горния ръб като свитък, и единствен вермилионов печат ханко с 誠 до безплатната тренировка.", "file": "concepts/01-hartiya.html", "thumb": "assets/thumbs/01-hartiya.webp", "fonts": "Cormorant Garamond 500/600 + Manrope 400/600/700 (Noto Serif JP 700 само за 誠 и 合氣道)", "colors": "washi #f1ead9 (основа), fibre #e6dcc6 (панел на формата), ink #0e1c2b (текст), action #00589a (бутон, връзки, думата Айкидо), wave #0088c0 (1px вертикална линия при колона 5, фокус), ханко #b23a22 (само печатът)"}, {"num": "14", "name": "Плакат", "tagline": "Черен и костен плакат с огромен лек кондензиран шрифт, висока снимка зад края на заглавието и един плътен син монолит във всеки лист, който винаги носи единственото действие.", "file": "concepts/14-plakat.html", "thumb": "assets/thumbs/14-plakat.webp", "fonts": "Oswald 300/400 (заглавия) + Literata 400/600 (текст) + Noto Serif JP (само 合氣道, 道場, 誠)", "colors": "черно #0a0a0b (основа), кост #f0ece2 (текст, бутон, един светъл лист), син монолит #00589a (само блокът с действието, hover #004a84), вълна #0088c0 (2px линии, номера), небе #68b0d8 (връзки), сиво #8f8f8a (етикети)"}, {"num": "05", "name": "Контактен лист", "tagline": "Доджото като фотографски контактен лист върху светла маса: кадри с маркери за рязане, номера и синя химикалка, която избира вашия час, и лупа, която увеличава кадъра, който посочите.", "file": "concepts/05-kontakten-list.html", "thumb": "assets/thumbs/05-kontakten-list.webp", "fonts": "Rubik (300 to 600, headlines and UI) + Literata (400 to 600, body)", "colors": "light-table grey #e3e8eb (ground), white mats #ffffff around every photo, ink #0e1c2b (type, crop marks, film reel), selection blue #00589a (CTA, links, brackets, closing band), wave #0088c0 and sky #68b0d8 (frame numbers, highlighter strip on picked labels)"}, {"num": "15", "name": "Син план", "tagline": "Всяка снимка е синьо дуотонно чертежно платно с един правоъгълник в истински цвят, който се отваря при посочване или докосване, а светлите листове на формата и програмата стоят върху тъмна основа.", "file": "concepts/15-sin-plan.html", "thumb": "assets/thumbs/15-sin-plan.webp", "fonts": "Spectral (300/400/600) + Sofia Sans (400/500/600)", "colors": "ground #0b1a29 (page and panels); duotone ramp #0e1c2b to #00589a to #cfe7f5 (all photos); text #eaf3f9 and muted #a8bfd0; sky #68b0d8 (links, focus, marks); light sheet #eaf3f9 with #00589a action (form, course, partners)"}, {"num": "17", "name": "Татами", "tagline": "Графитен под на доджо от плочки татами с тъмносини кантове: плочките са менюто, седмицата е ред от седем вертикални татами, а понеделник и петък са празни, затъмнени почивни плочки.", "file": "concepts/17-tatami.html", "thumb": "assets/thumbs/17-tatami.webp", "fonts": "Geologica 300/500 (заглавия) + Fira Sans 400/500 (текст)", "colors": "графит #121416 (под) и плочка #1a1d20 с линия #2b3035; текст #eef0f1 и приглушен #9aa3ab; небесно #68b0d8 (само действие и интерактивност); кант (heri) #00589a по дългите страни, избран час в пълно #00589a с бял текст"}, {"num": "13", "name": "Две врати", "tagline": "Две врати, деца и възрастни, свързани от синя шева с безплатната тренировка, и един заглавен ред, който сменя цвета си точно там, където двете половини се срещат.", "file": "concepts/13-dve-vrati.html", "thumb": "assets/thumbs/13-dve-vrati.webp", "fonts": "Wix Madefor Display 500/800 + Source Serif 4 400/600", "colors": "Небесносиньо #68b0d8 (врата Деца), мастило #0e1c2b (врата Възрастни), костен #f1eee4 (общата част), синьо на действието #00589a (шевът, бутонът, Смесена), вълна #0088c0 (3px кант)"}, {"num": "08", "name": "Суров ред", "tagline": "Светла страница като счетоводна книга: всяко парче съдържание е поле с дебела рамка, заглавията стоят върху линията, а в първия екран има заявка за безплатна тренировка.", "file": "concepts/08-surov-red.html", "thumb": "assets/thumbs/08-surov-red.webp", "fonts": "Unbounded 500/600/700 + Literata 400/500/600", "colors": "Суров лист #e9e7df (основа); мастило #0e1c2b (текст, 3px линии, обърнати клетки); синьо #00589a (един плътен блок на лист, бутонът); небесно #68b0d8 (hover, избран час, днес); вълна #0088c0 (фокус)"}, {"num": "20", "name": "Кадри", "tagline": "Една закована фотография на доджото сменя сцената с всяко изречение, като кратък филм от прага до поканата, и приключва направо във формата за безплатната тренировка.", "file": "concepts/20-kadri.html", "thumb": "assets/thumbs/20-kadri.webp", "fonts": "Piazzolla 500 (заглавия) + Manrope 400/500/600/700 (текст)", "colors": "Мастило #0e1c2b (основа и плосък слой върху снимките), кост #f1ede2 (текст), небесно #68b0d8 (бутон, брояч, връзки), вълна #0088c0 (2px линия за напредък), действие #00589a (избран час)"}, {"num": "06", "name": "Плоскости", "tagline": "Синьото от логото става самата страница: плоски цветни полета в съотношение 62/38, една огромна бяла дума АЙКИДО и истинската снимка, опряна плътно в ръба на плоскостта, без карти и сенки.", "file": "concepts/06-ploskosti.html", "thumb": "assets/thumbs/06-ploskosti.webp", "fonts": "Montserrat 700/800/900 (заглавия, главни букви) + Fira Sans 400/500/600 (текст)", "colors": "действие #00589a (доминантна плоскост, бял текст); небесно #68b0d8 (плоскост, текст в мастило); вълна #0088c0 (само веднъж, голям текст); хартия #f5f8fa и #e8f1f7; мастило #0e1c2b (подвал, часове Смесена)"}, {"num": "16", "name": "Фенер", "tagline": "Тъмна нощна страница, в която снимките се отварят като процеп на шоджи, докато скролвате, а единственото топло нещо е бутонът с цвят на ламповa хартия.", "file": "concepts/16-fener.html", "thumb": "assets/thumbs/16-fener.webp", "fonts": "Lora 500/600 (заглавия) + Manrope 400-700 (текст)", "colors": "нощ #080f17 (фон), панел #0e1824 (форма, ховър), текст #e5ecf2, приглушен #98aab8, лампова хартия #f3d9a4 (само бутонът за запис), небесно #68b0d8 (връзки, фокус), рамка #0088c0 (1px рамки на снимките), избрано #00589a"}, {"num": "11", "name": "Хоризонт", "tagline": "Във всяка секция тъмната нощ стои над светлата хартия, разделени от синя линия на хоризонта, а снимките я прекрачват, докато часовете се четат като дни по самата линия.", "file": "concepts/11-horizont.html", "thumb": "assets/thumbs/11-horizont.webp", "fonts": "Onest 800 (заглавия и етикети) + Literata 400 (текст)", "colors": "нощ #0e1c2b (горни ленти); хартия #f3f6f8 (долни ленти); хоризонтна линия #0088c0; небе #68b0d8 (само върху нощта); действие #00589a (бутон и връзки на хартията)"}, {"num": "09", "name": "Вестник", "tagline": "Първа страница на вестник в синьо-черно мастило върху хартия, с уши и дателайн за днешната дата: водещата новина е Сенсей и безплатната първа тренировка, а разделите са като вестникарски секции.", "file": "concepts/09-vestnik.html", "thumb": "assets/thumbs/09-vestnik.webp", "fonts": "PT Serif + Fira Sans", "colors": "Ink #0e1c2b (masthead, quote band, footer); newsprint #efe9dc (page); action blue #00589a (links, CTA); spot #0088c0 (label squares, class bars); sky #68b0d8 (double rules and links on ink)"}, {"num": "02", "name": "Решетка", "tagline": "Швейцарска решетка в студено бяло и мастилено синьо, където единствената украса са огромни сини номера от 01 до 07, срязани наполовина от линията на всеки раздел, а снимката излиза извън ръба на екрана.", "file": "concepts/02-reshetka.html", "thumb": "assets/thumbs/02-reshetka.webp", "fonts": "Manrope 800 + Sofia Sans 400/600", "colors": "Студено бяло #fbfcfd (фон); мастило #0e1c2b (целият текст); сигнално синьо #00589a (номера, бутон, връзки); вълново синьо #0088c0 (решетъчни линии с чертички, фокус); небесно #68b0d8 (активно състояние, ред, избран час); сива линия #c9d3da"}, {"num": "10", "name": "Сашико", "tagline": "Индиго и небоядисан памук като счетоводна книга: всяка линия е бод, избраният час се отбелязва с кръстат бод, а разделите са книжни разделители по десния ръб.", "file": "concepts/10-sashiko.html", "thumb": "assets/thumbs/10-sashiko.webp", "fonts": "Literata (заглавия, opsz 72) + Fira Sans (текст) + Noto Serif JP (само 誠, 合氣道, 道場)", "colors": "индиго #0f2340 (тъмна основа), кинари памук #ece6d6 (четене), мастило #0e1c2b (текст върху памук), небесен бод #68b0d8 (конецът), действие #00589a (бутон върху памук)"}, {"num": "18", "name": "Хроника", "tagline": "Почти черен фотоесей с кадри до ръба на екрана и лепкава лява колона във вид на клапа за филм, която сменя сцената и часа, докато скролвате към безплатната тренировка.", "file": "concepts/18-hronika.html", "thumb": "assets/thumbs/18-hronika.webp", "fonts": "Fira Sans (700 заглавия, 500 надписи с таблични цифри) + Source Serif 4 (400, текст 18px)", "colors": "Почти черен #0f0f10 (основа), лента #1a1a1c, текст #ecebe7, небесно #68b0d8 (само таймкодове), действие #00589a с 1px небесна линия, #0088c0 лента за избран час"}, {"num": "04", "name": "Съдържание", "tagline": "Сайтът е книжно съдържание: седем големи сериф реда, които се наводняват в синьо и показват истинска снимка, следваща показалеца. Всеки ред е глава на сайта, а първата тренировка е на един допир.", "file": "concepts/04-sadarzhanie.html", "thumb": "assets/thumbs/04-sadarzhanie.webp", "fonts": "Playfair Display 600 + Fira Sans 400/500/600", "colors": "хартия #fcfcfc (основа), мастило #0e1c2b (текст, линии, избрано), синьо #00589a (наводнение при посочване, бутон, връзки), небесно #68b0d8 (3px маркер), тъмно синьо #004a84 (hover на бутон)"}, {"num": "19", "name": "Двойна зала", "tagline": "Тъмен разделен екран: лявата половина никога не се скролва и държи снимката, следващия час, изчислен по часа във Варна, и бутона за безплатна тренировка. Дясната е страницата, която четете.", "file": "concepts/19-dvoyna-zala.html", "thumb": "assets/thumbs/19-dvoyna-zala.webp", "fonts": "Sofia Sans 800 (заглавия) + Literata (текст)", "colors": "Мастилен фон #0b1622, панел #101f30, текст #eaeef1, действие #00589a с бяла дума и сива рамка #68b0d8, цветове на групите като 4px ленти (#3fbfae, #68b0d8, #a9d6ee, #a898e0)"}];
+const list = document.getElementById("list");
+const frame = document.getElementById("frame");
+const stage = document.getElementById("stage");
+let current = 0;
+
+CONCEPTS.forEach((c, i) => {
+  const li = document.createElement("li");
+  li.className = "item";
+  const b = document.createElement("button");
+  b.type = "button";
+  b.innerHTML = `<img class="thumb" src="${c.thumb}" alt="" loading="lazy"><span class="meta"><span class="num">${String(i + 1).padStart(2, "0")}</span><span class="name"></span><span class="tag"></span><span class="spec"></span></span>`;
+  b.querySelector(".name").textContent = c.name;
+  b.querySelector(".tag").textContent = c.tagline;
+  b.querySelector(".spec").textContent = [c.fonts, c.colors].filter(Boolean).join(" · ");
+  b.addEventListener("click", () => show(i, true));
+  li.appendChild(b);
+  list.appendChild(li);
+});
+
+function show(i, fromList) {
+  current = (i + CONCEPTS.length) % CONCEPTS.length;
+  const c = CONCEPTS[current];
+  frame.src = c.file;
+  document.getElementById("vname").textContent = `${String(current + 1).padStart(2, "0")} · ${c.name}`;
+  document.getElementById("vtag").textContent = c.tagline + (c.fonts ? " Шрифтове: " + c.fonts + "." : "") + (c.colors ? " Цветове: " + c.colors + "." : "");
+  document.getElementById("vopen").href = c.file;
+  list.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", j === current ? "true" : "false"));
+  try { history.replaceState(null, "", "#c" + String(current + 1).padStart(2, "0")); } catch (e) {}
+  if (fromList && window.innerWidth < 1100) stage.scrollIntoView({ block: "start" });
+}
+
+function setMode(phone) {
+  stage.classList.toggle("phone", phone);
+  document.getElementById("vDesk").setAttribute("aria-pressed", String(!phone));
+  document.getElementById("vPhone").setAttribute("aria-pressed", String(phone));
+}
+document.getElementById("vDesk").addEventListener("click", () => setMode(false));
+document.getElementById("vPhone").addEventListener("click", () => setMode(true));
+document.getElementById("prev").addEventListener("click", () => show(current - 1));
+document.getElementById("next").addEventListener("click", () => show(current + 1));
+
+const m = /^#c(\d{2})$/.exec(location.hash || "");
+show(m ? Math.max(0, Math.min(CONCEPTS.length - 1, Number(m[1]) - 1)) : 0);
+if (window.innerWidth < 640) setMode(true);
+</script>
