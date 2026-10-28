@@ -6,6 +6,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["next", "start", "-p", "3100"],
       "port": 3100
+    },
+    {
+      "name": "concepts-20",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["docs/concepts-20/tools/serve.mjs"],
+      "port": 4000
     }
   ]
 }
