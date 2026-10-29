@@ -12,7 +12,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
-  --paper:#f1f4f2;--paper-2:#e4ebe8;--ink:#0b2f4f;--ink-2:#46607a;--plate:#cfe4ef;
+  --paper:#f1f4f2;--paper-2:#e4ebe8;--ink:#0b2f4f;--ink-2:#46607a;--plate:#cfe4ef;--warm:#f3efe4;
   --action:#00589a;--action-d:#004a84;--wave:#0088c0;--err:#9b1c1c;
   --rule:rgba(11,47,79,.24);
   --f-serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
@@ -24,9 +24,10 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;color-scheme:light}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--f-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--f-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{display:block;max-width:100%;height:auto}
 [hidden]{display:none!important}
+main{flex:1 0 auto}
 a{color:var(--action)}
 h1,h2,h3{font-family:var(--f-serif);font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance;font-optical-sizing:auto}
 h1{font-size:clamp(2.25rem,1rem + 3.6vw,3.875rem)}
@@ -70,9 +71,9 @@ h1:focus{outline:0}
 .plate{margin:0;position:relative}
 .plate .frame{position:relative;padding:8px;background:var(--paper);border:1px solid var(--wave)}
 .plate .frame::before{content:"";position:absolute;inset:-10px;pointer-events:none;background-image:var(--cross),var(--cross),var(--cross),var(--cross);background-repeat:no-repeat;background-position:0 0,100% 0,0 100%,100% 100%;background-size:19px 19px}
-.ph{position:relative;aspect-ratio:var(--ar,3/2);overflow:hidden;background:var(--plate)}
+.ph{position:relative;aspect-ratio:var(--ar,3/2);overflow:hidden;background:var(--warm)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fp,50% 50%)}
-.tone{filter:url(#cyan);transition:opacity .4s ease}
+.tone{filter:url(#cyan);opacity:.86;transition:opacity .4s ease}
 .duo .ph::after{transition:opacity .4s ease}
 .duo .ph::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.16;mix-blend-mode:multiply;pointer-events:none}
 .plate figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding-top:10px;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
@@ -87,7 +88,6 @@ h1:focus{outline:0}
 .plate.is-true .note{display:inline}
 @media (hover:hover){.plate:hover .tone,.plate:hover .ph::after{opacity:0}.plate:hover .note{display:inline}}
 .plate.duo .frame{cursor:pointer}
-.plate.true .tone{display:none}
 @keyframes develop{from{filter:brightness(1.6) contrast(.6)}to{filter:brightness(1) contrast(1)}}
 @keyframes lift{from{opacity:.3}to{opacity:1}}
 @keyframes print{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:blur(0)}}
@@ -116,6 +116,7 @@ h1:focus{outline:0}
 @media (min-width:900px){
   .rec{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:0}
   .meta{grid-column:1/4}
+  .rec>.body:only-child{grid-column:1/-1}
   .body{grid-column:4/13}
   .meta dl{display:block;position:sticky;top:92px}
   .meta dl>div{display:block;padding:11px 0;border-top:1px solid var(--rule)}
@@ -252,6 +253,23 @@ h1:focus{outline:0}
 .news p{margin:6px 0 0;max-width:62ch}
 .news.first h2{font-size:clamp(1.5rem,1.2rem + 1vw,2.125rem)}
 @media (min-width:760px){.news{grid-template-columns:11rem minmax(0,1fr);column-gap:24px}}
+/* news reading */
+.read{display:none}
+.js .read{display:inline-flex}
+.news p .tl+.tl{margin-left:22px}
+.art .back{margin:0 0 18px}
+.art h1{font-size:clamp(2rem,1.3rem + 2.4vw,3.25rem);max-width:24ch}
+.art time{display:block;margin:20px 0 26px}
+.art-note{max-width:52ch;margin:0 0 32px;padding:4px 0 4px 18px;border-left:2px solid var(--wave);font-size:1.125rem}
+.art-body .lede{max-width:52ch;margin-bottom:32px}
+.more-h{font-size:1.5rem;margin:clamp(40px,5vw,64px) 0 14px}
+.more{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.more li+li{border-top:1px solid var(--rule)}
+.more a{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-height:48px;padding:12px 4px;color:var(--ink);text-decoration:none;transition:background-color .2s}
+.more a:hover{background:var(--plate)}
+.more .t{font:600 1.125rem/1.3 var(--f-serif)}
+@media (min-width:760px){.more a{grid-template-columns:11rem minmax(0,1fr);column-gap:24px;align-items:baseline}}
+
 .gal{display:grid;grid-template-columns:minmax(0,1fr);gap:36px 28px;margin-top:40px}
 @media (min-width:760px){.gal{grid-template-columns:5fr 4fr;align-items:start}.gal .wide{grid-column:1/-1}}
 
@@ -342,7 +360,7 @@ h1:focus{outline:0}
 </style>
 </head>
 <body>
-<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="cyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".043 .181 .428 .697 .812"/><feFuncG type="table" tableValues=".184 .312 .539 .788 .894"/><feFuncB type="table" tableValues=".31 .423 .624 .843 .937"/></feComponentTransfer></filter></svg>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="cyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2381 0.8010 0.0809 0 -.04 0.2381 0.8010 0.0809 0 -.04 0.2381 0.8010 0.0809 0 -.04 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".043 .120 .400 .780 .953"/><feFuncG type="table" tableValues=".184 .300 .540 .820 .937"/><feFuncB type="table" tableValues=".310 .450 .660 .810 .894"/></feComponentTransfer></filter></svg>
 <a class="skip" href="#main">Към съдържанието</a>
 
 <header class="bar">
@@ -393,10 +411,8 @@ h1:focus{outline:0}
 
   <section class="wrap rec" aria-labelledby="h-next">
     <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>Следващи часове</dd></div>
-      <div><dt>Продължителност</dt><dd>1 час</dd></div>
-      <div><dt>Зала</dt><dd>ССБ „Успех“, ет. 4</dd></div>
-      <div><dt>Почивен ден</dt><dd>понеделник и петък</dd></div>
+      <div><dt>Седмицата</dt><dd>9 тренировки в 5 дни</dd></div>
+      <div><dt>Всяка</dt><dd>1 час, в залата на ет. 4</dd></div>
     </dl></aside>
     <div class="body">
       <h2 id="h-next">Следващи тренировки</h2>
@@ -410,16 +426,11 @@ h1:focus{outline:0}
   </section>
 
   <section class="wrap rec" aria-labelledby="h-who">
-    <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>Групи</dd></div>
-      <div><dt>За кого</dt><dd>деца и възрастни</dd></div>
-      <div><dt>Опит</dt><dd>не е нужен</dd></div>
-    </dl></aside>
-    <div class="body">
+        <div class="body">
       <h2 id="h-who">Кой тренира</h2>
       <div class="aud">
         <article class="a-kids">
-          <figure class="plate true" style="--fp:60% 65%;--ar:4/3"><div class="frame"><div class="ph"><img class="col" src="../assets/photos/kids-class-wide.webp" alt="Деца се покланят в голямата зала" width="1800" height="1350" decoding="async"></div></div><figcaption><span class="pn">Плоча 02.</span> Деца се покланят в голямата зала.</figcaption></figure>
+          <figure class="plate duo" style="--fp:60% 65%;--ar:4/3"><div class="frame"><div class="ph"><img class="col" src="../assets/photos/kids-class-wide.webp" alt="Деца се покланят в голямата зала" width="1800" height="1350" decoding="async"><img class="tone" src="../assets/photos/kids-class-wide.webp" alt="" width="1800" height="1350" decoding="async"></div></div><figcaption><span class="pn">Плоча 02.</span> Деца се покланят в голямата зала. <span class="note">Истински цвят.</span><button type="button" class="tint" aria-pressed="false">В цвят</button></figcaption></figure>
           <h3>Деца</h3>
           <p>Координация, дисциплина и самообладание.</p>
           <p class="when">Вторник и четвъртък, 19:00</p>
@@ -445,9 +456,9 @@ h1:focus{outline:0}
   <section class="band" aria-labelledby="h-phil">
     <div class="wrap rec">
       <aside class="meta"><dl>
-        <div><dt>Раздел</dt><dd>Философия</dd></div>
-        <div><dt>Знак</dt><dd><span class="kanji" lang="ja">合氣道</span>, айкидо</dd></div>
-        <div><dt>Създател</dt><dd>О’Сенсей Морихей Уешиба</dd></div>
+        <div><dt>Айкидо</dt><dd><span class="kanji" lang="ja">合氣道</span></dd></div>
+        <div><dt>Доджо</dt><dd><span class="kanji" lang="ja">道場</span> залата за практика</dd></div>
+        <div><dt>Сей</dt><dd><span class="kanji" lang="ja">誠</span> искреност</dd></div>
       </dl></aside>
       <div class="body split">
         <div class="prose">
@@ -462,13 +473,12 @@ h1:focus{outline:0}
 
   <section class="wrap rec" aria-labelledby="h-inst">
     <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>Сенсей</dd></div>
       <div><dt>Степен</dt><dd>VI дан Айкикай</dd></div>
       <div><dt>Практикува</dt><dd>от 1990 г.</dd></div>
-      <div><dt>Организация</dt><dd>Aikido World Alliance</dd></div>
+      <div><dt>Организация</dt><dd>Aikido World Alliance (AWA)</dd></div>
     </dl></aside>
     <div class="body split rev">
-      <figure class="plate true" style="--fp:45% 55%;--ar:3/2"><div class="frame"><div class="ph"><img class="col" src="../assets/photos/kids-group-sensei.webp" alt="Сенсей с детската група в залата" width="1800" height="1198" decoding="async"></div></div><figcaption><span class="pn">Плоча 05.</span> Сенсей с детската група в залата.</figcaption></figure>
+      <figure class="plate duo" style="--fp:45% 55%;--ar:3/2"><div class="frame"><div class="ph"><img class="col" src="../assets/photos/kids-group-sensei.webp" alt="Сенсей с детската група в залата" width="1800" height="1198" decoding="async"><img class="tone" src="../assets/photos/kids-group-sensei.webp" alt="" width="1800" height="1198" decoding="async"></div></div><figcaption><span class="pn">Плоча 05.</span> Сенсей с детската група в залата. <span class="note">Истински цвят.</span><button type="button" class="tint" aria-pressed="false">В цвят</button></figcaption></figure>
       <div class="prose">
         <h2 id="h-inst">Тодор Гетов</h2>
         <p>Тодор Гетов е главен инструктор на Шисейкан Айкидо Доджо, VI дан Айкикай. Практикува айкидо от 1990 г.</p>
@@ -479,12 +489,7 @@ h1:focus{outline:0}
   </section>
 
   <section class="wrap rec" aria-labelledby="h-steps">
-    <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>Първа тренировка</dd></div>
-      <div><dt>Цена</dt><dd>безплатна</dd></div>
-      <div><dt>Облекло</dt><dd>спортен екип</dd></div>
-    </dl></aside>
-    <div class="body">
+        <div class="body">
       <h2 id="h-steps">Как започвате</h2>
       <div class="split" style="margin-top:20px">
         <div>
@@ -502,10 +507,6 @@ h1:focus{outline:0}
   </section>
 
   <section class="wrap rec" aria-labelledby="h-faq">
-    <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>Въпроси</dd></div>
-      <div><dt>Телефон</dt><dd><a href="tel:+359888005561">+359 888 005561</a></dd></div>
-    </dl></aside>
     <div class="body">
       <h2 id="h-faq">Често задавани въпроси</h2>
       <div class="faq" style="margin-top:20px">
@@ -519,17 +520,17 @@ h1:focus{outline:0}
 
   <section class="wrap rec" aria-labelledby="h-news">
     <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>Новини и семинари</dd></div>
-      <div><dt>Организация</dt><dd>AWA</dd></div>
+      <div><dt>Последна</dt><dd>14 юли 2026</dd></div>
+      <div><dt>Публикации</dt><dd>8, от октомври 2024</dd></div>
     </dl></aside>
     <div class="body">
       <div class="split rev">
         <figure class="plate duo" style="--ar:1800/830"><div class="frame"><div class="ph"><img class="col" src="../assets/photos/seminar-group-2.webp" alt="Групова снимка от семинар" width="1800" height="830" decoding="async"><img class="tone" src="../assets/photos/seminar-group-2.webp" alt="" width="1800" height="830" decoding="async"></div></div><figcaption><span class="pn">Плоча 07.</span> Групова снимка от семинар. <span class="note">Истински цвят.</span><button type="button" class="tint" aria-pressed="false">В цвят</button></figcaption></figure>
         <div>
           <h2 id="h-news">Новини и семинари</h2>
-          <div class="news" style="margin-top:14px"><time datetime="2026-07-14">14 юли 2026</time><div><h3>Годишен Летен семинар по Айкидо – Варна, България</h3></div></div>
-          <div class="news"><time datetime="2026-06-23">23 юни 2026</time><div><h3>Ролята на партньорствата в айкидо</h3></div></div>
-          <div class="news"><time datetime="2025-10-12">12 октомври 2025</time><div><h3>Нов Курс за начинаещи – малки и големи</h3></div></div>
+          <div class="news" style="margin-top:14px"><time datetime="2026-07-14">14 юли 2026</time><div><h3>Годишен Летен семинар по Айкидо – Варна, България</h3><p><a class="tl read" href="#novina-1" aria-label="Прочети: Годишен Летен семинар по Айкидо – Варна, България">Прочети</a></p></div></div>
+          <div class="news"><time datetime="2026-06-23">23 юни 2026</time><div><h3>Ролята на партньорствата в айкидо</h3><p><a class="tl read" href="#novina-2" aria-label="Прочети: Ролята на партньорствата в айкидо">Прочети</a></p></div></div>
+          <div class="news"><time datetime="2025-10-12">12 октомври 2025</time><div><h3>Нов Курс за начинаещи – малки и големи</h3><p><a class="tl read" href="#novina-3" aria-label="Прочети: Нов Курс за начинаещи – малки и големи">Прочети</a></p></div></div>
           <p style="margin-top:14px"><a class="tl" href="#novini">Всички новини</a></p>
         </div>
       </div>
@@ -537,10 +538,7 @@ h1:focus{outline:0}
   </section>
 
   <section class="wrap rec" aria-labelledby="h-part">
-    <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>Партньори</dd></div>
-    </dl></aside>
-    <div class="body">
+        <div class="body">
       <h2 id="h-part" style="margin-bottom:20px">Партньори</h2>
       <ul class="logos" style="margin-bottom:14px">
         <li><span class="nolink"><img src="../assets/partners/top-rent-a-car.png" alt="Top Rent-a-Car" width="640" height="326" loading="lazy"></span></li>
@@ -566,9 +564,11 @@ h1:focus{outline:0}
 <section id="programa" class="view" data-view data-title="Програма" aria-labelledby="h-programa">
   <div class="wrap rec">
     <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>01 · Програма</dd></div>
-      <div><dt>Продължителност</dt><dd>1 час</dd></div>
-      <div><dt>Зала</dt><dd>ССБ „Успех“, ет. 4</dd></div>
+      <div><dt>Всяка тренировка</dt><dd>1 час</dd></div>
+      <div><dt>Деца</dt><dd>вторник и четвъртък, 19:00</dd></div>
+      <div><dt>Възрастни</dt><dd>вторник и четвъртък, 20:00; сряда, 20:00; събота, 10:00</dd></div>
+      <div><dt>Възрастни сутрин</dt><dd>вторник и четвъртък, 07:00</dd></div>
+      <div><dt>Смесена</dt><dd>неделя, 10:00</dd></div>
       <div><dt>Почивен ден</dt><dd>понеделник и петък</dd></div>
     </dl></aside>
     <div class="body">
@@ -607,10 +607,9 @@ h1:focus{outline:0}
 <section id="kurs" class="view" data-view data-title="Курс за начинаещи" aria-labelledby="h-kurs">
   <div class="wrap rec">
     <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>02 · Курс за начинаещи</dd></div>
-      <div><dt>За кого</dt><dd>жени и мъже без опит</dd></div>
-      <div><dt>Подготовка</dt><dd>не е нужна</dd></div>
-      <div><dt>Дати</dt><dd>по телефон</dd></div>
+      <div><dt>За кого</dt><dd>жени и мъже без опит в Айкидо</dd></div>
+      <div><dt>Дати</dt><dd>по телефон, <a href="tel:+359888005561">+359 888 005561</a></dd></div>
+      <div><dt>След курса</dt><dd>редовните занимания към клуба</dd></div>
     </dl></aside>
     <div class="body">
       <h1 id="h-kurs" tabindex="-1">Курс за начинаещи</h1>
@@ -621,7 +620,7 @@ h1:focus{outline:0}
           <p>След завършване на курса участниците могат да продължат обучението си в редовните занимания към клуба.</p>
           <p style="margin-bottom:6px">За датите на следващия курс се обадете на</p>
           <p><a class="bigtel" href="tel:+359888005561">+359 888 005561</a></p>
-          <p class="cta-row" style="margin-top:22px"><a class="btn" href="#zapis">Запиши се безплатно</a><a class="tl" href="#novini">Новина за курса</a></p>
+          <p class="cta-row" style="margin-top:22px"><a class="btn" href="#zapis">Запиши се безплатно</a><a class="tl" href="#novina-3">Новина за курса</a></p>
         </div>
       </div>
     </div>
@@ -636,10 +635,9 @@ h1:focus{outline:0}
 <section id="zapis" class="view" data-view data-title="Безплатна тренировка" aria-labelledby="h-zapis">
   <div class="wrap rec">
     <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>03 · Безплатна тренировка</dd></div>
-      <div><dt>Цена</dt><dd>първата е безплатна</dd></div>
-      <div><dt>Облекло</dt><dd>спортен екип</dd></div>
-      <div><dt>Кимоно</dt><dd>не е нужно</dd></div>
+      <div><dt>Избран час</dt><dd id="metaSlot" data-none="изберете от програмата">изберете от програмата</dd></div>
+      <div><dt>Облекло</dt><dd>спортен екип, кимоно не е нужно</dd></div>
+      <div><dt>Къде</dt><dd>ССБ „Успех“, ет. 4, Варна</dd></div>
     </dl></aside>
     <div class="body">
       <h1 id="h-zapis" tabindex="-1">Безплатна тренировка</h1>
@@ -676,7 +674,7 @@ h1:focus{outline:0}
           </div>
         </div>
       </div>
-      <figure class="plate true" style="--fp:55% 40%;--ar:3/2;margin-top:52px;max-width:640px"><div class="frame"><div class="ph"><img class="col" src="../assets/photos/kids-ukemi-help.webp" alt="По-голям ученик помага на дете при падане" width="1800" height="1350" loading="lazy" decoding="async"></div></div><figcaption><span class="pn">Плоча 10.</span> По-голям ученик помага на дете при падане.</figcaption></figure>
+      <figure class="plate duo" style="--fp:55% 40%;--ar:3/2;margin-top:52px;max-width:640px"><div class="frame"><div class="ph"><img class="col" src="../assets/photos/kids-ukemi-help.webp" alt="По-голям ученик помага на дете при падане" width="1800" height="1350" loading="lazy" decoding="async"><img class="tone" src="../assets/photos/kids-ukemi-help.webp" alt="" width="1800" height="1350" loading="lazy" decoding="async"></div></div><figcaption><span class="pn">Плоча 10.</span> По-голям ученик помага на дете при падане. <span class="note">Истински цвят.</span><button type="button" class="tint" aria-pressed="false">В цвят</button></figcaption></figure>
     </div>
   </div>
   <nav class="pager" aria-label="Предишна и следваща страница">
@@ -689,10 +687,10 @@ h1:focus{outline:0}
 <section id="sensei" class="view" data-view data-title="Сенсей и доджото" aria-labelledby="h-sensei">
   <div class="wrap rec">
     <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>04 · Сенсей и доджото</dd></div>
       <div><dt>Роля</dt><dd>основател и главен инструктор</dd></div>
-      <div><dt>Степен</dt><dd>VI дан Айкикай</dd></div>
-      <div><dt>Практикува</dt><dd>от 1990 г.</dd></div>
+      <div><dt>Степен</dt><dd>VI дан Айкикай, практикува от 1990 г.</dd></div>
+      <div><dt>Линия</dt><dd>Фумио Тойода; Андрю Сато, VII дан, от 1977 г.; AWA, 2005 г.</dd></div>
+      <div><dt>CDA Aikikai</dt><dd>Леонардо Х. Саканаши, VI дан, от 2012 г.</dd></div>
     </dl></aside>
     <div class="body">
       <h1 id="h-sensei" tabindex="-1">Сенсей и доджото</h1>
@@ -734,7 +732,7 @@ h1:focus{outline:0}
           <p>Тренировките са в залата на ет. 4 в ССБ „Успех“, ул. „Петко Стайнов“ 3, Варна.</p>
           <p><a class="tl" href="https://www.google.com/maps/search/?api=1&amp;query=43.228467%2C27.897263" target="_blank" rel="noopener">Виж на картата</a></p>
         </div>
-        <figure class="plate true" style="--fp:60% 60%;--ar:4/3"><div class="frame"><div class="ph"><img class="col" src="../assets/photos/kids-class-hall.webp" alt="Детска група в просторната зала" width="1800" height="1350" loading="lazy" decoding="async"></div></div><figcaption><span class="pn">Плоча 13.</span> Детска група в просторната зала.</figcaption></figure>
+        <figure class="plate duo" style="--fp:60% 60%;--ar:4/3"><div class="frame"><div class="ph"><img class="col" src="../assets/photos/kids-class-hall.webp" alt="Детска група в просторната зала" width="1800" height="1350" loading="lazy" decoding="async"><img class="tone" src="../assets/photos/kids-class-hall.webp" alt="" width="1800" height="1350" loading="lazy" decoding="async"></div></div><figcaption><span class="pn">Плоча 13.</span> Детска група в просторната зала. <span class="note">Истински цвят.</span><button type="button" class="tint" aria-pressed="false">В цвят</button></figcaption></figure>
       </div>
 
       <div class="sub">
@@ -767,8 +765,7 @@ h1:focus{outline:0}
 <section id="vaprosi" class="view" data-view data-title="Въпроси" aria-labelledby="h-vaprosi">
   <div class="wrap rec">
     <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>05 · Въпроси</dd></div>
-      <div><dt>Телефон</dt><dd><a href="tel:+359888005561">+359 888 005561</a></dd></div>
+      <div><dt>Друг въпрос</dt><dd><a href="tel:+359888005561">+359 888 005561</a>, главният инструктор Тодор Гетов</dd></div>
     </dl></aside>
     <div class="body">
       <h1 id="h-vaprosi" tabindex="-1">Въпроси и отговори</h1>
@@ -795,20 +792,21 @@ h1:focus{outline:0}
 <section id="novini" class="view" data-view data-title="Новини и семинари" aria-labelledby="h-novini">
   <div class="wrap rec">
     <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>06 · Новини и семинари</dd></div>
-      <div><dt>Организация</dt><dd>Aikido World Alliance</dd></div>
+      <div><dt>Публикации</dt><dd>8, от 24 октомври 2024 до 14 юли 2026</dd></div>
+      <div><dt>Семинари</dt><dd>Варна, 5–7 юни 2026; Гърция, 7–10 ноември 2024</dd></div>
+      <div><dt>Летен лагер</dt><dd>Шихан А. Сато, 25 години в България</dd></div>
     </dl></aside>
     <div class="body">
       <h1 id="h-novini" tabindex="-1">Новини и семинари</h1>
       <div style="margin-top:28px">
-        <article class="news first"><time datetime="2026-07-14">Публикувано 14 юли 2026</time><div><h2>Годишен Летен семинар по Айкидо – Варна, България (5–7 юни 2026)</h2><p>От 5 до 7 юни 2026 г. Шисейкан Айкидо Доджо (AWA) посрещна гости от цял свят на годишния си международен летен лагер във Варна, с Shihan Andrew Sato, Leonardo Sakanashi и Тодор Гетов.</p></div></article>
-        <article class="news"><time datetime="2026-06-23">23 юни 2026</time><div><h2>Ролята на партньорствата в айкидо</h2></div></article>
-        <article class="news"><time datetime="2025-10-12">12 октомври 2025</time><div><h2>Нов Курс за начинаещи – малки и големи</h2><p><a class="tl" href="#kurs">Курс за начинаещи</a></p></div></article>
-        <article class="news"><time datetime="2025-09-05">5 септември 2025</time><div><h2>Искате да се научите да се защитавате...? Елате и вижте какво предлага Айкидо за вас!</h2></div></article>
-        <article class="news"><time datetime="2025-03-06">6 март 2025</time><div><h2>Запишете детето си в група за начинаещи по Айкидо!</h2></div></article>
-        <article class="news"><time datetime="2025-01-25">25 януари 2025</time><div><h2>30 години Шисейкан Айкидо Доджо</h2><p>Летен лагер и инструкторски семинар Шихан А. Сато (7.дан) - 25 години в България.</p></div></article>
-        <article class="news"><time datetime="2024-11-17">17 ноември 2024</time><div><h2>Семинар в Гърция (7-10.11.2024 г.)</h2><p>Семинар със залите „Budo Life“ и „The Dojo Athens“.</p></div></article>
-        <article class="news"><time datetime="2024-10-24">24 октомври 2024</time><div><h2>Нова група за начинаещи</h2><p>Запишете се за нашата нова група за начинаещи. Вторник и четвъртък от 7:00.</p></div></article>
+        <article class="news first" id="novina-1" data-n="1" data-date="14 юли 2026" data-when="5–7 юни 2026"><time datetime="2026-07-14">Публикувано 14 юли 2026</time><div><h2>Годишен Летен семинар по Айкидо – Варна, България (5–7 юни 2026)</h2><p class="ex">От 5 до 7 юни 2026 г. Шисейкан Айкидо Доджо (AWA) посрещна гости от цял свят на годишния си международен летен лагер във Варна, с Shihan Andrew Sato, Leonardo Sakanashi и Тодор Гетов.</p><p><a class="tl read" href="#novina-1" aria-label="Прочети: Годишен Летен семинар по Айкидо – Варна, България (5–7 юни 2026)">Прочети</a></p></div></article>
+        <article class="news" id="novina-2" data-n="2" data-date="23 юни 2026"><time datetime="2026-06-23">23 юни 2026</time><div><h2>Ролята на партньорствата в айкидо</h2><p><a class="tl read" href="#novina-2" aria-label="Прочети: Ролята на партньорствата в айкидо">Прочети</a></p></div></article>
+        <article class="news" id="novina-3" data-n="3" data-date="12 октомври 2025"><time datetime="2025-10-12">12 октомври 2025</time><div><h2>Нов Курс за начинаещи – малки и големи</h2><p><a class="tl read" href="#novina-3" aria-label="Прочети: Нов Курс за начинаещи – малки и големи">Прочети</a><a class="tl" href="#kurs">Курс за начинаещи</a></p></div></article>
+        <article class="news" id="novina-4" data-n="4" data-date="5 септември 2025"><time datetime="2025-09-05">5 септември 2025</time><div><h2>Искате да се научите да се защитавате...? Елате и вижте какво предлага Айкидо за вас!</h2><p><a class="tl read" href="#novina-4" aria-label="Прочети: Искате да се научите да се защитавате...? Елате и вижте какво предлага Айкидо за вас!">Прочети</a></p></div></article>
+        <article class="news" id="novina-5" data-n="5" data-date="6 март 2025"><time datetime="2025-03-06">6 март 2025</time><div><h2>Запишете детето си в група за начинаещи по Айкидо!</h2><p><a class="tl read" href="#novina-5" aria-label="Прочети: Запишете детето си в група за начинаещи по Айкидо!">Прочети</a></p></div></article>
+        <article class="news" id="novina-6" data-n="6" data-date="25 януари 2025"><time datetime="2025-01-25">25 януари 2025</time><div><h2>30 години Шисейкан Айкидо Доджо</h2><p>Летен лагер и инструкторски семинар Шихан А. Сато (7.дан) - 25 години в България.</p><p><a class="tl read" href="#novina-6" aria-label="Прочети: 30 години Шисейкан Айкидо Доджо">Прочети</a></p></div></article>
+        <article class="news" id="novina-7" data-n="7" data-date="17 ноември 2024" data-when="7–10 ноември 2024"><time datetime="2024-11-17">17 ноември 2024</time><div><h2>Семинар в Гърция (7-10.11.2024 г.)</h2><p>Семинар със залите „Budo Life“ и „The Dojo Athens“.</p><p><a class="tl read" href="#novina-7" aria-label="Прочети: Семинар в Гърция (7-10.11.2024 г.)">Прочети</a></p></div></article>
+        <article class="news" id="novina-8" data-n="8" data-date="24 октомври 2024"><time datetime="2024-10-24">24 октомври 2024</time><div><h2>Нова група за начинаещи</h2><p>Запишете се за нашата нова група за начинаещи. Вторник и четвъртък от 7:00.</p><p><a class="tl read" href="#novina-8" aria-label="Прочети: Нова група за начинаещи">Прочети</a></p></div></article>
       </div>
       <div class="gal">
         <figure class="plate duo wide" style="--ar:1800/830"><div class="frame"><div class="ph"><img class="col" src="../assets/photos/seminar-practice-2.webp" alt="Двойки тренират на семинар" width="1800" height="830" loading="lazy" decoding="async"><img class="tone" src="../assets/photos/seminar-practice-2.webp" alt="" width="1800" height="830" loading="lazy" decoding="async"></div></div><figcaption><span class="pn">Плоча 16.</span> Двойки тренират на семинар. <span class="note">Истински цвят.</span><button type="button" class="tint" aria-pressed="false">В цвят</button></figcaption></figure>
@@ -823,18 +821,33 @@ h1:focus{outline:0}
   </nav>
 </section>
 
+<!-- ===== Новина (изглед) ===== -->
+<section id="novina" class="view art" data-view data-title="Новина" aria-labelledby="art-h" hidden>
+  <div class="wrap rec">
+    <aside class="meta"><dl id="artMeta"></dl></aside>
+    <div class="body">
+      <p class="back"><a class="tl" href="#novini">Назад към новините</a></p>
+      <h1 id="art-h" tabindex="-1"></h1>
+      <time class="cap" id="art-date"></time>
+      <div class="art-body" id="art-body"></div>
+      <p class="cta-row"><a class="btn" href="#zapis">Запиши се безплатно</a><a class="tl" href="#programa">Виж програмата</a></p>
+      <h2 class="more-h">Още новини</h2>
+      <ol class="more" id="artMore"></ol>
+    </div>
+  </div>
+  <nav class="pager" aria-label="Предишна и следваща страница">
+    <a class="prev" href="#novini" rel="prev"><span class="cap">Предишна</span><span class="nm">Новини и семинари</span></a>
+    <a class="next" href="#kontakti" rel="next"><span class="cap">Следваща</span><span class="nm">Контакти и партньори</span></a>
+  </nav>
+</section>
+
 <!-- ===== 07 Контакти и партньори ===== -->
 <section id="kontakti" class="view" data-view data-title="Контакти и партньори" aria-labelledby="h-kontakti">
   <div class="wrap rec">
-    <aside class="meta"><dl>
-      <div><dt>Раздел</dt><dd>07 · Контакти и партньори</dd></div>
-      <div><dt>Зала</dt><dd>ССБ „Успех“, ет. 4</dd></div>
-      <div><dt>Почивен ден</dt><dd>понеделник и петък</dd></div>
-    </dl></aside>
-    <div class="body">
+        <div class="body">
       <h1 id="h-kontakti" tabindex="-1">Контакти и партньори</h1>
       <div class="split rev" style="margin-top:24px">
-        <figure class="plate true" style="--fp:60% 60%;--ar:3/2"><div class="frame"><div class="ph"><img class="col" src="../assets/photos/kids-seiza-row.webp" alt="Редица деца в сейза" width="1800" height="1195" loading="lazy" decoding="async"></div></div><figcaption><span class="pn">Плоча 19.</span> Редица деца в сейза.</figcaption></figure>
+        <figure class="plate duo" style="--fp:60% 60%;--ar:3/2"><div class="frame"><div class="ph"><img class="col" src="../assets/photos/kids-seiza-row.webp" alt="Редица деца в сейза" width="1800" height="1195" loading="lazy" decoding="async"><img class="tone" src="../assets/photos/kids-seiza-row.webp" alt="" width="1800" height="1195" loading="lazy" decoding="async"></div></div><figcaption><span class="pn">Плоча 19.</span> Редица деца в сейза. <span class="note">Истински цвят.</span><button type="button" class="tint" aria-pressed="false">В цвят</button></figcaption></figure>
         <address class="addr">
           <dl>
             <div><dt>Адрес</dt><dd>ул. „Петко Стайнов“ 3, ССБ „Успех“, ет. 4, Варна</dd></div>
@@ -895,21 +908,48 @@ function $(s,c){return (c||D).querySelector(s)}
 function $$(s,c){return Array.prototype.slice.call((c||D).querySelectorAll(s))}
 try{
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var HOME="nachalo",views=$$("[data-view]"),base=D.title,cur=null;
+var HOME="nachalo",views=$$("[data-view]"),base=D.title,cur=null,ART=$("#novina"),NEWS=$$("#novini .news[data-n]");
 if("scrollRestoration" in history){history.scrollRestoration="manual"}
+
+/* news article view */
+function mk(tag,cls,txt){var e=D.createElement(tag);if(cls){e.className=cls}e.textContent=txt;return e}
+function metaRow(dl,t,d){var r=D.createElement("div");r.appendChild(mk("dt","",t));r.appendChild(mk("dd","",d));dl.appendChild(r)}
+function fillArt(it){
+  var title=$("h2",it).textContent,date=it.getAttribute("data-date"),when=it.getAttribute("data-when"),ex=$(".ex",it);
+  ART.setAttribute("data-title",title);
+  $("#art-h").textContent=title;
+  var t=$("#art-date");t.textContent="Публикувано "+date;t.setAttribute("datetime",$("time",it).getAttribute("datetime"));
+  var body=$("#art-body");body.textContent="";
+  body.appendChild(ex?mk("p","lede",ex.textContent):mk("p","art-note","Пълният текст е в сайта на доджото."));
+  var dl=$("#artMeta");dl.textContent="";
+  metaRow(dl,"Публикувано",date);
+  if(when){metaRow(dl,"Дати",when)}
+  metaRow(dl,"Раздел","Новини и семинари");
+  var more=$("#artMore");more.textContent="";
+  NEWS.forEach(function(o){
+    if(o===it){return}
+    var li=D.createElement("li"),a=D.createElement("a");
+    a.href="#"+o.id;a.appendChild(mk("span","cap",o.getAttribute("data-date")));a.appendChild(mk("span","t",$("h2",o).textContent));
+    li.appendChild(a);more.appendChild(li);
+  });
+}
 
 /* router */
 function resolve(){
   var id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  var it=/^novina-\d+$/.test(id)?D.getElementById(id):null;
+  if(it&&it.hasAttribute("data-n")){return {view:ART,target:null,news:it}}
   var el=id?D.getElementById(id):null;
   if(!el){return {view:D.getElementById(HOME),target:null}}
   var v=el.closest("[data-view]");
   return {view:v||D.getElementById(HOME),target:(v&&v!==el)?el:null};
 }
 function apply(r,first){
-  views.forEach(function(v){v.classList.toggle("on",v===r.view)});
+  if(r.news){fillArt(r.news)}
+  views.forEach(function(v){v.classList.toggle("on",v===r.view);if(v===ART){v.hidden=(v!==r.view)}});
+  var cid=r.view===ART?"novini":r.view.id;
   $$(".nav a,.index a").forEach(function(a){
-    if(a.getAttribute("href")==="#"+r.view.id){a.setAttribute("aria-current","page")}else{a.removeAttribute("aria-current")}
+    if(a.getAttribute("href")==="#"+cid){a.setAttribute("aria-current","page")}else{a.removeAttribute("aria-current")}
   });
   D.title=(r.view.id===HOME?"":r.view.getAttribute("data-title")+" · ")+base;
   R.setAttribute("data-view",r.view.id);
@@ -976,7 +1016,7 @@ function setFilter(k){
 chips.forEach(function(c){c.addEventListener("click",function(){setFilter(c.getAttribute("data-k"))})});
 
 /* chosen class and form */
-var form=$("#form"),chosen=$("#chosen"),chosenTxt=$("#chosenTxt"),grp=$("#grp"),slot=null,ok=$("#ok");
+var metaSlot=$("#metaSlot"),form=$("#form"),chosen=$("#chosen"),chosenTxt=$("#chosenTxt"),grp=$("#grp"),slot=null,ok=$("#ok");
 function setSlot(key){
   var li=null;
   items.forEach(function(x){if(x.dataset.slot===key){li=x}});
@@ -987,9 +1027,9 @@ function setSlot(key){
     if(on){a.setAttribute("aria-current","true");a.textContent="Избран час"}else{a.removeAttribute("aria-current");a.textContent="Избери часа"}
   });
   if(li){
-    chosenTxt.textContent=li.dataset.label;chosen.hidden=false;grp.value=li.dataset.kind;
+    chosenTxt.textContent=li.dataset.label;chosen.hidden=false;grp.value=li.dataset.kind;metaSlot.textContent=li.dataset.label;
     var pp=$("#progPlate");if(pp){setTrue(pp,true)}
-  }else{chosen.hidden=true;var pq=$("#progPlate");if(pq){setTrue(pq,false)}}
+  }else{chosen.hidden=true;metaSlot.textContent=metaSlot.getAttribute("data-none");var pq=$("#progPlate");if(pq){setTrue(pq,false)}}
 }
 $("#clearSlot").addEventListener("click",function(){setSlot(null)});
 grp.addEventListener("change",function(){

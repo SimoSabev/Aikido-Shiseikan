@@ -8,12 +8,12 @@
 <meta name="description" content="Шисейкан Айкидо Доджо, Варна. Седмицата като табло: часовете на тренировките и безплатна първа тренировка.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&family=Jost:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 @property --now{syntax:"<number>";inherits:true;initial-value:0}
 :root{
   --paper:#f3f2ec;--ink:#0e1c2b;--action:#00589a;--action-h:#004a84;--wave:#0088c0;--sky:#68b0d8;--kids:#0a90c8;
-  --vermilion:#d23a1f;--band:#e3e6e2;--rest:#c9ccc8;--muted:#4a5663;--hair:rgba(14,28,43,.2);--err:#b3321a;
+  --vermilion:#d23a1f;--mat:#cfe3f1;--mat-w:14px;--band:#e3e6e2;--rest:#c9ccc8;--muted:#4a5663;--hair:rgba(14,28,43,.2);--err:#b3321a;
   --hatch:repeating-linear-gradient(45deg,var(--ink) 0 3px,var(--paper) 3px 7px);
   --f-d:"Jost","Futura","Century Gothic","Avenir Next","Trebuchet MS",system-ui,sans-serif;
   --f-t:"Fira Sans","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -106,7 +106,7 @@ main:focus{outline:none}
 .h1v{font-size:clamp(36px,2.4vw + 18px,64px);line-height:1.02}
 .lead{font-size:clamp(18px,.5vw + 15px,22px);line-height:1.5;max-width:48ch}
 .mod{position:relative}
-.mod img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--ink);background:var(--band)}
+.mod img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;padding:var(--mat-w);border:2px solid var(--ink);background:var(--mat)}
 .mod.r32 img{aspect-ratio:3/2}
 .mod figcaption{margin-top:8px;font-size:13px;line-height:1.4;color:var(--muted);max-width:46ch}
 .vhead{padding-block:clamp(28px,4vw,56px) clamp(8px,1.5vw,16px)}
@@ -149,7 +149,7 @@ main:focus{outline:none}
 
 /* the board: list mode by default */
 .bw{container-type:inline-size;container-name:board}
-.board{position:relative;--dw:clamp(152px,12.6cqw,190px)}
+.board{position:relative;--dw:clamp(168px,13.4cqw,210px)}
 .axis,.lane{display:none}
 .days{border-bottom:1px solid var(--ink)}
 .day{border-top:1px solid var(--ink)}
@@ -189,35 +189,50 @@ html.now-in .day[data-today] .bar .mini::after{display:block}
   .bar .sq{margin:-4px 0}
   .bar .k{font-size:15px}
 }
-/* the board: poster mode */
+/* the board: poster mode (06-11 and 19-22 drawn to scale, the empty 11-19 folded into one break column) */
 @container board (min-width:1280px){
   .day.empty{display:grid}
-  .board{padding-top:22px}
-  .axis{display:grid;grid-template-columns:var(--dw) minmax(0,1fr);height:24px;align-items:end;padding-bottom:6px}
-  .ticks{position:relative;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));font:500 12px/1 var(--f-t);letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums}
-  .ticks span{padding-left:3px}
-  .ticks .last{position:absolute;right:0;top:0;padding:0}
-  .days{border-bottom:1px solid var(--ink)}
-  .day{display:grid;grid-template-columns:var(--dw) minmax(0,1fr);min-height:60px}
-  .day .dlabel{display:flex;align-items:center;gap:12px;padding-left:2px}
-  .dc{font:600 40px/1 var(--f-d);letter-spacing:.01em}
-  .dn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font:500 12px/1.1 var(--f-t);letter-spacing:.06em}
+  .board{padding-top:28px;--brk:.8}
+  .axis{display:grid;grid-template-columns:var(--dw) minmax(0,1fr);height:60px;align-items:end;border-bottom:2px solid var(--ink)}
+  .ticks{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,.8fr) repeat(3,minmax(0,1fr));align-items:end;height:100%;font:600 14px/1 var(--f-t);color:var(--ink);font-variant-numeric:tabular-nums}
+  .ticks span{position:relative;display:block;height:28px;padding-left:6px;border-left:2px solid var(--ink)}
+  .ticks .last{position:absolute;right:0;bottom:0;padding:0 6px 0 0;border-left:0;border-right:2px solid var(--ink);text-align:right}
+  .ticks .brk .bl{position:absolute;left:0;right:0;bottom:100%;margin-bottom:3px;font:500 11px/1.15 var(--f-t);letter-spacing:.06em;text-transform:uppercase;text-align:center;color:var(--ink)}
+  .ticks .bk{position:absolute;left:50%;bottom:-9px;margin-left:-11px;width:22px;height:16px}
+  .ticks .bk rect{fill:var(--paper)}
+  .ticks .bk path{stroke:var(--ink);stroke-width:2;fill:none}
+  .days{border-bottom:2px solid var(--ink)}
+  .day{display:grid;grid-template-columns:var(--dw) minmax(0,1fr);min-height:84px}
+  .day .dlabel{display:flex;align-items:center;gap:14px;padding-left:2px}
+  .dc{font:700 46px/1 var(--f-d);letter-spacing:.01em}
+  .dn{display:flex;flex-direction:column;align-items:flex-start;gap:5px;font:600 13px/1.1 var(--f-t);letter-spacing:.06em}
   .day[data-today] .dn::after{content:"днес";background:var(--ink);color:var(--paper);padding:2px 6px;font:500 11px/1.2 var(--f-t);letter-spacing:.06em}
   .day[data-today]{background:color-mix(in srgb,var(--ink) 8%,var(--paper))}
   .day[data-today] .d::after{content:none}
-  .day.rest{display:grid;gap:0;min-height:36px;padding:0;background:none}
+  .day.rest{display:grid;gap:0;min-height:42px;padding:0;background:none}
   .day.rest .dlabel{display:flex}
-  .day.rest .dc{display:block;font-size:22px;color:var(--muted)}
+  .day.rest .dc{display:block;font-size:24px;color:var(--muted)}
   .rest-l{display:flex;align-items:center;padding-left:14px;background:repeating-linear-gradient(45deg,var(--rest) 0 1px,transparent 1px 8px)}
-  .track{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));align-items:center;padding:3px 0;min-height:60px;background:linear-gradient(90deg,var(--hair) 1px,transparent 1px) 0 0/calc(100% / 16) 100% no-repeat;background-repeat:repeat-x;border-right:1px solid var(--hair)}
-  .track>li{grid-column:calc(var(--h) - 5) / span 1;grid-row:1;padding:0 1px}
+  .track{--gl:rgba(14,28,43,.32);--u:calc((100cqw - var(--dw)) / (8 + var(--brk)));position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,.8fr) repeat(3,minmax(0,1fr));align-items:center;padding:8px 0;min-height:84px;border-right:1px solid var(--gl);
+    background:
+      linear-gradient(var(--gl),var(--gl)) 0 0/1px 100% no-repeat,
+      linear-gradient(var(--gl),var(--gl)) calc(var(--u) * 1) 0/1px 100% no-repeat,
+      linear-gradient(var(--gl),var(--gl)) calc(var(--u) * 2) 0/1px 100% no-repeat,
+      linear-gradient(var(--gl),var(--gl)) calc(var(--u) * 3) 0/1px 100% no-repeat,
+      linear-gradient(var(--gl),var(--gl)) calc(var(--u) * 4) 0/1px 100% no-repeat,
+      linear-gradient(var(--gl),var(--gl)) calc(var(--u) * 5) 0/1px 100% no-repeat,
+      linear-gradient(var(--gl),var(--gl)) calc(var(--u) * 5.8) 0/1px 100% no-repeat,
+      linear-gradient(var(--gl),var(--gl)) calc(var(--u) * 6.8) 0/1px 100% no-repeat,
+      linear-gradient(var(--gl),var(--gl)) calc(var(--u) * 7.8) 0/1px 100% no-repeat}
+  .track::before{content:"";grid-column:6;grid-row:1;align-self:stretch;margin:-8px 0;background:repeating-linear-gradient(45deg,var(--rest) 0 1px,transparent 1px 8px)}
+  .track>li{grid-column:var(--c) / span 1;grid-row:1;padding:0 2px;min-width:0}
   .track>li+li .bar{border-top:0}
-  .bar{display:flex;flex-direction:column;justify-content:center;height:54px;min-height:0;padding:4px 3px;background:var(--bg);color:var(--on);gap:1px}
+  .bar{display:flex;flex-direction:column;justify-content:center;height:68px;min-height:0;padding:6px 9px;background:var(--bg);color:var(--on);gap:2px}
   .bar .sq,.bar .d,.bar .r,.bar .mini{display:none}
-  .bar .t{display:block;font:500 15px/1.1 var(--f-t);font-variant-numeric:tabular-nums}
-  .bar .k{display:block;font:400 12px/1.15 var(--f-t)}
+  .bar .t{display:block;font:500 22px/1.05 var(--f-t);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .bar .k{display:block;font:500 13px/1.15 var(--f-t)}
   .bar .pl{display:block}
-  .k-mix .pl{background:var(--paper);color:var(--ink);padding:2px 4px}
+  .k-mix .pl{background:var(--paper);color:var(--ink);padding:3px 7px}
   .day[data-today] .bar{background:var(--bg)}
   .bar:hover{background:var(--bg);transform:translateY(-2px)}
   .bar:active{transform:scale(.96)}
@@ -229,10 +244,10 @@ html.now-in .day[data-today] .bar .mini::after{display:block}
   .bar[data-next]{box-shadow:0 -3px 0 var(--ink)}
   .lane{display:block;position:absolute;left:var(--dw);right:0;top:0;bottom:0;pointer-events:none;z-index:5;overflow:hidden}
   .needle{position:absolute;inset:0;opacity:0;transform:none}
-  html.live .needle{opacity:1;transform:translateX(calc(var(--now) * 100%));transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .25s ease-out}
-  .needle::before{content:"";position:absolute;left:-1px;top:22px;bottom:0;width:2px;background:var(--vermilion)}
-  .needle b{position:absolute;left:-1px;top:0;height:22px;padding:0 8px;background:var(--vermilion);color:#fff;font:500 12px/22px var(--f-t);letter-spacing:.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .needle.flip b{left:1px;transform:translateX(-100%)}
+  html.live .needle{opacity:1;transform:translateX(calc(var(--nowc, 0) * 100%));transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .25s ease-out}
+  .needle::before{content:"";position:absolute;left:-1px;top:26px;bottom:0;width:3px;background:var(--vermilion)}
+  .needle b{position:absolute;left:-1px;top:0;height:26px;padding:0 10px;background:var(--vermilion);color:#fff;font:600 13px/26px var(--f-t);letter-spacing:.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .needle.flip b{left:2px;transform:translateX(-100%)}
 }
 @media (prefers-reduced-motion:no-preference){
   html:not(.played) .bar{animation:barin .5s ease-out both;animation-delay:calc(var(--di, 0) * 90ms)}
@@ -242,30 +257,38 @@ html.now-in .day[data-today] .bar .mini::after{display:block}
 .bnote span{display:inline-flex;align-items:center;gap:8px}
 
 /* sections */
-.s-aud{--sp:96px}
-.aud-g{row-gap:36px}
-.aud-h{grid-column:1/5}
-.aud-h .mod{margin-top:28px}
-.aud-l{grid-column:5/13;border-top:1px solid var(--ink)}
-.aud-r{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,3fr);column-gap:var(--cg);padding:22px 0;border-bottom:1px solid var(--ink);align-items:start}
-.aud-r h3{font-size:clamp(26px,1.2vw + 14px,34px);line-height:1.05;display:flex;align-items:center;gap:12px}
-.aud-r h3 .sw{width:28px;height:14px}
-.aud-r p{font-size:17px}
-.aud-r .hrs{font-size:14px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
-.aud-r .lnk{margin-top:-6px}
-.s-phil{--sp:120px;background:#fff;border-block:1px solid var(--ink)}
-.phil-m{grid-column:1/6}
-.phil-t{grid-column:7/13}
-.phil-t .kanji{font:500 22px/1 var(--f-t);letter-spacing:.12em;margin-bottom:6px}
-.phil-t .kanji small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-left:10px}
-.stmt{font:500 clamp(26px,1.5vw + 14px,40px)/1.15 var(--f-d);letter-spacing:-.01em;text-wrap:balance;margin:14px 0 22px}
-.phil-t p+p{margin-top:12px}
-.phil-t p{max-width:54ch;font-size:17px}
-.phil-t p.stmt{font-size:clamp(26px,1.5vw + 14px,40px);max-width:none}
-.phil-t .lnk{margin-top:12px}
-.s-ins{--sp:72px}
-.ins-t{grid-column:1/6}
-.ins-m{grid-column:7/13}
+.s-aud{--sp:104px}
+.aud-top{row-gap:14px;align-items:end;margin-bottom:clamp(28px,3.4vw,48px)}
+.aud-top .h2{grid-column:1/8;font-size:clamp(34px,2vw + 20px,60px);line-height:1.02}
+.aud-top .lead{grid-column:9/13;max-width:34ch}
+.aud-cols{display:grid;grid-template-columns:4fr 5fr 3fr;column-gap:clamp(20px,2.6vw,44px)}
+.aud-c{position:relative;padding-top:30px}
+.aud-c::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--bg)}
+.aud-c h3{font-size:clamp(32px,1.6vw + 18px,48px);line-height:1}
+.aud-c p{margin-top:12px;font-size:18px;max-width:34ch}
+.aud-c .hrs{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.aud-c .lnk{margin-top:6px}
+.s-hall{padding:clamp(40px,5vw,72px) 0 0}
+.hallf img{aspect-ratio:2.2/1}
+.hall-c{align-items:center;row-gap:16px;padding-top:clamp(20px,2.4vw,32px)}
+.hall-t{grid-column:1/9;font:500 clamp(24px,1.4vw + 14px,40px)/1.15 var(--f-d);letter-spacing:-.01em;text-wrap:balance}
+.hall-b{grid-column:10/13;justify-self:end}
+.s-phil{padding-block:clamp(72px,8vw,128px);margin-top:clamp(56px,7vw,104px);background:var(--action);color:#fff}
+.s-phil :focus-visible{outline-color:#fff}
+.s-phil .kanji{font:500 22px/1 var(--f-t);letter-spacing:.12em;margin-bottom:clamp(20px,2.4vw,36px)}
+.s-phil .kanji small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-left:12px}
+.qbig{margin:0;padding:0;border:0;max-width:19em;font:500 clamp(32px,3.6vw + 12px,72px)/1.06 var(--f-d);letter-spacing:-.015em;text-wrap:balance}
+.phil-g{margin-top:clamp(40px,5vw,76px);align-items:end;row-gap:28px}
+.phil-t{grid-column:1/7}
+.phil-t p{max-width:46ch;font-size:clamp(18px,.4vw + 15px,21px)}
+.phil-t p+p{margin-top:14px}
+.phil-t .lnk{margin-top:18px;color:#fff}
+.phil-t .lnk:hover{color:#fff;text-decoration-color:var(--sky)}
+.phil-m{grid-column:8/13}
+.s-ins{--sp:104px}
+.ins-m{grid-column:1/7}
+.ins-t{grid-column:8/13}
+.s-ins .two{align-items:center}
 .ins-t p{font-size:18px;max-width:42ch;margin:16px 0 22px}
 .imp{border-top:1px solid var(--ink)}
 .imp div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);column-gap:var(--cg);padding:11px 0;border-bottom:1px solid var(--hair)}
@@ -358,7 +381,7 @@ details.q p{padding:0 40px 22px 4px;max-width:62ch;font-size:17px}
 .done p{margin-top:12px;color:var(--muted)}
 .done:focus{outline:3px solid var(--ink);outline-offset:3px}
 .hall{margin-top:clamp(36px,5vw,64px)}
-.hall img{width:100%;height:clamp(150px,21vw,300px);object-fit:cover;object-position:50% 80%;border:2px solid var(--ink)}
+.hall img{width:100%;height:clamp(170px,21vw,300px);object-fit:cover;object-position:50% 80%;padding:var(--mat-w);border:2px solid var(--ink);background:var(--mat)}
 .jump{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:18px}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:2px;font:500 15px/1 var(--f-t);text-decoration:none;transition:background-color .15s ease-out}
 .jump a:hover{background:var(--ink);color:var(--paper)}
@@ -415,17 +438,19 @@ body.lock .dock{display:none}
   .hero-p{margin-top:22px}
   .hero .hero-p img{aspect-ratio:16/9}
   .hero .cta-row .btn{width:100%}
-  .aud-h .mod{display:none}
-  .aud-r{grid-template-columns:1fr;row-gap:8px}
-  .aud-l{margin-top:22px}
-  .phil-t{margin-top:26px}
-  .ins-m,.faq-l,.c-m,.f-side,.b-m,.ct-b,.foot .fc,.foot .fl{margin-top:26px}
+  .aud-cols{grid-template-columns:1fr;row-gap:30px}
+  .aud-top .lead{margin-top:14px}
+  .hallf img{aspect-ratio:3/2}
+  .hall-b{margin-top:6px}
+  .hall-b .btn{width:100%}
+  .phil-m{margin-top:30px}
+  .ins-t,.faq-l,.c-m,.f-side,.b-m,.ct-b,.foot .fc,.foot .fl{margin-top:26px}
   .steps{grid-template-columns:1fr 1fr}
   .nrow{grid-template-columns:1fr}
   .nitem{grid-template-columns:1fr;row-gap:6px}
   .nitem .mod{margin-top:12px}
   .foot .fn{margin-bottom:0}
-  .s-phil{--sp:64px}.s-aud{--sp:56px}.s-steps{--sp:64px}.s-faq{--sp:56px}.s-news,.s-ins{--sp:52px}
+  .s-phil{padding-block:64px;margin-top:48px}.s-aud{--sp:56px}.s-steps{--sp:64px}.s-faq{--sp:56px}.s-news{--sp:52px}.s-ins{--sp:56px}
   .hall img{height:160px}
 }
 @media (max-width:520px){
@@ -485,7 +510,10 @@ function tickLive(){
   const f=Math.min(Math.max((n.min-360)/960,.003),.997);
   root.classList.add('now-in');
   root.style.setProperty('--now',f.toFixed(4));
-  if(needleB){needleB.textContent=`Сега ${pad(Math.floor(n.min/60))}:${pad(n.min%60)}`;needle.classList.toggle('flip',f>.86)}
+  /* the poster ruler draws 06-11 and 19-22 to scale and folds 11-19 into one break column */
+  const hr=n.min/60,un=hr<=6?0:hr<=11?hr-6:hr<19?5+(hr-11)/8*.8:Math.min(5.8+(hr-19),8.8),fc=un/8.8;
+  root.style.setProperty('--nowc',fc.toFixed(4));
+  if(needleB){needleB.textContent=`Сега ${pad(Math.floor(n.min/60))}:${pad(n.min%60)}`;needle.classList.toggle('flip',fc>.84)}
   let nxt=null,best=1e9,cur=null;
   for(const b of bars){
     const s=(b.day-1)*1440+b.start*60;
@@ -736,33 +764,33 @@ setTimeout(()=>root.classList.add('played'),1800);
       </div>
       <div class="bw">
         <div class="board" id="board">
-          <div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span class="last">22</span></div></div>
+          <div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span class="brk"><b class="bl">8 ч без<br>тренировки</b>11<svg class="bk" viewBox="0 0 22 16" aria-hidden="true"><rect x="3" y="0" width="16" height="16"/><path d="M7 16 L11 0 M12 16 L16 0"/></svg></span><span>19</span><span>20</span><span>21</span><span class="last">22</span></div></div>
           <ol class="days">
             <li class="day rest" data-dow="1"><div class="dlabel"><b class="dc" aria-hidden="true">ПН</b><span class="dn">Понеделник</span></div><p class="rest-l"><span>почивен ден</span></p></li>
             <li class="day" data-dow="2"><div class="dlabel"><b class="dc" aria-hidden="true">ВТ</b><span class="dn">Вторник</span></div>
               <ul class="track">
-                <li style="--h:7"><button class="bar k-sut" type="button" data-day="2" data-start="7" data-kind="sut" aria-pressed="false" aria-label="Вторник, 07:00 до 08:00, Възрастни сутрин. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Вторник</span><span class="pl"><span class="t">07:00</span><span class="r">07:00–08:00</span><span class="k">Възрастни сутрин</span></span><i class="mini" aria-hidden="true"></i></button></li>
-                <li style="--h:19"><button class="bar k-deca" type="button" data-day="2" data-start="19" data-kind="deca" aria-pressed="false" aria-label="Вторник, 19:00 до 20:00, Деца. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Вторник</span><span class="pl"><span class="t">19:00</span><span class="r">19:00–20:00</span><span class="k">Деца</span></span><i class="mini" aria-hidden="true"></i></button></li>
-                <li style="--h:20"><button class="bar k-vuz" type="button" data-day="2" data-start="20" data-kind="vuz" aria-pressed="false" aria-label="Вторник, 20:00 до 21:00, Възрастни. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Вторник</span><span class="pl"><span class="t">20:00</span><span class="r">20:00–21:00</span><span class="k">Възрастни</span></span><i class="mini" aria-hidden="true"></i></button></li>
+                <li style="--h:7;--c:2"><button class="bar k-sut" type="button" data-day="2" data-start="7" data-kind="sut" aria-pressed="false" aria-label="Вторник, 07:00 до 08:00, Възрастни сутрин. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Вторник</span><span class="pl"><span class="t">07:00</span><span class="r">07:00–08:00</span><span class="k">Възрастни сутрин</span></span><i class="mini" aria-hidden="true"></i></button></li>
+                <li style="--h:19;--c:7"><button class="bar k-deca" type="button" data-day="2" data-start="19" data-kind="deca" aria-pressed="false" aria-label="Вторник, 19:00 до 20:00, Деца. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Вторник</span><span class="pl"><span class="t">19:00</span><span class="r">19:00–20:00</span><span class="k">Деца</span></span><i class="mini" aria-hidden="true"></i></button></li>
+                <li style="--h:20;--c:8"><button class="bar k-vuz" type="button" data-day="2" data-start="20" data-kind="vuz" aria-pressed="false" aria-label="Вторник, 20:00 до 21:00, Възрастни. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Вторник</span><span class="pl"><span class="t">20:00</span><span class="r">20:00–21:00</span><span class="k">Възрастни</span></span><i class="mini" aria-hidden="true"></i></button></li>
               </ul></li>
             <li class="day" data-dow="3"><div class="dlabel"><b class="dc" aria-hidden="true">СР</b><span class="dn">Сряда</span></div>
               <ul class="track">
-                <li style="--h:20"><button class="bar k-vuz" type="button" data-day="3" data-start="20" data-kind="vuz" aria-pressed="false" aria-label="Сряда, 20:00 до 21:00, Възрастни. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Сряда</span><span class="pl"><span class="t">20:00</span><span class="r">20:00–21:00</span><span class="k">Възрастни</span></span><i class="mini" aria-hidden="true"></i></button></li>
+                <li style="--h:20;--c:8"><button class="bar k-vuz" type="button" data-day="3" data-start="20" data-kind="vuz" aria-pressed="false" aria-label="Сряда, 20:00 до 21:00, Възрастни. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Сряда</span><span class="pl"><span class="t">20:00</span><span class="r">20:00–21:00</span><span class="k">Възрастни</span></span><i class="mini" aria-hidden="true"></i></button></li>
               </ul></li>
             <li class="day" data-dow="4"><div class="dlabel"><b class="dc" aria-hidden="true">ЧТ</b><span class="dn">Четвъртък</span></div>
               <ul class="track">
-                <li style="--h:7"><button class="bar k-sut" type="button" data-day="4" data-start="7" data-kind="sut" aria-pressed="false" aria-label="Четвъртък, 07:00 до 08:00, Възрастни сутрин. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Четвъртък</span><span class="pl"><span class="t">07:00</span><span class="r">07:00–08:00</span><span class="k">Възрастни сутрин</span></span><i class="mini" aria-hidden="true"></i></button></li>
-                <li style="--h:19"><button class="bar k-deca" type="button" data-day="4" data-start="19" data-kind="deca" aria-pressed="false" aria-label="Четвъртък, 19:00 до 20:00, Деца. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Четвъртък</span><span class="pl"><span class="t">19:00</span><span class="r">19:00–20:00</span><span class="k">Деца</span></span><i class="mini" aria-hidden="true"></i></button></li>
-                <li style="--h:20"><button class="bar k-vuz" type="button" data-day="4" data-start="20" data-kind="vuz" aria-pressed="false" aria-label="Четвъртък, 20:00 до 21:00, Възрастни. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Четвъртък</span><span class="pl"><span class="t">20:00</span><span class="r">20:00–21:00</span><span class="k">Възрастни</span></span><i class="mini" aria-hidden="true"></i></button></li>
+                <li style="--h:7;--c:2"><button class="bar k-sut" type="button" data-day="4" data-start="7" data-kind="sut" aria-pressed="false" aria-label="Четвъртък, 07:00 до 08:00, Възрастни сутрин. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Четвъртък</span><span class="pl"><span class="t">07:00</span><span class="r">07:00–08:00</span><span class="k">Възрастни сутрин</span></span><i class="mini" aria-hidden="true"></i></button></li>
+                <li style="--h:19;--c:7"><button class="bar k-deca" type="button" data-day="4" data-start="19" data-kind="deca" aria-pressed="false" aria-label="Четвъртък, 19:00 до 20:00, Деца. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Четвъртък</span><span class="pl"><span class="t">19:00</span><span class="r">19:00–20:00</span><span class="k">Деца</span></span><i class="mini" aria-hidden="true"></i></button></li>
+                <li style="--h:20;--c:8"><button class="bar k-vuz" type="button" data-day="4" data-start="20" data-kind="vuz" aria-pressed="false" aria-label="Четвъртък, 20:00 до 21:00, Възрастни. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Четвъртък</span><span class="pl"><span class="t">20:00</span><span class="r">20:00–21:00</span><span class="k">Възрастни</span></span><i class="mini" aria-hidden="true"></i></button></li>
               </ul></li>
             <li class="day rest" data-dow="5"><div class="dlabel"><b class="dc" aria-hidden="true">ПТ</b><span class="dn">Петък</span></div><p class="rest-l"><span>почивен ден</span></p></li>
             <li class="day" data-dow="6"><div class="dlabel"><b class="dc" aria-hidden="true">СБ</b><span class="dn">Събота</span></div>
               <ul class="track">
-                <li style="--h:10"><button class="bar k-vuz" type="button" data-day="6" data-start="10" data-kind="vuz" aria-pressed="false" aria-label="Събота, 10:00 до 11:00, Възрастни. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Събота</span><span class="pl"><span class="t">10:00</span><span class="r">10:00–11:00</span><span class="k">Възрастни</span></span><i class="mini" aria-hidden="true"></i></button></li>
+                <li style="--h:10;--c:5"><button class="bar k-vuz" type="button" data-day="6" data-start="10" data-kind="vuz" aria-pressed="false" aria-label="Събота, 10:00 до 11:00, Възрастни. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Събота</span><span class="pl"><span class="t">10:00</span><span class="r">10:00–11:00</span><span class="k">Възрастни</span></span><i class="mini" aria-hidden="true"></i></button></li>
               </ul></li>
             <li class="day" data-dow="7"><div class="dlabel"><b class="dc" aria-hidden="true">НД</b><span class="dn">Неделя</span></div>
               <ul class="track">
-                <li style="--h:10"><button class="bar k-mix" type="button" data-day="7" data-start="10" data-kind="mix" aria-pressed="false" aria-label="Неделя, 10:00 до 11:00, Смесена, деца и възрастни заедно. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Неделя</span><span class="pl"><span class="t">10:00</span><span class="r">10:00–11:00</span><span class="k">Смесена</span></span><i class="mini" aria-hidden="true"></i></button></li>
+                <li style="--h:10;--c:5"><button class="bar k-mix" type="button" data-day="7" data-start="10" data-kind="mix" aria-pressed="false" aria-label="Неделя, 10:00 до 11:00, Смесена, деца и възрастни заедно. Избери този час."><i class="sq" aria-hidden="true"></i><span class="d">Неделя</span><span class="pl"><span class="t">10:00</span><span class="r">10:00–11:00</span><span class="k">Смесена</span></span><i class="mini" aria-hidden="true"></i></button></li>
               </ul></li>
           </ol>
           <div class="lane" aria-hidden="true"><div class="needle" id="needle"><b>Сега</b></div></div>
@@ -770,6 +798,7 @@ setTimeout(()=>root.classList.add('played'),1800);
         <div class="bnote">
           <span>Всяка тренировка е един час. Натиснете час, за да го изберете за формуляра.</span>
           <span>Черната черта отгоре отбелязва следващата тренировка.</span>
+          <span>Двойната черта на скалата прескача часовете от 11:00 до 19:00: тогава няма тренировки.</span>
         </div>
         <p class="vh" id="sr" role="status"></p>
       </div>
@@ -779,30 +808,41 @@ setTimeout(()=>root.classList.add('played'),1800);
   <section class="sec s-aud" id="kogo" aria-labelledby="kogo-h">
     <div class="wrap">
       <div class="rule"></div>
-      <div class="g12 aud-g">
-        <div class="aud-h">
-          <h2 class="h2" id="kogo-h">Кой тренира при нас</h2>
-          <figure class="mod"><img loading="lazy" src="../assets/photos/kids-class-wide.webp" width="1800" height="1350" style="object-position:60% 65%" alt="Деца се покланят в голямата зала"></figure>
-        </div>
-        <div class="aud-l">
-          <article class="aud-r"><h3><i class="sw k-deca"></i>Деца</h3><div><p>Координация, дисциплина и самообладание.</p><p class="hrs">Вторник и четвъртък, 19:00</p></div><button class="lnk" type="button" data-filter-link="deca">Виж часовете</button></article>
-          <article class="aud-r"><h3><i class="sw k-vuz"></i>Възрастни</h3><div><p>Сутрешни, вечерни и уикенд тренировки за поддържане на форма и техника.</p><p class="hrs">Вечер: вторник, сряда и четвъртък, 20:00. Събота, 10:00. Сутрин: вторник и четвъртък, 07:00.</p></div><button class="lnk" type="button" data-filter-link="vuz">Виж часовете</button></article>
-          <article class="aud-r"><h3><i class="sw k-mix"></i>Смесена</h3><div><p>В неделя от 10:00 децата и възрастните тренират заедно.</p><p class="hrs">Неделя, 10:00</p></div><button class="lnk" type="button" data-filter-link="mix">Виж часа</button></article>
-        </div>
+      <div class="g12 aud-top">
+        <h2 class="h2" id="kogo-h">Кой тренира при нас</h2>
+        <p class="lead">За деца и възрастни. Не са нужни опит и специална подготовка.</p>
+      </div>
+      <div class="aud-cols">
+        <article class="aud-c k-deca"><h3>Деца</h3><p>Координация, дисциплина и самообладание.</p><p class="hrs">Вторник и четвъртък, 19:00</p><button class="lnk" type="button" data-filter-link="deca">Виж часовете</button></article>
+        <article class="aud-c k-vuz"><h3>Възрастни</h3><p>Сутрешни, вечерни и уикенд тренировки за поддържане на форма и техника.</p><p class="hrs">Вечер: вторник, сряда и четвъртък, 20:00. Събота, 10:00. Сутрин: вторник и четвъртък, 07:00.</p><button class="lnk" type="button" data-filter-link="vuz">Виж часовете</button></article>
+        <article class="aud-c k-mix"><h3>Смесена</h3><p>В неделя от 10:00 децата и възрастните тренират заедно.</p><p class="hrs">Неделя, 10:00</p><button class="lnk" type="button" data-filter-link="mix">Виж часа</button></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-hall" aria-labelledby="hall-h">
+    <div class="wrap">
+      <h2 class="vh" id="hall-h">Залата</h2>
+      <figure class="mod hallf"><img loading="lazy" src="../assets/photos/dojo-hall-warm-2.webp" width="1600" height="722" style="object-position:50% 80%" alt="Слънчевата зала на доджото с татами"></figure>
+      <div class="g12 hall-c">
+        <p class="hall-t">Първата тренировка е безплатна: елате, вижте залата и решете спокойно.</p>
+        <div class="hall-b"><a class="btn" href="#zapis" data-view-link>Запиши се безплатно</a></div>
       </div>
     </div>
   </section>
 
   <section class="sec s-phil" id="filosofia" aria-labelledby="filosofia-h">
-    <div class="wrap g12">
-      <figure class="mod r32 phil-m"><img loading="lazy" src="../assets/photos/adults-practice-3.webp" width="1800" height="1198" style="object-position:45% 60%" alt="Младеж хвърля партньор на светлото татами"></figure>
-      <div class="phil-t">
-        <p class="kanji" lang="ja">合氣道<small lang="bg">айкидо</small></p>
-        <h2 class="vh" id="filosofia-h">Философия</h2>
-        <p class="stmt">Айкидо е традиционно японско бойно изкуство, създадено от О’Сенсей Морихей Уешиба.</p>
-        <p>Обучението в айкидо не акцентува към боя и състезателния принцип. Подпомагат се лидерските умения, работата в екип и вземането на решения, за които се носи отговорност.</p>
-        <p>Бойните знания развиват защитните навици и поведението в житейски ситуации.</p>
-        <a class="lnk" href="#etiket" data-view-link>Думи и етикет в доджото</a>
+    <div class="wrap">
+      <p class="kanji" lang="ja">合氣道<small lang="bg">айкидо</small></p>
+      <h2 class="vh" id="filosofia-h">Философия</h2>
+      <blockquote class="qbig"><p>„Айкидо е традиционно японско бойно изкуство, създадено от О’Сенсей Морихей Уешиба.“</p></blockquote>
+      <div class="g12 phil-g">
+        <div class="phil-t">
+          <p>Обучението в айкидо не акцентува към боя и състезателния принцип. Подпомагат се лидерските умения, работата в екип и вземането на решения, за които се носи отговорност.</p>
+          <p>Бойните знания развиват защитните навици и поведението в житейски ситуации.</p>
+          <a class="lnk" href="#etiket" data-view-link>Думи и етикет в доджото</a>
+        </div>
+        <figure class="mod r32 phil-m"><img loading="lazy" src="../assets/photos/adults-practice-3.webp" width="1800" height="1198" style="object-position:45% 60%" alt="Младеж хвърля партньор на светлото татами"></figure>
       </div>
     </div>
   </section>
@@ -811,6 +851,7 @@ setTimeout(()=>root.classList.add('played'),1800);
     <div class="wrap">
       <div class="rule"></div>
       <div class="g12 two">
+        <figure class="mod r32 ins-m"><img loading="lazy" src="../assets/photos/kids-group-sensei.webp" width="1800" height="1198" style="object-position:45% 55%" alt="Сенсей с детската група в залата"></figure>
         <div class="ins-t">
           <h2 class="h2" id="ins-h">Сенсей Тодор Гетов</h2>
           <p>Тодор Гетов е главен инструктор на Шисейкан Айкидо Доджо, VI дан Айкикай. Практикува айкидо от 1990 г.</p>
@@ -821,7 +862,6 @@ setTimeout(()=>root.classList.add('played'),1800);
           </dl>
           <a class="lnk" href="#sensei" style="margin-top:14px">Повече за Сенсей и доджото</a>
         </div>
-        <figure class="mod r32 ins-m"><img loading="lazy" src="../assets/photos/kids-group-sensei.webp" width="1800" height="1198" style="object-position:45% 55%" alt="Сенсей с детската група в залата"></figure>
       </div>
     </div>
   </section>
@@ -950,7 +990,7 @@ setTimeout(()=>root.classList.add('played'),1800);
         <div class="phone"><p class="muted">Предпочитате да се обадите?</p><a class="big" href="tel:+359888005561">+359 888 005561</a></div>
       </aside>
     </div>
-    <figure class="hall"><img loading="lazy" src="../assets/photos/dojo-hall-warm-2.webp" width="1600" height="722" alt="Слънчевата зала на доджото с татами"></figure>
+    <figure class="hall"><img loading="lazy" src="../assets/photos/kids-seiza-row.webp" width="1800" height="1195" style="object-position:60% 60%" alt="Редица деца в сейза"></figure>
   </div>
 </div>
 

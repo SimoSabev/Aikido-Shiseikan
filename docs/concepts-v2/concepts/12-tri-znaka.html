@@ -68,7 +68,7 @@ a:hover{text-decoration-thickness:2px}
 
 /* ===== home: the three panels ===== */
 .portals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:max(calc(100svh - var(--bar)),790px)}
-.panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head head" "body body" "cred cred" "links slice";grid-template-rows:auto auto 1fr auto;column-gap:16px;row-gap:22px;padding:24px 36px 30px 32px}
+.panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "body" "cred" "slice" "links";grid-template-rows:auto auto 1fr auto auto;row-gap:22px;padding:24px 36px 30px 32px}
 .panel+.panel{border-left:3px solid var(--wave)}
 .panel a:not(.btn){color:inherit}
 .p1{background:var(--ink);color:var(--bone);--focus:var(--sky);--rl:rgba(233,229,217,.3);--kj:var(--wave);--soft:var(--mute-d)}
@@ -97,7 +97,7 @@ a:hover{text-decoration-thickness:2px}
 .plinks a::after{content:"\2192";transition:transform .18s var(--ease)}
 .plinks a:hover::after{transform:translateX(5px)}
 .plinks a:hover{text-decoration:underline;text-underline-offset:.25em}
-.slice{grid-area:slice;align-self:end;width:clamp(112px,11.1vw,160px);aspect-ratio:3/4;padding:5px;border:1px solid currentColor}
+.slice{grid-area:slice;align-self:end;width:100%;aspect-ratio:3/2;min-height:260px;padding:5px;border:1px solid currentColor}
 .slice img{width:100%;height:100%;object-fit:cover}
 .m-only{display:none}
 @media (hover:hover){
@@ -202,8 +202,10 @@ h3{font-size:clamp(22px,2vw,28px);line-height:1.2}
 .gl div{display:grid;grid-template-columns:minmax(120px,160px) 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
 .gl dt{font:400 22px/1.3 var(--f-d)}
 .gl dd{margin:0;color:var(--mute)}
-.quote3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
-.quote3 p{padding-top:16px;border-top:3px solid var(--wave)}
+.pq-ed{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,4vw,64px);align-items:start;padding-top:clamp(24px,3vw,40px);border-top:3px solid var(--wave)}
+.pq-ed blockquote{grid-column:1/9;margin:0;font:400 clamp(32px,4.6vw,66px)/1.1 var(--f-d);text-wrap:balance}
+.pq-ed .side{grid-column:9/13;padding-left:clamp(20px,2.4vw,32px);border-left:1px solid var(--ink)}
+.pq-ed .side p+p{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
 .news li{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:12px clamp(20px,4vw,56px);padding:26px 0;border-top:1px solid var(--line)}
 .news li:first-child{border-top:1px solid var(--ink)}
 .news .dt{display:block;font:400 clamp(40px,4.6vw,64px)/1 var(--f-d);color:var(--action)}
@@ -336,9 +338,9 @@ html:not(.js) .filters,html:not(.js) .fcount{display:none}
   .panel .kanji{grid-column:1;grid-row:3/5;font-size:88px;margin:16px 0 0;align-self:start}
   .pread{grid-column:2;grid-row:3;padding:16px 0 4px}
   .plinks{grid-area:auto;grid-column:2;grid-row:4;align-self:start}
-  .slice,.pedge{display:none}
-  .p1 .slice{display:block;grid-area:auto;grid-column:1/-1;grid-row:3;width:100%;aspect-ratio:16/9;margin-top:18px;padding:4px}
-  .p1 .kanji{grid-row:4/6}.p1 .pread{grid-row:4}.p1 .plinks{grid-row:5}
+  .pedge{display:none}
+  .slice{grid-area:auto;grid-column:1/-1;grid-row:3;width:100%;aspect-ratio:16/9;min-height:180px;margin-top:18px;padding:4px}
+  .panel .kanji{grid-row:4/6}.panel .pread{grid-row:4}.panel .plinks{grid-row:5}
   .p1 .pbody h1{font-size:clamp(31px,9vw,44px)}
   .m-only{display:block}
   .m-only .sub{margin:14px 0 0;font-size:18px;max-width:none}
@@ -356,7 +358,8 @@ html:not(.js) .filters,html:not(.js) .fcount{display:none}
   .vhead .kanji{font-size:84px;line-height:.9;margin-bottom:4px}
   .cols{display:block}
   .cols>*+*{margin-top:32px}
-  .quote3{grid-template-columns:1fr}
+  .pq-ed{display:block}
+  .pq-ed .side{margin-top:28px;padding:20px 0 0;border-left:0;border-top:1px solid var(--ink)}
   .gl{grid-template-columns:1fr}
   .ph.wide{aspect-ratio:3/2}
   .nt li,.news li{grid-template-columns:1fr}
@@ -604,11 +607,13 @@ html:not(.js) .filters,html:not(.js) .fcount{display:none}
     </div>
     <div class="rule">
       <h2>Философия</h2>
-      <p class="big" style="max-width:34ch;margin-bottom:28px">Айкидо е традиционно японско бойно изкуство, създадено от О’Сенсей Морихей Уешиба.</p>
-      <div class="quote3">
-        <p>Обучението в айкидо не акцентува към боя и състезателния принцип.</p>
-        <p>Подпомагат се лидерските умения, работата в екип и вземането на решения, за които се носи отговорност.</p>
-        <p>Бойните знания развиват защитните навици и поведението в житейски ситуации.</p>
+      <p class="prose" style="margin-bottom:28px;font-size:19px">Айкидо е традиционно японско бойно изкуство, създадено от О’Сенсей Морихей Уешиба.</p>
+      <div class="pq-ed">
+        <blockquote>Обучението в айкидо не акцентува към боя и състезателния принцип.</blockquote>
+        <div class="side">
+          <p>Подпомагат се лидерските умения, работата в екип и вземането на решения, за които се носи отговорност.</p>
+          <p>Бойните знания развиват защитните навици и поведението в житейски ситуации.</p>
+        </div>
       </div>
     </div>
     <div class="rule">
