@@ -590,6 +590,48 @@
    "verdict": null,
    "remaining": [],
    "rounds": 0
+  },
+  {
+   "num": "22",
+   "slug": "final-hartiya",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\22-final-hartiya.html",
+   "name_bg": "Финал: Хартия",
+   "tagline_bg": "Финален вариант 1: топла хартия, голямата синя дума „Айкидо“, строга решетка, истински цветни снимки, пълното лого, без анимации.",
+   "fonts": "Cormorant Garamond + Manrope",
+   "colors": "хартия #f4efe5, мастило #0e1c2b, синьо #00589a",
+   "theme": "light",
+   "scores": null,
+   "verdict": null,
+   "remaining": [],
+   "rounds": 0
+  },
+  {
+   "num": "23",
+   "slug": "final-ploskosti",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\23-final-ploskosti.html",
+   "name_bg": "Финал: Плоскости",
+   "tagline_bg": "Финален вариант 2: плоскости в сините на логото, снимката срязана в ръба на плоскостта, ясна структура, пълното лого, без анимации.",
+   "fonts": "Montserrat + Fira Sans",
+   "colors": "синьо #00589a, студена хартия #f5f8fa, мастило #0e1c2b",
+   "theme": "mixed",
+   "scores": null,
+   "verdict": null,
+   "remaining": [],
+   "rounds": 0
+  },
+  {
+   "num": "24",
+   "slug": "final-horizont",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\24-final-horizont.html",
+   "name_bg": "Финал: Хоризонт",
+   "tagline_bg": "Финален вариант 3: тъмно горе, светло долу и синя линия на хоризонта, която снимката пресича, пълното лого, без анимации.",
+   "fonts": "Onest + Literata",
+   "colors": "мастило #0e1c2b, студена хартия #f5f8fa, вълна #0088c0",
+   "theme": "mixed",
+   "scores": null,
+   "verdict": null,
+   "remaining": [],
+   "rounds": 0
   }
  ]
 }
