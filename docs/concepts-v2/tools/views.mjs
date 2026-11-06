@@ -25,7 +25,7 @@ async function screens(page, max, step) {
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0, i = 0; y < height && i < max; y += step, i++) {
     await page.evaluate((yy) => window.scrollTo(0, yy), y);
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(900);
     shots.push(await page.screenshot());
   }
   return shots;
@@ -68,7 +68,7 @@ try {
     await d.evaluate((y) => window.scrollTo(0, y), top);
     pages.push(await d.screenshot());
     await d.evaluate((y) => window.scrollTo(0, y + 860), top);
-    await d.waitForTimeout(250);
+    await d.waitForTimeout(900);
     pages.push(await d.screenshot());
   }
   await sheet(pages, 2, 700, `${out}/pages-1440.png`);
@@ -85,7 +85,7 @@ try {
     const top = await m.evaluate(() => window.scrollY);
     phone.push(await m.screenshot());
     await m.evaluate((y) => window.scrollTo(0, y + 800), top);
-    await m.waitForTimeout(250);
+    await m.waitForTimeout(900);
     phone.push(await m.screenshot());
   }
   await sheet(phone, 8, 300, `${out}/phone.png`);

@@ -110,7 +110,7 @@ for (const f of files) {
       await page.waitForTimeout(500);
       const invalid = await page.evaluate(() => {
         const txt = document.body.innerText;
-        return { thanks: /Благодарим/.test(txt), inv: document.querySelectorAll('[aria-invalid="true"], .invalid, .error, .is-invalid, [data-error]:not([hidden]), :invalid').length };
+        return { thanks: /Благодарим! Ще ви се обадим/.test(txt), inv: document.querySelectorAll('[aria-invalid="true"], .invalid, .error, .is-invalid, [data-error]:not([hidden]), :invalid').length };
       });
       r.invalid = invalid.thanks ? "ACCEPTED INVALID INPUT" : `refused (${invalid.inv} marks, ${s1})`;
       if (invalid.thanks) allOk = false;
@@ -118,8 +118,8 @@ for (const f of files) {
       await submit();
       await page.waitForTimeout(800);
       const txt = await page.evaluate(() => document.body.innerText);
-      r.success = /Благодарим/.test(txt) ? (/0888005561|0888 005 561|088 800 5561|\+359 888 005 ?561/.test(txt) ? "success with phone" : "success, phone missing") : "NO SUCCESS MESSAGE";
-      if (!/Благодарим/.test(txt)) allOk = false;
+      r.success = /Благодарим! Ще ви се обадим/.test(txt) ? (/0888005561|0888 005 561|088 800 5561|\+359 888 005 ?561/.test(txt) ? "success with phone" : "success, phone missing") : "NO SUCCESS MESSAGE";
+      if (!/Благодарим! Ще ви се обадим/.test(txt)) allOk = false;
     }
   } catch (e) {
     r.success += ` EXC ${String(e.message).slice(0, 100)}`;
