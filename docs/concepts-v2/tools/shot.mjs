@@ -49,7 +49,7 @@ const audit = (minTarget) => {
     if (!inlineText && (r.height < minTarget || r.width < minTarget)) out.smallTargets.push(`${label(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);
   }
   for (const img of document.querySelectorAll("img")) if (!img.hasAttribute("alt")) out.noAlt.push((img.getAttribute("src") || "").slice(-60));
-  for (const s of document.querySelectorAll("script[src]")) out.externalScripts.push(s.getAttribute("src").slice(0, 80));
+  for (const s of document.querySelectorAll("script[src]")) if (/^(https?:)?\/\//i.test(s.getAttribute("src"))) out.externalScripts.push(s.getAttribute("src").slice(0, 80)); // a local shared script (e.g. 25/site.js) is not external
 
   // Contrast: text elements over solid backgrounds only (image or gradient backgrounds are skipped).
   const parse = (c) => {

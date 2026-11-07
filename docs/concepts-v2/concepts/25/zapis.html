@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Безплатна тренировка · Шисейкан Айкидо Доджо, Варна</title>
+<meta name="description" content="Запишете се за безплатна първа тренировка в Шисейкан Айкидо Доджо, Варна.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>(function(R){R.classList.add("js");if(window.matchMedia&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)R.classList.add("rvon")})(document.documentElement)</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Към съдържанието</a>
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="../25-ploskosti-motion.html" aria-label="Шисейкан Айкидо Доджо, начало"><img src="../../assets/brand/logo-full-240.webp" srcset="../../assets/brand/logo-full-240.webp 1x, ../../assets/brand/logo-full-480.webp 2x" width="240" height="269" alt="Шисейкан Айкидо Доджо"></a>
+    <nav class="nav" aria-label="Основна навигация">
+      <a href="programa.html">Програма</a>
+      <a href="kurs.html">Курс</a>
+      <a href="sensei.html">Сенсей и доджо</a>
+      <a href="novini.html">Новини</a>
+      <a href="kontakti.html">Контакти</a>
+    </nav>
+    <div class="top-r">
+      <a class="top-tel" href="tel:+359888005561">+359 888 005561</a>
+      <a class="btn btn-blue" href="zapis.html" aria-current="page">Запиши се безплатно</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" hidden>Меню</button>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Меню">
+      <a href="../25-ploskosti-motion.html">Начало</a>
+      <a href="programa.html">Програма</a>
+      <a href="kurs.html">Курс за начинаещи</a>
+      <a href="zapis.html" aria-current="page">Безплатна тренировка</a>
+      <a href="sensei.html">Сенсей и доджо</a>
+      <a href="novini.html">Новини и семинари</a>
+      <a href="kontakti.html">Контакти</a>
+    </nav>
+    <div class="menu-b">
+      <a class="btn btn-blue" href="zapis.html">Запиши се безплатно</a>
+      <a class="btn btn-soft" href="tel:+359888005561">Обадете се: +359 888 005561</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead bl on-blue" aria-labelledby="h1">
+  <h1 id="h1">Запишете се за безплатна тренировка</h1>
+  <p class="lead">Оставете име и телефон. Ще ви се обадим, за да уточним ден и група.</p>
+  <div class="edge dn" style="--next:var(--tint2)" aria-hidden="true"><i></i><i></i></div>
+</section>
+
+<section class="sec bl bk" id="forma" aria-label="Заявка">
+  <div class="fwrap">
+    <noscript><p class="nsph"><a href="tel:+359888005561">+359 888 005561</a></p></noscript>
+    <form id="booking" method="post" action="#forma" aria-labelledby="h1">
+      <div class="field w">
+        <label for="f-name">Име</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" spellcheck="false" enterkeyhint="next" required aria-describedby="e-name">
+        <p class="err" id="e-name" hidden>Напишете име.</p>
+      </div>
+      <div class="field">
+        <label for="f-phone">Телефон</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" placeholder="0888 123 456" required aria-describedby="e-phone">
+        <p class="err" id="e-phone" hidden>Напишете български номер, например 0888 123 456 или +359 888 123 456.</p>
+      </div>
+      <div class="field">
+        <label for="f-age">Възраст</label>
+        <input id="f-age" name="age" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" enterkeyhint="done" required aria-describedby="h-age e-age">
+        <p class="hint" id="h-age">на човека, който ще тренира</p>
+        <p class="err" id="e-age" hidden>Напишете възраст от 3 до 99.</p>
+      </div>
+      <div class="field">
+        <label for="f-group">Група <span class="opt">(по избор)</span></label>
+        <select id="f-group" name="group">
+          <option value="">Без предпочитание</option>
+          <option value="kids">Деца</option>
+          <option value="adults">Възрастни</option>
+          <option value="morning">Възрастни сутрин</option>
+          <option value="mixed">Смесена</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-slot">Час <span class="opt">(по избор)</span></label>
+        <select id="f-slot" name="slot">
+          <option value="">Без предпочитание</option>
+          <option data-kind="morning">Вторник 07:00, Възрастни сутрин</option>
+          <option data-kind="kids">Вторник 19:00, Деца</option>
+          <option data-kind="adults">Вторник 20:00, Възрастни</option>
+          <option data-kind="adults">Сряда 20:00, Възрастни</option>
+          <option data-kind="morning">Четвъртък 07:00, Възрастни сутрин</option>
+          <option data-kind="kids">Четвъртък 19:00, Деца</option>
+          <option data-kind="adults">Четвъртък 20:00, Възрастни</option>
+          <option data-kind="adults">Събота 10:00, Възрастни</option>
+          <option data-kind="mixed">Неделя 10:00, Смесена</option>
+        </select>
+      </div>
+      <div class="chosen" id="chosen" hidden><p id="chosen-t" aria-live="polite"></p><button type="button" id="chosen-x">Махни</button></div>
+      <button class="btn btn-blue" type="submit">Запиши се безплатно</button>
+      <p class="fpriv">Използваме данните само за да се свържем с вас. <button class="lnb" type="button" data-priv hidden>Поверителност</button></p>
+    </form>
+    <div class="done" id="done" tabindex="-1" role="status" hidden>
+      <h2>Благодарим! Ще ви се обадим на <span id="done-phone"></span>.</h2>
+      <p>Ще се видим на татамито!</p>
+      <p class="cn">(Концепция: заявката не се изпраща.)</p>
+      <button type="button" class="btn btn-soft" id="again">Нова заявка</button>
+    </div>
+  </div>
+  <aside class="aside" aria-labelledby="h-call">
+    <h2 id="h-call">Предпочитате да се обадите?</h2>
+    <a class="tel" href="tel:+359888005561">+359 888 005561</a>
+    <p>Тодор Гетов, главен инструктор.</p>
+    <h2 class="mini-h">Как започвате</h2>
+    <ol class="mini"><li>Оставяте име и телефон.</li><li>Обаждаме ви се.</li><li>Идвате в залата.</li><li>Решавате след тренировката.</li></ol>
+  </aside>
+</section>
+
+<section class="sec bl faq" aria-labelledby="h-faq">
+  <h2 id="h-faq">Въпроси преди първата тренировка</h2>
+  <div class="qs">
+    <details open><summary>Трябва ли да съм във форма?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Не. Не са нужни опит и специална подготовка. Заниманията развиват координация, гъвкавост и издръжливост.</p></div></details>
+    <details><summary>Какво да облека?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Спортен екип. Кимоно не е нужно за първата тренировка.</p></div></details>
+    <details><summary>Наистина ли първата тренировка е безплатна?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Да. Елате, вижте залата и решете спокойно.</p></div></details>
+    <details><summary>Защо няма състезания?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Обучението в айкидо не акцентува към боя и състезателния принцип. Подпомагат се лидерските умения, работата в екип и вземането на решения, за които се носи отговорност.</p></div></details>
+    <details><summary>Как да се запиша?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Попълнете формуляра на тази страница или се обадете на <a href="tel:+359888005561">+359 888 005561</a>. Ще ви се обадим, за да изберем удобен ден.</p></div></details>
+    <details><summary>Мога ли първо да се обадя?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Да. Номерът <a href="tel:+359888005561">+359 888 005561</a> е на главния инструктор Тодор Гетов.</p></div></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot bl">
+  <a class="f-logo" href="../25-ploskosti-motion.html" aria-label="Шисейкан Айкидо Доджо, начало"><img src="../../assets/brand/logo-full-240.webp" srcset="../../assets/brand/logo-full-240.webp 1x, ../../assets/brand/logo-full-480.webp 2x" width="240" height="269" loading="lazy" alt="Шисейкан Айкидо Доджо"></a>
+  <div class="f-c">
+    <p class="f-h">Шисейкан Айкидо Доджо</p>
+    <p>ул. „Петко Стайнов“ 3, ССБ „Успех“, ет.&nbsp;4, Варна</p>
+    <p><a href="tel:+359888005561">+359 888 005561</a><br><a href="mailto:shiseikan.dojo.varna@gmail.com">shiseikan.dojo.varna@gmail.com</a></p>
+  </div>
+  <nav class="f-n" aria-label="Страници">
+    <a href="../25-ploskosti-motion.html">Начало</a>
+    <a href="programa.html">Програма</a>
+    <a href="kurs.html">Курс за начинаещи</a>
+    <a href="zapis.html" aria-current="page">Безплатна тренировка</a>
+    <a href="sensei.html">Сенсей и доджо</a>
+    <a href="novini.html">Новини и семинари</a>
+    <a href="kontakti.html">Контакти</a>
+  </nav>
+  <div class="f-o">
+    <a href="https://www.aikidoshiseikan.com/членове" target="_blank" rel="noopener">Вход за членове<span class="sr"> (нов прозорец)</span></a>
+    <button class="lnb" type="button" data-priv hidden>Поверителност</button>
+    <a href="../25-ploskosti-motion.html" lang="en" aria-disabled="true">EN</a>
+  </div>
+  <p class="f-b">Част от Aikido World Alliance.</p>
+</footer>
+
+<dialog id="priv" aria-label="Поверителност">
+  <p>Използваме данните от формуляра само за да се свържем с вас.</p>
+  <button class="dx" type="button" id="priv-x" aria-label="Затвори"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</dialog>
+
+</body>
+</html>
