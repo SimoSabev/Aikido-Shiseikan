@@ -545,15 +545,11 @@ dialog p{padding-right:40px;font-size:19px}
 .track .n{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font:700 22px/1 var(--fd);font-feature-settings:"locl" 0,"tnum" 1}
 .track h3{margin-top:var(--s3);font-size:21px;line-height:1.25}
 .track p{margin-top:8px;font-size:17px;line-height:1.55;color:var(--ink2)}
-/* the final band rises out of a breaking wave drawn after the logo's curl */
-.band:has(.curl){margin-top:calc(clamp(110px,16.7vw,240px) - 24px)}
-.curl{position:absolute;left:0;right:0;bottom:calc(100% - 1px);grid-column:full-start/full-end;grid-row:auto;height:clamp(110px,16.7vw,240px);pointer-events:none}
+/* the final band: a calm edge with one small curl, the wave of the logo as a detail */
+.band:has(.curl){margin-top:clamp(40px,6.25vw,90px)}
+.curl{position:absolute;left:0;right:0;bottom:calc(100% - 1px);grid-column:full-start/full-end;grid-row:auto;height:clamp(56px,6.25vw,90px);pointer-events:none}
 .curl svg{display:block;width:100%;height:100%}
 @media (prefers-reduced-motion:no-preference){
-  .curl .l1{animation:cl1 9s ease-in-out infinite alternate}
-  .curl .l2{animation:cl2 7s ease-in-out infinite alternate}
-  @keyframes cl1{to{transform:translate(18px,4px)}}
-  @keyframes cl2{to{transform:translate(10px,2px)}}
   .track>li:not(:last-child)::after{transition:transform 1s var(--eo) .35s}
   .rvon .track>li:not(.in)::after{transform:scaleX(0)}
 }
