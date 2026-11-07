@@ -121,7 +121,7 @@ a[href^="tel:"]{white-space:nowrap;font-variant-numeric:tabular-nums}
 .lock,.lock body{overflow:hidden}
 
 /* landing: the first screen, one blue plane whose lower edge is the wave */
-.hero{position:relative;isolation:isolate;min-height:min(820px,calc(100svh - var(--hh)));background:#0b2a48;color:#fff;padding-block:var(--s5) calc(var(--wh) + var(--s5));align-items:stretch}
+.hero{position:relative;isolation:isolate;min-height:min(820px,calc(100svh - var(--hh)));background:#141516;color:#fff;padding-block:var(--s5) calc(var(--wh) + var(--s5));align-items:stretch}
 .hero-bgp{position:absolute;inset:0;z-index:-1;margin:0;overflow:hidden;grid-column:full-start/full-end;grid-row:auto}
 .hero-bgp img{display:block;width:100%;height:100%;object-fit:cover;object-position:64% 45%}
 .hero-t{grid-column:c-start/span 6;display:flex;flex-direction:column;justify-content:center;padding-block:var(--s2)}
