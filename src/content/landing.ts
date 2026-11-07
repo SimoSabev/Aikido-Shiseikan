@@ -68,7 +68,7 @@ const bg: LandingCopy = {
     offer: "За деца и възрастни, без опит и без специална подготовка.",
     photoAlt: "Хвърляне в айкидо пред калиграфията „Айкидо“ в Шисейкан Айкидо Доджо, Варна",
     nextLabel: "Следваща тренировка:",
-    nextPick: "Избери",
+    nextPick: "Изберете",
     // OWNER-CONFIRM (Q7): "кимоно не е нужно" is migration-team copy, not from Wix.
     kit: "Елате със спортен екип. Кимоно не е нужно.",
     credentials: "VI\u00a0дан Айкикай, практикува айкидо от 1990\u00a0г. Шисейкан е част от Aikido World Alliance.",
@@ -84,14 +84,15 @@ const bg: LandingCopy = {
     {
       kind: "kids",
       title: "Деца",
-      text: "Координация, дисциплина и самообладание. Децата тренират в своя група, в приятелска и подкрепяща среда.",
+      // OWNER-CONFIRM (Q12): the kids' age range; the 2025 post said 6 to 12 for that group only.
+      text: "Координация, дисциплина и самообладание в активна и забавна среда. Попитайте ни по телефона за възрастта на детето.",
       linkSr: " за група Деца",
       photo: { ...PHOTO.kids, alt: "Тийнейджър помага на дете при падане на татамито" },
     },
     {
       kind: "adults",
       title: "Възрастни",
-      text: "Сутрешни, вечерни и уикенд тренировки за поддържане на форма и техника.",
+      text: "Сутрешни, вечерни и уикенд тренировки. Не са нужни опит и специална подготовка.",
       linkSr: " за група Възрастни",
       photo: { ...PHOTO.adults, alt: "Хвърляне в хакама на татамито в залата на доджото" },
     },
@@ -135,7 +136,7 @@ const en: LandingCopy = {
     photoAlt: "An aikido throw in front of the “Aikido” calligraphy at Shiseikan Aikido Dojo, Varna",
     nextLabel: "Next class:",
     nextPick: "Choose",
-    kit: "Come in sportswear. No gi (training uniform) needed.",
+    kit: "Come in sportswear. No keikogi (training uniform) needed.",
     credentials: "6th Dan Aikikai, training in aikido since 1990. Shiseikan is part of the Aikido World Alliance.",
   },
   week: {
@@ -149,14 +150,14 @@ const en: LandingCopy = {
     {
       kind: "kids",
       title: "Kids",
-      text: "Coordination, discipline and self-control. Kids train in their own group, in a friendly and supportive setting.",
+      text: "Coordination, discipline and self-control in an active and fun setting. Ask us by phone about your child’s age.",
       linkSr: " for the Kids group",
       photo: { ...PHOTO.kids, alt: "A teenager helps a child with a fall on the tatami" },
     },
     {
       kind: "adults",
       title: "Adults",
-      text: "Morning, evening and weekend classes to keep your fitness and your technique.",
+      text: "Morning, evening and weekend classes. You need no experience and no special preparation.",
       linkSr: " for the Adults group",
       photo: { ...PHOTO.adults, alt: "A throw in hakama on the tatami in the dojo hall" },
     },
@@ -172,7 +173,7 @@ const en: LandingCopy = {
   steps: [
     { title: "You leave your name and phone.", text: "In the form or by phone. If you like, you can also pick a class from the schedule." },
     { title: "We call you.", text: "We agree on a convenient day and group." },
-    { title: "You come to the hall.", text: "In sportswear. You do not need a gi for the first class." },
+    { title: "You come to the hall.", text: "In sportswear. You do not need a keikogi (training uniform) for the first class." },
     { title: "You decide after the class.", text: "If you like it, you carry on in a group." },
   ],
   moreTitle: "More about the dojo",

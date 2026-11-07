@@ -30,7 +30,8 @@ export const faq: Record<Locale, readonly FaqItem[]> = {
     {
       id: "free",
       q: "Наистина ли първата тренировка е безплатна?",
-      a: "Първата тренировка е безплатна. Елате, вижте залата и решете спокойно.",
+      // OWNER-CONFIRM (Q2, Q3): no price is published; the price line is the wording of dojo/faq.md 4.1.
+      a: "Първата тренировка е безплатна. Елате, вижте залата и решете спокойно. Цените за редовните занимания ви съобщаваме по телефон или при първото посещение.",
     },
     {
       id: "competition",
@@ -52,7 +53,7 @@ export const faq: Record<Locale, readonly FaqItem[]> = {
     {
       id: "clothes",
       q: "What should I wear to the first class?",
-      a: "Sportswear is enough. You don’t need a gi for your first class.",
+      a: "Sportswear is enough. You don’t need a keikogi (training uniform) for your first class.",
     },
     {
       id: "fitness",
@@ -62,7 +63,7 @@ export const faq: Record<Locale, readonly FaqItem[]> = {
     {
       id: "free",
       q: "Is the first class really free?",
-      a: "The first class is free. Come, see the dojo and decide in your own time.",
+      a: "The first class is free. Come, see the dojo and decide in your own time. We tell you the prices of the regular classes by phone or at your first visit.",
     },
     {
       id: "competition",

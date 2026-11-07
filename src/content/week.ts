@@ -22,7 +22,7 @@ export const weekCopy: Record<Locale, WeekCopy> = {
     tomorrow: "утре",
     next: "Следваща",
     to: "до",
-    pick: "Избери",
+    pick: "Изберете",
   },
   en: {
     kinds: { kids: "Kids", adults: "Adults", morning: "Adults morning", mixed: "Mixed class" },
