@@ -1,12 +1,22 @@
-import { Golos_Text } from "next/font/google";
+import { Fira_Sans, Montserrat } from "next/font/google";
 
 /**
- * One family for the whole site (redesign v3, docs/redesign-v3/DECISION.md): Golos Text by
- * ParaType, drawn for Cyrillic. Hierarchy comes from size and weight, never from a second face.
+ * Design v25 "Плоскости в движение" (owner, 2026-11-07): Fira Sans for text and interface,
+ * Montserrat 700 for headings. Both carry Cyrillic. The concept's --ft and --fd tokens
+ * (src/app/v25/tokens.css) point at these variables.
  */
-export const golos = Golos_Text({
+export const fira = Fira_Sans({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500", "600"],
   display: "swap",
-  variable: "--font-golos",
+  variable: "--font-fira",
 });
+
+export const montserrat = Montserrat({
+  subsets: ["latin", "cyrillic"],
+  weight: ["700"],
+  display: "swap",
+  variable: "--font-montserrat",
+});
+
+export const fontVariables = `${fira.variable} ${montserrat.variable}`;

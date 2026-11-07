@@ -4,12 +4,26 @@
 @import "./print.css";
 @import "./booking.css";
 @import "./schedule.css";
+/* design v25 "Плоскости в движение" (owner, 2026-11-07). Imported after Tailwind and the v3 files so the
+   concept wins; its element rules sit in @layer base (v25/base.css), its class rules are unlayered.
+   The v3 tokens and components below stay until phase 3 has ported the last v3 page. */
+@import "./v25/tokens.css";
+@import "./v25/base.css";
+@import "./v25/actions.css";
+@import "./v25/shell.css";
+@import "./v25/heads.css";
+@import "./v25/week.css";
+@import "./v25/pages.css";
+@import "./v25/booking.css";
+@import "./v25/hall.css";
+@import "./v25/news.css";
+@import "./v25/motion.css";
 
 /*
  * Shiseikan, redesign v3.1 (docs/redesign-v3/DECISION.md, addendum 2026-10-25).
  * Light, cool paper and the logo's own blues: the deep blue of "AIKIDO DOJO" for every action and
  * link, the wave blue for large type, marks and the sign-up band, the sky blue for tints.
- * One grotesk (Golos Text). No gradients, no shadows, photographs square.
+ * v3 used one grotesk (Golos Text); v25 sets Fira Sans and Montserrat (src/app/fonts.ts).
  * Token NAMES are kept from earlier versions (washi, sumi, ai, cta) so every page reads them.
  */
 :root {
@@ -66,7 +80,8 @@
   --tight: clamp(3rem, 2.5rem + 2vw, 4.5rem);
   --major: var(--section);
   --gutter: clamp(1.25rem, 0.9rem + 1.5vw, 2rem);
-  --header-h: 72px;
+  /* v25: the header is sticky, so the v3 pages no longer pad for a fixed one */
+  --header-h: 0px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -99,8 +114,8 @@
   --color-morning: var(--c-morning);
   --color-mixed: var(--c-mixed);
 
-  --font-sans: var(--font-golos), system-ui, sans-serif;
-  --font-display: var(--font-golos), system-ui, sans-serif;
+  --font-sans: var(--font-fira), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
 
   --text-h1: clamp(2.375rem, 1.1rem + 4.8vw, 5.5rem);
   --text-h1--line-height: 1;
@@ -114,14 +129,13 @@
 
 /* The interface face is the same family; the utility stays for clarity of intent. */
 @utility font-ui {
-  font-family: var(--font-golos), system-ui, sans-serif;
+  font-family: var(--font-fira), system-ui, sans-serif;
 }
 
 @layer base {
+  /* html, body, headings, paragraphs and the focus ring are set by v25/base.css (design v25);
+     the v3 rules for them were removed here so they cannot override it. */
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + var(--notice-h, 0px) + 1rem);
-    -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -131,36 +145,6 @@
   label,
   [role="button"] {
     touch-action: manipulation;
-  }
-
-  body {
-    background: var(--washi);
-    color: var(--sumi);
-    font-family: var(--font-golos), system-ui, sans-serif;
-    font-size: 1.125rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-weight: 500;
-    text-wrap: balance;
-  }
-  h1 {
-    letter-spacing: -0.035em;
-  }
-  h2 {
-    letter-spacing: -0.025em;
-  }
-  h3 {
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  p {
-    text-wrap: pretty;
   }
 
   /* Large text and long Cyrillic words: break instead of overflowing (WCAG 1.4.4, 1.4.10). */
@@ -184,11 +168,6 @@
     color: var(--sumi);
   }
 
-  :focus-visible {
-    outline: 2px solid var(--logo-blue);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
   /* On the solid blue band the ring turns white (the wave blue would vanish there). */
   .bg-band :focus-visible {
     outline-color: #fff;
@@ -257,7 +236,7 @@
     border-radius: var(--radius-s);
     background: var(--cta);
     color: #fff;
-    font-family: var(--font-golos), system-ui, sans-serif;
+    font-family: var(--font-fira), system-ui, sans-serif;
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.2;

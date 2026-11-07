@@ -1,0 +1,21 @@
+/* Шисейкан · Плоскости в движение (design v25, owner 2026-11-07), ported from
+   docs/concepts-v2/concepts/25/site.css. One 12-column grid (1240px), one spacing scale
+   (8 16 24 32 48 64 96), one heading style per level. The logo blues as soft planes whose edges
+   are the logo's wave, used only where a blue plane ends. Fonts come from next/font (src/app/fonts.ts). */
+:root{
+  --blue:#00589a;--blue-d:#004a84;--wave:#0088c0;--sky:#68b0d8;--ink:#0e1c2b;--ink2:#3b4958;
+  --paper:#f5f8fa;--tint:#f0f5f9;--tint2:#e3edf4;--line:#d4e1eb;--err:#b3261e;
+  --k-kids:#0f7a70;--k-ad:#005e9d;--k-mo:#4fa9d8;--k-mx:#5b4a9b;
+  --m:clamp(20px,5vw,64px);--g:32px;--max:1240px;--hh:88px;--wh:clamp(34px,5vw,80px);
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--sec:104px;
+  --rp:24px;--rc:14px;--rb:14px;
+  --eo:cubic-bezier(.16,1,.3,1);
+  --fd:var(--font-montserrat),"Montserrat","Segoe UI",system-ui,sans-serif;--ft:var(--font-fira),"Fira Sans","Segoe UI",system-ui,sans-serif;
+  --wa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 92C160 90 420 86 600 70C760 56 860 22 985 14C1075 8 1150 24 1172 48C1192 70 1220 86 1262 90C1330 94 1390 93 1440 92V120H0Z'/%3E%3C/svg%3E");
+  --wb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 100C180 98 360 84 520 66C640 52 720 40 810 42C910 44 970 70 1090 84C1220 98 1340 100 1440 100V120H0Z'/%3E%3C/svg%3E");
+}
+@media (max-width:760px){:root{--g:20px;--sec:72px;--hh:68px;--rp:20px}}
+
+/* cross-document view transitions (a full page load); client-side navigation does not use them */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

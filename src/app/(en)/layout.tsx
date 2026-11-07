@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
-import { golos } from "../fonts";
+import { fontVariables } from "../fonts";
+import { FLAGS_SCRIPT } from "@/lib/flags-script";
 import { SiteShell } from "@/components/SiteShell";
 import { SITE_URL } from "@/lib/site";
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3f4f2",
+  themeColor: "#ffffff",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -26,8 +27,11 @@ export const viewport: Viewport = {
 
 export default function EnRootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={golos.variable}>
-      <body>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: FLAGS_SCRIPT }} />
+      </head>
+      <body className="mbody">
         <SiteShell locale="en">{children}</SiteShell>
       </body>
     </html>

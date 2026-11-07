@@ -1,0 +1,81 @@
+/* the shell on every page: header, menu, footer, the phone bar and the optional notice.
+   The header button rules target .top-r .btn (the concept said .top .btn, which also hid the menu panel buttons on phones) */
+
+/* header: plain white on every page, a hairline once content runs under it */
+.top{position:sticky;top:0;z-index:50;background:#fff;transition:box-shadow .3s;view-transition-name:top}
+.top.sc{box-shadow:0 1px 0 var(--line)}
+.top-in{display:flex;align-items:center;gap:var(--s4);height:var(--hh);padding-inline:max(var(--m),calc((100% - var(--max))/2))}
+.brand{display:flex;align-items:center;flex:none;min-width:48px;min-height:48px}
+.brand img{width:auto;height:68px}
+.nav{display:flex;align-items:center}
+.nav a{position:relative;display:flex;align-items:center;min-height:48px;padding:0 12px;color:var(--ink);font-size:16px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:3px;border-radius:3px;background:var(--sky);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--eo)}
+.nav a:hover{color:var(--blue)}
+.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.nav a[aria-current]{color:var(--blue)}
+.nav a[aria-current]::after{background:var(--blue)}
+.top-r{display:flex;align-items:center;gap:var(--s3);margin-left:auto}
+.top-tel{display:flex;align-items:center;min-height:48px;color:var(--ink);font-size:17px;font-weight:600;text-decoration:none;transition:color .2s}
+.top-tel:hover{color:var(--blue)}
+/* the language switch: one quiet link, the other language's code */
+.top-lang{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:48px;color:var(--ink2);font-size:16px;font-weight:600;text-decoration:none;transition:color .2s}
+.top-lang:hover{color:var(--blue)}
+.top-r .btn{min-height:52px;padding:0 24px;font-size:16px}
+.top-r .btn[aria-current]{background:var(--blue-d)}
+.menu-btn{display:none;align-items:center;justify-content:center;min-width:88px;min-height:48px;padding:0 18px;border:0;border-radius:var(--rb);background:var(--tint2);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer;transition:background-color .2s,color .2s}
+.menu-btn:hover,.menu-btn[aria-expanded=true]{background:var(--ink);color:#fff}
+.menu{position:fixed;left:0;right:0;top:var(--hh);bottom:0;z-index:49;display:flex;flex-direction:column;overflow-y:auto;padding:var(--s2) var(--m) calc(var(--s3) + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.menu nav{display:grid}
+.menu nav a{display:flex;align-items:center;min-height:60px;border-bottom:1px solid var(--line);color:var(--ink);font-family:var(--fd);font-size:21px;font-weight:700;text-decoration:none}
+.menu nav a[aria-current]{color:var(--blue)}
+.menu nav a[aria-current]::before{content:"";width:10px;height:10px;margin-right:12px;border-radius:3px;background:var(--blue)}
+.menu-b{display:grid;gap:12px;margin-top:auto;padding-top:var(--s4)}
+.menu-b .btn{width:100%}
+.lock,.lock body{overflow:hidden}
+
+/* an optional notice above the header (src/content/notice.ts) */
+.notice{padding:12px var(--m);background:var(--tint2);color:var(--ink);font-size:17px;font-weight:600;line-height:1.4;text-align:center}
+
+/* footer: the same on every page */
+.foot{padding-block:var(--s6) var(--s5);row-gap:var(--s5);font-size:16px}
+.f-logo{grid-column:c-start/span 2;display:flex;align-self:start;min-width:48px;min-height:48px}
+.f-logo img{width:auto;height:112px}
+.f-c{grid-column:span 4}
+.f-c p+p{margin-top:8px}
+.f-c a{display:inline-flex;align-items:center;min-height:44px;margin-block:-8px;color:var(--blue);font-weight:600;text-decoration:none}
+.f-h{margin-bottom:8px;font-size:17px;font-weight:600}
+.f-n{grid-column:span 4;display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:var(--g);align-content:start}
+.f-o{grid-column:span 2/c-end;display:grid;align-content:start;justify-items:start}
+.f-n a,.f-o a,.f-o .lnb{display:flex;align-items:center;min-width:44px;min-height:44px;color:var(--ink);font-size:16px;font-weight:400;text-decoration:none}
+.f-n a[aria-current]{color:var(--blue);font-weight:600}
+.f-c a:hover,.f-n a:hover,.f-o a:hover,.f-o .lnb:hover{text-decoration:underline}
+.f-b{padding-top:var(--s3);border-top:1px solid var(--line);color:var(--ink2)}
+
+.mbar{display:none}
+
+/* narrower desktop: the menu button replaces the nav */
+@media (max-width:1219px){
+  .nav,.top-tel{display:none}
+  .menu-btn{display:inline-flex}
+  html:not(.js) .top-r .btn{display:inline-flex}
+}
+/* without JavaScript there is no menu to open: the footer carries every link */
+html:not(.js) .menu-btn{display:none}
+@media (max-width:900px){
+  .f-logo{grid-column:c-start/c-end}
+  .f-c{grid-column:c-start/span 6}.f-n{grid-column:span 6/c-end}.f-o{grid-column:c-start/c-end;grid-template-columns:repeat(3,max-content);column-gap:var(--s4)}
+}
+@media (max-width:760px){
+  .brand img{height:52px}
+  .top-r{gap:var(--s2)}
+  .top-r .btn{display:none}
+  html:not(.js) .top-r .btn{display:none}
+  .f-c,.f-n{grid-column:c-start/c-end}
+  .f-o{display:flex;flex-wrap:wrap;column-gap:var(--s4)}
+  /* the bottom bar on a phone: the button, the phone beside it */
+  .mbar{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:6px;padding:5px;border-radius:20px;background:#fff;box-shadow:0 14px 36px -16px rgb(0 30 60/.45);visibility:hidden;transform:translateY(140%);transition:transform .6s var(--eo),visibility 0s .6s;view-transition-name:mbar}
+  .mbar.show{visibility:visible;transform:none;transition:transform .6s var(--eo)}
+  html:not(.js) .mbar{visibility:visible;transform:none}
+  .mbar .btn{min-height:52px;min-width:0;padding:0 14px;font-size:17px}
+  .mbar .btn-soft{padding:0}
+}

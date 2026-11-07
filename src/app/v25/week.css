@@ -1,0 +1,145 @@
+/* the week, the groups, the steps of how you start and the teasers to other pages */
+
+/* the week: day columns of class cards. Each kind has its own solid label and a 5px bar in its colour */
+.week{display:grid;grid-template-columns:.74fr 1fr 1fr 1fr .74fr 1fr 1fr;gap:12px;align-items:start}
+.week.c{grid-template-columns:repeat(5,minmax(0,1fr))}
+.week.c .rest{display:none}
+.day{display:flex;flex-direction:column;gap:12px;min-width:0;padding:14px 6px 10px;border-radius:18px;transition:background-color .4s}
+.day.today{background:var(--tint2)}
+.day h3{display:flex;flex-direction:column;gap:2px;min-height:48px;padding-inline:8px;font-size:17px;line-height:1.25}
+.tdy{display:flex;align-items:center;gap:8px;font-family:var(--ft);font-size:15px;font-weight:600;color:var(--blue);letter-spacing:0}
+.tdy::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.day ul{display:grid;gap:10px}
+.day.empty h3{color:var(--ink2)}
+.rest-t{padding-inline:8px;color:var(--ink2);font-size:16px}
+.cls{--kc:var(--k-ad);position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:132px;padding:14px 10px 12px 17px;border-radius:var(--rc);background:color-mix(in srgb,var(--kc) 10%,#fff);color:var(--ink);text-decoration:none;box-shadow:inset 5px 0 0 var(--kc);transition:background-color .25s,transform .35s var(--eo)}
+.cls[data-kind=kids],.mk.kids,.chip.kids{--kc:var(--k-kids)}
+.cls[data-kind=morning],.mk.morning,.chip.morning{--kc:var(--k-mo)}
+.cls[data-kind=mixed],.mk.mixed,.chip.mixed{--kc:var(--k-mx)}
+.cls:hover{background:color-mix(in srgb,var(--kc) 17%,#fff)}
+.cls:active{transform:scale(.97)}
+.cls .t{font-family:var(--fd);font-size:26px;font-weight:700;line-height:1;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.cls .te{display:block;margin-top:5px;font-family:var(--ft);font-size:15px;font-weight:400;letter-spacing:0;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:7px;background:var(--kc,var(--k-ad));color:#fff;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap}
+.chip.morning,.cls[data-kind=morning] .chip{color:var(--ink)}
+.pick{display:inline-flex;align-items:center;gap:6px;margin-top:auto;color:var(--blue);font-size:15px;font-weight:500}
+.pick .ic{width:16px;height:16px;transition:transform .45s var(--eo)}
+.nxm{order:-1;padding:2px 8px;border-radius:6px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;line-height:1.4}
+.mk{display:inline-block;flex:none;width:14px;height:14px;border-radius:4px;background:var(--kc,var(--k-ad))}
+.wnote{margin-top:var(--s4);color:var(--ink2);font-size:17px}
+
+/* the filter: the same colour marks as the cards */
+.flt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:var(--s4)}
+.flt-l{margin-right:8px;font-size:17px;font-weight:600}
+.flt button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--tint2);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background-color .25s,color .25s,transform .35s var(--eo)}
+.flt button:hover{background:var(--line)}
+.flt button:active{transform:scale(.96)}
+.flt button .mk{width:12px;height:12px;border-radius:3px}
+.flt button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+.flt button[aria-pressed=true] .mk{box-shadow:0 0 0 2px #fff}
+html:not(.js) .flt{display:none}
+
+/* groups: three equal columns, rows shared across the columns so every line sits level */
+.groups{display:grid;grid-template-columns:subgrid}
+.groups>li{grid-column:span 4;grid-row:span var(--rows,5);display:grid;grid-template-rows:subgrid;row-gap:12px;align-content:start}
+.g-ph{position:relative;aspect-ratio:3/2;margin-bottom:12px;border-radius:var(--rp);overflow:hidden;background:var(--tint2)}
+.g-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--eo)}
+.groups h3{display:flex;align-items:center;gap:12px}
+.groups p{color:var(--ink2)}
+.times{display:grid;align-content:start;gap:6px;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.times li{display:flex;align-items:baseline;gap:10px}
+.times .chip{align-self:center}
+.groups .ln{align-self:end;justify-self:start}
+
+/* how you start: four numbered steps on the grid */
+.steps{display:grid;grid-template-columns:subgrid;row-gap:var(--s4)}
+.steps>li{grid-column:span 3;grid-row:span 3;display:grid;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.steps.brief>li{grid-row:span 2}
+.steps .n{display:block;color:var(--blue);font-family:var(--fd);font-size:56px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.steps h3{margin-top:var(--s2);font-size:22px}
+.steps p{margin-top:8px;color:var(--ink2)}
+.steps+.go{margin-top:var(--s6)}
+.steps.brief h3{margin-top:12px}
+
+/* teasers to the other pages: three columns under one hairline each, the whole column is the link */
+.teasers{display:grid;grid-template-columns:subgrid;row-gap:var(--s4)}
+.teasers>li{grid-column:span 4;position:relative;display:flex;flex-direction:column;gap:10px;padding-top:var(--s3);border-top:1px solid var(--line)}
+.teasers h3 a{text-decoration:none}
+.teasers h3 a::after{content:"";position:absolute;inset:0}
+.teasers p{color:var(--ink2)}
+.teasers .ln{margin-top:auto;text-decoration:none}
+.teasers>li:hover h3{color:var(--blue)}
+
+@media (max-width:1000px){
+  .week,.week.c{grid-template-columns:minmax(0,1fr);gap:4px}
+  .day{display:grid;grid-template-columns:9em minmax(0,1fr);align-items:start;column-gap:var(--s3);padding:14px 12px}
+  .day h3{min-height:0;padding:10px 0 0}
+  .rest-t{padding:10px 0 0}
+  .cls{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:14px;min-height:60px;padding:10px 12px 10px 18px}
+  .cls .t{display:flex;align-items:baseline;gap:8px;font-size:22px}
+  .cls .te{margin:0;font-size:14px}
+  .pick{margin:0 0 0 auto}
+  .nxm{flex-basis:100%;max-width:max-content}
+  .groups>li{grid-column:span 6}
+  .groups>li:last-child{grid-column:3/span 8}
+  .steps>li,.teasers>li{grid-column:span 6}
+}
+@media (max-width:760px){
+  .day{display:block;padding:12px 10px}
+  .day h3{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:0 0 10px}
+  .rest{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+  .rest h3{padding:0}
+  .rest-t{padding:0}
+  .cls .te{display:none}
+  .cls{column-gap:12px;padding:10px 12px 10px 18px}
+  .cls .pick{font-size:0;gap:0}
+  .cls .pick .ic{width:20px;height:20px}
+  .flt{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--m));padding:4px var(--m) 8px;scrollbar-width:none}
+  .flt::-webkit-scrollbar{display:none}
+  .flt-l,.flt button{flex:none}
+  .groups>li,.groups>li:last-child{grid-column:1/-1;display:flex;flex-direction:column;gap:12px}
+  .groups{row-gap:var(--s5)}
+  .g-ph{margin-bottom:4px}
+  .steps>li,.teasers>li{grid-column:1/-1}
+  .steps>li,.steps.brief>li{display:grid;grid-row:auto;grid-template-rows:none;grid-template-columns:56px 1fr;column-gap:12px}
+  .steps .n{grid-row:1/3;font-size:44px}
+  .steps h3,.steps.brief h3{margin-top:2px;font-size:20px}
+  .steps+.go{margin-top:var(--s5)}
+  .groups .ln{align-self:flex-start}
+}
+
+/* how you start: one soft plane, the four steps on a line like stations, the sign-up beside the heading */
+.start{background:var(--tint)}
+.start .sh{align-items:center}
+.start .side{display:flex;justify-content:flex-end}
+.start .go{flex-wrap:nowrap;justify-content:flex-end}
+.start .sh>h2{grid-column:1/7}
+.start .sh>.side{grid-column:7/13}
+.start .go-t b{white-space:nowrap}
+.track{grid-column:c-start/c-end;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g)}
+.track>li{position:relative;padding-right:8px}
+.track>li:not(:last-child)::after{content:"";position:absolute;top:27px;left:68px;right:calc(-1*var(--g) + 12px);height:2px;border-radius:2px;background:color-mix(in oklch,var(--blue) 28%,white);transform-origin:0 50%}
+.track .n{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font:700 22px/1 var(--fd);font-feature-settings:"locl" 0,"tnum" 1}
+.track h3{margin-top:var(--s3);font-size:21px;line-height:1.25}
+.track p{margin-top:8px;font-size:17px;line-height:1.55;color:var(--ink2)}
+/* the final band: a straight edge, and the dojo's wave signed once after the greeting, like a seal at the end of a letter.
+   One white print, the ink of the words, its water lines cut through to the blue (the footer keeps the full-colour logo).
+   It stands from the cap height of line 1 to the baseline of line 2 */
+.b-head h2{flex:none}
+@media (prefers-reduced-motion:no-preference){
+  .track>li:not(:last-child)::after{transition:transform 1s var(--eo) .35s}
+  .rvon .track>li:not(.in)::after{transform:scaleX(0)}
+}
+@media (max-width:760px){
+  .start .side{justify-content:flex-start}
+  .start .go{flex-wrap:wrap;justify-content:flex-start}
+  .start .sh>h2,.start .sh>.side{grid-column:1/-1}
+  .start .go-t b{white-space:normal}
+  .track{grid-template-columns:1fr;gap:var(--s4)}
+  .track>li{display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:0}
+  .track .n{grid-row:1/3;width:48px;height:48px;font-size:19px}
+  .track h3{margin-top:10px;font-size:19px}
+  .track p{grid-column:2}
+  .track>li:not(:last-child)::after{top:56px;bottom:calc(-1*var(--s4) + 6px);left:23px;right:auto;width:2px;height:auto;transform-origin:50% 0}
+  .rvon .track>li:not(.in)::after{transform:scaleY(0)}
+}

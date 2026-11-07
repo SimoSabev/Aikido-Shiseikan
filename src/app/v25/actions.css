@@ -1,0 +1,29 @@
+/* actions: the button, the text link, and the one call to action unit */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border:0;border-radius:var(--rb);font-family:var(--ft);font-size:17px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s,transform .35s var(--eo)}
+.btn:active{transform:scale(.97)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-d)}
+.btn-soft{background:var(--tint2);color:var(--blue)}
+.btn-soft:hover{background:var(--line);color:var(--blue-d)}
+.on-blue .btn-blue{background:#fff;color:var(--blue)}
+.on-blue .btn-blue:hover{background:var(--tint2);color:var(--blue-d)}
+.ln{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--blue);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.24em;transition:color .2s,text-decoration-color .2s}
+.ln:hover{color:var(--blue-d);text-decoration-color:currentColor}
+.ln .ic{width:18px;height:18px;transition:transform .45s var(--eo)}
+.lnb{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--blue);font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.lnb:hover{color:var(--blue-d)}
+
+/* the one call to action, the same at every decision point: the button, then beside it the offer and the phone */
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)}
+.go-t{display:grid;gap:2px;font-size:17px;line-height:1.4}
+.go-t b{font-weight:600}
+.go-t a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-block:-10px;color:var(--ink2);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.24em;transition:color .2s}
+.go-t a:hover{color:var(--blue);text-decoration-color:currentColor}
+.go-t .ic{width:18px;height:18px;color:var(--wave)}
+.on-blue .go-t,.on-blue .go-t a,.on-blue .go-t a:hover{color:#fff}
+.on-blue .go-t .ic{color:var(--sky)}
+
+@media (max-width:760px){
+  .go{gap:var(--s2)}
+  .go .btn{width:100%}
+}
