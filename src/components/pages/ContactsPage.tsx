@@ -1,10 +1,35 @@
+import { contactsCopy } from "@/content/contacts";
 import { pageHeads } from "@/content/heads";
 import type { Locale } from "@/lib/site";
+import { dojo } from "@/lib/site";
+import { addressLines, HallSection } from "../contacts/HallSection";
+import { Supporters } from "../contacts/Supporters";
+import { Icon } from "../v25/Icon";
 import { PageHead } from "../v25/PageHead";
 
-const TITLE = { bg: "Контакти", en: "Contacts" } as const;
-
-/** /контакти (new, owner 2026-11-07). Phase 1 placeholder: the page head only; phase 2 ports concept 25 kontakti.html. */
+/** /контакти (concept 25 kontakti.html): the page head with the address and the phone, the hall, the supporters. */
 export function ContactsPage({ locale }: { locale: Locale }) {
-  return <PageHead locale={locale} title={TITLE[locale]} image={pageHeads.kontakti} crumbs={[{ label: TITLE[locale] }]} />;
+  const c = contactsCopy[locale];
+  const facts = (
+    <>
+      <li>
+        <Icon name="pin" />
+        <span>{addressLines(locale).join(", ")}</span>
+      </li>
+      <li>
+        <Icon name="phone" />
+        <span>
+          <a href={dojo.phoneHref}>{dojo.phone}</a>
+        </span>
+      </li>
+    </>
+  );
+
+  return (
+    <>
+      <PageHead locale={locale} title={c.title} image={pageHeads.kontakti} crumbs={[{ label: c.title }]} lead={c.lead} facts={facts} />
+      <HallSection locale={locale} />
+      <Supporters locale={locale} />
+    </>
+  );
 }

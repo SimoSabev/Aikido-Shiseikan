@@ -1,1 +1,13 @@
-/* v25 page styles: sensei, contacts and members pages. Owned by one phase-2 port agent. */
+/* v25 page styles: sensei, contacts and members pages. Owned by one phase-2 port agent.
+   The parts themselves live in pages.css (split, cred, quote, bigq, gls, prt) and hall.css (the hall). */
+
+/* sensei: the AWA section follows the Sensei section without a second gap */
+.sec.awa{padding-top:0}
+
+/* members: one calm column with the two ways to reach us, the open pages and the free class */
+.mem>.tx{grid-column:c-start/span 7}
+.mem-ln{display:flex;flex-wrap:wrap;gap:4px var(--s4)}
+
+@media (max-width:900px){
+  .mem>.tx{grid-column:c-start/c-end}
+}
