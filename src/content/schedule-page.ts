@@ -22,7 +22,7 @@ export interface SchedulePageCopy {
   title: string;
   crumb: string;
   lead: string;
-  /** the week's heading, read by screen readers only (the page title already says it on screen) */
+  /** the week's heading, read by screen readers only; it differs from the title, so the two landmarks keep their own names */
   weekTitle: string;
   filterLabel: string;
   all: string;
@@ -39,7 +39,7 @@ const bg: SchedulePageCopy = {
   title: "Седмична програма",
   crumb: "Програма",
   lead: "Всяка тренировка е един час. Понеделник и петък няма тренировки.",
-  weekTitle: "Седмична програма",
+  weekTitle: "Тренировки по дни",
   filterLabel: "Покажи:",
   all: "Всички",
   shown: (n) => `Показани: ${n} ${n === 1 ? "тренировка" : "тренировки"}`,
@@ -52,7 +52,7 @@ const en: SchedulePageCopy = {
   title: "Weekly schedule",
   crumb: "Schedule",
   lead: "Every class lasts one hour. There are no classes on Mondays or Fridays.",
-  weekTitle: "Weekly timetable",
+  weekTitle: "Classes by day",
   filterLabel: "Show:",
   all: "All",
   shown: (n) => `Showing ${n} ${n === 1 ? "class" : "classes"}`,

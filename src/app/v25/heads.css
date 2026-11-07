@@ -24,7 +24,7 @@
 .h1-r{display:block;margin-top:12px;font-size:clamp(26px,2.3vw,34px);line-height:1.2}
 .offer{margin-top:var(--s3);font-size:20px;line-height:1.5}
 .hero .go{margin-top:var(--s4)}
-.hero .go .btn{min-height:60px;padding:0 34px;font-size:18px}
+.hero .go .btn{min-height:60px;padding:0 33px;font-size:18px}
 /* the supporting facts: one type size, one icon column, under a hairline */
 .facts{display:grid;gap:12px;margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid rgb(255 255 255/.26)}
 .facts li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:14px;align-items:start;font-size:17px;line-height:1.45}
@@ -45,11 +45,12 @@
 .crumb ol{display:flex;flex-wrap:wrap;align-items:center;font-size:16px;font-weight:400;line-height:1.3}
 .crumb li{display:flex;align-items:center}
 .crumb li+li::before{content:"";flex:none;width:7px;height:7px;margin:0 14px 0 8px;border-top:1.5px solid var(--sky);border-right:1.5px solid var(--sky);transform:rotate(45deg)}
-.crumb a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgb(255 255 255/.5);text-underline-offset:.24em;transition:text-decoration-color .2s}
+.crumb a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgb(255 255 255/.5);text-underline-offset:.24em;transition:text-decoration-color .2s}
 .crumb a:hover{text-decoration-color:#fff}
-.phead h1{margin-top:var(--s1);font-size:clamp(40px,2.4vw + 22px,60px);line-height:1.06}
-.hw{display:inline-block;margin:-.06em 0 -.16em;padding:.06em 0 .16em;overflow:clip;vertical-align:top}
-.hw>span{display:inline-block}
+.phead h1{margin-top:var(--s1);font-size:clamp(40px,2.4vw + 22px,60px);line-height:1.06;overflow-wrap:anywhere}
+/* a long word under wider text spacing (WCAG 1.4.12) wraps inside the column instead of running past it */
+.hw{display:inline-block;max-width:100%;margin:-.06em 0 -.16em;padding:.06em 0 .16em;overflow:clip;vertical-align:top}
+.hw>span{display:inline-block;max-width:100%}
 .phead .lead{grid-column:c-start/span 7;max-width:34em;margin-top:var(--s3)}
 .hf{display:flex;flex-wrap:wrap;align-items:center;gap:12px var(--s4);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid rgb(255 255 255/.26);font-size:17px;line-height:1.4}
 .hf li{display:flex;align-items:center;gap:10px}

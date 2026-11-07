@@ -30,13 +30,15 @@
 /* the filter: the same colour marks as the cards */
 .flt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:var(--s4)}
 .flt-l{margin-right:8px;font-size:17px;font-weight:600}
-.flt button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--tint2);color:var(--ink);font-size:16px;font-weight:400;cursor:pointer;transition:background-color .25s,color .25s,transform .35s var(--eo)}
+.flt button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 17px;border:1px solid transparent;border-radius:12px;background:var(--tint2);color:var(--ink);font-size:16px;font-weight:400;cursor:pointer;transition:background-color .25s,color .25s,transform .35s var(--eo)}
 .flt button:hover{background:var(--line)}
 .flt button:active{transform:scale(.96)}
 .flt button .mk{width:12px;height:12px;border-radius:3px}
 .flt button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
 .flt button[aria-pressed=true] .mk{box-shadow:0 0 0 2px #fff}
 html:not(.js) .flt{display:none}
+/* forced colours drop the dark fill: the pressed filter keeps a system-colour ring */
+@media (forced-colors:active){.flt button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:2px}}
 
 /* groups: three equal columns, rows shared across the columns so every line sits level */
 .groups{display:grid;grid-template-columns:subgrid}

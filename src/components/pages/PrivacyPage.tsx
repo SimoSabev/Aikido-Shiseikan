@@ -17,7 +17,7 @@ export function PrivacyPage({ locale }: Props) {
   return (
     <>
       <PageHead locale={locale} title={c.title} crumbs={[{ label: c.crumb }]} lead={c.updated} />
-      <section className="sec bl priv" aria-label={c.title}>
+      <section className="sec bl priv">
         <div className="ptx">
           {c.sections.map(([h, p]) => (
             <Fragment key={h}>

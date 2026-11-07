@@ -23,7 +23,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
 
   return (
     <section className="hero bl on-blue" aria-labelledby="h1">
-      <figure className="hero-bgp">
+      <div className="hero-bgp">
         <Image
           src={HERO_PHOTO.src}
           width={HERO_PHOTO.width}
@@ -34,7 +34,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
           fetchPriority="high"
           loading="eager"
         />
-      </figure>
+      </div>
       <div className="hero-t">
         <p className="kick hr" style={step(0)}>
           {c.kicker}

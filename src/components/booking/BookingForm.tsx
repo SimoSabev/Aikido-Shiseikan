@@ -80,6 +80,7 @@ export function BookingForm({ locale }: Props) {
   }, [queryKey]);
 
   // Move focus to the outcome so it is seen and announced, not left under the fixed phone bar.
+  // The focus is the one announcement: the alert carries no role="alert", which would read it twice.
   useEffect(() => {
     const target = status.name === "ok" ? doneRef.current : status.name === "error" ? alertRef.current : null;
     if (!target) return;
@@ -192,7 +193,7 @@ export function BookingForm({ locale }: Props) {
         </div>
 
         {status.name === "error" && (
-          <p ref={alertRef} role="alert" tabIndex={-1} className="falert">
+          <p ref={alertRef} tabIndex={-1} className="falert">
             {c.errors[status.error ?? "generic"]}{" "}
             <a href={dojo.phoneHref} className="nowrap">
               {dojo.phone}

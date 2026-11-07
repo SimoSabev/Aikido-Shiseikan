@@ -16,10 +16,10 @@ type Props = { locale: Locale };
 export function NoJsDone({ locale }: Props) {
   const c = bookingCopy[locale];
   return (
-    <div id={outcomeFragment("sent")} className="done nj" tabIndex={-1} role="status">
+    <div id={outcomeFragment("sent")} className="done nj" tabIndex={-1} role="status" aria-labelledby={`${outcomeFragment("sent")}-h`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- a small decorative SVG mark, no optimisation needed */}
       <img className="done-w" src="/media/v25/brand/wave-mark-layers.svg" width={651} height={749} alt="" />
-      <h2>{c.okTitle("")}</h2>
+      <h2 id={`${outcomeFragment("sent")}-h`}>{c.okTitle("")}</h2>
       <p>{c.okText}</p>
       <p className="cn">
         {c.okCall}{" "}
@@ -34,11 +34,14 @@ export function NoJsDone({ locale }: Props) {
   );
 }
 
-/** The three alerts, the first thing in the form, so the message is read before the fields. */
+/**
+ * The three alerts, the first thing in the form, so the message is read before the fields. The
+ * address names one (#error-<kind>), so the browser moves to it; no role="alert" reads it twice.
+ */
 export function NoJsAlerts({ locale }: Props) {
   const c = bookingCopy[locale];
   return ERROR_KINDS.map((kind) => (
-    <p key={kind} id={outcomeFragment(kind)} role="alert" tabIndex={-1} className="falert nj">
+    <p key={kind} id={outcomeFragment(kind)} tabIndex={-1} className="falert nj">
       {c.errors[kind]}{" "}
       <a href={dojo.phoneHref} className="nowrap">
         {dojo.phone}

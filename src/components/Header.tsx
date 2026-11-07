@@ -16,6 +16,9 @@ import { NavLinks } from "./v25/NavLinks";
 /** The menu button gives way to the full nav from this width (v25/shell.css, max-width:1219px). */
 const WIDE = "(min-width: 1220px)";
 
+/** What the open menu covers (SiteShell): the skip link, the notice, the page, the footer, the phone bar. */
+const BEHIND_MENU = [".skip", ".notice", "#main", ".foot", "#mbar"];
+
 /**
  * The header (`.top`): plain white and sticky, the logo, five links, the phone, the
  * language and the one button. Below 1220px a menu button opens a full panel with every page.
@@ -44,10 +47,13 @@ export function Header({ locale }: { locale: Locale }) {
     return () => observer.disconnect();
   }, [pathname]);
 
-  // While the menu is open: lock the page, focus the first link, close on Escape or on a wide screen.
+  // While the menu is open: lock the page and make everything behind it inert (Tab and screen
+  // readers stay in the menu), focus the first link, close on Escape or on a wide screen.
   useEffect(() => {
     if (!isOpen) return;
     const root = document.documentElement;
+    const behind = BEHIND_MENU.flatMap((selector) => Array.from(document.querySelectorAll<HTMLElement>(selector)));
+    behind.forEach((el) => (el.inert = true));
     const wide = window.matchMedia(WIDE);
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -61,6 +67,7 @@ export function Header({ locale }: { locale: Locale }) {
     wide.addEventListener("change", onWide);
     return () => {
       root.classList.remove("lock");
+      behind.forEach((el) => (el.inert = false));
       document.removeEventListener("keydown", onKey);
       wide.removeEventListener("change", onWide);
     };

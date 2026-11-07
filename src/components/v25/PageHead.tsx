@@ -57,9 +57,9 @@ export function PageHead({ locale, title, image, crumbs, lead, facts, go, hasFlo
   return (
     <section className={classes} style={wave} aria-labelledby="h1">
       {image && (
-        <figure className="ph-bg" style={photoPosition(image)}>
+        <div className="ph-bg" style={photoPosition(image)} aria-hidden="true">
           <Image src={image.src} width={image.width} height={image.height} alt="" sizes="100vw" preload fetchPriority="high" loading="eager" />
-        </figure>
+        </div>
       )}
       {hasFlowingWater && <FlowingWater />}
       <nav className="crumb" aria-label={shell.crumbLabel}>

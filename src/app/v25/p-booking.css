@@ -27,7 +27,7 @@ html:not(.js) #sent:target~form{display:none}
 }
 
 /* privacy: one readable column under the head, a hairline over each heading */
-.ptx{grid-column:c-start/span 8;max-width:44em;font-size:19px;line-height:1.7}
+.ptx{grid-column:c-start/span 8;max-width:44em;font-size:19px;line-height:1.7;overflow-wrap:anywhere}
 .ptx h2{margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--line);font-size:26px;line-height:1.25}
 .ptx h2:first-child{margin-top:0}
 .ptx p{margin-top:12px;color:var(--ink2)}

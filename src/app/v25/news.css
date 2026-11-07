@@ -33,7 +33,8 @@
 .nr-date{grid-column:1/4;display:flex;flex-direction:column;align-items:flex-start;gap:6px;color:var(--ink2);font-size:16px}
 .nr-date time{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .nr-tx{grid-column:4/11}
-.nrow h3{display:-webkit-box;overflow:hidden;font-size:22px;line-height:1.3;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+/* the title is never cut (text spacing can make it longer); only the excerpt is clamped */
+.nrow h3{font-size:22px;line-height:1.3}
 .nrow h3 a{text-decoration:none;transition:color .2s}
 .nrow h3 a::after{content:"";position:absolute;inset:0}
 .nrow .nex{display:-webkit-box;margin-top:8px;overflow:hidden;color:var(--ink2);-webkit-line-clamp:3;-webkit-box-orient:vertical}

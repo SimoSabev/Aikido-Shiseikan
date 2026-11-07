@@ -140,7 +140,8 @@ async function noJsFlows(browser) {
   await fillForm(page);
   await Promise.all([page.waitForURL(/\?error=invalid#error-invalid$/, { timeout: 10000 }), sendByKey(page)]);
   const bad = await noJsState(page);
-  check("no JS: a 303 to ?error=invalid#error-invalid shows that alert with the phone, in view, over the form", bad.target === "error-invalid" && bad.shown.join() === "error-invalid" && bad.role === "alert" && /Проверете името/.test(bad.text) && /888 005561/.test(bad.text) && bad.formShown && bad.inView, JSON.stringify(bad));
+  // The address focuses the alert, which is its one announcement: no role="alert" on top.
+  check("no JS: a 303 to ?error=invalid#error-invalid shows that alert with the phone, in view, over the form", bad.target === "error-invalid" && bad.shown.join() === "error-invalid" && bad.role === null && /Проверете името/.test(bad.text) && /888 005561/.test(bad.text) && bad.formShown && bad.inView, JSON.stringify(bad));
   await ctx.close();
 
   const sctx = await browser.newContext(DESKTOP);
@@ -179,12 +180,13 @@ async function noJsFlows(browser) {
   check("post before the script ran: ?sent=1#sent shows one thank-you without a phone, focused, then leaves the address", doneText === "Благодарим! Ще ви се обадим." && !where.includes("sent") && doneFocused && staticLeft === 0, `"${doneText}", address ${where}, static blocks left ${staticLeft}`);
 
   await jpage.goto(`${base}/free-training?error=rate#error-rate`, { waitUntil: "load" });
-  const alert = jpage.locator('.bk .falert[role="alert"]:not(.nj)');
+  // The alert is announced by taking the focus, so it carries no role="alert" (read once, not twice).
+  const alert = jpage.locator(".bk .falert:not(.nj)");
   await alert.waitFor({ timeout: 8000 });
   const alertText = (await alert.innerText()).replace(/\s+/g, " ");
   await jpage.waitForFunction(() => !location.search.includes("error"), null, { timeout: 3000 }).catch(() => {});
   const errCleaned = !(await jpage.evaluate(() => location.search + location.hash)).includes("error");
-  const alertsInDom = await jpage.locator('.bk [role="alert"]').count();
+  const alertsInDom = await jpage.locator(".bk .falert").count();
   await jpage.locator('.bk select[name="slot"]').selectOption({ index: 3 });
   await jpage.locator('.bk input[name="firstName"]').fill("Т");
   await jpage.locator('.bk input[name="phone"]').focus();

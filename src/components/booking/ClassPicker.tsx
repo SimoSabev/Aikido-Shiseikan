@@ -43,6 +43,7 @@ export function ClassPicker({ locale, idPrefix, fromSlot, fromGroup }: Props) {
 
   const chosen = slotById(slot);
   const label = (s: ClassSlot) => `${dayName(locale, s.day)} ${s.start}, ${kinds[kindOf(s)]}`;
+  const chosenText = chosen ? `${c.chosen} ${label(chosen)}` : "";
   const chipStyle = { "--kc": chosen ? KIND_COLOUR[kindOf(chosen)] : undefined } as CSSProperties;
 
   const pickSlot = (value: string) => {
@@ -83,8 +84,13 @@ export function ClassPicker({ locale, idPrefix, fromSlot, fromGroup }: Props) {
           ))}
         </select>
       </div>
+      {/* The live region stays in the page, outside the hidden row, so a change is announced; the
+          row's own line is the same text, hidden from screen readers so it is read once. */}
+      <p className="sr" aria-live="polite">
+        {chosenText}
+      </p>
       <div className="chosen" style={chipStyle} hidden={!chosen}>
-        <p aria-live="polite">{chosen ? `${c.chosen} ${label(chosen)}` : ""}</p>
+        <p aria-hidden="true">{chosenText}</p>
         <button type="button" onClick={remove}>
           {c.clear}
         </button>
