@@ -27,6 +27,9 @@ const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)}
 
 const LABEL = "Безплатна тренировка";
 
+/** A slow provider must not hold the visitor's request open; past this the form shows the phone. */
+const DELIVERY_TIMEOUT_MS = 8_000;
+
 function render(lead: Lead): { subject: string; text: string; html: string } {
   const rows: [string, string][] = [
     ["Заявка", LABEL],
@@ -58,6 +61,7 @@ export async function deliverLead(lead: Lead): Promise<void> {
   if (process.env.RESEND_API_KEY) {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
+      signal: AbortSignal.timeout(DELIVERY_TIMEOUT_MS),
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.LEAD_FROM_EMAIL ?? "Aikidoshiseikan <onboarding@resend.dev>",
@@ -72,9 +76,13 @@ export async function deliverLead(lead: Lead): Promise<void> {
     return;
   }
 
-  if (process.env.LEAD_WEBHOOK_URL) {
-    const res = await fetch(process.env.LEAD_WEBHOOK_URL, {
+  const webhook = process.env.LEAD_WEBHOOK_URL;
+  if (webhook) {
+    // The lead holds a name and a phone number: never send it over plain http.
+    if (!webhook.startsWith("https://")) throw new Error("LEAD_WEBHOOK_URL must start with https://");
+    const res = await fetch(webhook, {
       method: "POST",
+      signal: AbortSignal.timeout(DELIVERY_TIMEOUT_MS),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...lead, subject: message.subject, text: message.text }),
     });
