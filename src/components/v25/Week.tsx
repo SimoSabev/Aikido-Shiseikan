@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import type { ClassSlot, Weekday } from "@/content/schedule";
-import { kindOf, slotId, slotsForDay, sofiaWeekday, upcomingClasses, weekdays } from "@/content/schedule";
-import { weekCopy } from "@/content/landing";
+import { kindOf, nextClass, slotId, slotsForDay, sofiaWeekday, weekdays } from "@/content/schedule";
+import { weekCopy } from "@/content/week";
 import type { Locale } from "@/lib/site";
-import { t } from "@/lib/i18n";
-import { slotHref } from "@/lib/schedule-text";
-import { useNowMinute } from "@/lib/use-sofia-minute";
+import { dayName, slotHref } from "@/lib/schedule-text";
+import { useNowMinute } from "@/lib/use-now-minute";
 import { Icon } from "./Icon";
 
 type Props = {
@@ -22,7 +21,7 @@ function ClassCard({ locale, slot, isNext }: { locale: Locale; slot: ClassSlot; 
   return (
     <li>
       <Link className="cls" href={slotHref(locale, slot)} data-d={slot.day} data-start={slot.start} data-kind={kind}>
-        <span className="sr">{`${t(locale).days[slot.day]}, `}</span>
+        <span className="sr">{`${dayName(locale, slot.day)}, `}</span>
         <span className="nxm" hidden={!isNext}>
           {w.next}
         </span>
@@ -41,15 +40,16 @@ function ClassCard({ locale, slot, isNext }: { locale: Locale; slot: ClassSlot; 
 }
 
 /**
- * The week (concept 25 `.week`): day columns of class cards in the four kind colours, each card a
- * link to the form with that class chosen. Today and the next class are marked in the browser, in
- * Europe/Sofia time; the server HTML has every class and no marks.
+ * The week: day columns of class cards in the four kind colours, each card a link to the form
+ * with that class chosen. Today and the next class not yet started are marked in the browser, in
+ * Europe/Sofia time; the server HTML has every class and no marks. The day names are h3, so the
+ * section that holds the week gives it an h2.
  */
 export function Week({ locale, isCompact = false }: Props) {
   const now = useNowMinute();
   const w = weekCopy[locale];
   const today: Weekday | null = now ? sofiaWeekday(now) : null;
-  const next = now ? upcomingClasses(now, 1)[0]?.slot : undefined;
+  const next = now ? nextClass(now)?.slot : undefined;
 
   return (
     <div className={isCompact ? "week c" : "week"}>
@@ -60,7 +60,7 @@ export function Week({ locale, isCompact = false }: Props) {
         return (
           <div key={day} className={classes} data-d={day}>
             <h3>
-              {t(locale).days[day]}
+              {dayName(locale, day)}
               <span className="tdy" hidden={!isToday}>
                 {w.today}
               </span>

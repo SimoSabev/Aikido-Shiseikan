@@ -1,5 +1,4 @@
 import type { Locale } from "@/lib/site";
-import type { ClassKind } from "./schedule";
 
 /**
  * The landing (design v25, concept 25 „Плоскости в движение“, owner 2026-11-07). BG is the
@@ -191,26 +190,3 @@ const en: LandingCopy = {
 };
 
 export const landingCopy: Record<Locale, LandingCopy> = { bg, en };
-
-/** The four class kinds as the week cards label them (owner: Деца, Възрастни, Възрастни сутрин, Смесена). */
-export const weekCopy: Record<
-  Locale,
-  { kinds: Record<ClassKind, string>; rest: string; today: string; next: string; to: string; pick: string }
-> = {
-  bg: {
-    kinds: { kids: "Деца", adults: "Възрастни", morning: "Възрастни сутрин", mixed: "Смесена" },
-    rest: "почивен ден",
-    today: "Днес",
-    next: "Следваща",
-    to: "до",
-    pick: "Избери",
-  },
-  en: {
-    kinds: { kids: "Kids", adults: "Adults", morning: "Adults morning", mixed: "Mixed class" },
-    rest: "rest day",
-    today: "Today",
-    next: "Next",
-    to: "to",
-    pick: "Choose",
-  },
-};

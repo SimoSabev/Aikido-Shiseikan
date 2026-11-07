@@ -1,18 +1,20 @@
 import type { ClassKind } from "@/content/schedule";
 import { pageHeads } from "@/content/heads";
-import { weekCopy } from "@/content/landing";
 import { schedulePageCopy } from "@/content/schedule-page";
+import { weekCopy } from "@/content/week";
 import type { Locale } from "@/lib/site";
+import { Mark } from "@/components/v25/Mark";
 import { PageHead } from "@/components/v25/PageHead";
 import { FilteredWeek } from "./schedule/FilteredWeek";
 import { ScheduleGroups } from "./schedule/ScheduleGroups";
 
-/** The legend in the head follows the concept: kids, adults, adults morning, mixed. */
+/** The legend in the head: kids, adults, adults morning, mixed. */
 const LEGEND: readonly ClassKind[] = ["kids", "adults", "morning", "mixed"];
 
 /**
- * Програма, design v25 (concept 25 programa): the head with the four class colours, the full week
- * with the audience filter, every class one tap from the form with it chosen, then the groups.
+ * Програма: the head with the four class colours, the full week with the audience filter, every
+ * class one tap from the form with it chosen, then the groups. The week's h2 is for screen
+ * readers only, so the day names (h3) sit under it.
  */
 export function SchedulePage({ locale }: { locale: Locale }) {
   const c = schedulePageCopy[locale];
@@ -28,13 +30,16 @@ export function SchedulePage({ locale }: { locale: Locale }) {
         lead={c.lead}
         facts={LEGEND.map((kind) => (
           <li key={kind}>
-            <i className={kind === "adults" ? "mk" : `mk ${kind}`} aria-hidden="true" />
+            <Mark kind={kind} />
             <span>{kinds[kind]}</span>
           </li>
         ))}
       />
 
-      <section className="sec bl" aria-label={c.weekLabel}>
+      <section className="sec bl" aria-labelledby="h-week">
+        <h2 className="sr" id="h-week">
+          {c.weekTitle}
+        </h2>
         <FilteredWeek locale={locale} />
         <p className="wnote">{c.note}</p>
       </section>

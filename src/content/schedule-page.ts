@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/site";
+import type { LandingGroup } from "./landing";
 import type { ClassKind } from "./schedule";
 
 /**
@@ -17,18 +18,12 @@ export const FILTER_KINDS: Record<ScheduleFilter, readonly ClassKind[]> = {
   mixed: ["mixed"],
 };
 
-export interface ScheduleGroup {
-  kind: "kids" | "adults" | "mixed";
-  /** the full link text: "Изберете група Деца" */
-  link: string;
-  photo: { src: string; width: number; height: number; alt: string; position: string };
-}
-
 export interface SchedulePageCopy {
   title: string;
   crumb: string;
   lead: string;
-  weekLabel: string;
+  /** the week's heading, read by screen readers only (the page title already says it on screen) */
+  weekTitle: string;
   filterLabel: string;
   all: string;
   /** "Показани: 3 тренировки" */
@@ -36,52 +31,34 @@ export interface SchedulePageCopy {
   note: string;
   /** the label on the morning line of the adults card */
   morning: string;
-  groups: readonly ScheduleGroup[];
+  /** the link under each group card (the cards themselves are landingCopy.groups): "Изберете група Деца" */
+  groupLinks: Record<LandingGroup["kind"], string>;
 }
-
-const PHOTO = {
-  // dojo/photos.md marks kids-seiza-row USE-GALLERY-ONLY, so the kids card uses kids-ukemi-help, as the home page does.
-  kids: { src: "/media/v25/photos/kids-ukemi-help.webp", width: 1800, height: 1350, position: "55% 40%" },
-  adults: { src: "/media/v25/photos/adults-hakama-throw.webp", width: 1800, height: 1198, position: "34% 55%" },
-  mixed: { src: "/media/v25/photos/kids-class-wide.webp", width: 1800, height: 1350, position: "55% 70%" },
-} as const;
 
 const bg: SchedulePageCopy = {
   title: "Седмична програма",
   crumb: "Програма",
   lead: "Всяка тренировка е един час. Понеделник и петък няма тренировки.",
-  weekLabel: "Тренировки по дни",
+  weekTitle: "Седмична програма",
   filterLabel: "Покажи:",
   all: "Всички",
   shown: (n) => `Показани: ${n} ${n === 1 ? "тренировка" : "тренировки"}`,
   note: "Натиснете час, за да го отбележите в заявката.",
   morning: "Сутрин",
-  groups: [
-    { kind: "kids", link: "Изберете група Деца", photo: { ...PHOTO.kids, alt: "Тийнейджър помага на дете при падане на татамито" } },
-    {
-      kind: "adults",
-      link: "Изберете група Възрастни",
-      photo: { ...PHOTO.adults, alt: "Хвърляне в хакама на татамито в залата на доджото" },
-    },
-    { kind: "mixed", link: "Изберете смесената група", photo: { ...PHOTO.mixed, alt: "Деца се покланят в голямата зала" } },
-  ],
+  groupLinks: { kids: "Изберете група Деца", adults: "Изберете група Възрастни", mixed: "Изберете смесената група" },
 };
 
 const en: SchedulePageCopy = {
   title: "Weekly schedule",
   crumb: "Schedule",
   lead: "Every class lasts one hour. There are no classes on Monday and Friday.",
-  weekLabel: "Classes by day",
+  weekTitle: "Weekly timetable",
   filterLabel: "Show:",
   all: "All",
   shown: (n) => `Showing ${n} ${n === 1 ? "class" : "classes"}`,
   note: "Tap a class to mark it in your request.",
   morning: "Morning",
-  groups: [
-    { kind: "kids", link: "Choose the Kids group", photo: { ...PHOTO.kids, alt: "A teenager helps a child with a fall on the tatami" } },
-    { kind: "adults", link: "Choose the Adults group", photo: { ...PHOTO.adults, alt: "A throw in hakama on the tatami in the dojo hall" } },
-    { kind: "mixed", link: "Choose the Mixed class", photo: { ...PHOTO.mixed, alt: "Kids bowing in the large hall" } },
-  ],
+  groupLinks: { kids: "Choose the Kids group", adults: "Choose the Adults group", mixed: "Choose the Mixed class" },
 };
 
 export const schedulePageCopy: Record<Locale, SchedulePageCopy> = { bg, en };

@@ -40,30 +40,32 @@ export function slotsForDay(day: Weekday): ClassSlot[] {
     .toSorted((a, b) => a.start.localeCompare(b.start));
 }
 
-const SOFIA_TZ = "Europe/Sofia";
-
-interface SofiaNow {
+/** Varna's wall clock: the weekday and the minutes since midnight in Europe/Sofia. */
+export interface SofiaClock {
   day: Weekday;
   minutes: number;
 }
 
-function sofiaNow(date: Date): SofiaNow {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: SOFIA_TZ,
-    weekday: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(date);
+const SOFIA_PARTS = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Sofia",
+  weekday: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+const WEEKDAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+export function sofiaClock(date: Date): SofiaClock {
+  const parts = SOFIA_PARTS.formatToParts(date);
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
-  const dayIndex = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(get("weekday"));
   return {
-    day: (dayIndex + 1) as Weekday,
+    day: (WEEKDAY_NAMES.indexOf(get("weekday")) + 1) as Weekday,
     minutes: Number(get("hour")) * 60 + Number(get("minute")),
   };
 }
 
-function toMinutes(hhmm: string): number {
+/** "19:30" as 1170 minutes since midnight. */
+export function toMinutes(hhmm: string): number {
   const [h, m] = hhmm.split(":").map(Number);
   return h * 60 + m;
 }
@@ -84,9 +86,12 @@ export interface UpcomingClass {
   daysAhead: number;
 }
 
-/** The next `count` classes that can still be joined (not yet started), in Sofia time. */
+/**
+ * The next `count` classes that have not started yet, in Sofia time. This is what "next" means
+ * everywhere on the site: the week's "Следваща" mark, the hero's next class and the hall's ring.
+ */
 export function upcomingClasses(date: Date = new Date(), count = 3): UpcomingClass[] {
-  const now = sofiaNow(date);
+  const now = sofiaClock(date);
   const out: UpcomingClass[] = [];
   for (let ahead = 0; ahead < 8 && out.length < count; ahead++) {
     const day = (((now.day - 1 + ahead) % 7) + 1) as Weekday;
@@ -97,6 +102,11 @@ export function upcomingClasses(date: Date = new Date(), count = 3): UpcomingCla
     }
   }
   return out;
+}
+
+/** The next class that has not started yet, or undefined for an empty timetable. */
+export function nextClass(date: Date = new Date()): UpcomingClass | undefined {
+  return upcomingClasses(date, 1)[0];
 }
 
 /** Stable id used in links (?slot=3-20:00) to preselect a class in the sign-up form. */
@@ -110,5 +120,5 @@ export function slotById(id: string): ClassSlot | undefined {
 
 /** The weekday in Varna right now (1 = Monday … 7 = Sunday), for marking "today" in the timetable. */
 export function sofiaWeekday(date: Date = new Date()): Weekday {
-  return sofiaNow(date).day;
+  return sofiaClock(date).day;
 }

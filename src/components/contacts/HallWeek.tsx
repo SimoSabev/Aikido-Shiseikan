@@ -2,29 +2,34 @@
 
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { weekCopy } from "@/content/landing";
 import { kindOf, schedule, slotId, slotsForDay, sofiaWeekday, weekdays } from "@/content/schedule";
+import { weekCopy } from "@/content/week";
 import type { Locale } from "@/lib/site";
 import { t } from "@/lib/i18n";
-import { slotHref } from "@/lib/schedule-text";
-import { useNowMinute } from "@/lib/use-sofia-minute";
+import { dayName, slotHref } from "@/lib/schedule-text";
+import { useNowMinute } from "@/lib/use-now-minute";
 import { hallState } from "./hall-time";
 
-/** Each distinct start time is one row (r1..r4 in hall.css), so every hour sits level across the week. */
+/** Each distinct start time is one row, so every hour sits level across the week. */
 const STARTS = [...new Set(schedule.map((slot) => slot.start))].toSorted();
+/** hall.css places rows r1..r4 only; a fifth start time needs a .h-d li.r5 rule there first. */
+const CSS_ROWS = 4;
+if (STARTS.length > CSS_ROWS) {
+  throw new Error(`HallWeek: ${STARTS.length} start times, but hall.css has rows r1..r${CSS_ROWS} only`);
+}
 /** The classes in reading order, for the staggered entrance (--ci). */
 const ORDER = weekdays.flatMap((day) => slotsForDay(day).map(slotId));
 
 /**
- * The hall's quiet week (concept 25 `.h-wk`): seven columns, today on a soft plane, each class a link
- * to the form with that hour chosen; the class the live line names wears a thin ring. Marks are
- * browser only; the server HTML has every class and no marks.
+ * The hall's quiet week (`.h-wk`): seven columns, today on a soft plane, each class a link to the
+ * form with that hour chosen; the next class not yet started (the one the week marks "Следваща")
+ * wears a thin ring. Marks are browser only; the server HTML has every class and no marks.
  */
 export function HallWeek({ locale, labelledBy }: { locale: Locale; labelledBy: string }) {
   const now = useNowMinute();
   const today = now ? sofiaWeekday(now) : null;
   const ringId = now ? hallState(now)?.ringId : undefined;
-  const d = t(locale);
+  const short = t(locale).daysShort;
   const w = weekCopy[locale];
 
   return (
@@ -36,10 +41,10 @@ export function HallWeek({ locale, labelledBy }: { locale: Locale; labelledBy: s
         return (
           <li key={day} className={classes} data-d={day}>
             <p className="h-dn">
-              <span aria-hidden="true">{d.daysShort[day]}</span>
-              <span className="sr">{d.days[day]}</span>
+              <span aria-hidden="true">{short[day]}</span>
+              <span className="sr">{dayName(locale, day)}</span>
               <span className="h-td" hidden={!isToday}>
-                {d.next.today}
+                {w.today}
               </span>
             </p>
             {slots.length ? (
@@ -55,7 +60,7 @@ export function HallWeek({ locale, labelledBy }: { locale: Locale; labelledBy: s
                         href={slotHref(locale, slot)}
                         style={{ "--ci": ORDER.indexOf(id) } as CSSProperties}
                       >
-                        <span className="sr">{`${d.days[day]}, `}</span>
+                        <span className="sr">{`${dayName(locale, day)}, `}</span>
                         <b>{slot.start}</b>
                         <span className="h-k">{w.kinds[kind]}</span>
                       </Link>

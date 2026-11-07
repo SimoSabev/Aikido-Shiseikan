@@ -2,11 +2,11 @@
 
 import { Fragment } from "react";
 import { contactsCopy } from "@/content/contacts";
-import { weekCopy } from "@/content/landing";
 import { kindOf } from "@/content/schedule";
+import { weekCopy } from "@/content/week";
 import type { Locale } from "@/lib/site";
-import { t } from "@/lib/i18n";
-import { useNowMinute } from "@/lib/use-sofia-minute";
+import { whenLabel } from "@/lib/schedule-text";
+import { useNowMinute } from "@/lib/use-now-minute";
 import { hallState } from "./hall-time";
 
 /**
@@ -19,9 +19,7 @@ export function HallNow({ locale }: { locale: Locale }) {
   if (!state) return null;
 
   const c = contactsCopy[locale].live;
-  const d = t(locale);
   const kinds = weekCopy[locale].kinds;
-  const dayName = (day: keyof typeof d.days) => (locale === "bg" ? d.days[day].toLowerCase() : d.days[day]);
 
   return (
     <p className="h-now">
@@ -30,8 +28,7 @@ export function HallNow({ locale }: { locale: Locale }) {
       <span className="h-now-c">
         {state.items.map(({ slot, isOn }, i) => {
           const kind = kindOf(slot);
-          const when = state.daysAhead === 1 ? d.next.tomorrow : dayName(slot.day);
-          const text = state.isToday ? `${slot.start} ${kinds[kind]}` : `${when}, ${slot.start}, ${kinds[kind]}`;
+          const text = state.isToday ? `${slot.start} ${kinds[kind]}` : whenLabel(locale, { slot, daysAhead: state.daysAhead });
           return (
             <Fragment key={`${slot.day}-${slot.start}`}>
               {i > 0 && <span className="sr">, </span>}

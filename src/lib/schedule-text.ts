@@ -1,8 +1,25 @@
-import type { ClassKind, ClassSlot, Weekday } from "@/content/schedule";
+import type { ClassKind, ClassSlot, UpcomingClass, Weekday } from "@/content/schedule";
 import { kindOf, schedule, slotId } from "@/content/schedule";
+import { weekCopy } from "@/content/week";
 import type { Locale } from "./site";
 import { localePath } from "./site";
 import { t } from "./i18n";
+
+/**
+ * A weekday's name. Bulgarian writes it in lower case inside a sentence ("утре, вторник"), English
+ * always with a capital; `mid` says the name does not open the line.
+ */
+export function dayName(locale: Locale, day: Weekday, { mid = false }: { mid?: boolean } = {}): string {
+  const name = t(locale).days[day];
+  return mid && locale === "bg" ? name.toLowerCase() : name;
+}
+
+/** "днес, 19:00, Деца", "утре, 07:00, Възрастни сутрин", "сряда, 20:00, Възрастни": when, the hour and the kind. */
+export function whenLabel(locale: Locale, { slot, daysAhead }: UpcomingClass): string {
+  const w = weekCopy[locale];
+  const when = daysAhead === 0 ? w.today : daysAhead === 1 ? w.tomorrow : dayName(locale, slot.day, { mid: true });
+  return `${when}, ${slot.start}, ${w.kinds[kindOf(slot)]}`;
+}
 
 export interface TimeLine {
   kind: ClassKind;
@@ -18,19 +35,21 @@ function joinDays(days: string[], locale: Locale): string {
   return `${days.slice(0, -1).join(", ")} ${and} ${days[days.length - 1]}`;
 }
 
-/** One readable line per distinct time of a kind, straight from the timetable data (no second copy to drift). */
-export function timeLines(kind: ClassKind, locale: Locale): TimeLine[] {
-  const d = t(locale);
+/**
+ * One readable line per distinct time of a kind, straight from the timetable data (no second copy
+ * to drift). With `mid` the first day name is mid-sentence too ("Сутрин вторник и четвъртък").
+ */
+export function timeLines(kind: ClassKind, locale: Locale, { mid = false }: { mid?: boolean } = {}): TimeLine[] {
   const byTime = new Map<string, Weekday[]>();
   for (const slot of schedule) {
     if (kindOf(slot) !== kind) continue;
-    const key = `${slot.start} ${locale === "bg" ? "до" : "to"} ${slot.end}`;
+    const key = `${slot.start} ${weekCopy[locale].to} ${slot.end}`;
     byTime.set(key, [...(byTime.get(key) ?? []), slot.day]);
   }
   return [...byTime.entries()]
     .toSorted(([, a], [, b]) => a[0] - b[0])
     .map(([time, days]) => {
-      const names = days.toSorted((a, b) => a - b).map((day, i) => (i === 0 || locale === "en" ? d.days[day] : d.days[day].toLowerCase()));
+      const names = days.toSorted((a, b) => a - b).map((day, i) => dayName(locale, day, { mid: mid || i > 0 }));
       return { kind, days: joinDays(names, locale), time };
     });
 }

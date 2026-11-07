@@ -5,7 +5,8 @@ import type { CSSProperties } from "react";
 import type { ClassKind, ClassSlot } from "@/content/schedule";
 import { kindOf, schedule, slotById, slotId } from "@/content/schedule";
 import type { Locale } from "@/lib/site";
-import { t } from "@/lib/i18n";
+import { weekCopy } from "@/content/week";
+import { dayName } from "@/lib/schedule-text";
 import { bookingCopy } from "./booking-copy";
 
 /** The order in which a visitor thinks about it: children first, then adults, then the shared Sunday class. */
@@ -32,13 +33,13 @@ type Props = {
  */
 export function ClassPicker({ locale, idPrefix, fromSlot, fromGroup }: Props) {
   const c = bookingCopy[locale];
-  const d = t(locale);
+  const kinds = weekCopy[locale].kinds;
   const slotRef = useRef<HTMLSelectElement>(null);
   const [slot, setSlot] = useState(fromSlot ? slotId(fromSlot) : "");
   const [group, setGroup] = useState<string>(fromSlot ? kindOf(fromSlot) : fromGroup);
 
   const chosen = slotById(slot);
-  const label = (s: ClassSlot) => `${d.days[s.day]} ${s.start}, ${d.kinds[kindOf(s)].label}`;
+  const label = (s: ClassSlot) => `${dayName(locale, s.day)} ${s.start}, ${kinds[kindOf(s)]}`;
   const chipStyle = { "--kc": chosen ? KIND_COLOUR[kindOf(chosen)] : undefined } as CSSProperties;
 
   const pickSlot = (value: string) => {
@@ -65,7 +66,7 @@ export function ClassPicker({ locale, idPrefix, fromSlot, fromGroup }: Props) {
           <option value="">{c.noPreference}</option>
           {GROUPS.map((k) => (
             <option key={k} value={k}>
-              {d.kinds[k].label}
+              {kinds[k]}
             </option>
           ))}
         </select>
