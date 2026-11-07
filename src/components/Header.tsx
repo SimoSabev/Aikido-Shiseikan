@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { shellCopy } from "@/content/navigation";
 import { isCurrentPath } from "@/lib/alternate";
+import { FIRST_PLANE } from "@/lib/first-plane";
 import type { Locale } from "@/lib/site";
 import { dojo, localePath } from "@/lib/site";
 import { t } from "@/lib/i18n";
@@ -14,11 +15,9 @@ import { NavLinks } from "./v25/NavLinks";
 
 /** The menu button gives way to the full nav from this width (v25/shell.css, max-width:1219px). */
 const WIDE = "(min-width: 1220px)";
-/** The blue plane at the top of every v25 page: the hairline appears once it has passed. */
-const FIRST_PLANE = ".hero, .phead";
 
 /**
- * The header (concept 25 `.top`): plain white and sticky, the logo, five links, the phone, the
+ * The header (`.top`): plain white and sticky, the logo, five links, the phone, the
  * language and the one button. Below 1220px a menu button opens a full panel with every page.
  */
 export function Header({ locale }: { locale: Locale }) {

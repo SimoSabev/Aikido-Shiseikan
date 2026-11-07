@@ -32,6 +32,8 @@
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:absolute;left:16px;top:-120px;z-index:100;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:var(--rb);background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
 .skip:focus{top:8px}
+/* the skip link focuses <main> (tabindex -1); the page itself needs no ring */
+#main{outline:none}
 .ic{display:inline-block;width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 
 /* the grid: 12 columns, 1240px max, the same margins on every page */

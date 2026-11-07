@@ -12,6 +12,10 @@ export interface NavItem {
 export interface ShellCopy {
   skip: string;
   homeLabel: string;
+  /** the first step of the path above every page title */
+  crumbHome: string;
+  /** the name of that path, for screen readers */
+  crumbLabel: string;
   navLabel: string;
   menuLabel: string;
   menuButton: string;
@@ -33,6 +37,8 @@ export interface ShellCopy {
 const bg: ShellCopy = {
   skip: "Към съдържанието",
   homeLabel: "Шисейкан Айкидо Доджо, начало",
+  crumbHome: "Начало",
+  crumbLabel: "Пътека",
   navLabel: "Основна навигация",
   menuLabel: "Меню",
   menuButton: "Меню",
@@ -64,6 +70,8 @@ const bg: ShellCopy = {
 const en: ShellCopy = {
   skip: "Skip to content",
   homeLabel: "Shiseikan Aikido Dojo, home",
+  crumbHome: "Home",
+  crumbLabel: "Breadcrumb",
   navLabel: "Main navigation",
   menuLabel: "Menu",
   menuButton: "Menu",

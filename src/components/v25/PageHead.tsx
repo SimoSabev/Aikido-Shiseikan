@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import type { PageHeadImage } from "@/content/heads";
+import { shellCopy } from "@/content/navigation";
 import type { Locale } from "@/lib/site";
 import { localePath } from "@/lib/site";
 import { Edge } from "./Edge";
@@ -34,11 +35,8 @@ type Props = {
   className?: string;
 };
 
-const HOME = { bg: "Начало", en: "Home" } as const;
-const PATH_LABEL = { bg: "Пътека", en: "Breadcrumb" } as const;
-
 /**
- * The head of every inner page (concept 25 `.phead`): a darkened black-and-white dojo photograph,
+ * The head of every inner page (`.phead`): a darkened black-and-white dojo photograph,
  * the path home, the title word by word out of its mask, one line, one row of facts, the soft wave.
  * The page's only <h1> has id "h1" and labels the section.
  */
@@ -47,6 +45,7 @@ export function PageHead({ locale, title, image, crumbs, lead, facts, go, hasFlo
   const position = { "--pos": image.pos ?? "50% 50%", "--posm": image.posm ?? image.pos ?? "50% 50%" } as CSSProperties;
   const wave = next ? ({ "--next": next } as CSSProperties) : undefined;
   const words = title.split(/\s+/).filter(Boolean);
+  const shell = shellCopy[locale];
 
   return (
     <section className={classes} style={wave} aria-labelledby="h1">
@@ -54,10 +53,10 @@ export function PageHead({ locale, title, image, crumbs, lead, facts, go, hasFlo
         <Image src={image.src} width={image.width} height={image.height} alt="" sizes="100vw" preload fetchPriority="high" loading="eager" />
       </figure>
       {hasFlowingWater && <div className="kz" aria-hidden="true" />}
-      <nav className="crumb" aria-label={PATH_LABEL[locale]}>
+      <nav className="crumb" aria-label={shell.crumbLabel}>
         <ol>
           <li>
-            <Link href={localePath(locale, "/")}>{HOME[locale]}</Link>
+            <Link href={localePath(locale, "/")}>{shell.crumbHome}</Link>
           </li>
           {crumbs.map((crumb) => (
             <li key={crumb.label}>

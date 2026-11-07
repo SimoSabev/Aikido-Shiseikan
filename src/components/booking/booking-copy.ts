@@ -20,6 +20,8 @@ interface BookingCopy {
   clear: string;
   sending: string;
   noScript: string;
+  /** the honeypot's label: hidden from people, read by bots, so it stays English in both languages */
+  honeypot: string;
   // OWNER-CONFIRM (Q34): who calls back and how soon is not confirmed, so no person and no deadline are promised.
   okTitle: (phone: string) => string;
   okText: string;
@@ -58,6 +60,7 @@ const bg: BookingCopy = {
   clear: "Махни",
   sending: "Изпращане…",
   noScript: "Формулярът работи с JavaScript. Обадете ни се на",
+  honeypot: "Leave this field empty",
   okTitle: (phone) => `Благодарим! Ще ви се обадим на ${phone}.`,
   okText: "Ще се видим на татамито!",
   okCall: "Ако предпочитате, обадете се вие:",
@@ -98,6 +101,7 @@ const en: BookingCopy = {
   clear: "Clear",
   sending: "Sending…",
   noScript: "The form needs JavaScript. Please call us on",
+  honeypot: "Leave this field empty",
   okTitle: (phone) => `Thank you! We will call you on ${phone}.`,
   okText: "See you on the tatami!",
   okCall: "If you prefer, call us:",

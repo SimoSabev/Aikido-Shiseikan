@@ -31,7 +31,7 @@ function errorKind(status: number): ErrorKind {
 }
 
 /**
- * The free-class form (concept 25 `.bk form`): name, phone, age, then the group and the class,
+ * The free-class form (`.bk form`): name, phone, age, then the group and the class,
  * both optional, with the chosen class shown in its kind's colour. Each field is checked when it
  * is left and again on sending; the first bad one takes the focus. The request goes to /api/lead;
  * its answer becomes the thank-you (which takes the focus) or an alert with the phone number.
@@ -154,7 +154,7 @@ export function BookingForm({ locale }: Props) {
         {/* Honeypot: hidden from people, tempting for bots. */}
         <div aria-hidden="true" className="hp">
           <label>
-            Leave this field empty
+            {c.honeypot}
             <input name="hp_extra_field" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" />
           </label>
         </div>

@@ -4,18 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { shellCopy } from "@/content/navigation";
+import { FIRST_PLANE } from "@/lib/first-plane";
 import type { Locale } from "@/lib/site";
 import { dojo, localePath } from "@/lib/site";
 import { t } from "@/lib/i18n";
 import { Icon } from "./v25/Icon";
 
-/** The first blue plane: the bar waits until it has scrolled past. */
-const FIRST_PLANE = ".hero, .phead";
 /** What already is the sign-up: the final band, the booking section, any form. The bar never covers them. */
 const COVERS = ".band, .bk, form";
 
 /**
- * Phones (concept 25 `.mbar`): the sign-up button with the phone beside it. It slides in after the
+ * Phones (`.mbar`): the sign-up button with the phone beside it. It slides in after the
  * first blue plane and out while the final band or a form is on screen. IntersectionObserver only.
  * Without JavaScript the CSS shows it all the time (v25/shell.css).
  */

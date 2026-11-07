@@ -25,7 +25,7 @@ export function SiteShell({ locale, children }: Props) {
       <Reveals />
       <NoticeBanner locale={locale} />
       <Header locale={locale} />
-      <main id="main" tabIndex={-1} style={{ outline: "none" }}>
+      <main id="main" tabIndex={-1}>
         {children}
       </main>
       <Footer locale={locale} />
