@@ -1,5 +1,5 @@
 /* inner page parts: photograph and text side by side, credentials, quotes, the questions,
-   the news rows and the contacts. The questions are scoped to .qs so the v3 pages keep theirs */
+   the news rows and the contacts. The questions are scoped to .qs */
 
 /* photograph and text side by side: tops on one line, the photograph as tall as the text */
 .split{align-items:stretch;row-gap:var(--s5)}

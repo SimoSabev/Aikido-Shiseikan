@@ -1,6 +1,5 @@
-/* v25 base. Element selectors sit in @layer base (after Tailwind's preflight and the v3 base), so
-   they set the site's type and reset while the not yet ported v3 pages keep their utilities.
-   Class rules stay unlayered, as in the concept, so they win over any v3 rule. */
+/* v25 base. Element selectors sit in @layer base, class rules stay unlayered, as in the concept,
+   so a class always wins over an element rule. */
 @layer base{
   *,*::before,*::after{box-sizing:border-box;font-feature-settings:"locl" 0}
   html{font-feature-settings:"locl" 0;-webkit-text-size-adjust:100%;background:#fff;color-scheme:light;scroll-behavior:auto;scroll-padding-top:calc(var(--hh) + 16px)}
@@ -16,12 +15,17 @@
   :focus-visible{outline:2px solid var(--wave);outline-offset:2px}
   h2{font-size:clamp(30px,1.4vw + 20px,42px);line-height:1.15}
   h3{font-size:24px;line-height:1.25}
-  /* Tailwind's preflight removes link underlines; the concept relies on the browser default here */
   p a,dd a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
   p a:hover,dd a:hover{color:var(--blue-d);text-decoration-thickness:2px}
   :is(.bl,.top) a[href^="tel:"]{white-space:nowrap;font-variant-numeric:tabular-nums}
   @media (prefers-reduced-motion:no-preference){html:focus-within{scroll-behavior:smooth}}
-  @media (max-width:760px){body{font-size:17px}h3{font-size:22px}}
+  html{-webkit-tap-highlight-color:transparent}
+  a,button,summary,label{touch-action:manipulation}
+  @media (max-width:760px){
+    body{font-size:17px}h3{font-size:22px}
+    /* focused fields stay clear of the phone bar (WCAG 2.4.11) */
+    html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  }
 }
 
 .on-blue :focus-visible{outline-color:#fff}

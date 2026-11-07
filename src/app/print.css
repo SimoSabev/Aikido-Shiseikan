@@ -1,13 +1,15 @@
-/*
- * Print: /програма prints as a plain black-on-white timetable. No header, footer,
- * bars, forms or photos; every reveal shown; one row per weekday.
- */
+/* Print: black on white, the page text only. No header, menu, phone bar, notice, buttons, waves or
+   page-head photograph; every reveal shown; the address of each link in the text after it. */
 @media print {
-  header,
-  footer,
-  form,
-  img,
-  [data-photo],
+  .skip,
+  .top,
+  .menu,
+  .mbar,
+  .btn,
+  .edge,
+  .ph-bg,
+  .kz,
+  .f-logo,
   [data-print-hide] {
     display: none !important;
   }
@@ -16,32 +18,38 @@
     color: #000;
     font-size: 11pt;
   }
-  main {
-    padding-top: 0 !important;
-  }
-  main *,
-  main *::before,
-  main *::after {
+  *,
+  *::before,
+  *::after {
     color: #000 !important;
     background: transparent !important;
     box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
   }
-  [data-reveal] {
+  :is(.rv, .rvl > *) {
     opacity: 1 !important;
     transform: none !important;
-    clip-path: none !important;
   }
-  .timetable > li {
+  .phead {
+    min-height: 0;
+    padding-block: 0 1rem;
+  }
+  .sec {
+    padding-block: 1rem;
+  }
+  .cls,
+  .day,
+  li {
     break-inside: avoid;
   }
-  /* Buttons mean nothing on paper */
-  a[class*="bg-cta"] {
-    display: none !important;
+  :is(p, li, dd) a[href]::after {
+    content: " (" attr(href) ")";
+    font-weight: 400;
+    word-break: break-all;
   }
-  main section {
-    padding-block: 1rem !important;
-  }
-  a {
-    text-decoration: none;
+  :is(p, li, dd) a[href^="tel:"]::after,
+  :is(p, li, dd) a[href^="#"]::after {
+    content: none;
   }
 }

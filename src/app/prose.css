@@ -1,2 +1,0 @@
-/* Unused since design v25: posts read in `.prose` (v25/news.css) and the privacy page has its own
-   styles. Kept empty only because globals.css still imports it; remove the file and the import. */

@@ -5,14 +5,6 @@ const nextConfig: NextConfig = {
   // A separate build folder lets parallel local checks run side by side (NEXT_DIST_DIR=.next-a).
   distDir: process.env.NEXT_DIST_DIR || ".next",
   trailingSlash: false,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [480, 768, 1080, 1440, 1920, 2560],

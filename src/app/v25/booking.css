@@ -1,5 +1,5 @@
 /* booking: the sign-up section. The concept styles form, label, input and select as elements;
-   here they are scoped to .bk so the v3 form keeps its look until phase 2 restyles it */
+   here they are scoped to .bk, the only form on the site */
 
 /* booking */
 .bk{background:var(--tint2);align-items:start;row-gap:var(--s5)}
