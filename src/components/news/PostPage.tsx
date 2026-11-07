@@ -5,13 +5,15 @@ import { postCopy } from "@/content/news-pages";
 import { categoryLabel, coverPhoto, dateParts } from "@/lib/news-view";
 import { publicImageSize } from "@/lib/image-size";
 import type { Post } from "@/lib/posts";
-import { figureHtml, renderPost } from "@/lib/posts";
+import { figureHtml, optimizedImageUrl, renderPost } from "@/lib/posts";
 import { Icon } from "../v25/Icon";
 import { PageHead } from "../v25/PageHead";
 
 type Props = { post: Post };
 
 const FALLBACK_SIZE = { width: 1600, height: 1067 };
+/** The video's still frame, resized: the browser shows it before anyone presses play. */
+const POSTER_WIDTH = 1080;
 const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (ch) => ESCAPES[ch]);
 
@@ -20,7 +22,7 @@ function Cover({ post }: { post: Post }) {
   if (post.video) {
     return (
       <figure className="pcover">
-        <video src={post.video} poster={post.cover || undefined} controls playsInline preload="none" aria-label={post.title} />
+        <video src={post.video} poster={post.cover ? optimizedImageUrl(post.cover, POSTER_WIDTH) : undefined} controls playsInline preload="none" aria-label={post.title} />
       </figure>
     );
   }
@@ -29,7 +31,15 @@ function Cover({ post }: { post: Post }) {
   const size = publicImageSize(photo) ?? FALLBACK_SIZE;
   return (
     <figure className="pcover">
-      <Image src={photo} alt={post.coverAlt ?? ""} width={size.width} height={size.height} sizes="(max-width: 1000px) 100vw, 920px" />
+      <Image
+        src={photo}
+        alt={post.coverAlt ?? ""}
+        width={size.width}
+        height={size.height}
+        sizes="(max-width: 1000px) 100vw, 920px"
+        loading="eager"
+        fetchPriority="high"
+      />
     </figure>
   );
 }
@@ -42,7 +52,8 @@ function Cover({ post }: { post: Post }) {
 export function PostPage({ post }: Props) {
   const hasPosterCover = Boolean(post.cover) && !post.video && !coverPhoto(post);
   const poster = hasPosterCover ? figureHtml(post.cover, escapeHtml(post.coverAlt ?? postCopy.posterAlt(post.title)), true, true) : "";
-  const html = poster + renderPost(post);
+  // Nothing above the text (no cover photo, video or poster): its first image loads eagerly.
+  const html = poster + renderPost(post, !poster && !post.video && !coverPhoto(post));
 
   const facts = (
     <>

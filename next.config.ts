@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { legacyRedirects } from "./src/content/redirects";
+import { IMAGE_WIDTHS } from "./src/lib/image-config";
 
 const isProd = process.env.NODE_ENV === "production";
 
@@ -61,7 +62,8 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [480, 768, 1080, 1440, 1920, 2560],
+    // Shared with the post figures, which build their srcset by hand (src/lib/posts.ts).
+    deviceSizes: [...IMAGE_WIDTHS],
     qualities: [75, 85],
   },
   async redirects() {

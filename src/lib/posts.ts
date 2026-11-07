@@ -1,6 +1,7 @@
 import "server-only";
 import { readdirSync } from "node:fs";
 import { Marked } from "marked";
+import { IMAGE_QUALITY, IMAGE_WIDTHS } from "./image-config";
 import { publicImageSize } from "./image-size";
 import type { Post } from "./post-parse";
 import { POSTS_DIR, WIX_POST_SLUGS, parsePostFile } from "./post-parse";
@@ -63,30 +64,67 @@ const markdown = new Marked({
   },
 });
 
+const SIZES = "(max-width:1000px) 100vw, 920px";
+
+/** A post image through the Next image optimizer (same origin, so the CSP allows it). */
+export function optimizedImageUrl(src: string, width: number): string {
+  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${IMAGE_QUALITY}`;
+}
+
+/** The optimizer widths up to the natural width (never upscaled), or the smallest one. */
+function widthsFor(natural: number): number[] {
+  const fit = IMAGE_WIDTHS.filter((w) => w <= natural);
+  return fit.length ? fit : [IMAGE_WIDTHS[0]];
+}
+
+/** Markdown hands over src HTML-escaped and percent-encoded; the file lookup needs the plain path. */
+function plainSrc(src: string): string {
+  const unescaped = src.replace(/&amp;/g, "&");
+  try {
+    return decodeURI(unescaped);
+  } catch {
+    return unescaped;
+  }
+}
+
 /**
  * One image as a reading-view figure (design v25, `.prose .pf` in v25/news.css), with its size
  * reserved. A poster or flyer is a document (`.pf.doc`: natural proportions on a soft mat); every
  * other image is a photograph. The alt text describes the picture; there is no visible caption.
+ * A file under /media is served resized (srcset through the optimizer, WebP or AVIF) instead of
+ * its multi-MB original; only the first image of a page loads eagerly.
  */
 export function figureHtml(src: string, alt: string, isEager = false, isDocument = isDocumentImage(src)): string {
+  const loading = isEager ? "" : ` loading="lazy" decoding="async"`;
+  return `<figure class="pf${isDocument ? " doc" : ""}"><img ${sourceAttrs(src)} alt="${alt}"${loading}></figure>`;
+}
+
+/** src, srcset, sizes and the reserved size of a known file; the plain src of anything else. */
+function sourceAttrs(src: string): string {
   const size = publicImageSize(src);
-  const dims = size ? ` width="${size.width}" height="${size.height}"` : "";
-  const loading = isEager ? "" : ` loading="lazy"`;
-  return `<figure class="pf${isDocument ? " doc" : ""}"><img src="${src}" alt="${alt}"${dims}${loading} decoding="async"></figure>`;
+  if (!size) return `src="${escapeHtml(encodeURI(src))}"`;
+  const widths = widthsFor(size.width);
+  const srcset = widths.map((w) => `${optimizedImageUrl(src, w)} ${w}w`).join(", ");
+  const largest = optimizedImageUrl(src, widths[widths.length - 1]);
+  return `src="${escapeHtml(largest)}" srcset="${escapeHtml(srcset)}" sizes="${SIZES}" width="${size.width}" height="${size.height}"`;
 }
 
 /**
  * Post body → HTML. Content is first-party (the dojo's own posts, migrated from Wix or written in
  * the admin). Paragraphs that only hold images become figures; a gallery becomes a two-column
  * `.pgal`. A body image equal to the cover is dropped: the page shows the cover itself.
+ * `eagerFirst`: nothing is shown above the text, so the first body image loads eagerly.
  */
-export function renderPost(post: Post): string {
+export function renderPost(post: Post, eagerFirst = false): string {
+  let figures = 0;
   const html = markdown
     .parse(markGalleries(post.body), { async: false })
     .replace(IMG_ONLY_PARAGRAPH, (_m, imgs: string) =>
       imgs.replace(IMG, (_i, attrs: string) => {
-        const src = attr(attrs, "src");
-        return post.cover && src === post.cover ? "" : figureHtml(src, attr(attrs, "alt"));
+        const src = plainSrc(attr(attrs, "src"));
+        if (post.cover && src === post.cover) return "";
+        figures += 1;
+        return figureHtml(src, attr(attrs, "alt"), eagerFirst && figures === 1);
       }),
     )
     .replace(/<pgal-(?:open|close)>/g, (tag) => GALLERY_TAGS[tag as keyof typeof GALLERY_TAGS]);
