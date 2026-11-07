@@ -38,6 +38,7 @@ const FIRST_SENTENCE = /^(.+?[.!?…])(?=\s+[„"«A-ZА-ЯЁ0-9])/;
 /** One Markdown block as plain text: no tags, images, link syntax or emphasis marks. */
 function plain(block: string): string {
   return block
+    .replace(/{%[^%]*%}/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
@@ -56,8 +57,9 @@ export function excerptOf(post: Post): string {
 
 /**
  * A cover shown as a photograph in the list and on the reading page. Posters and flyers are
- * documents (they stay inside their post); a video's poster frame is not a photograph either.
+ * documents (they stay inside their post), as is a cover the admin marks as a poster; a video's
+ * poster frame is not a photograph either.
  */
 export function coverPhoto(post: Post): string | undefined {
-  return post.cover && !post.video && !isDocumentImage(post.cover) ? post.cover : undefined;
+  return post.cover && !post.video && !post.coverIsPoster && !isDocumentImage(post.cover) ? post.cover : undefined;
 }

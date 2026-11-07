@@ -41,7 +41,7 @@ function Cover({ post }: { post: Post }) {
  */
 export function PostPage({ post }: Props) {
   const hasPosterCover = Boolean(post.cover) && !post.video && !coverPhoto(post);
-  const poster = hasPosterCover ? figureHtml(post.cover, escapeHtml(post.coverAlt ?? postCopy.posterAlt(post.title)), true) : "";
+  const poster = hasPosterCover ? figureHtml(post.cover, escapeHtml(post.coverAlt ?? postCopy.posterAlt(post.title)), true, true) : "";
   const html = poster + renderPost(post);
 
   const facts = (

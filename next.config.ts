@@ -23,12 +23,36 @@ const csp = [
   "upgrade-insecure-requests",
 ].join("; ");
 
+/**
+ * The content admin (/keystatic, docs/ADMIN.md) in GitHub mode talks to api.github.com from the
+ * browser and shows GitHub avatars, so it gets its own policy; the public pages keep `csp`.
+ */
+const adminCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com",
+  "font-src 'self' data:",
+  "connect-src 'self' https://api.github.com",
+  "worker-src 'self' blob:",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self' https://github.com",
+  "frame-ancestors 'none'",
+].join("; ");
+
+/** Every path except the admin and its API. */
+const PUBLIC_PATHS = "/((?!keystatic|api/keystatic).*)";
+
 const productionHeaders = isProd
-  ? [
-      { key: "Content-Security-Policy", value: csp },
-      { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
-    ]
+  ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]
   : [];
+
+const adminHeaders = [
+  { key: "X-Robots-Tag", value: "noindex, nofollow" },
+  { key: "Cache-Control", value: "no-store" },
+];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -64,6 +88,12 @@ const nextConfig: NextConfig = {
           ...productionHeaders,
         ],
       },
+      ...(isProd ? [{ source: PUBLIC_PATHS, headers: [{ key: "Content-Security-Policy", value: csp }] }] : []),
+      {
+        source: "/keystatic/:path*",
+        headers: [...adminHeaders, ...(isProd ? [{ key: "Content-Security-Policy", value: adminCsp }] : [])],
+      },
+      { source: "/api/keystatic/:path*", headers: adminHeaders },
     ];
   },
 };

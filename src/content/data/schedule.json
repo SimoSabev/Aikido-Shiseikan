@@ -1,0 +1,67 @@
+{
+  "classes": [
+    {
+      "day": "2",
+      "start": "07:00",
+      "end": "08:00",
+      "group": "adults",
+      "morning": true
+    },
+    {
+      "day": "2",
+      "start": "19:00",
+      "end": "20:00",
+      "group": "kids",
+      "morning": false
+    },
+    {
+      "day": "2",
+      "start": "20:00",
+      "end": "21:00",
+      "group": "adults",
+      "morning": false
+    },
+    {
+      "day": "3",
+      "start": "20:00",
+      "end": "21:00",
+      "group": "adults",
+      "morning": false
+    },
+    {
+      "day": "4",
+      "start": "07:00",
+      "end": "08:00",
+      "group": "adults",
+      "morning": true
+    },
+    {
+      "day": "4",
+      "start": "19:00",
+      "end": "20:00",
+      "group": "kids",
+      "morning": false
+    },
+    {
+      "day": "4",
+      "start": "20:00",
+      "end": "21:00",
+      "group": "adults",
+      "morning": false
+    },
+    {
+      "day": "6",
+      "start": "10:00",
+      "end": "11:00",
+      "group": "adults",
+      "morning": false
+    },
+    {
+      "day": "7",
+      "start": "10:00",
+      "end": "11:00",
+      "group": "mixed",
+      "morning": false
+    }
+  ]
+}

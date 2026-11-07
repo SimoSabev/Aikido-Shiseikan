@@ -1,9 +1,11 @@
 /**
- * Weekly timetable — transcribed from the dojo's "Седмична програма" flyer
- * (Wix media cfcc84_443d54a29abf48ca94bbf5b011bd9ede~mv2.png), which on Wix
- * existed only as an image. Kept as data so it is crawlable, accessible and
- * drives the "next class" chip and JSON-LD.
+ * Weekly timetable, first transcribed from the dojo's "Седмична програма" flyer (Wix media
+ * cfcc84_443d54a29abf48ca94bbf5b011bd9ede~mv2.png), which on Wix existed only as an image.
+ * The classes live in src/content/data/schedule.json, which the owner edits in the admin
+ * (/keystatic, "Програма"); src/content/schedule-check.ts fails the build on a bad entry.
+ * They drive the timetable, the next-class rows, `?slot=` and the JSON-LD.
  */
+import data from "./data/schedule.json";
 
 export type Group = "kids" | "adults" | "mixed";
 
@@ -18,21 +20,21 @@ export interface ClassSlot {
   morning?: boolean;
 }
 
-export const schedule: readonly ClassSlot[] = [
-  { day: 2, start: "07:00", end: "08:00", group: "adults", morning: true },
-  { day: 2, start: "19:00", end: "20:00", group: "kids" },
-  { day: 2, start: "20:00", end: "21:00", group: "adults" },
-  { day: 3, start: "20:00", end: "21:00", group: "adults" },
-  { day: 4, start: "07:00", end: "08:00", group: "adults", morning: true },
-  { day: 4, start: "19:00", end: "20:00", group: "kids" },
-  { day: 4, start: "20:00", end: "21:00", group: "adults" },
-  { day: 6, start: "10:00", end: "11:00", group: "adults" },
-  { day: 7, start: "10:00", end: "11:00", group: "mixed" },
-];
-
-export const restDays: readonly Weekday[] = [1, 5];
+/** The admin stores the weekday as text ("2"); everything else reads it as a number. */
+export const schedule: readonly ClassSlot[] = data.classes
+  .map((c): ClassSlot => ({
+    day: Number(c.day) as Weekday,
+    start: c.start,
+    end: c.end,
+    group: c.group as Group,
+    ...(c.morning ? { morning: true } : {}),
+  }))
+  .toSorted((a, b) => a.day - b.day || a.start.localeCompare(b.start));
 
 export const weekdays: readonly Weekday[] = [1, 2, 3, 4, 5, 6, 7];
+
+/** Days without a class (Monday and Friday today). */
+export const restDays: readonly Weekday[] = weekdays.filter((d) => !schedule.some((s) => s.day === d));
 
 export function slotsForDay(day: Weekday): ClassSlot[] {
   return schedule

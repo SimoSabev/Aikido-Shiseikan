@@ -2,6 +2,7 @@ import { faq } from "@/content/faq";
 import type { PageKind } from "@/content/pages";
 import { findPage } from "@/content/pages";
 import { schedule } from "@/content/schedule";
+import { assertValidSchedule } from "@/content/schedule-check";
 import type { Post } from "@/lib/posts";
 import { summary } from "@/lib/posts";
 import type { Locale } from "@/lib/site";
@@ -14,6 +15,9 @@ type Props =
 const DAY_URI = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const ORG_ID = `${SITE_URL}/#dojo`;
 const SENSEI_ID = `${SITE_URL}/#todor-getov`;
+
+// Every page renders this component, so a bad timetable from the admin fails the build here.
+assertValidSchedule();
 
 /** Sensei Getov with confirmed facts only (dojo/people.md, dojo/facts.md §4): name, role, rank, AWA. */
 function senseiEntity(locale: Locale) {
@@ -110,7 +114,7 @@ export function JsonLd(props: Props) {
         datePublished: post.published,
         dateModified: post.updated,
         inLanguage: "bg",
-        image: post.cover ? `${SITE_URL}${post.cover}` : undefined,
+        image: post.cover ? `${SITE_URL}${encodeURI(post.cover)}` : undefined,
         mainEntityOfPage: absoluteUrl(`/post/${post.slug}`),
         author: { "@type": "Organization", "@id": ORG_ID, name: dojo.name },
         publisher: { "@id": ORG_ID },

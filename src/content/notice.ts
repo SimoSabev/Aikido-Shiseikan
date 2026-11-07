@@ -1,16 +1,13 @@
+import data from "./data/notice.json";
+
 /**
- * Site-wide notice. `null` shows nothing.
- *
- * To show a banner above the header (a cancelled class, a holiday closure, a
- * changed time), replace `null` with one short sentence per language, then
- * rebuild and redeploy. Keep it to one or two lines and state the day and
- * the time, for example:
- *
- *   export const notice = {
- *     bg: "Тренировката във вторник, 19:00, се отменя.",
- *     en: "The Tuesday 19:00 class is cancelled.",
- *   };
- *
- * Set it back to `null` when it no longer applies. No dashes in the text.
+ * Site-wide notice above the header (a cancelled class, a holiday closure, a changed time), or
+ * `null` for none. The owner sets it in the admin (/keystatic, "Съобщение над менюто"), which
+ * writes src/content/data/notice.json: tick "Показвай съобщението" and fill both languages.
+ * It shows only when it is switched on and both texts are filled. Keep it to one short
+ * sentence that states the day and the time, with no dashes.
  */
-export const notice: { bg: string; en: string } | null = null;
+const bg = data.bg.trim();
+const en = data.en.trim();
+
+export const notice: { bg: string; en: string } | null = data.show && bg && en ? { bg, en } : null;

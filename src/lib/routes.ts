@@ -43,7 +43,8 @@ function ogImage(src: string | undefined, landscapeOnly = false): OgImage | unde
   if (!src) return undefined;
   const size = publicImageSize(src);
   if (landscapeOnly && (!size || size.width / size.height < MIN_OG_RATIO)) return undefined;
-  return { url: src, ...(size ?? {}) };
+  // Admin uploads live under /media/posts/<Cyrillic slug>/, so the URL is percent-encoded.
+  return { url: encodeURI(src), ...(size ?? {}) };
 }
 
 export function metadataFor(locale: Locale, resolved: Resolved): Metadata {
