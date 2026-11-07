@@ -2,7 +2,8 @@ import type { Locale } from "@/lib/site";
 import type { ClassKind } from "./schedule";
 
 /**
- * Home page copy (redesign v3). Every line is either carried over from the Wix home page,
+ * v3 copy still read by the v3 parts that remain (Hero.tsx, FirstSteps, FaqSection, AudienceBlocks);
+ * the v25 landing reads src/content/landing.ts. Every line is either carried over from the Wix home page,
  * confirmed in dojo/ or already shipped migration copy; anything softer carries an OWNER-CONFIRM
  * comment and conservative wording. No prices, ages, counts, reviews, ranks beyond the sourced
  * ones, and no "30" / "35" / "1995" claims (Q43, Q44 are open). EN mirrors BG.
@@ -20,12 +21,6 @@ export interface FirstClassStep {
   text: string;
 }
 
-/** One line of the instructor's imprint: a label and a sourced value. */
-export interface ImprintLine {
-  label: string;
-  value: string;
-}
-
 export interface HomeContent {
   hero: {
     kicker: string;
@@ -37,18 +32,11 @@ export interface HomeContent {
     slotsLabel: string;
     photoAlt: string;
   };
-  scheduleTitle: string;
-  scheduleLead: string;
-  bookSlot: string;
   audiences: readonly Audience[];
   firstTitle: string;
   steps: readonly FirstClassStep[];
-  path: { title: string; statement: string; intro: string; audiencesLabel: string };
-  instructor: { name: string; imprint: readonly ImprintLine[]; photoAlt: string };
+  path: { audiencesLabel: string };
   faqTitle: string;
-  signUp: { title: string; lead: string; callLead: string };
-  newsTitle: string;
-  galleryTitle: string;
 }
 
 const bg: HomeContent = {
@@ -64,9 +52,6 @@ const bg: HomeContent = {
     slotsLabel: "Най-близки тренировки",
     photoAlt: "Дълга редица практикуващи в сейза на татамито по време на семинар",
   },
-  scheduleTitle: "Седмицата в доджото",
-  scheduleLead: "Изберете час и формулярът се попълва сам.",
-  bookSlot: "Запази този час",
   audiences: [
     {
       id: "deca",
@@ -110,33 +95,9 @@ const bg: HomeContent = {
     },
   ],
   path: {
-    title: "Айкидо: пътят към хармонията",
-    // The dojo's own philosophy text (Wix home), shortened without changing its meaning.
-    statement:
-      "Обучението в айкидо не акцентува към боя и състезателния принцип. Подпомагат се лидерските умения, работата в екип и вземането на решения, за които се носи отговорност.",
-    intro: "Айкидо е традиционно японско бойно изкуство, създадено от О’Сенсей Морихей Уешиба.",
     audiencesLabel: "Кой тренира при нас",
   },
-  instructor: {
-    name: "Сенсей Тодор Гетов",
-    // Sourced (dojo/people.md): founder and head instructor, VI Dan Aikikai, aikido since 1990, AWA member. Years of experience left out (Q44).
-    imprint: [
-      { label: "Роля", value: "Основател и главен инструктор на Шисейкан Айкидо Доджо" },
-      { label: "Степен", value: "VI дан Айкикай" },
-      { label: "Практикува айкидо", value: "от 1990 г." },
-      { label: "Организация", value: "Aikido World Alliance (AWA), основана от Шихан Андрю Сато, VII дан Айкикай" },
-    ],
-    // OWNER-CONFIRM (Q46): parental consent for the children in this photo; only the file name names a Sensei.
-    photoAlt: "Сенсей с детската група в залата на доджото",
-  },
   faqTitle: "Въпроси преди първата тренировка",
-  signUp: {
-    title: "Запишете се за безплатна тренировка",
-    lead: "Елате, вижте залата и решете спокойно.",
-    callLead: "Предпочитате да говорите?",
-  },
-  newsTitle: "Новини и семинари",
-  galleryTitle: "Залата и хората",
 };
 
 const en: HomeContent = {
@@ -150,9 +111,6 @@ const en: HomeContent = {
     slotsLabel: "Next classes",
     photoAlt: "A long line of students kneeling in seiza on the tatami during a seminar",
   },
-  scheduleTitle: "The week at the dojo",
-  scheduleLead: "Pick a class and the form fills itself in.",
-  bookSlot: "Book this class",
   audiences: [
     {
       id: "deca",
@@ -193,30 +151,9 @@ const en: HomeContent = {
     },
   ],
   path: {
-    title: "Aikido: the path to harmony",
-    statement:
-      "Aikido training does not emphasise fighting or competition. It supports leadership, teamwork and making decisions you take responsibility for.",
-    intro: "Aikido is a traditional Japanese martial art created by O’Sensei Morihei Ueshiba.",
     audiencesLabel: "Who trains with us",
   },
-  instructor: {
-    name: "Sensei Todor Getov",
-    imprint: [
-      { label: "Role", value: "Founder and head instructor of Shiseikan Aikido Dojo" },
-      { label: "Rank", value: "6th Dan Aikikai" },
-      { label: "Practising aikido", value: "since 1990" },
-      { label: "Organisation", value: "Aikido World Alliance (AWA), founded by Shihan Andrew Sato, 7th Dan Aikikai" },
-    ],
-    photoAlt: "Sensei with the children’s group in the dojo hall",
-  },
   faqTitle: "Questions before your first class",
-  signUp: {
-    title: "Book your free class",
-    lead: "Come, see the dojo and decide in your own time.",
-    callLead: "Prefer to talk?",
-  },
-  newsTitle: "News & seminars",
-  galleryTitle: "The hall and the people",
 };
 
 export const homeContent: Record<Locale, HomeContent> = { bg, en };

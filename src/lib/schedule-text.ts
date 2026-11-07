@@ -1,6 +1,7 @@
-import type { ClassKind, Weekday } from "@/content/schedule";
-import { kindOf, schedule, weekdays } from "@/content/schedule";
+import type { ClassKind, ClassSlot, Weekday } from "@/content/schedule";
+import { kindOf, schedule, slotId } from "@/content/schedule";
 import type { Locale } from "./site";
+import { localePath } from "./site";
 import { t } from "./i18n";
 
 export interface TimeLine {
@@ -34,22 +35,7 @@ export function timeLines(kind: ClassKind, locale: Locale): TimeLine[] {
     });
 }
 
-export interface DayHours {
-  day: Weekday;
-  /** "Вт" */
-  label: string;
-  /** "07:00, 19:00, 20:00" */
-  times: string;
-}
-
-/** Class days with their start times, straight from the timetable (the footer's hours). */
-export function hoursByDay(locale: Locale): DayHours[] {
-  const d = t(locale);
-  return weekdays.flatMap((day) => {
-    const starts = schedule
-      .filter((s) => s.day === day)
-      .map((s) => s.start)
-      .toSorted();
-    return starts.length ? [{ day, label: d.daysShort[day], times: starts.join(", ") }] : [];
-  });
+/** The sign-up link that preselects a class: /free-training?slot=2-19%3A00 (BookingForm reads it). */
+export function slotHref(locale: Locale, slot: ClassSlot): string {
+  return `${localePath(locale, "/free-training")}?slot=${encodeURIComponent(slotId(slot))}`;
 }

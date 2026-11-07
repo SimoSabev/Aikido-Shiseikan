@@ -4,12 +4,12 @@
  *
  *   node scripts/flows.mjs [--base http://localhost:3105]
  *
- * 1. ?slot= from the next-class rows and from the timetable, at 1440 and 390: the form shows the
+ * 1. ?slot= from the hero's next-class fact and from the week, at 1440 and 390: the form shows the
  *    chosen class and preselects its group.
  * 2. Keyboard only on /free-training: tab order, empty submit shows errors and focuses the first,
  *    a filled submit shows the server outcome (502 without delivery = the generic error with the phone).
  * 3. The API rate limit answers 429.
- * 4. Phones: the call bar stays hidden while the hero button is visible and appears after it.
+ * 4. Phones: the call bar (#mbar) stays hidden over the first blue plane and appears after it.
  * Prints PASS/FAIL lines and exits non-zero on any FAIL. Sends nothing anywhere but the local API.
  */
 import { chromium } from "playwright-core";
@@ -41,10 +41,10 @@ async function slotFlow(browser, label, ctxOpts, selector) {
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
-  await slotFlow(browser, "next-class rows (1440)", DESKTOP, ".nx-link");
-  await slotFlow(browser, "timetable (1440)", DESKTOP, ".timetable a");
-  await slotFlow(browser, "hero rows (390)", PHONE, ".nx-link");
-  await slotFlow(browser, "timetable (390)", PHONE, ".timetable a");
+  await slotFlow(browser, "next-class fact (1440)", DESKTOP, '.facts a[href*="slot="]');
+  await slotFlow(browser, "week (1440)", DESKTOP, ".week .cls");
+  await slotFlow(browser, "next-class fact (390)", PHONE, '.facts a[href*="slot="]');
+  await slotFlow(browser, "week (390)", PHONE, ".week .cls");
 
   // Keyboard only.
   const ctx = await browser.newContext(DESKTOP);
@@ -106,12 +106,15 @@ try {
   const ppage = await pctx.newPage();
   await ppage.goto(`${base}/`, { waitUntil: "load" });
   await ppage.waitForTimeout(1500);
-  const bar = ppage.locator('div[data-print-hide][class*="fixed"][class*="bottom-0"]');
-  const hiddenAtTop = await bar.evaluate((el) => el.hasAttribute("inert"));
-  await ppage.evaluate(() => window.scrollTo(0, document.querySelector("#programa").offsetTop));
+  const bar = ppage.locator("#mbar");
+  const hiddenAtTop = await bar.evaluate((el) => !el.classList.contains("show"));
+  await ppage.evaluate(() => window.scrollTo(0, document.querySelector('[aria-labelledby="h-week"]').offsetTop));
   await ppage.waitForTimeout(800);
-  const shownLater = await bar.evaluate((el) => !el.hasAttribute("inert"));
-  check("phone bar hidden beside the hero button, shown after it", hiddenAtTop && shownLater);
+  const shownLater = await bar.evaluate((el) => el.classList.contains("show"));
+  await ppage.evaluate(() => document.querySelector(".band").scrollIntoView());
+  await ppage.waitForTimeout(800);
+  const hiddenOverBand = await bar.evaluate((el) => !el.classList.contains("show"));
+  check("phone bar hidden over the hero, shown after it, hidden over the final band", hiddenAtTop && shownLater && hiddenOverBand);
   await pctx.close();
 } finally {
   await browser.close();
