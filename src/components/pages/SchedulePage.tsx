@@ -1,56 +1,45 @@
-import { FindUs } from "@/components/FindUs";
-import { FreeClassLink } from "@/components/FreeClassLink";
-import { PageHero } from "@/components/PageHero";
-import { TrainedElsewhere } from "@/components/TrainedElsewhere";
-import { WeekSchedule } from "@/components/WeekSchedule";
-import { Reveal } from "@/components/motion/Reveal";
+import type { ClassKind } from "@/content/schedule";
+import { pageHeads } from "@/content/heads";
+import { weekCopy } from "@/content/landing";
+import { schedulePageCopy } from "@/content/schedule-page";
 import type { Locale } from "@/lib/site";
-import { AudienceBlocks } from "./AudienceBlocks";
+import { PageHead } from "@/components/v25/PageHead";
+import { FilteredWeek } from "./schedule/FilteredWeek";
+import { ScheduleGroups } from "./schedule/ScheduleGroups";
 
-type Props = { locale: Locale };
+/** The legend in the head follows the concept: kids, adults, adults morning, mixed. */
+const LEGEND: readonly ClassKind[] = ["kids", "adults", "morning", "mixed"];
 
-const copy = {
-  bg: {
-    title: "Седмична програма",
-    lead: "В Шисейкан Айкидо Доджо предлагаме занимания за малки и големи, в удобни часове сутрин, вечер и през уикендите.",
-    weekHint: "Изберете час и формулярът се попълва сам.",
-    freeLine: "Първата тренировка е безплатна, без значение коя група.",
-  },
-  en: {
-    title: "Weekly schedule",
-    lead: "At Shiseikan Aikido Dojo we offer classes for young and old, at convenient times in the morning, evening and at weekends.",
-    weekHint: "Pick a class and the form fills itself in.",
-    freeLine: "Your first class is free, whichever group you choose.",
-  },
-} as const;
-
-/** The timetable is the page: a type-only head, the printed week, then ruled blocks for who trains when and how to find us. */
-export function SchedulePage({ locale }: Props) {
-  const c = copy[locale];
+/**
+ * Програма, design v25 (concept 25 programa): the head with the four class colours, the full week
+ * with the audience filter, every class one tap from the form with it chosen, then the groups.
+ */
+export function SchedulePage({ locale }: { locale: Locale }) {
+  const c = schedulePageCopy[locale];
+  const kinds = weekCopy[locale].kinds;
 
   return (
     <>
-      <PageHero title={c.title} lead={c.lead}>
-        <p className="mt-4 max-w-[60ch] text-ink-soft" data-print-hide="">
-          {c.weekHint}
-        </p>
-      </PageHero>
+      <PageHead
+        locale={locale}
+        title={c.title}
+        image={pageHeads.programa}
+        crumbs={[{ label: c.crumb }]}
+        lead={c.lead}
+        facts={LEGEND.map((kind) => (
+          <li key={kind}>
+            <i className={kind === "adults" ? "mk" : `mk ${kind}`} aria-hidden="true" />
+            <span>{kinds[kind]}</span>
+          </li>
+        ))}
+      />
 
-      <section className="pb-[var(--major)]" aria-label={c.title}>
-        <div className="container-x">
-          <Reveal>
-            <WeekSchedule locale={locale} />
-          </Reveal>
-        </div>
+      <section className="sec bl" aria-label={c.weekLabel}>
+        <FilteredWeek locale={locale} />
+        <p className="wnote">{c.note}</p>
       </section>
 
-      <AudienceBlocks locale={locale} />
-      <FindUs locale={locale}>
-        <div className="mt-8 border-t border-rule pt-4" data-print-hide="">
-          <TrainedElsewhere locale={locale} />
-        </div>
-      </FindUs>
-      <FreeClassLink locale={locale}>{c.freeLine}</FreeClassLink>
+      <ScheduleGroups locale={locale} />
     </>
   );
 }

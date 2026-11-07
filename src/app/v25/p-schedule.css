@@ -1,1 +1,16 @@
 /* v25 page styles: programa and kurs pages. Owned by one phase-2 port agent. */
+
+/* the programme filter (FilteredWeek): data-f on the wrapper hides the other kinds; a day left
+   without classes keeps its name, greyed (the concept's .day.empty). "adults" shows the morning class too. */
+.wf[data-f=kids] .week li:not(:has(>.cls[data-kind=kids])),
+.wf[data-f=adults] .week li:not(:has(>.cls[data-kind=adults],>.cls[data-kind=morning])),
+.wf[data-f=morning] .week li:not(:has(>.cls[data-kind=morning])),
+.wf[data-f=mixed] .week li:not(:has(>.cls[data-kind=mixed])){display:none}
+.wf[data-f=kids] .day:has(ul):not(:has(.cls[data-kind=kids])) h3,
+.wf[data-f=adults] .day:has(ul):not(:has(.cls[data-kind=adults],.cls[data-kind=morning])) h3,
+.wf[data-f=morning] .day:has(ul):not(:has(.cls[data-kind=morning])) h3,
+.wf[data-f=mixed] .day:has(ul):not(:has(.cls[data-kind=mixed])) h3{color:var(--ink2)}
+
+/* "Понеделник" is a hair wider than the narrow rest-day column; globals.css breaks headings mid-word,
+   the concept lets the day name run whole (it stays inside the column's padding). */
+.wf .day h3{overflow-wrap:normal}
