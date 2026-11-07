@@ -60,7 +60,7 @@ const en: ContactsCopy = {
     kids: "A kids' group on the tatami in a spacious hall with large windows",
   },
   labels: { address: "Address", phone: "Phone", email: "Email" },
-  floor: { number: "4", word: "floor" },
+  floor: { number: "4th", word: "floor" },
   toMap: "See it on the map",
   hoursTitle: "Class times",
   hourNote: "Every class is one hour.",

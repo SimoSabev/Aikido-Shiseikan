@@ -51,7 +51,7 @@ const bg: SchedulePageCopy = {
 const en: SchedulePageCopy = {
   title: "Weekly schedule",
   crumb: "Schedule",
-  lead: "Every class lasts one hour. There are no classes on Monday and Friday.",
+  lead: "Every class lasts one hour. There are no classes on Mondays or Fridays.",
   weekTitle: "Weekly timetable",
   filterLabel: "Show:",
   all: "All",

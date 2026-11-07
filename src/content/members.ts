@@ -30,7 +30,7 @@ export const membersCopy: Record<Locale, MembersCopy> = {
   en: {
     title: "For dojo members",
     crumb: "Members",
-    lead: "This website has no sign-in and no profiles. The schedule and the news are open to everyone. For questions to the head instructor, write to us or call.",
+    lead: "This website has no sign-in and no profiles. The schedule and the news are open to everyone. If you have a question for the head instructor, email or call us.",
     contact: "How to reach us",
     phone: "Phone",
     email: "Email",

@@ -32,11 +32,11 @@ const bg: CoursePageCopy = {
 };
 
 const en: CoursePageCopy = {
-  title: "Beginners course",
+  title: "Beginners’ course",
   lead: "The course suits women and men with no aikido experience and requires no special physical abilities.",
   learnTitle: "What the course teaches",
   learn: ["the basics of throws", "joint control", "how to move out of the way of an attack", "the principles of aikido"],
-  after: "After the course you can carry on in the club’s regular classes.",
+  after: "After the course you can carry on in the dojo’s regular classes.",
   datesLabel: "Dates of the next course:",
   datesText: "call",
   photo: { ...PHOTO, alt: "Two practitioners work on a wrist grab" },

@@ -141,11 +141,11 @@ const en: LandingCopy = {
     nextPick: "Choose",
     nextMixed: "Mixed class (kids and adults)",
     kit: "Come in sportswear. No keikogi (training uniform) needed.",
-    credentials: "6th Dan Aikikai, training in aikido since 1990. Shiseikan is part of the Aikido World Alliance.",
+    credentials: "Sensei Getov: 6th Dan Aikikai, training in aikido since 1990. Shiseikan is part of the Aikido World Alliance.",
   },
   week: {
     title: "Weekly schedule",
-    note: "Every class lasts one hour. There are no classes on Monday and Friday.",
+    note: "Every class lasts one hour. There are no classes on Mondays or Fridays.",
     link: "Full schedule",
   },
   groupsTitle: "For kids and for adults",
@@ -161,7 +161,7 @@ const en: LandingCopy = {
     {
       kind: "adults",
       title: "Adults",
-      text: "Morning, evening and weekend classes. You need no experience and no special preparation.",
+      text: "Morning, evening and weekend classes. No experience or special preparation needed.",
       linkSr: " for the Adults group",
       photo: { ...PHOTO.adults, alt: "Two people practising a wrist grab" },
     },
@@ -175,16 +175,16 @@ const en: LandingCopy = {
   ],
   startTitle: "How to start",
   steps: [
-    { title: "You leave your name and phone.", text: "In the form or by phone. If you like, you can also pick a class from the schedule." },
+    { title: "Leave your name and phone number.", text: "In the form or by phone. If you like, you can also pick a class from the schedule." },
     { title: "We call you.", text: "We agree on a convenient day and group." },
-    { title: "You come to the hall.", text: "In sportswear. You do not need a keikogi (training uniform) for the first class." },
-    { title: "You decide after the class.", text: "If you like it, you carry on in a group." },
+    { title: "Come to the dojo.", text: "In sportswear. You do not need a keikogi (training uniform) for the first class." },
+    { title: "Decide after the class.", text: "If you like it, join a regular group." },
   ],
   moreTitle: "More about the dojo",
   teasers: [
     {
       path: "/курс",
-      title: "Beginners course",
+      title: "Beginners’ course",
       text: "For women and men with no aikido experience. No special physical ability required.",
       link: "To the course",
     },

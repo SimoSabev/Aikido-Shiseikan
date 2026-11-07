@@ -41,7 +41,7 @@ export const faq: Record<Locale, readonly FaqItem[]> = {
     {
       id: "book",
       q: "Как да се запиша?",
-      a: `Попълнете формуляра на страницата за безплатна тренировка или се обадете на ${dojo.phone}. Ще ви се обадим, за да изберем удобен ден.`,
+      a: `Попълнете формуляра за безплатна тренировка или се обадете на ${dojo.phone}. Ще ви се обадим, за да изберем удобен ден.`,
     },
     {
       id: "call",
@@ -68,12 +68,12 @@ export const faq: Record<Locale, readonly FaqItem[]> = {
     {
       id: "competition",
       q: "Why are there no competitions?",
-      a: "Aikido training does not emphasise fighting or competition. The martial knowledge gained develops protective habits and how we act in everyday situations. It supports leadership, teamwork and making decisions you take responsibility for.",
+      a: "Aikido training does not emphasise fighting or competition. What you learn as a martial art builds habits of protecting yourself and shapes how you act in everyday situations. It also develops leadership, teamwork and the ability to make decisions and take responsibility for them.",
     },
     {
       id: "book",
       q: "How do I sign up?",
-      a: `Fill in the form on the free class page or call ${dojo.phone}. We’ll call you to find a day that suits you.`,
+      a: `Fill in the free class form or call ${dojo.phone}. We’ll call you to find a day that suits you.`,
     },
     {
       id: "call",
