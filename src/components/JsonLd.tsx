@@ -1,5 +1,6 @@
 import { faq } from "@/content/faq";
 import type { PageKind } from "@/content/pages";
+import { findPage } from "@/content/pages";
 import { schedule } from "@/content/schedule";
 import type { Post } from "@/lib/posts";
 import { summary } from "@/lib/posts";
@@ -12,6 +13,28 @@ type Props =
 
 const DAY_URI = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const ORG_ID = `${SITE_URL}/#dojo`;
+const SENSEI_ID = `${SITE_URL}/#todor-getov`;
+
+/** Sensei Getov with confirmed facts only (dojo/people.md, dojo/facts.md §4): name, role, rank, AWA. */
+function senseiEntity(locale: Locale) {
+  return {
+    "@type": "Person",
+    "@id": SENSEI_ID,
+    name: dojo.headInstructor[locale],
+    alternateName: dojo.headInstructor[locale === "bg" ? "en" : "bg"],
+    jobTitle: locale === "bg" ? "Главен инструктор" : "Head instructor",
+    hasCredential: { "@type": "EducationalOccupationalCredential", name: dojo.headInstructor.rank[locale] },
+    worksFor: { "@id": ORG_ID },
+    memberOf: { "@type": "SportsOrganization", name: dojo.affiliation },
+  };
+}
+
+/** The visible name of a page for its breadcrumb: its title before " | ". */
+function pageName(locale: Locale, path: string): string {
+  const meta = findPage(path, locale)?.meta;
+  const title = meta?.[locale]?.title ?? meta?.bg?.title ?? path;
+  return title.split(" | ")[0];
+}
 
 function dojoEntity(locale: Locale) {
   const addr = dojo.address[locale];
@@ -34,9 +57,9 @@ function dojoEntity(locale: Locale) {
     geo: { "@type": "GeoCoordinates", latitude: dojo.geo.lat, longitude: dojo.geo.lng },
     hasMap: dojo.mapsUrl,
     sport: "Aikido",
-    foundingDate: String(dojo.foundedYear),
     memberOf: { "@type": "SportsOrganization", name: dojo.affiliation },
-    founder: { "@type": "Person", name: dojo.headInstructor[locale] },
+    // "основател" is confirmed (dojo/people.md); the founding year is OWNER-CONFIRM, so no foundingDate.
+    founder: { "@type": "Person", "@id": SENSEI_ID, name: dojo.headInstructor[locale] },
     sameAs: socialLinks.map((s) => s.href),
     openingHoursSpecification: schedule.map((s) => ({
       "@type": "OpeningHoursSpecification",
@@ -108,8 +131,15 @@ export function JsonLd(props: Props) {
       publisher: { "@id": ORG_ID },
     });
   } else {
-    graph.push({ "@type": "WebPage", url: absoluteUrl(localePath(locale, props.path)), isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": ORG_ID } });
+    graph.push(
+      { "@type": "WebPage", url: absoluteUrl(localePath(locale, props.path)), isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": ORG_ID } },
+      breadcrumb(locale, [
+        { name: home, path: "/" },
+        { name: pageName(locale, props.path), path: props.path },
+      ]),
+    );
     if (props.kind === "schedule" || props.kind === "contacts") graph.push(dojoEntity(locale));
+    if (props.kind === "sensei") graph.push(senseiEntity(locale));
     if (props.kind === "free-training") graph.push(faqPage(locale));
   }
 

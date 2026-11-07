@@ -5,7 +5,8 @@ import type { PageDef } from "@/content/pages";
 import { findPage, pages } from "@/content/pages";
 import type { Post } from "./posts";
 import { getPost, getPosts, summary } from "./posts";
-import { buildMetadata } from "./seo";
+import { publicImageSize } from "./image-size";
+import { buildMetadata, type OgImage } from "./seo";
 import type { Locale } from "./site";
 
 export type Resolved = { type: "page"; page: PageDef } | { type: "post"; post: Post };
@@ -34,6 +35,17 @@ export function staticParams(locale: Locale): { slug: string[] }[] {
   }));
 }
 
+/** Wider than this reads as landscape; link previews crop portraits and squares badly. */
+const MIN_OG_RATIO = 1.3;
+
+/** A share image with its size, or undefined (the default og.jpg) when it is missing or too tall. */
+function ogImage(src: string | undefined, landscapeOnly = false): OgImage | undefined {
+  if (!src) return undefined;
+  const size = publicImageSize(src);
+  if (landscapeOnly && (!size || size.width / size.height < MIN_OG_RATIO)) return undefined;
+  return { url: src, ...(size ?? {}) };
+}
+
 export function metadataFor(locale: Locale, resolved: Resolved): Metadata {
   if (resolved.type === "post") {
     const { post } = resolved;
@@ -43,7 +55,7 @@ export function metadataFor(locale: Locale, resolved: Resolved): Metadata {
       title: `${post.title} | Aikidoshiseikan`,
       description: summary(post, 158),
       locales: ["bg"],
-      image: post.cover || undefined,
+      image: ogImage(post.cover, true),
       type: "article",
       publishedTime: post.published,
       modifiedTime: post.updated,
@@ -59,6 +71,6 @@ export function metadataFor(locale: Locale, resolved: Resolved): Metadata {
     locales: page.locales,
     noindex: page.noindex,
     // The share images carry a Bulgarian tagline, so only the BG pages use them.
-    image: locale === "bg" ? ogImages[page.path] : undefined,
+    image: locale === "bg" ? ogImage(ogImages[page.path]) : undefined,
   });
 }

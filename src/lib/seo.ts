@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import type { Locale } from "./site";
 import { SITE_URL, localePath } from "./site";
 
-const OG_IMAGE = "/media/brand/og.jpg";
+/** The default share image (1200x630, like every image in public/media/og). */
+const OG_IMAGE = { url: "/media/brand/og.jpg", width: 1200, height: 630 } as const;
+
+export interface OgImage {
+  url: string;
+  width?: number;
+  height?: number;
+}
 
 interface BuildArgs {
   locale: Locale;
@@ -12,7 +19,8 @@ interface BuildArgs {
   /** Locales in which this exact path exists (drives hreflang). */
   locales: readonly Locale[];
   noindex?: boolean;
-  image?: string;
+  /** Share image with its pixel size when known; the default og.jpg otherwise. */
+  image?: OgImage;
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
@@ -25,7 +33,8 @@ function canonical(locale: Locale, path: string): string {
 }
 
 export function buildMetadata(args: BuildArgs): Metadata {
-  const { locale, path, title, description, locales, noindex, image, type = "website" } = args;
+  const { locale, path, title, description, locales, noindex, type = "website" } = args;
+  const image = args.image ?? OG_IMAGE;
   const languages: Record<string, string> = {};
   if (locales.includes("bg")) {
     languages["bg-BG"] = canonical("bg", path);
@@ -46,10 +55,10 @@ export function buildMetadata(args: BuildArgs): Metadata {
       description,
       locale: locale === "bg" ? "bg_BG" : "en_US",
       alternateLocale: locales.length > 1 ? [locale === "bg" ? "en_US" : "bg_BG"] : undefined,
-      images: [{ url: image ?? OG_IMAGE }],
+      images: [{ url: image.url, width: image.width, height: image.height }],
       ...(type === "article" ? { publishedTime: args.publishedTime, modifiedTime: args.modifiedTime } : {}),
     },
-    twitter: { card: "summary_large_image", title, description, images: [image ?? OG_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }
 
