@@ -14,7 +14,9 @@
   var CATEGORIES = ["Новини", "Курсове", "Семинари"];
   var DRAFT = "Чернова (само в този браузър)";
   var ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>';
-  var BACK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></svg>';
+  var CAL = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>';
+  var CLOCK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+  var TAG = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3-8.7 8.7z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>';
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -144,21 +146,27 @@
     return featured(posts[0]) + '<section class="sec bl nl" aria-labelledby="h-more"><h2 class="nl-h" id="h-more">Още публикации</h2>' +
       '<ul class="nrows rvl">' + posts.slice(1).map(row).join("") + "</ul></section>";
   }
+  /* the page head, the same component as on every page: the photograph, the path, the title word by word */
+  function head(title, facts) {
+    return '<section class="phead bl on-blue pp" aria-labelledby="h1">' +
+      '<figure class="ph-bg" style="--pos:50% 40%;--posm:52% 50%"><img src="../../assets/photos/head-novini.webp" width="1800" height="900" alt="" fetchpriority="high" decoding="async"></figure>' +
+      '<nav class="crumb" aria-label="Пътека"><ol><li><a href="../25-ploskosti-motion.html">Начало</a></li><li><a href="novini.html">Новини и семинари</a></li></ol></nav>' +
+      '<h1 id="h1">' + String(title).split(/\s+/).filter(Boolean).map(function (w) { return '<span class="hw"><span>' + esc(w) + "</span></span>"; }).join(" ") + "</h1>" +
+      (facts ? '<ul class="hf">' + facts + "</ul>" : "") +
+      '<div class="edge dn" aria-hidden="true"><i></i><i></i></div></section>';
+  }
   function post(p) {
-    var meta = '<time datetime="' + esc(p.date) + '">' + esc(fmtDate(p.date)) + "</time><span>" + esc(minutes(p.minutesToRead)) + "</span><span>" + esc(p.category) + "</span>";
+    var meta = "<li>" + CAL + '<time datetime="' + esc(p.date) + '">' + esc(fmtDate(p.date)) + "</time></li><li>" + CLOCK + "<span>" + esc(minutes(p.minutesToRead)) + "</span></li><li>" + TAG + "<span>" + esc(p.category) + "</span></li>" +
+      (p.draft ? '<li><span class="ndraft">' + esc(DRAFT) + "</span></li>" : "");
     var cover = img(p, "pcover", p.coverAlt || "", true);
     var old = p.link ? '<a class="btn btn-soft" href="' + esc(p.link) + '" target="_blank" rel="noopener">Виж в стария сайт<span class="sr"> (нов прозорец)</span></a>' : "";
     var video = p.hasVideo ? '<p class="pnote">Публикацията в стария сайт има и видео.</p>' : "";
-    return '<section class="phead bl on-blue pp" aria-labelledby="h1"><p class="pp-back"><a class="ln" href="novini.html">' + BACK + "Всички новини</a></p>" +
-      '<h1 id="h1">' + esc(p.title) + "</h1>" +
-      '<p class="pp-meta">' + meta + (p.draft ? '<span class="ndraft">' + esc(DRAFT) + "</span>" : "") + "</p>" +
-      '<div class="edge dn" aria-hidden="true"><i></i><i></i></div></section>' +
+    return head(p.title, meta) +
       '<article class="sec bl post" aria-labelledby="h1">' + cover + '<div class="prose">' + p.body + "</div>" +
       '<div class="pend">' + video + '<div class="pend-a">' + old + '<a class="ln" href="novini.html">Обратно към новините' + ARROW + "</a></div></div></article>";
   }
   function missing() {
-    return '<section class="phead bl on-blue pp" aria-labelledby="h1"><p class="pp-back"><a class="ln" href="novini.html">' + BACK + "Всички новини</a></p>" +
-      '<h1 id="h1">Публикацията не е намерена</h1><div class="edge dn" aria-hidden="true"><i></i><i></i></div></section>' +
+    return head("Публикацията не е намерена", "") +
       '<section class="sec bl post"><div class="prose"><p>Може да е изтрита чернова или грешна връзка. Всички публикации са в <a href="novini.html">новините</a>.</p></div></section>';
   }
   function teaser(p) {
@@ -182,8 +190,13 @@
         d.title = (p ? p.title : "Публикацията не е намерена") + " · Шисейкан Айкидо Доджо, Варна";
       }
     }
+    var l = all(news);
     var tz = d.querySelector("[data-news-teaser]");
-    if (tz) { var l = all(news); if (l.length) tz.textContent = teaser(l[0]); }
+    if (tz && l.length) tz.textContent = teaser(l[0]);
+    /* the news head: the date of the latest post and how many there are */
+    var lt = d.querySelector("[data-news-latest]"), ct = d.querySelector("[data-news-count]");
+    if (lt && l.length) { lt.textContent = fmtDate(l[0].date); lt.setAttribute("datetime", l[0].date); }
+    if (ct && l.length) ct.textContent = l.length + (l.length === 1 ? " публикация" : " публикации");
   }
 
   return {

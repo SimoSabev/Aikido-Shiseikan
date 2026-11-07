@@ -142,10 +142,29 @@ a[href^="tel:"]{white-space:nowrap;font-variant-numeric:tabular-nums}
 .facts a{display:inline-block;padding-block:11px;margin-block:-11px;margin-left:6px;color:#fff;font-weight:600;text-underline-offset:.22em}
 .facts a:hover{text-decoration-thickness:2px}
 
-/* inner pages: a compact blue head, the title on the left, one line on the right */
-.phead{position:relative;background:var(--blue);color:#fff;padding-block:var(--s6) calc(var(--wh) + var(--s5));row-gap:var(--s3);align-items:end;view-transition-name:phead}
-.phead h1{grid-column:c-start/span 7;font-size:clamp(38px,2.6vw + 18px,58px);line-height:1.08}
-.phead .lead{grid-column:span 5/c-end}
+/* inner pages: one head on every page, the landing's first screen in small. A photograph of the dojo,
+   black and white and darkened evenly (pre-rendered, so white text passes AA on every pixel);
+   the path home, the title, one line, and one row of real facts under a hairline. The soft wave below */
+.phead{position:relative;isolation:isolate;min-height:clamp(400px,22vw + 160px,480px);background:#141516;color:#fff;padding-block:var(--s5) calc(var(--wh) + var(--s5));align-content:center;view-transition-name:phead}
+.ph-bg{position:absolute;inset:0;z-index:-1;margin:0;overflow:hidden;grid-column:full-start/full-end}
+.ph-bg img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.crumb,.phead h1,.hf{grid-column:c-start/span 8}
+.crumb ol{display:flex;flex-wrap:wrap;align-items:center;font-size:16px;font-weight:500;line-height:1.3}
+.crumb li{display:flex;align-items:center}
+.crumb li+li::before{content:"";flex:none;width:7px;height:7px;margin:0 14px 0 8px;border-top:1.5px solid var(--sky);border-right:1.5px solid var(--sky);transform:rotate(45deg)}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgb(255 255 255/.5);text-underline-offset:.24em;transition:text-decoration-color .2s}
+.crumb a:hover{text-decoration-color:#fff}
+.phead h1{margin-top:var(--s1);font-size:clamp(40px,2.4vw + 22px,60px);line-height:1.06}
+.hw{display:inline-block;margin:-.06em 0 -.16em;padding:.06em 0 .16em;overflow:clip;vertical-align:top}
+.hw>span{display:inline-block}
+.phead .lead{grid-column:c-start/span 7;max-width:34em;margin-top:var(--s3)}
+.hf{display:flex;flex-wrap:wrap;align-items:center;gap:12px var(--s4);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid rgb(255 255 255/.26);font-size:17px;line-height:1.4}
+.hf li{display:flex;align-items:center;gap:10px}
+.hf .ic{width:20px;height:20px;color:var(--sky)}
+.hf .mk{width:12px;height:12px;border-radius:3px;box-shadow:0 0 0 1.5px rgb(255 255 255/.85)}
+.hf a{display:inline-flex;align-items:center;min-height:44px;margin-block:-10px;color:#fff;font-weight:600;text-underline-offset:.22em}
+.hf a:hover{text-decoration-thickness:2px}
+.hf.go{gap:var(--s2) var(--s4)}
 
 /* the week: day columns of class cards. Each kind has its own solid label and a 5px bar in its colour */
 .week{display:grid;grid-template-columns:.74fr 1fr 1fr 1fr .74fr 1fr 1fr;gap:12px;align-items:start}
@@ -384,8 +403,9 @@ dialog p{padding-right:40px;font-size:19px}
 ::view-transition-new(root){animation:vt-in .62s var(--eo) both}
 ::view-transition-group(phead){animation-duration:.55s;animation-timing-function:var(--eo)}
 ::view-transition-old(phead){animation:vt-out .2s linear both}
-::view-transition-new(phead){animation:vt-in .55s var(--eo) both}
+::view-transition-new(phead){animation:vt-fade .4s var(--eo) both}
 @keyframes vt-out{to{opacity:0}}
+@keyframes vt-fade{from{opacity:0}}
 @keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
 @media (prefers-reduced-motion:no-preference){
   html:focus-within{scroll-behavior:smooth}
@@ -409,8 +429,18 @@ dialog p{padding-right:40px;font-size:19px}
   @keyframes rvu{from{opacity:0;transform:translateY(16px)}}
   /* the seal: once the greeting has risen, the wave is drawn round its own eye in the way it rolls,
      from the tail, up the back, over the crest, 1.5s, then it stays. Two half-planes turn; a cover settles it */
-  .phead h1{animation:rise2 .7s var(--eo) backwards}
-  .phead .lead{animation:rise2 .7s var(--eo) .08s backwards}
+  /* every page head, the same entrance, settled by about 1s: the photograph settles, the path, the title
+     word by word out of its mask, the line and the facts follow */
+  .js .ph-bg img{animation:phbg 1s cubic-bezier(.3,.55,.15,1) backwards}
+  @keyframes phbg{from{transform:scale(1.06);opacity:.35}}
+  .js .crumb{animation:rise2 .6s var(--eo) .04s backwards}
+  .js .hw>span{animation:hwu .72s var(--eo) backwards;animation-delay:calc(.12s + var(--i,0)*45ms)}
+  .hw:nth-child(2)>span{--i:1}.hw:nth-child(3)>span{--i:2}.hw:nth-child(4)>span{--i:3}.hw:nth-child(5)>span{--i:4}.hw:nth-child(6)>span{--i:5}.hw:nth-child(n+7)>span{--i:6}
+  @keyframes hwu{from{transform:translateY(110%)}}
+  .js .phead .lead{animation:rise2 .65s var(--eo) .28s backwards}
+  .js .hf{animation:rise2 .65s var(--eo) .38s backwards}
+  .js .phead>.edge{animation:wvup 1s var(--eo) .05s backwards}
+  @keyframes wvup{from{transform:translateY(70%)}}
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .ln:hover .ic,.cls:hover .pick .ic,.nlist a:hover .ic,.teasers>li:hover .ln .ic{transform:translateX(4px)}
@@ -453,7 +483,7 @@ dialog p{padding-right:40px;font-size:19px}
   .hero{min-height:0;padding-top:0;background:var(--blue)}
   .hero-bgp{position:relative;inset:auto;z-index:auto;grid-column:full-start/full-end;grid-row:auto;order:-1;aspect-ratio:16/10;margin-bottom:var(--s4)}
   .hero-bgp img{object-position:62% 50%}
-  .hero-t,.split>.ph,.split>.tx,.split.rev>.ph,.split.rev>.tx,.news>.ph,.news>.tx,.where>.tx,.where>.ph,.fwrap,.aside,.faq>h2,.qs,.b-head,.band>.bgo,.phead h1,.phead .lead,.bigq{grid-column:c-start/c-end;grid-row:auto}
+  .hero-t,.split>.ph,.split>.tx,.split.rev>.ph,.split.rev>.tx,.news>.ph,.news>.tx,.where>.tx,.where>.ph,.fwrap,.aside,.faq>h2,.qs,.b-head,.band>.bgo,.crumb,.phead h1,.phead .lead,.hf,.bigq{grid-column:c-start/c-end;grid-row:auto}
   .sh>h2,.sh>.side{grid-column:1/-1}
   .split>.ph{min-height:0;aspect-ratio:3/2}
   .awa>.ph{grid-column:c-start/span 6;justify-self:start}
@@ -488,8 +518,12 @@ dialog p{padding-right:40px;font-size:19px}
   .hero .go{margin-top:var(--s3)}
   .facts{margin-top:var(--s4);padding-top:var(--s2)}
   .facts li{font-size:16px}
-  .phead{padding-block:var(--s5) calc(var(--wh) + var(--s4))}
-  .phead h1{font-size:36px}
+  .phead{min-height:0;padding-block:var(--s3) calc(var(--wh) + var(--s5))}
+  .ph-bg img{object-position:var(--posm,var(--pos,50% 50%))}
+  .crumb ol{font-size:15px}
+  .phead h1{margin-top:4px;font-size:36px;line-height:1.08}
+  .phead .lead{margin-top:var(--s2)}
+  .hf{gap:8px var(--s3);margin-top:var(--s3);padding-top:var(--s2);font-size:16px}
   .day{display:block;padding:12px 10px}
   .day h3{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:0 0 10px}
   .rest{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
