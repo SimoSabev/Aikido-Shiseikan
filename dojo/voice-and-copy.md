@@ -33,7 +33,8 @@ Same label for the same intent everywhere (hero, header, mobile bar, forms, foot
 | О-Сенсей | O-Sensei | Morihei Ueshiba, founder of aikido |
 | сенсей | sensei | teacher |
 | доджо | dojo | the training hall |
-| хакама | hakama | traditional wide trousers worn by higher grades |
+| хакама | hakama | traditional wide pleated trousers worn by some practitioners (BG: традиционни широки панталони с плисета, които част от практикуващите носят) |
+| шихан | shihan | a title for a senior teacher (BG: титла на старши учител) |
 
 ## Self-audit checklist before shipping copy
 1. Every fact has a status in `dojo/` (confirmed or OWNER-CONFIRM). Nothing invented.

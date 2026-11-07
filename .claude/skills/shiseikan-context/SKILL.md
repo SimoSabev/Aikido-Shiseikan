@@ -19,5 +19,5 @@ Facts about the dojo live in `dojo/`. Never answer from memory or invent.
    - write a visible placeholder in the code, with a `// OWNER-CONFIRM: <what>` comment and the most conservative default;
    - append the question (BG and EN, why it matters, default used) to `dojo/open-questions.md` and `docs/overnight/QUESTIONS.md`.
 4. Never invent prices, ages, years, ranks, names, reviews, testimonials, member counts or certifications. Never fake social proof.
-5. The schedule is data in `src/content/schedule.ts`; `dojo/classes.md` only mirrors it. Use the `shiseikan-schedule` skill to change it.
+5. The schedule is data in `src/content/data/schedule.json`, which the owner edits in the admin (`/keystatic`, "Програма"); `src/content/schedule.ts` reads it and `schedule-check.ts` fails the build on a bad entry. `dojo/classes.md` only mirrors it. Use the `shiseikan-schedule` skill to change it.
 6. Then write the copy with the `shiseikan-copy` skill.
