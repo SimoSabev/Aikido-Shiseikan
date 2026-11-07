@@ -1,17 +1,25 @@
 import type { NextConfig } from "next";
 import { legacyRedirects } from "./src/content/redirects";
+import { assertValidSchedule } from "./src/content/schedule-check";
 import { IMAGE_WIDTHS } from "./src/lib/image-config";
 
 const isProd = process.env.NODE_ENV === "production";
 
+// A class the site cannot show (edited in the admin) stops the build and the dev server here,
+// with the list of problems, before any page renders.
+assertValidSchedule();
+
 /**
  * Static-render friendly CSP (no nonces, so every page stays prerendered). 'unsafe-inline' scripts
- * cover Next's inline bootstrap and the JSON-LD; the only frame is the OpenStreetMap embed that
- * /контакти loads after a click. Production only: the dev server's HMR needs eval and websockets.
+ * cover Next's inline bootstrap and the JSON-LD; no page has an inline event handler, so
+ * `script-src-attr 'none'` refuses any (an injected onerror= cannot run). The only frame is the
+ * OpenStreetMap embed that /контакти loads after a click. Production only: the dev server's HMR
+ * needs eval and websockets.
  */
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
+  "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
@@ -43,6 +51,12 @@ const adminCsp = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+/**
+ * Files the admin uploads into posts, when opened on their own: an SVG (or anything else) there
+ * renders sandboxed, with no script, so a crafted upload cannot act as this site.
+ */
+const uploadCsp = "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox";
+
 /** Every path except the admin and its API. */
 const PUBLIC_PATHS = "/((?!keystatic|api/keystatic).*)";
 
@@ -65,6 +79,8 @@ const nextConfig: NextConfig = {
     // Shared with the post figures, which build their srcset by hand (src/lib/posts.ts).
     deviceSizes: [...IMAGE_WIDTHS],
     qualities: [75, 85],
+    // The optimizer resizes only the site's own media, never another path or a query.
+    localPatterns: [{ pathname: "/media/**", search: "" }],
   },
   async redirects() {
     // Every URL the Wix site ever exposed keeps resolving (301) — see docs/wix-audit.
@@ -96,7 +112,20 @@ const nextConfig: NextConfig = {
           ...productionHeaders,
         ],
       },
-      ...(isProd ? [{ source: PUBLIC_PATHS, headers: [{ key: "Content-Security-Policy", value: csp }] }] : []),
+      ...(isProd
+        ? [
+            {
+              source: PUBLIC_PATHS,
+              headers: [
+                { key: "Content-Security-Policy", value: csp },
+                // No other site's window keeps a handle on ours (the admin's GitHub sign-in is not a public path).
+                { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+              ],
+            },
+          ]
+        : []),
+      // After the public CSP, so this one replaces it for the uploads (the last match wins).
+      { source: "/media/posts/:path*", headers: [{ key: "Content-Security-Policy", value: uploadCsp }] },
       {
         source: "/keystatic/:path*",
         headers: [...adminHeaders, ...(isProd ? [{ key: "Content-Security-Policy", value: adminCsp }] : [])],
