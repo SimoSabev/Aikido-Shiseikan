@@ -21,9 +21,9 @@
 /* the language switch: one quiet link, the other language's code */
 .top-lang{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:48px;color:var(--ink2);font-size:16px;font-weight:600;text-decoration:none;transition:color .2s}
 .top-lang:hover{color:var(--blue)}
-.top-r .btn{min-height:52px;padding:0 24px;font-size:16px}
+.top-r .btn{min-height:52px;padding:0 23px;font-size:16px}
 .top-r .btn[aria-current]{background:var(--blue-d)}
-.menu-btn{display:none;align-items:center;justify-content:center;min-width:88px;min-height:48px;padding:0 18px;border:0;border-radius:var(--rb);background:var(--tint2);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer;transition:background-color .2s,color .2s}
+.menu-btn{display:none;align-items:center;justify-content:center;min-width:88px;min-height:48px;padding:0 17px;border:1px solid transparent;border-radius:var(--rb);background:var(--tint2);color:var(--ink);font-size:16px;font-weight:600;cursor:pointer;transition:background-color .2s,color .2s}
 .menu-btn:hover,.menu-btn[aria-expanded=true]{background:var(--ink);color:#fff}
 .menu{position:fixed;left:0;right:0;top:var(--hh);bottom:0;z-index:49;display:flex;flex-direction:column;overflow-y:auto;padding:var(--s2) var(--m) calc(var(--s3) + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
 .menu nav{display:grid}
@@ -41,7 +41,7 @@
 .foot{padding-block:var(--s6) var(--s5);row-gap:var(--s5);font-size:16px}
 .f-logo{grid-column:c-start/span 2;display:flex;align-self:start;min-width:48px;min-height:48px}
 .f-logo img{width:auto;height:112px}
-.f-c{grid-column:span 4}
+.f-c{grid-column:span 4;overflow-wrap:anywhere}
 .f-c p+p{margin-top:8px}
 .f-c a{display:inline-flex;align-items:center;min-height:44px;margin-block:-8px;color:var(--blue);font-weight:600;text-decoration:none}
 .f-h{margin-bottom:8px;font-size:17px;font-weight:600}
@@ -77,6 +77,6 @@ html:not(.js) .menu-btn{display:none}
   .mbar{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:6px;padding:4px;border:1px solid var(--line);border-radius:20px;background:#fff;visibility:hidden;transform:translateY(140%);transition:transform .35s var(--eo),visibility 0s .35s;view-transition-name:mbar}
   .mbar.show{visibility:visible;transform:none;transition:transform .35s var(--eo)}
   html:not(.js) .mbar{visibility:visible;transform:none}
-  .mbar .btn{min-height:52px;min-width:0;padding:0 14px;font-size:17px}
+  .mbar .btn{min-height:52px;min-width:0;padding:0 13px;font-size:17px}
   .mbar .btn-soft{padding:0}
 }
