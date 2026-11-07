@@ -53,8 +53,8 @@ export interface LandingCopy {
 }
 
 const PHOTO = {
-  kids: { src: "/media/v25/photos/kids-ukemi-help.webp", width: 1800, height: 1350, position: "55% 40%" },
-  adults: { src: "/media/v25/photos/adults-hakama-throw.webp", width: 1800, height: 1198, position: "34% 55%" },
+  kids: { src: "/media/v25/photos/kids-class-hall.webp", width: 1800, height: 1350, position: "60% 60%" },
+  adults: { src: "/media/v25/photos/adults-wrist-grab.webp", width: 1800, height: 1198, position: "55% 50%" },
   mixed: { src: "/media/v25/photos/kids-class-wide.webp", width: 1800, height: 1350, position: "55% 70%" },
 } as const;
 
@@ -87,14 +87,14 @@ const bg: LandingCopy = {
       // OWNER-CONFIRM (Q12): the kids' age range; the 2025 post said 6 to 12 for that group only.
       text: "Координация, дисциплина и самообладание в активна и забавна среда. Попитайте ни по телефона за възрастта на детето.",
       linkSr: " за група Деца",
-      photo: { ...PHOTO.kids, alt: "Тийнейджър помага на дете при падане на татамито" },
+      photo: { ...PHOTO.kids, alt: "Детска група тренира в голямата светла зала" },
     },
     {
       kind: "adults",
       title: "Възрастни",
       text: "Сутрешни, вечерни и уикенд тренировки. Не са нужни опит и специална подготовка.",
       linkSr: " за група Възрастни",
-      photo: { ...PHOTO.adults, alt: "Хвърляне в хакама на татамито в залата на доджото" },
+      photo: { ...PHOTO.adults, alt: "Двама практикуващи упражняват хват за китка" },
     },
     {
       kind: "mixed",
@@ -152,14 +152,14 @@ const en: LandingCopy = {
       title: "Kids",
       text: "Coordination, discipline and self-control in an active and fun setting. Ask us by phone about your child’s age.",
       linkSr: " for the Kids group",
-      photo: { ...PHOTO.kids, alt: "A teenager helps a child with a fall on the tatami" },
+      photo: { ...PHOTO.kids, alt: "A kids’ group training in the large bright hall" },
     },
     {
       kind: "adults",
       title: "Adults",
       text: "Morning, evening and weekend classes. You need no experience and no special preparation.",
       linkSr: " for the Adults group",
-      photo: { ...PHOTO.adults, alt: "A throw in hakama on the tatami in the dojo hall" },
+      photo: { ...PHOTO.adults, alt: "Two people practising a wrist grab" },
     },
     {
       kind: "mixed",
