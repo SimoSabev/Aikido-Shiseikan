@@ -259,8 +259,12 @@ html:not(.js) .flt{display:none}
 .cred dt{color:var(--ink2);font-size:17px}
 .cred dd{font-size:19px;font-weight:600;line-height:1.35}
 .quote{color:var(--blue);font-size:clamp(21px,.6vw + 15px,25px);font-weight:500;line-height:1.45}
-.awa>.ph{grid-column:4/8;justify-self:end;align-self:start;width:100%;max-width:380px;min-height:0;aspect-ratio:759/900}
+.tch,.awa{align-items:center}
+.tch>.ph{min-height:0;aspect-ratio:1800/1198}
+.tch>.tx,.awa>.tx{align-self:center}
+.awa>.ph{grid-column:span 4/c-end;grid-row:1;justify-self:end;width:100%;max-width:380px;min-height:0;aspect-ratio:759/900}
 .awa>.ph img{object-position:45% 35%}
+.awa>.tx{grid-column:c-start/span 6;grid-row:1}
 /* aikido without competition: the quote across, the two paragraphs side by side beneath it */
 .bigq{grid-column:c-start/span 10;color:var(--blue);font-size:clamp(24px,1vw + 16px,32px);font-weight:500;line-height:1.4}
 .bigq p,.quote p{text-wrap:balance}
@@ -486,8 +490,9 @@ dialog p{padding-right:40px;font-size:19px}
   .hero-t,.split>.ph,.split>.tx,.split.rev>.ph,.split.rev>.tx,.news>.ph,.news>.tx,.where>.tx,.where>.ph,.fwrap,.aside,.faq>h2,.qs,.b-head,.band>.bgo,.crumb,.phead h1,.phead .lead,.hf,.bigq{grid-column:c-start/c-end;grid-row:auto}
   .sh>h2,.sh>.side{grid-column:1/-1}
   .split>.ph{min-height:0;aspect-ratio:3/2}
-  .awa>.ph{grid-column:c-start/span 6;justify-self:start}
-  .awa>.tx{grid-column:c-start/c-end}
+  .tch>.ph{aspect-ratio:1800/1198}
+  .awa>.ph{grid-column:c-start/span 6;grid-row:auto;justify-self:start}
+  .awa>.tx{grid-column:c-start/c-end;grid-row:auto}
   .band>.bgo{justify-content:flex-start}
   .faq>h2{padding-top:0}
   .cols2>p{grid-column:1/-1}
@@ -545,7 +550,8 @@ dialog p{padding-right:40px;font-size:19px}
   .steps h3,.steps.brief h3{margin-top:2px;font-size:20px}
   .steps+.go{margin-top:var(--s5)}
   .split>.ph{aspect-ratio:4/3}
-  .awa>.ph{grid-column:c-start/span 9;max-width:260px}
+  .tch>.ph{aspect-ratio:1800/1198}
+  .awa>.ph{grid-column:c-start/c-end;max-width:380px}
   .cred>div{grid-template-columns:1fr;gap:2px}
   .gls{margin-top:var(--s6)}
   .gls dl>div{grid-column:1/-1}
