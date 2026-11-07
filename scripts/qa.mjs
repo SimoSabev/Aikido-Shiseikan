@@ -5,8 +5,8 @@
  *   node scripts/qa.mjs [--base http://localhost:3100] [--skip-build] [--no-browser]
  *
  * Runs: tsc, eslint, build, verify-urls (97/97), avoid-ai-design detector,
- * then (via playwright-core + installed Chrome) horizontal overflow at 7 widths,
- * reduced-motion and no-JS visibility, console errors.
+ * the production headers (CSP, the admin answering 404), then (via playwright-core + installed
+ * Chrome) horizontal overflow at 7 widths, reduced-motion and no-JS visibility, console errors.
  * Without --base it starts its own `next start` on QA_PORT (default 3199) and stops it at the end;
  * with --base (or QA_BASE) it tests that server as given. Prints a PASS/FAIL table and exits
  * non-zero on any FAIL. A check that cannot run is SKIP, never silently PASS.
@@ -23,7 +23,27 @@ const ROOT = process.cwd();
 const QA_PORT = process.env.QA_PORT ?? "3199";
 let base = opt("--base", process.env.QA_BASE ?? `http://localhost:${QA_PORT}`).replace(/\/$/, "");
 const WIDTHS = [320, 375, 390, 768, 1024, 1440, 1920];
-const PAGES = ["/", "/програма", "/курс", "/free-training", "/новини", "/спонсори", "/сенсей", "/контакти", "/членове", "/en", "/en/сенсей", "/en/контакти", "/en/членове"];
+const PAGES = [
+  "/",
+  "/програма",
+  "/курс",
+  "/free-training",
+  "/новини",
+  "/post/семинар-в-гърция-7-10-11-2024-г", // a gallery
+  "/post/курс-за-начинаещи", // a video
+  "/спонсори",
+  "/сенсей",
+  "/контакти",
+  "/членове",
+  "/en",
+  "/en/free-training",
+  "/en/сенсей",
+  "/en/контакти",
+  "/en/членове",
+];
+/** Pages whose reveals must all show under reduced motion and without JS: the home page and the hall on /контакти. */
+const REVEAL_PAGES = ["/", "/контакти"];
+const REVEALS = ".rv, .rvl > *, .hv, .h-c";
 const results = [];
 const record = (name, status, detail = "") => results.push({ name, status, detail });
 
@@ -58,6 +78,27 @@ function loadPlaywright() {
   return null;
 }
 
+/** The production server's headers: the public CSP, and no admin without its secrets (both paths 404). */
+async function headerChecks() {
+  try {
+    const csp = (await fetch(`${base}/`, { signal: AbortSignal.timeout(8000) })).headers.get("content-security-policy") ?? "";
+    const missing = ["default-src 'self'", "script-src-attr 'none'"].filter((d) => !csp.includes(d));
+    record("CSP on GET / (default-src, script-src-attr)", missing.length ? "FAIL" : "PASS", !csp ? "no Content-Security-Policy header" : missing.length ? `missing ${missing.join(", ")}` : "");
+  } catch (e) {
+    record("CSP on GET / (default-src, script-src-attr)", "FAIL", String(e).slice(0, 80));
+  }
+  const admin = [];
+  for (const path of ["/keystatic", "/api/keystatic/x"]) {
+    try {
+      const res = await fetch(base + path, { redirect: "manual", signal: AbortSignal.timeout(8000) });
+      admin.push(`${path} ${res.status}`);
+    } catch (e) {
+      admin.push(`${path} ${String(e).slice(0, 40)}`);
+    }
+  }
+  record("admin 404 (/keystatic, /api/keystatic/x)", admin.every((a) => a.endsWith(" 404")) ? "PASS" : "FAIL", admin.join(", "));
+}
+
 async function browserChecks(pw) {
   const browser = await pw.chromium.launch({ channel: "chrome", headless: true });
   try {
@@ -88,30 +129,41 @@ async function browserChecks(pw) {
     record("no horizontal overflow (7 widths x pages)", overflow.length ? "FAIL" : "PASS", overflow.slice(0, 6).join(", "));
     record("no console errors or page errors", consoleErrors.length ? "FAIL" : "PASS", consoleErrors.slice(0, 3).join(" | "));
 
-    const hiddenCount = (page) =>
-      page.evaluate(() =>
-        [...document.querySelectorAll(".rv, .rvl > *")].filter((el) => Number(getComputedStyle(el).opacity) < 0.99 || getComputedStyle(el).clipPath.includes("100%")).length,
+    /** Reveal elements (and their images) still hidden: transparent, clipped away or scaled in. */
+    const hiddenOn = (page, path) =>
+      page.evaluate(
+        ([selector, at]) =>
+          [...document.querySelectorAll(selector)]
+            .filter((el) => Number(getComputedStyle(el).opacity) < 0.99 || getComputedStyle(el).clipPath.includes("100%"))
+            .map((el) => `${at} ${el.tagName.toLowerCase()}.${[...el.classList].join(".")}`),
+        [REVEALS, path],
       );
 
     const rm = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
     const rmPage = await rm.newPage();
-    await rmPage.goto(`${base}/`, { waitUntil: "load" });
-    await rmPage.evaluate(async () => {
-      for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
-        window.scrollTo(0, y);
-        await new Promise((r) => setTimeout(r, 60));
-      }
-    });
-    await rmPage.waitForTimeout(800);
-    const rmHidden = await hiddenCount(rmPage);
-    record("reduced-motion shows all content", rmHidden ? "FAIL" : "PASS", rmHidden ? `${rmHidden} reveal elements still hidden` : "");
+    const rmHidden = [];
+    for (const path of REVEAL_PAGES) {
+      await rmPage.goto(base + path, { waitUntil: "load" });
+      await rmPage.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 60));
+        }
+      });
+      await rmPage.waitForTimeout(800);
+      rmHidden.push(...(await hiddenOn(rmPage, path)));
+    }
+    record("reduced-motion shows all content (/, hall)", rmHidden.length ? "FAIL" : "PASS", rmHidden.length ? `${rmHidden.length} still hidden: ${rmHidden.slice(0, 3).join(", ")}` : "");
     await rm.close();
 
     const nojs = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
     const njPage = await nojs.newPage();
-    await njPage.goto(`${base}/`, { waitUntil: "load" });
-    const njHidden = await hiddenCount(njPage);
-    record("no-JS shows all content", njHidden ? "FAIL" : "PASS", njHidden ? `${njHidden} reveal elements hidden without JS` : "");
+    const njHidden = [];
+    for (const path of REVEAL_PAGES) {
+      await njPage.goto(base + path, { waitUntil: "load" });
+      njHidden.push(...(await hiddenOn(njPage, path)));
+    }
+    record("no-JS shows all content (/, hall)", njHidden.length ? "FAIL" : "PASS", njHidden.length ? `${njHidden.length} hidden: ${njHidden.slice(0, 3).join(", ")}` : "");
     await nojs.close();
   } finally {
     await browser.close();
@@ -136,8 +188,9 @@ try {
   }
 
   if (!(await reachable(base))) {
-    for (const name of ["verify-urls 97/97", "browser checks"]) record(name, "SKIP", "no server reachable");
+    for (const name of ["verify-urls 97/97", "production headers", "browser checks"]) record(name, "SKIP", "no server reachable");
   } else {
+    await headerChecks();
     step("verify-urls 97/97", "node", ["scripts/verify-urls.mjs", base], (ok, out) => ({
       pass: ok && /97\/97 OK/.test(out),
       detail: (out.match(/\d+\/\d+ OK/) ?? ["see output"])[0],

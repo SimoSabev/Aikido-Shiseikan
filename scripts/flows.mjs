@@ -101,8 +101,15 @@ async function noJsFlows(browser) {
 
   await fillForm(page);
   await page.locator('.bk select[name="slot"]').selectOption({ index: 1 });
-  await Promise.all([page.waitForURL(/\/free-training\?(sent=1#sent|error=(generic|rate|invalid)#error-(generic|rate|invalid))$/, { timeout: 10000 }), sendByKey(page)]);
-  check("no JS: a real post is redirected back to the form (generic error locally: no delivery)", true, decodeURIComponent(page.url().replace(base, "")));
+  const landing = /\/free-training\?(sent=1#sent|error=(generic|rate|invalid)#error-(generic|rate|invalid))$/;
+  let landed = false;
+  try {
+    await Promise.all([page.waitForURL(landing, { timeout: 10000 }), sendByKey(page)]);
+    landed = true;
+  } catch {
+    /* reported below, with the address it stopped on */
+  }
+  check("no JS: a real post is redirected back to the form (generic error locally: no delivery)", landed && landing.test(page.url()), decodeURIComponent(page.url().replace(base, "")));
 
   let body = "";
   await page.route("**/api/lead", (route) => {
@@ -211,8 +218,8 @@ try {
   check("choosing a class hides the group select, Премахни restores it", swapped && back && refocused === "slot" && removeLabel === "Премахни", `group carried "${kind}", focus ${refocused}, button "${removeLabel}"`);
   await gctx.close();
 
-  // Keyboard only.
-  const ctx = await browser.newContext(DESKTOP);
+  // Keyboard only (its own client address: the real post and the rate-limit burst below count against it).
+  const ctx = await browser.newContext({ ...DESKTOP, extraHTTPHeaders: { "x-real-ip": `${runIp}-kb` } });
   const page = await ctx.newPage();
   await page.goto(`${base}/free-training`, { waitUntil: "load" });
   await page.locator(".bk form").waitFor();
