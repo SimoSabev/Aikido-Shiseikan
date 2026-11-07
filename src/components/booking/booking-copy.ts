@@ -1,7 +1,7 @@
 import type { InputHTMLAttributes } from "react";
 import type { Locale } from "@/lib/site";
 
-export type FieldName = "firstName" | "phone" | "age" | "email";
+export type FieldName = "firstName" | "phone" | "age";
 
 interface FieldCopy {
   label: string;
@@ -11,109 +11,104 @@ interface FieldCopy {
 }
 
 interface BookingCopy {
-  groupLegend: string;
-  optional: string;
-  chosen: string;
   fields: Record<FieldName, FieldCopy>;
+  optional: string;
+  groupLabel: string;
+  slotLabel: string;
+  noPreference: string;
+  chosen: string;
+  clear: string;
   sending: string;
-  submitCourse: string;
-  orCall: string;
   noScript: string;
   // OWNER-CONFIRM (Q34): who calls back and how soon is not confirmed, so no person and no deadline are promised.
-  okTitle: (name: string) => string;
-  okText: (phone: string) => string;
+  okTitle: (phone: string) => string;
+  okText: string;
   okCall: string;
+  again: string;
   errors: Record<"rate" | "invalid" | "generic", string>;
   privacy: string;
   privacyLink: string;
 }
 
+/** BG from concept 25 (zapis.html), EN its mirror. Field names are the ones /api/lead reads. */
 const bg: BookingCopy = {
-  groupLegend: "За коя група",
-  optional: "по желание",
-  chosen: "Избран час:",
   fields: {
     firstName: {
       label: "Име",
-      error: "Напишете име, за да знаем кого търсим.",
-      input: { type: "text", autoComplete: "name", autoCapitalize: "words", maxLength: 80 },
+      error: "Напишете име.",
+      input: { type: "text", autoComplete: "name", autoCapitalize: "words", spellCheck: false, enterKeyHint: "next", maxLength: 80 },
     },
     phone: {
       label: "Телефон",
-      hint: "Ще ви се обадим на него.",
-      error: "Проверете телефона, например 0888 123 456.",
-      input: { type: "tel", autoComplete: "tel", inputMode: "tel", maxLength: 30 },
+      error: "Напишете български номер, например 0888 123 456 или +359 888 123 456.",
+      input: { type: "tel", autoComplete: "tel", inputMode: "tel", enterKeyHint: "next", placeholder: "0888 123 456", maxLength: 30 },
     },
     age: {
       label: "Възраст",
-      hint: "На детето или вашата.",
-      error: "Напишете възраст с цифри, например 8 или 35.",
-      input: { type: "text", inputMode: "numeric", maxLength: 2, autoComplete: "off", enterKeyHint: "send" },
-    },
-    email: {
-      label: "Имейл",
-      error: "Проверете имейла, например ime@primer.bg.",
-      input: { type: "email", autoComplete: "email", maxLength: 120 },
+      hint: "на човека, който ще тренира",
+      error: "Напишете възраст от 3 до 99.",
+      input: { type: "text", inputMode: "numeric", pattern: "[0-9]*", maxLength: 2, autoComplete: "off", enterKeyHint: "done" },
     },
   },
+  optional: "(по избор)",
+  groupLabel: "Група",
+  slotLabel: "Час",
+  noPreference: "Без предпочитание",
+  chosen: "Избран час:",
+  clear: "Махни",
   sending: "Изпращане…",
-  submitCourse: "Запиши се за курса",
-  orCall: "или се обадете:",
   noScript: "Формулярът работи с JavaScript. Обадете ни се на",
-  okTitle: (name) => (name ? `Благодарим, ${name}. Заявката е изпратена.` : "Благодарим. Заявката е изпратена."),
-  okText: (phone) => (phone ? `Ще ви се обадим на ${phone}, за да изберем ден за първата ви тренировка.` : "Ще ви се обадим, за да изберем ден за първата ви тренировка."),
+  okTitle: (phone) => `Благодарим! Ще ви се обадим на ${phone}.`,
+  okText: "Ще се видим на татамито!",
   okCall: "Ако предпочитате, обадете се вие:",
+  again: "Нова заявка",
   errors: {
     rate: "Изпратихте няколко заявки подред. Опитайте пак след минута или ни се обадете:",
     invalid: "Проверете името и телефона и опитайте отново. Или ни се обадете:",
     generic: "Заявката не се изпрати. Опитайте отново или ни се обадете:",
   },
-  privacy: "Използваме данните само за да се свържем с вас.",
-  privacyLink: "Политика за поверителност",
+  privacy: "Използваме името и телефона само за да ви се обадим.",
+  privacyLink: "Поверителност",
 };
 
 const en: BookingCopy = {
-  groupLegend: "Which group",
-  optional: "optional",
-  chosen: "Chosen class:",
   fields: {
     firstName: {
       label: "Name",
-      error: "Please write a name so we know whom to ask for.",
-      input: { type: "text", autoComplete: "name", autoCapitalize: "words", maxLength: 80 },
+      error: "Please write a name.",
+      input: { type: "text", autoComplete: "name", autoCapitalize: "words", spellCheck: false, enterKeyHint: "next", maxLength: 80 },
     },
     phone: {
       label: "Phone",
-      hint: "We will call you on it.",
-      error: "Please check the phone number, for example 0888 123 456.",
-      input: { type: "tel", autoComplete: "tel", inputMode: "tel", maxLength: 30 },
+      error: "Please write a Bulgarian number, for example 0888 123 456 or +359 888 123 456.",
+      input: { type: "tel", autoComplete: "tel", inputMode: "tel", enterKeyHint: "next", placeholder: "0888 123 456", maxLength: 30 },
     },
     age: {
       label: "Age",
-      hint: "The child’s or yours.",
-      error: "Please write the age in numbers, for example 8 or 35.",
-      input: { type: "text", inputMode: "numeric", maxLength: 2, autoComplete: "off", enterKeyHint: "send" },
-    },
-    email: {
-      label: "Email",
-      error: "Please check the email, for example name@example.com.",
-      input: { type: "email", autoComplete: "email", maxLength: 120 },
+      hint: "of the person who will train",
+      error: "Please write an age from 3 to 99.",
+      input: { type: "text", inputMode: "numeric", pattern: "[0-9]*", maxLength: 2, autoComplete: "off", enterKeyHint: "done" },
     },
   },
+  optional: "(optional)",
+  groupLabel: "Group",
+  slotLabel: "Class",
+  noPreference: "No preference",
+  chosen: "Chosen class:",
+  clear: "Clear",
   sending: "Sending…",
-  submitCourse: "Sign up for the course",
-  orCall: "or call:",
   noScript: "The form needs JavaScript. Please call us on",
-  okTitle: (name) => (name ? `Thank you, ${name}. Your request is sent.` : "Thank you. Your request is sent."),
-  okText: (phone) => (phone ? `We will call you on ${phone} to choose a day for your first class.` : "We will call you to choose a day for your first class."),
+  okTitle: (phone) => `Thank you! We will call you on ${phone}.`,
+  okText: "See you on the tatami!",
   okCall: "If you prefer, call us:",
+  again: "New request",
   errors: {
     rate: "You sent several requests in a row. Please try again in a minute, or call us:",
     invalid: "Please check your name and phone number and try again. Or call us:",
     generic: "The request was not sent. Please try again, or call us:",
   },
-  privacy: "We use your details only to contact you.",
-  privacyLink: "Privacy policy",
+  privacy: "We use your name and phone only to call you back.",
+  privacyLink: "Privacy",
 };
 
 export const bookingCopy: Record<Locale, BookingCopy> = { bg, en };

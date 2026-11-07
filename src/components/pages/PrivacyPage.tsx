@@ -1,59 +1,30 @@
 import { Fragment } from "react";
-import { PageHero } from "@/components/PageHero";
+import { PageHead } from "@/components/v25/PageHead";
+import { privacyCopy } from "@/content/free-training";
+import { pageHeads } from "@/content/heads";
 import type { Locale } from "@/lib/site";
 import { dojo } from "@/lib/site";
 
 type Props = { locale: Locale };
 
 /**
- * NEW page: Wix linked /privacy-policy but served a 404. Required (GDPR) because
- * the forms collect names, phone numbers, ages and emails. Review with the dojo.
- * The site itself sets no cookies; the Google Maps embed in the footer is disclosed below. Nothing about analytics.
- * OWNER-CONFIRM (dojo/policies.md): the 12-month retention period is migration copy.
+ * NEW page: Wix linked /privacy-policy but served a 404. Required (GDPR) because the form collects
+ * names, phone numbers and ages. The site itself sets no cookies; the Google Maps embed is
+ * disclosed. A plain reading page: the free-class head, then the policy in one text column.
  */
-const copy = {
-  bg: {
-    title: "Политика за поверителност",
-    updated: "Последна актуализация: октомври 2026 г.",
-    sections: [
-      ["Кой обработва данните", `Шисейкан Айкидо Доджо, Варна. Контакт: ${dojo.email}, ${dojo.phone}.`],
-      ["Какви данни събираме", "Име, фамилия, телефон, имейл и възраст, само когато ги изпратите чрез формулярите за записване."],
-      ["За какво ги използваме", "Единствено за да се свържем с вас относно тренировки, групи и курсове. Не изпращаме реклами и не продаваме данни."],
-      ["Колко време ги пазим", "До 12 месеца след последния контакт, освен ако не станете член на клуба."],
-      ["Вашите права", "Можете да поискате достъп, корекция или изтриване на данните си по всяко време на посочения имейл. Имате право на жалба до Комисията за защита на личните данни."],
-      ["Бисквитки и карта", "Самият сайт не задава бисквитки. Картата на Google Maps във футъра се зарежда от Google: при зареждането Google получава вашия IP адрес и може да запише свои бисквитки. Тя не ни изпраща данни за вас."],
-    ],
-  },
-  en: {
-    title: "Privacy policy",
-    updated: "Last updated: October 2026",
-    sections: [
-      ["Who processes the data", `Shiseikan Aikido Dojo, Varna. Contact: ${dojo.email}, ${dojo.phone}.`],
-      ["What we collect", "First name, last name, phone, email and age, only when you send them through the sign-up forms."],
-      ["Why we use it", "Only to contact you about classes, groups and courses. We do not send advertising or sell data."],
-      ["How long we keep it", "Up to 12 months after our last contact, unless you become a club member."],
-      ["Your rights", "You may request access, correction or deletion of your data at any time via the email above, and you may complain to the Bulgarian Commission for Personal Data Protection."],
-      ["Cookies and map", "This website itself does not set cookies. The Google Maps map in the footer is loaded from Google: when it loads, Google receives your IP address and may set its own cookies. It does not send us any data about you."],
-    ],
-  },
-} as const;
-
-/** A plain reading page: a type-only head, then the policy in the prose layout with a hairline over each heading. */
 export function PrivacyPage({ locale }: Props) {
-  const c = copy[locale];
+  const c = privacyCopy(locale, dojo);
   return (
     <>
-      <PageHero title={c.title} lead={c.updated} />
-      <section className="pb-[var(--major)]" aria-label={c.title}>
-        <div className="container-x">
-          <div className="prose-shiseikan prose-ruled">
-            {c.sections.map(([h, p]) => (
-              <Fragment key={h}>
-                <h2>{h}</h2>
-                <p className="text-ink-soft">{p}</p>
-              </Fragment>
-            ))}
-          </div>
+      <PageHead locale={locale} title={c.title} image={pageHeads.zapis} crumbs={[{ label: c.crumb }]} lead={c.updated} />
+      <section className="sec bl priv" aria-label={c.title}>
+        <div className="ptx">
+          {c.sections.map(([h, p]) => (
+            <Fragment key={h}>
+              <h2>{h}</h2>
+              <p>{p}</p>
+            </Fragment>
+          ))}
         </div>
       </section>
     </>

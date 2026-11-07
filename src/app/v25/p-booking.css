@@ -1,1 +1,38 @@
-/* v25 page styles: free-training form page and privacy page. Owned by one phase-2 port agent. */
+/* v25 page styles: free-training form page and privacy page. Owned by one phase-2 port agent.
+   The concept form itself (.bk, .field, .chosen, .done) is in booking.css; this adds what production needs */
+
+/* the head's wave runs into the soft blue of the form below it */
+.phead.zh{--next:var(--tint2)}
+
+/* the form: the bot trap, the server's answer, the thank-you */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nowrap{white-space:nowrap}
+.bk .nsph a{color:var(--blue)}
+.falert{grid-column:1/-1;padding:16px 20px 16px 24px;border-radius:var(--rc);background:#fdf1f0;box-shadow:inset 5px 0 0 var(--err);color:var(--ink);font-size:17px;font-weight:500;line-height:1.5}
+.falert a,.done .cn a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.falert:focus,.done:focus{outline:none}
+/* the soft button would vanish on the soft blue: white here */
+.done .btn-soft{background:#fff}
+.done .btn-soft:hover{background:var(--line)}
+.bk .fpriv .lnb{font-size:16px}
+.chosen button:focus-visible{outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .falert{animation:fa .35s var(--eo) backwards}
+  .done{animation:fd .7s var(--eo) backwards}
+  @keyframes fa{from{opacity:0}}
+  @keyframes fd{from{opacity:0;transform:translateY(20px)}}
+}
+
+/* privacy: one readable column under the head, a hairline over each heading */
+.ptx{grid-column:c-start/span 8;max-width:44em;font-size:19px;line-height:1.7}
+.ptx h2{margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--line);font-size:26px;line-height:1.25}
+.ptx h2:first-child{margin-top:0}
+.ptx p{margin-top:12px;color:var(--ink2)}
+
+@media (max-width:900px){
+  .ptx{grid-column:c-start/c-end}
+}
+@media (max-width:760px){
+  .ptx{font-size:18px}
+  .ptx h2{margin-top:var(--s4);font-size:22px}
+}

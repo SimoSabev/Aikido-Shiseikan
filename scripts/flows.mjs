@@ -5,7 +5,8 @@
  *   node scripts/flows.mjs [--base http://localhost:3105]
  *
  * 1. ?slot= from the hero's next-class fact and from the week, at 1440 and 390: the form shows the
- *    chosen class and preselects its group.
+ *    chosen class (.chosen) and preselects the class and its group in the selects. ?group= alone
+ *    preselects the group.
  * 2. Keyboard only on /free-training: tab order, empty submit shows errors and focuses the first,
  *    a filled submit shows the server outcome (502 without delivery = the generic error with the phone).
  * 3. The API rate limit answers 429.
@@ -31,11 +32,11 @@ async function slotFlow(browser, label, ctxOpts, selector) {
   const href = await link.getAttribute("href");
   await link.click();
   await page.waitForURL(/\/free-training\?slot=/, { timeout: 8000 });
-  await page.locator(".bf-chosen").waitFor({ timeout: 8000 });
-  const chosen = await page.locator(".bf-chosen").innerText();
-  const checked = await page.locator('.bf-choice input[name="group"]:checked').count();
-  const hidden = await page.locator('input[type="hidden"][name="slot"]').getAttribute("value");
-  check(`?slot= from ${label}`, checked === 1 && hidden && href.includes(encodeURIComponent(hidden)), `${decodeURIComponent(href)} -> "${chosen.replace(/\s+/g, " ")}"`);
+  await page.locator(".bk .chosen:not([hidden])").waitFor({ timeout: 8000 });
+  const chosen = await page.locator(".bk .chosen").innerText();
+  const group = await page.locator('.bk select[name="group"]').inputValue();
+  const slot = await page.locator('.bk select[name="slot"]').inputValue();
+  check(`?slot= from ${label}`, group && slot && href.includes(encodeURIComponent(slot)), `${decodeURIComponent(href)} -> "${chosen.replace(/\s+/g, " ")}", group ${group}`);
   await ctx.close();
 }
 
@@ -46,12 +47,20 @@ try {
   await slotFlow(browser, "next-class fact (390)", PHONE, '.facts a[href*="slot="]');
   await slotFlow(browser, "week (390)", PHONE, ".week .cls");
 
+  // ?group= alone.
+  const gctx = await browser.newContext(DESKTOP);
+  const gpage = await gctx.newPage();
+  await gpage.goto(`${base}/free-training?group=kids`, { waitUntil: "load" });
+  await gpage.waitForFunction(() => document.querySelector('.bk select[name="group"]')?.value === "kids", null, { timeout: 8000 }).catch(() => {});
+  check("?group=kids preselects the group", (await gpage.locator('.bk select[name="group"]').inputValue()) === "kids");
+  await gctx.close();
+
   // Keyboard only.
   const ctx = await browser.newContext(DESKTOP);
   const page = await ctx.newPage();
   await page.goto(`${base}/free-training`, { waitUntil: "load" });
-  await page.locator(".bf").waitFor();
-  await page.locator('.bf input[name="group"]').first().focus();
+  await page.locator(".bk form").waitFor();
+  await page.locator('.bk input[name="firstName"]').focus();
   const order = [];
   for (let i = 0; i < 8; i++) {
     order.push(await page.evaluate(() => {
@@ -60,13 +69,13 @@ try {
     }));
     await page.keyboard.press("Tab");
   }
-  const expected = ["group", "firstName", "phone", "age"];
-  check("tab order: group, name, phone, age, then send", expected.every((n, i) => order[i] === n) && /Запиши/.test(order[4] ?? ""), order.join(" > "));
+  const expected = ["firstName", "phone", "age", "group", "slot"];
+  check("tab order: name, phone, age, group, class, then send", expected.every((n, i) => order[i] === n) && /Запиши/.test(order[5] ?? ""), order.join(" > "));
 
-  await page.locator('.bf input[name="firstName"]').focus();
+  await page.locator('.bk input[name="firstName"]').focus();
   await page.keyboard.press("Enter");
   await page.waitForTimeout(300);
-  const errors = await page.locator(".bf-error").count();
+  const errors = await page.locator(".bk .err").count();
   const focused = await page.evaluate(() => document.activeElement?.getAttribute("name"));
   check("empty submit shows inline errors and focuses the first", errors === 3 && focused === "firstName", `${errors} errors, focus on ${focused}`);
 
@@ -74,16 +83,16 @@ try {
   await page.keyboard.press("Tab");
   await page.keyboard.type("12");
   await page.keyboard.press("Tab");
-  const phoneError = await page.locator('.bf-field:has(input[name="phone"]) .bf-error').count();
+  const phoneError = await page.locator('.bk .field:has(input[name="phone"]) .err').count();
   check("wrong phone is flagged when the field is left", phoneError === 1);
-  await page.locator('.bf input[name="phone"]').fill("0888 123 456");
-  await page.locator('.bf input[name="age"]').focus();
+  await page.locator('.bk input[name="phone"]').fill("0888 123 456");
+  await page.locator('.bk input[name="age"]').focus();
   await page.keyboard.type("8");
   await page.keyboard.press("Enter");
-  const outcome = page.locator('.bf-alert, [role="status"].bf-done');
+  const outcome = page.locator('.bk .falert, .bk [role="status"].done');
   await outcome.first().waitFor({ timeout: 10000 });
   const text = await outcome.first().innerText();
-  const outcomeFocused = await page.evaluate(() => document.activeElement?.classList.contains("bf-alert") || document.activeElement?.classList.contains("bf-done"));
+  const outcomeFocused = await page.evaluate(() => document.activeElement?.classList.contains("falert") || document.activeElement?.classList.contains("done"));
   check("filled submit shows an outcome with the phone, focused", /888 005561/.test(text) && outcomeFocused, text.replace(/\s+/g, " ").slice(0, 110));
 
   // Rate limit (per instance, 5 requests per 10 minutes).

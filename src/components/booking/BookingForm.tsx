@@ -1,33 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
-import { CheckCircle, Phone } from "@phosphor-icons/react/dist/ssr";
-import type { ClassKind } from "@/content/schedule";
-import { kindOf, slotById, slotId } from "@/content/schedule";
+import { slotById } from "@/content/schedule";
 import type { Locale } from "@/lib/site";
 import { dojo, localePath } from "@/lib/site";
 import { t } from "@/lib/i18n";
 import { bookingCopy, type FieldName } from "./booking-copy";
+import { BookingDone } from "./BookingDone";
+import { ClassPicker, readGroupParam } from "./ClassPicker";
+import { check, normalisePhone } from "./checks";
 
-export type BookingKind = "free-training" | "course";
+type Props = { locale: Locale };
 
-type Props = { locale: Locale; kind: BookingKind };
-
-type Values = Partial<Record<FieldName | "group", string>>;
 type ErrorKind = "rate" | "invalid" | "generic";
-type State = { status: "idle" | "ok" | "error"; error?: ErrorKind; values?: Values; attempt?: number };
+type Status = { name: "idle" | "sending" | "ok" | "error"; error?: ErrorKind; phone?: string; attempt: number };
 
-/** The order in which a visitor thinks about it: children first, then adults, then the shared Sunday class. */
-const GROUPS: readonly ClassKind[] = ["kids", "adults", "morning", "mixed"];
-const PHONE = /^[+\d][\d\s()-]{5,}$/;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const FIELDS: readonly FieldName[] = ["firstName", "phone", "age"];
 
-/** ?slot=3-20:00 from the hero rows and the timetable, read after hydration without a mismatch. */
+/** ?slot=3-20:00 and ?group=kids from the week, the next-class row and the group cards, read after hydration. */
 const noopSubscribe = () => () => {};
-const readSlotParam = () => new URLSearchParams(window.location.search).get("slot") ?? "";
-const serverSlotParam = () => "";
+const readSearch = () => window.location.search;
+const serverSearch = () => "";
 
 function errorKind(status: number): ErrorKind {
   if (status === 429) return "rate";
@@ -35,208 +30,155 @@ function errorKind(status: number): ErrorKind {
   return "generic";
 }
 
-/** One rule per field; the message comes from the copy so BG and EN stay mirrored. */
-function check(name: FieldName, value: string): boolean {
-  const v = value.trim();
-  if (name === "firstName") return v.length > 0;
-  if (name === "phone") return PHONE.test(v);
-  if (name === "age") return /^\d{1,2}$/.test(v) && Number(v) >= 3;
-  if (name === "email") return EMAIL.test(v);
-  return true;
-}
-
 /**
- * The booking form. Few, large fields: name, phone, age and (optionally) the group, with the class
- * from ?slot= already chosen. Errors are checked when a field is left and again on sending, shown
- * under the field and announced; the server answer becomes a success, error or rate-limit message,
- * always with the phone number as the other way in. Styled through the bf-* classes.
+ * The free-class form (concept 25 `.bk form`): name, phone, age, then the group and the class,
+ * both optional, with the chosen class shown in its kind's colour. Each field is checked when it
+ * is left and again on sending; the first bad one takes the focus. The request goes to /api/lead;
+ * its answer becomes the thank-you (which takes the focus) or an alert with the phone number.
  */
-export function BookingForm({ locale, kind }: Props) {
+export function BookingForm({ locale }: Props) {
   const c = bookingCopy[locale];
   const d = t(locale);
   const uid = useId();
-  const statusRef = useRef<HTMLDivElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
   const alertRef = useRef<HTMLParagraphElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const focusNameNext = useRef(false);
   const [errors, setErrors] = useState<Partial<Record<FieldName, boolean>>>({});
-  const fields: readonly FieldName[] = kind === "course" ? ["firstName", "phone", "email"] : ["firstName", "phone", "age"];
+  const [status, setStatus] = useState<Status>({ name: "idle", attempt: 0 });
+  const [formKey, setFormKey] = useState(0);
 
-  const slotParam = useSyncExternalStore(noopSubscribe, readSlotParam, serverSlotParam);
-  const chosen = kind === "free-training" ? slotById(slotParam) : undefined;
-  const [group, setGroup] = useState<string | undefined>(undefined);
-  const activeGroup = group ?? (chosen ? kindOf(chosen) : "");
+  const search = useSyncExternalStore(noopSubscribe, readSearch, serverSearch);
+  const params = new URLSearchParams(search);
+  const fromSlot = slotById(params.get("slot") ?? "");
+  const fromGroup = readGroupParam(params.get("group"));
 
-  const [state, formAction, isPending] = useActionState<State, FormData>(async (prev, formData) => {
-    const attempt = (prev.attempt ?? 0) + 1;
-    const values = Object.fromEntries([...fields, "group"].map((k) => [k, String(formData.get(k) ?? "")])) as Values;
-    try {
-      formData.set("kind", kind);
-      formData.set("locale", locale);
-      const res = await fetch("/api/lead", { method: "POST", body: formData });
-      if (!res.ok) return { status: "error", error: errorKind(res.status), values, attempt };
-      return { status: "ok", values, attempt };
-    } catch {
-      return { status: "error", error: "generic", values, attempt };
-    }
-  }, { status: "idle" });
-
-  // Move focus to the outcome so it is seen and announced, not left under the fixed mobile bar.
+  // Move focus to the outcome so it is seen and announced, not left under the fixed phone bar.
   useEffect(() => {
-    const target = state.status === "ok" ? statusRef.current : state.status === "error" ? alertRef.current : null;
+    const target = status.name === "ok" ? doneRef.current : status.name === "error" ? alertRef.current : null;
     if (!target) return;
     target.focus({ preventScroll: true });
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     target.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
-  }, [state.status, state.attempt]);
+  }, [status.name, status.attempt]);
 
-  const v = state.values ?? {};
+  useEffect(() => {
+    if (status.name !== "idle" || !focusNameNext.current) return;
+    focusNameNext.current = false;
+    nameRef.current?.focus();
+  }, [status.name, formKey]);
 
-  if (state.status === "ok") {
-    return (
-      <div ref={statusRef} role="status" tabIndex={-1} className="bf-done enter-up outline-none">
-        <CheckCircle size={44} weight="light" aria-hidden className="bf-done-icon" />
-        <p className="bf-done-title">{c.okTitle(v.firstName ?? "")}</p>
-        <p className="bf-done-text">{c.okText(v.phone ?? "")}</p>
-        <p className="bf-done-text">
-          {c.okCall}{" "}
-          <a href={dojo.phoneHref} className="bf-link whitespace-nowrap">
-            {dojo.phone}
-          </a>
-        </p>
-      </div>
-    );
+  if (status.name === "ok") {
+    const again = () => {
+      focusNameNext.current = true;
+      setErrors({});
+      setFormKey((k) => k + 1);
+      setStatus((s) => ({ name: "idle", attempt: s.attempt }));
+    };
+    return <BookingDone ref={doneRef} locale={locale} phone={status.phone ?? ""} onAgain={again} />;
   }
 
-  const onBlur = (name: FieldName) => (e: { currentTarget: HTMLInputElement }) => {
-    const value = e.currentTarget.value;
-    // Only judge a field once something was typed, or when it was already marked.
-    if (value || errors[name]) setErrors((prev) => ({ ...prev, [name]: !check(name, value) }));
-  };
+  const judge = (name: FieldName, value: string) => setErrors((prev) => ({ ...prev, [name]: !check(name, value) }));
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status.name === "sending") return;
     const form = e.currentTarget;
-    const next = Object.fromEntries(fields.map((name) => [name, !check(name, String(new FormData(form).get(name) ?? ""))]));
+    const data = new FormData(form);
+    const next = Object.fromEntries(FIELDS.map((name) => [name, !check(name, String(data.get(name) ?? ""))]));
     setErrors(next);
-    const first = fields.find((name) => next[name]);
+    const first = FIELDS.find((name) => next[name]);
     if (first) {
-      e.preventDefault();
       form.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    const phone = String(data.get("phone") ?? "").trim();
+    data.set("phone", normalisePhone(phone));
+    data.set("kind", "free-training");
+    data.set("locale", locale);
+    const attempt = status.attempt + 1;
+    setStatus({ name: "sending", attempt: status.attempt });
+    try {
+      const res = await fetch("/api/lead", { method: "POST", body: data });
+      setStatus(res.ok ? { name: "ok", phone, attempt } : { name: "error", error: errorKind(res.status), attempt });
+    } catch {
+      setStatus({ name: "error", error: "generic", attempt });
     }
   };
 
   const fieldId = (name: string) => `${uid}-${name}`;
-  const keepSlot = chosen && (!activeGroup || activeGroup === kindOf(chosen));
+  const isSending = status.name === "sending";
 
   return (
-    <form action={formAction} onSubmit={onSubmit} noValidate className="bf">
+    <>
       <noscript>
-        <p className="bf-note">
-          {c.noScript}{" "}
-          <a href={dojo.phoneHref} className="bf-link">
-            {dojo.phone}
-          </a>
+        <p className="nsph">
+          {c.noScript} <a href={dojo.phoneHref}>{dojo.phone}</a>
         </p>
       </noscript>
-
-      {kind === "free-training" && (
-        <fieldset className="bf-group">
-          <legend className="bf-label">
-            {c.groupLegend} <span className="bf-optional">({c.optional})</span>
-          </legend>
-          {keepSlot && chosen && (
-            <p className="bf-chosen">
-              {c.chosen}{" "}
-              <strong>
-                {d.days[chosen.day]}, {chosen.start}
-              </strong>
-              <input type="hidden" name="slot" value={slotId(chosen)} />
-            </p>
-          )}
-          <div className="bf-choices">
-            {GROUPS.map((k) => (
-              <label key={k} className="bf-choice" data-kind={k}>
-                <input type="radio" name="group" value={k} checked={activeGroup === k} onChange={() => setGroup(k)} />
-                <span className="bf-choice-body">
-                  <span className="bf-choice-title">{d.kinds[k].label}</span>
-                  {d.kinds[k].note && <span className="bf-choice-note">{d.kinds[k].note}</span>}
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
-
-      <div className="bf-fields">
-        {fields.map((name) => {
+      <form key={formKey} onSubmit={onSubmit} noValidate aria-labelledby="h1">
+        {FIELDS.map((name) => {
           const f = c.fields[name];
-          const invalid = Boolean(errors[name]);
+          const isBad = Boolean(errors[name]);
           const id = fieldId(name);
+          const describedBy = [f.hint && `${id}-hint`, isBad && `${id}-err`].filter(Boolean).join(" ");
           return (
-            <div key={name} className="bf-field" data-invalid={invalid || undefined}>
-              <label htmlFor={id} className="bf-label">
-                {f.label}
-              </label>
+            <div key={name} className={`field${name === "firstName" ? " w" : ""}${isBad ? " bad" : ""}`}>
+              <label htmlFor={id}>{f.label}</label>
+              <input
+                ref={name === "firstName" ? nameRef : undefined}
+                id={id}
+                name={name}
+                required
+                aria-invalid={isBad || undefined}
+                aria-describedby={describedBy || undefined}
+                onBlur={(e) => e.currentTarget.value !== "" && judge(name, e.currentTarget.value)}
+                onInput={(e) => isBad && judge(name, e.currentTarget.value)}
+                {...f.input}
+              />
               {f.hint && (
-                <p id={`${id}-hint`} className="bf-hint">
+                <p className="hint" id={`${id}-hint`}>
                   {f.hint}
                 </p>
               )}
-              <input
-                id={id}
-                name={name}
-                defaultValue={v[name]}
-                required
-                aria-invalid={invalid || undefined}
-                aria-describedby={[f.hint && `${id}-hint`, invalid && `${id}-err`].filter(Boolean).join(" ") || undefined}
-                onBlur={onBlur(name)}
-                onInput={() => invalid && setErrors((prev) => ({ ...prev, [name]: false }))}
-                className="bf-input"
-                {...f.input}
-              />
-              {invalid && (
-                <p id={`${id}-err`} className="bf-error enter-fade">
+              {isBad && (
+                <p className="err" id={`${id}-err`}>
                   {f.error}
                 </p>
               )}
             </div>
           );
         })}
-      </div>
 
-      {/* Honeypot: hidden from people, tempting for bots. */}
-      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label>
-          Leave this field empty
-          <input name="hp_extra_field" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" />
-        </label>
-      </div>
+        <ClassPicker key={search} locale={locale} idPrefix={uid} fromSlot={fromSlot} fromGroup={fromGroup} />
 
-      {state.status === "error" && (
-        <p ref={alertRef} role="alert" tabIndex={-1} className="bf-alert enter-fade outline-none">
-          {c.errors[state.error ?? "generic"]}{" "}
-          <a href={dojo.phoneHref} className="bf-link whitespace-nowrap">
-            {dojo.phone}
-          </a>
-        </p>
-      )}
+        {/* Honeypot: hidden from people, tempting for bots. */}
+        <div aria-hidden="true" className="hp">
+          <label>
+            Leave this field empty
+            <input name="hp_extra_field" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" />
+          </label>
+        </div>
 
-      <div className="bf-actions">
-        <button type="submit" disabled={isPending} aria-busy={isPending || undefined} className="btn btn-lg bf-submit">
-          {isPending ? c.sending : kind === "free-training" ? d.cta.freeClass : c.submitCourse}
+        {status.name === "error" && (
+          <p ref={alertRef} role="alert" tabIndex={-1} className="falert">
+            {c.errors[status.error ?? "generic"]}{" "}
+            <a href={dojo.phoneHref} className="nowrap">
+              {dojo.phone}
+            </a>
+          </p>
+        )}
+
+        <button className={`btn btn-blue${isSending ? " busy" : ""}`} type="submit" aria-busy={isSending || undefined}>
+          {isSending ? c.sending : d.cta.freeClass}
         </button>
-        <a href={dojo.phoneHref} className="bf-call">
-          <Phone size={20} weight="light" aria-hidden />
-          <span>
-            {c.orCall} <span className="whitespace-nowrap font-semibold">{dojo.phone}</span>
-          </span>
-        </a>
-      </div>
-
-      <p className="bf-privacy">
-        {c.privacy}{" "}
-        <Link href={localePath(locale, "/privacy-policy")} className="bf-link">
-          {c.privacyLink}
-        </Link>
-      </p>
-    </form>
+        <p className="fpriv">
+          {c.privacy}{" "}
+          <Link className="lnb" href={localePath(locale, "/privacy-policy")}>
+            {c.privacyLink}
+          </Link>
+        </p>
+      </form>
+    </>
   );
 }
