@@ -18,6 +18,6 @@ export const partners: readonly Partner[] = [
   { name: "Enterpryze Consulting", href: "https://enterpryzeconsulting.com/", logo: "enterpryze-consulting", width: 640, height: 349 },
   { name: "ПИАР Петров Строй", href: "https://www.facebook.com/prpetrovstroy/", logo: "pr-petrov-stroy", width: 640, height: 348 },
   { name: "Brevco", href: "https://brevcoservices.com/", logo: "brevco", width: 640, height: 279 },
-  { name: "Fly Ticket", href: "http://www.fly-ticket.com", logo: "fly-ticket", width: 357, height: 234 },
+  { name: "Fly Ticket", href: "https://www.fly-ticket.com", logo: "fly-ticket", width: 357, height: 234 },
   { name: "Click & Rent", href: "https://clickandrent.bg/", logo: "click-and-rent", width: 640, height: 342 },
 ];
