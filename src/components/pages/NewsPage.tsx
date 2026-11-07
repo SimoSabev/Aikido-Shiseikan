@@ -13,15 +13,6 @@ type Props = { locale: Locale; category?: string };
 
 const CATEGORY_PATH = "/новини/categories/seminari";
 
-/** The concept's document mark for the post count (not in the shared Icon set). */
-function DocIcon() {
-  return (
-    <svg className="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16h5" />
-    </svg>
-  );
-}
-
 /**
  * /новини and /новини/categories/seminari (concept 25 novini.html): the page head with the date
  * of the latest post and the count, then the latest post on a soft plane and the rest as rows.
@@ -46,7 +37,7 @@ export function NewsPage({ locale, category }: Props) {
         </li>
       )}
       <li>
-        <DocIcon />
+        <Icon name="doc" />
         <span>{c.count(posts.length)}</span>
       </li>
       {otherPath && (
@@ -67,7 +58,7 @@ export function NewsPage({ locale, category }: Props) {
         crumbs={crumbs}
         lead={category ? c.catLead : c.lead}
         facts={facts}
-        className={latest ? "nfh" : undefined}
+        next={latest ? "var(--tint)" : undefined}
       />
       <NewsList locale={locale} posts={posts} />
     </>

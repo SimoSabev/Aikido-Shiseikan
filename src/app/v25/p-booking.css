@@ -1,9 +1,6 @@
 /* v25 page styles: free-training form page and privacy page. Owned by one phase-2 port agent.
    The concept form itself (.bk, .field, .chosen, .done) is in booking.css; this adds what production needs */
 
-/* the head's wave runs into the soft blue of the form below it */
-.phead.zh{--next:var(--tint2)}
-
 /* the form: the bot trap, the server's answer, the thank-you */
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .nowrap{white-space:nowrap}

@@ -28,6 +28,8 @@ type Props = {
   go?: ReactNode;
   /** faint flowing water (観世水) above the wave, as on the Sensei page */
   hasFlowingWater?: boolean;
+  /** the colour the wave runs into, when the section below is not white, e.g. "var(--tint2)" */
+  next?: string;
   /** extra classes on the section, e.g. "pp" for a post */
   className?: string;
 };
@@ -40,13 +42,14 @@ const PATH_LABEL = { bg: "Пътека", en: "Breadcrumb" } as const;
  * the path home, the title word by word out of its mask, one line, one row of facts, the soft wave.
  * The page's only <h1> has id "h1" and labels the section.
  */
-export function PageHead({ locale, title, image, crumbs, lead, facts, go, hasFlowingWater = false, className }: Props) {
+export function PageHead({ locale, title, image, crumbs, lead, facts, go, hasFlowingWater = false, next, className }: Props) {
   const classes = ["phead", "bl", "on-blue", hasFlowingWater ? "kzs" : "", className ?? ""].filter(Boolean).join(" ");
   const position = { "--pos": image.pos ?? "50% 50%", "--posm": image.posm ?? image.pos ?? "50% 50%" } as CSSProperties;
+  const wave = next ? ({ "--next": next } as CSSProperties) : undefined;
   const words = title.split(/\s+/).filter(Boolean);
 
   return (
-    <section className={classes} aria-labelledby="h1">
+    <section className={classes} style={wave} aria-labelledby="h1">
       <figure className="ph-bg" style={position}>
         <Image src={image.src} width={image.width} height={image.height} alt="" sizes="100vw" preload fetchPriority="high" loading="eager" />
       </figure>

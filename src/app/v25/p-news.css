@@ -1,8 +1,6 @@
 /* v25 page styles: news, category, post, events, seminars, sponsors and not-found pages.
    The list and the reading view themselves are v25/news.css (concept 25 news.css). */
 
-/* the news head: the wave below runs into the soft plane of the latest post (concept .nf-next) */
-.phead.nfh>.edge{--next:var(--tint)}
 .nl-more{margin-top:var(--s4)}
 .nl>p:first-child{font-size:20px}
 .pcover video{display:block;width:100%;aspect-ratio:16/9;background:var(--ink)}

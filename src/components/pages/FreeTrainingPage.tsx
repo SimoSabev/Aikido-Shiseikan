@@ -35,7 +35,7 @@ export function FreeTrainingPage({ locale }: Props) {
 
   return (
     <>
-      <PageHead locale={locale} title={c.title} image={pageHeads.zapis} crumbs={[{ label: c.crumb }]} lead={c.lead} facts={facts} className="zh" />
+      <PageHead locale={locale} title={c.title} image={pageHeads.zapis} crumbs={[{ label: c.crumb }]} lead={c.lead} facts={facts} next="var(--tint2)" />
 
       <section className="sec bl bk" id="forma" aria-label={c.formLabel}>
         <div className="fwrap">

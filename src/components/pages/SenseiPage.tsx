@@ -8,16 +8,6 @@ import { Go } from "../v25/Go";
 import { Icon } from "../v25/Icon";
 import { PageHead } from "../v25/PageHead";
 
-/** The globe of the third head fact (the concept's own line icon; Icon has no globe yet). */
-function GlobeIcon() {
-  return (
-    <svg className="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5s1.2-6.2 3.6-8.5z" />
-    </svg>
-  );
-}
-
 function Credentials({ items }: { items: readonly Credential[] }) {
   return (
     <dl className="cred">
@@ -48,7 +38,7 @@ export function SenseiPage({ locale }: { locale: Locale }) {
         <span>{c.facts.since}</span>
       </li>
       <li>
-        <GlobeIcon />
+        <Icon name="globe" />
         <span>{c.facts.awa}</span>
       </li>
     </>
