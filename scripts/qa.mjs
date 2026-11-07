@@ -23,7 +23,7 @@ const ROOT = process.cwd();
 const QA_PORT = process.env.QA_PORT ?? "3199";
 let base = opt("--base", process.env.QA_BASE ?? `http://localhost:${QA_PORT}`).replace(/\/$/, "");
 const WIDTHS = [320, 375, 390, 768, 1024, 1440, 1920];
-const PAGES = ["/", "/програма", "/курс", "/free-training", "/новини", "/спонсори", "/en"];
+const PAGES = ["/", "/програма", "/курс", "/free-training", "/новини", "/спонсори", "/сенсей", "/контакти", "/членове", "/en", "/en/сенсей", "/en/контакти", "/en/членове"];
 const results = [];
 const record = (name, status, detail = "") => results.push({ name, status, detail });
 
@@ -90,7 +90,7 @@ async function browserChecks(pw) {
 
     const hiddenCount = (page) =>
       page.evaluate(() =>
-        [...document.querySelectorAll("[data-reveal]")].filter((el) => Number(getComputedStyle(el).opacity) < 0.99 || getComputedStyle(el).clipPath.includes("100%")).length,
+        [...document.querySelectorAll(".rv, .rvl > *")].filter((el) => Number(getComputedStyle(el).opacity) < 0.99 || getComputedStyle(el).clipPath.includes("100%")).length,
       );
 
     const rm = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
