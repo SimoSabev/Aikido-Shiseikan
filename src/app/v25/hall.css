@@ -160,8 +160,9 @@
   .h-rest{align-self:center;padding:0;grid-row:auto}
   .h-d ul{display:grid;gap:6px}
   .h-c{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:10px;min-height:48px;padding:12px 12px 10px 14px}
-  .h-c b{flex:none;width:3.1em;font-size:18px}
-  .h-k{font-size:15px;white-space:nowrap}
+  /* min-width, not width, and a kind that may wrap: with user text spacing (WCAG 1.4.12) a row still fits at 320px */
+  .h-c b{flex:none;min-width:3.1em;font-size:18px}
+  .h-k{min-width:0;font-size:15px}
   .h-map{margin-top:var(--s2)}
   .h-mapc{height:360px;background-size:44px 44px}
   .h-mapa{font-size:18px}

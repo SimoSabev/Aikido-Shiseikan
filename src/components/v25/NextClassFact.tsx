@@ -24,13 +24,18 @@ export function NextClassFact({ locale }: { locale: Locale }) {
   if (!next) return null;
 
   const c = landingCopy[locale].hero;
+  const when = heroWhen(locale, next);
   return (
     <li>
       <Icon name="clock" />
       <span>
         {`${c.nextLabel} `}
-        <b>{heroWhen(locale, next)}</b>{" "}
-        <Link href={slotHref(locale, next.slot)}>{c.nextPick}</Link>
+        <b>{when}</b>{" "}
+        <Link href={slotHref(locale, next.slot)}>
+          {c.nextPick}
+          {/* out of context the link still names the class it picks */}
+          <span className="sr">{`: ${when}`}</span>
+        </Link>
       </span>
     </li>
   );

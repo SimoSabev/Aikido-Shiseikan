@@ -43,7 +43,8 @@ export function HallMap({ locale, address }: { locale: Locale; address: string }
   const isAsleep = state === "asleep";
   const isShown = state === "on" || state === "ready";
   const wake = () => isAsleep && setState("loading");
-  const buttonLabel = isAsleep ? c.map.show : isShown ? c.map.frameTitle : c.map.loading;
+  // Once the map is in, the button says so in its own words, so it never shares the frame's name.
+  const buttonLabel = isAsleep ? c.map.show : isShown ? c.map.loaded : c.map.loading;
   const boxClass = ["h-mapc", isShown ? "on" : "", state === "ready" ? "ready" : ""].filter(Boolean).join(" ");
 
   return (

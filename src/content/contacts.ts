@@ -17,7 +17,7 @@ export interface ContactsCopy {
   hoursTitle: string;
   hourNote: string;
   fullSchedule: string;
-  map: { show: string; loading: string; note: string; frameTitle: string; google: string };
+  map: { show: string; loading: string; loaded: string; note: string; frameTitle: string; google: string };
   newWindow: string;
   partnersTitle: string;
   partnersSide: string;
@@ -41,6 +41,7 @@ const bg: ContactsCopy = {
   map: {
     show: "Покажи картата",
     loading: "Картата се зарежда…",
+    loaded: "Картата е заредена",
     note: "Картата идва от OpenStreetMap и се зарежда едва когато я поискате.",
     frameTitle: "Карта на района около залата, OpenStreetMap",
     google: "Отворете в Google Maps",
@@ -68,6 +69,7 @@ const en: ContactsCopy = {
   map: {
     show: "Show the map",
     loading: "Loading the map…",
+    loaded: "Map loaded",
     note: "The map comes from OpenStreetMap and loads only when you ask for it.",
     frameTitle: "Map of the area around the hall, OpenStreetMap",
     google: "Open in Google Maps",
