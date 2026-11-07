@@ -40,8 +40,8 @@ export interface SchedulePageCopy {
 }
 
 const PHOTO = {
-  // OWNER-CONFIRM: dojo/photos.md marks kids-seiza-row USE-GALLERY-ONLY; concept 25 puts it on the kids card here.
-  kids: { src: "/media/v25/photos/kids-seiza-row.webp", width: 1800, height: 1195, position: "60% 62%" },
+  // dojo/photos.md marks kids-seiza-row USE-GALLERY-ONLY, so the kids card uses kids-ukemi-help, as the home page does.
+  kids: { src: "/media/v25/photos/kids-ukemi-help.webp", width: 1800, height: 1350, position: "55% 40%" },
   adults: { src: "/media/v25/photos/adults-hakama-throw.webp", width: 1800, height: 1198, position: "34% 55%" },
   mixed: { src: "/media/v25/photos/kids-class-wide.webp", width: 1800, height: 1350, position: "55% 70%" },
 } as const;
@@ -57,7 +57,7 @@ const bg: SchedulePageCopy = {
   note: "Натиснете час, за да го отбележите в заявката.",
   morning: "Сутрин",
   groups: [
-    { kind: "kids", link: "Изберете група Деца", photo: { ...PHOTO.kids, alt: "Редица деца в сейза" } },
+    { kind: "kids", link: "Изберете група Деца", photo: { ...PHOTO.kids, alt: "Тийнейджър помага на дете при падане на татамито" } },
     {
       kind: "adults",
       link: "Изберете група Възрастни",
@@ -78,7 +78,7 @@ const en: SchedulePageCopy = {
   note: "Tap a class to mark it in your request.",
   morning: "Morning",
   groups: [
-    { kind: "kids", link: "Choose the Kids group", photo: { ...PHOTO.kids, alt: "A row of kids in seiza" } },
+    { kind: "kids", link: "Choose the Kids group", photo: { ...PHOTO.kids, alt: "A teenager helps a child with a fall on the tatami" } },
     { kind: "adults", link: "Choose the Adults group", photo: { ...PHOTO.adults, alt: "A throw in hakama on the tatami in the dojo hall" } },
     { kind: "mixed", link: "Choose the Mixed class", photo: { ...PHOTO.mixed, alt: "Kids bowing in the large hall" } },
   ],
