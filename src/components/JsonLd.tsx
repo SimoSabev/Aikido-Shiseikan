@@ -4,8 +4,7 @@ import { schedule } from "@/content/schedule";
 import type { Post } from "@/lib/posts";
 import { summary } from "@/lib/posts";
 import type { Locale } from "@/lib/site";
-import { SITE_URL, absoluteUrl, dojo, localePath } from "@/lib/site";
-import { socialLinks } from "./ContactCard";
+import { SITE_URL, absoluteUrl, dojo, localePath, socialLinks } from "@/lib/site";
 
 type Props =
   | { locale: Locale; kind: "post"; post: Post; path?: never }

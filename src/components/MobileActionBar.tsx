@@ -32,7 +32,7 @@ export function MobileActionBar({ locale }: { locale: Locale }) {
     let isPast = false;
     const update = () => setIsShown(isPast && seen.size === 0);
 
-    // A v3 page without a blue plane: the bar may show at once (its first callback says so).
+    // Every page opens with .hero or .phead; should one ever lack it, the bar may show at once.
     const planeObserver = plane
       ? new IntersectionObserver(
           ([entry]) => {

@@ -1,25 +1,12 @@
 import type { Locale } from "@/lib/site";
-import type { ClassKind } from "./schedule";
 
 /**
- * v3 copy still read by the v3 parts that remain (Hero.tsx, FirstSteps, FaqSection, AudienceBlocks);
+ * The v3 hero copy, read only by the v3 home/Hero.tsx that is kept outside the v25 site for now;
  * the v25 landing reads src/content/landing.ts. Every line is either carried over from the Wix home page,
  * confirmed in dojo/ or already shipped migration copy; anything softer carries an OWNER-CONFIRM
  * comment and conservative wording. No prices, ages, counts, reviews, ranks beyond the sourced
  * ones, and no "30" / "35" / "1995" claims (Q43, Q44 are open). EN mirrors BG.
  */
-
-export interface Audience {
-  id: string;
-  title: string;
-  kinds: readonly ClassKind[];
-  sentence: string;
-}
-
-export interface FirstClassStep {
-  title: string;
-  text: string;
-}
 
 export interface HomeContent {
   hero: {
@@ -32,11 +19,6 @@ export interface HomeContent {
     slotsLabel: string;
     photoAlt: string;
   };
-  audiences: readonly Audience[];
-  firstTitle: string;
-  steps: readonly FirstClassStep[];
-  path: { audiencesLabel: string };
-  faqTitle: string;
 }
 
 const bg: HomeContent = {
@@ -52,52 +34,6 @@ const bg: HomeContent = {
     slotsLabel: "Най-близки тренировки",
     photoAlt: "Дълга редица практикуващи в сейза на татамито по време на семинар",
   },
-  audiences: [
-    {
-      id: "deca",
-      title: "Деца",
-      kinds: ["kids"],
-      sentence: "Координация, дисциплина и самообладание.",
-    },
-    {
-      id: "vazrastni",
-      title: "Възрастни",
-      kinds: ["morning", "adults"],
-      sentence: "Сутрешни, вечерни и уикенд тренировки за поддържане на форма и техника.",
-    },
-    {
-      id: "smesena",
-      title: "Смесена",
-      kinds: ["mixed"],
-      sentence: "В неделя от 10:00 децата и възрастните тренират заедно.",
-    },
-  ],
-  firstTitle: "Какво следва",
-  steps: [
-    {
-      title: "Изпращате заявка",
-      text: "Име, телефон и възраст. Можете да изберете и час от програмата.",
-    },
-    {
-      // OWNER-CONFIRM (Q34, Q54): who calls and how soon is not confirmed; no name, no deadline.
-      title: "Обаждаме се",
-      text: "Ще ви се обадим, за да изберем удобен ден и група.",
-    },
-    {
-      // OWNER-CONFIRM (Q7): "кимоно не е нужно" is migration-team copy, not from Wix.
-      title: "Идвате с удобни дрехи",
-      text: "Спортен екип е достатъчен. Кимоно не е нужно за първата тренировка.",
-    },
-    {
-      // OWNER-CONFIRM (Q1): terms of the free class and "продължавате в група" are migration-team copy.
-      title: "Решавате спокойно",
-      text: "Първата тренировка е безплатна. Ако ви хареса, продължавате в група.",
-    },
-  ],
-  path: {
-    audiencesLabel: "Кой тренира при нас",
-  },
-  faqTitle: "Въпроси преди първата тренировка",
 };
 
 const en: HomeContent = {
@@ -111,49 +47,6 @@ const en: HomeContent = {
     slotsLabel: "Next classes",
     photoAlt: "A long line of students kneeling in seiza on the tatami during a seminar",
   },
-  audiences: [
-    {
-      id: "deca",
-      title: "Children",
-      kinds: ["kids"],
-      sentence: "Coordination, discipline and self-control.",
-    },
-    {
-      id: "vazrastni",
-      title: "Adults",
-      kinds: ["morning", "adults"],
-      sentence: "Morning, evening and weekend classes to keep fit and refine technique.",
-    },
-    {
-      id: "smesena",
-      title: "Mixed class",
-      kinds: ["mixed"],
-      sentence: "On Sunday from 10:00 children and adults train together.",
-    },
-  ],
-  firstTitle: "What happens next",
-  steps: [
-    {
-      title: "You send a request",
-      text: "Name, phone and age. You can also pick a class from the schedule.",
-    },
-    {
-      title: "We call you",
-      text: "We will call to choose a day and a group that suit you.",
-    },
-    {
-      title: "You come in comfortable clothes",
-      text: "Sportswear is enough. You don’t need a gi for your first class.",
-    },
-    {
-      title: "You decide in your own time",
-      text: "The first class is free. If you enjoy it, you join a regular group.",
-    },
-  ],
-  path: {
-    audiencesLabel: "Who trains with us",
-  },
-  faqTitle: "Questions before your first class",
 };
 
 export const homeContent: Record<Locale, HomeContent> = { bg, en };

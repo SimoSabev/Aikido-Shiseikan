@@ -55,5 +55,3 @@ export const photos = {
   "sakanashi-throw-2": { src: "/media/photos/sakanashi-throw-2.jpg", width: 1200, height: 1800, wixFileId: "cfcc84_761f2ca827e043e18f21d93b7122cbce~mv2.jpg" },
   "sakanashi-throw-3": { src: "/media/photos/sakanashi-throw-3.jpg", width: 1800, height: 1200, wixFileId: "cfcc84_f8560548029a4128bd4854e7ad9fdede~mv2.jpg" },
 } satisfies Record<string, Photo>;
-
-export type PhotoKey = keyof typeof photos;

@@ -30,8 +30,13 @@ export const dojo = {
   /** Map marker used on the Wix site. */
   geo: { lat: 43.228467, lng: 27.897263 },
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=43.228467%2C27.897263",
-  social: {} as Record<string, string>,
 } as const;
+
+/** The dojo's social profiles, for the JSON-LD `sameAs` (src/components/JsonLd.tsx). */
+export const socialLinks = [
+  { name: "Facebook", href: "https://www.facebook.com/groups/46210916707/" },
+  { name: "Instagram", href: "https://www.instagram.com/aikidoshiseikan/" },
+] as const;
 
 export function localePath(locale: Locale, path: string): string {
   const clean = path === "/" ? "" : path;
