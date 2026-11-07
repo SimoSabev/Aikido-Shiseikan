@@ -100,12 +100,3 @@ export function summary(post: Post, max = 160): string {
     .trim();
   return text.length > max ? `${text.slice(0, max - 1).replace(/\s+\S*$/, "")}…` : text;
 }
-
-export function formatDate(iso: string, locale: "bg" | "en"): string {
-  return new Intl.DateTimeFormat(locale === "bg" ? "bg-BG" : "en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Europe/Sofia",
-  }).format(new Date(iso));
-}

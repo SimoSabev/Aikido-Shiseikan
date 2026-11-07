@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { landingCopy } from "@/content/landing";
-import { formatDate, getPosts } from "@/lib/posts";
+import { dateParts } from "@/lib/news-view";
+import { getPosts } from "@/lib/posts";
 import type { Locale } from "@/lib/site";
 import { localePath } from "@/lib/site";
 import { Icon } from "../v25/Icon";
@@ -14,7 +15,7 @@ function newestPost(locale: Locale): ReactNode {
   if (!post) return null;
   return (
     <>
-      {`${formatDate(post.published, locale)}: `}
+      {`${dateParts(post.published, locale).full}: `}
       <span lang={locale === "bg" ? undefined : "bg"}>{post.title}</span>
     </>
   );
