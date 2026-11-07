@@ -2,32 +2,17 @@ import type { Locale } from "./site";
 import type { ClassKind, Group, Weekday } from "@/content/schedule";
 
 interface Dictionary {
-  skip: string;
   nav: {
-    schedule: string;
-    course: string;
     news: string;
-    sponsors: string;
-    members: string;
-    contact: string;
-    menu: string;
-    close: string;
-    language: string;
   };
   cta: {
     freeClass: string;
-    freeClassShort: string;
     call: string;
-    reassure: string;
     directions: string;
     seeSchedule: string;
-    readMore: string;
     allNews: string;
-    back: string;
   };
   next: {
-    label: string;
-    now: string;
     today: string;
     tomorrow: string;
   };
@@ -36,11 +21,6 @@ interface Dictionary {
   groups: Record<Group, string>;
   kinds: Record<ClassKind, { label: string; note?: string }>;
   rest: string;
-  footer: {
-    explore: string;
-    privacy: string;
-    rights: string;
-  };
   news: {
     minutes: (n: number) => string;
     published: string;
@@ -51,32 +31,17 @@ interface Dictionary {
 }
 
 const bg: Dictionary = {
-  skip: "Към съдържанието",
   nav: {
-    schedule: "Програма",
-    course: "Курс за начинаещи",
     news: "Новини",
-    sponsors: "Спонсори",
-    members: "Членове",
-    contact: "Контакти",
-    menu: "Меню",
-    close: "Затвори",
-    language: "Език",
   },
   cta: {
     freeClass: "Запиши се безплатно",
-    freeClassShort: "Безплатна тренировка",
     call: "Обади се",
-    reassure: "Без опит, с удобни дрехи, кимоно не е нужно",
     directions: "Упътване",
     seeSchedule: "Виж програмата",
-    readMore: "Прочети",
     allNews: "Всички новини",
-    back: "Назад",
   },
   next: {
-    label: "Следваща тренировка",
-    now: "Сега тече",
     today: "днес",
     tomorrow: "утре",
   },
@@ -90,11 +55,6 @@ const bg: Dictionary = {
     mixed: { label: "Смесена", note: "деца и възрастни заедно" },
   },
   rest: "Почивен ден",
-  footer: {
-    explore: "Разгледайте",
-    privacy: "Политика за поверителност",
-    rights: "Всички права запазени.",
-  },
   news: {
     minutes: (n) => `${n} мин четене`,
     published: "Публикувано",
@@ -109,50 +69,30 @@ const bg: Dictionary = {
 };
 
 const en: Dictionary = {
-  skip: "Skip to content",
   nav: {
-    schedule: "Schedule",
-    course: "Beginners course",
     news: "News",
-    sponsors: "Sponsors",
-    members: "Members",
-    contact: "Contact",
-    menu: "Menu",
-    close: "Close",
-    language: "Language",
   },
   cta: {
     freeClass: "Book your free class",
-    freeClassShort: "Free class",
     call: "Call",
-    reassure: "No experience, comfortable clothes, no uniform needed",
     directions: "Directions",
     seeSchedule: "See the schedule",
-    readMore: "Read",
     allNews: "All news",
-    back: "Back",
   },
   next: {
-    label: "Next class",
-    now: "On now",
     today: "today",
     tomorrow: "tomorrow",
   },
   days: { 1: "Monday", 2: "Tuesday", 3: "Wednesday", 4: "Thursday", 5: "Friday", 6: "Saturday", 7: "Sunday" },
   daysShort: { 1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri", 6: "Sat", 7: "Sun" },
-  groups: { kids: "Children", adults: "Adults", mixed: "Mixed class" },
+  groups: { kids: "Kids", adults: "Adults", mixed: "Mixed class" },
   kinds: {
-    kids: { label: "Children" },
-    morning: { label: "Adults, morning" },
+    kids: { label: "Kids" },
+    morning: { label: "Adults morning" },
     adults: { label: "Adults" },
     mixed: { label: "Mixed class", note: "children and adults together" },
   },
   rest: "Rest day",
-  footer: {
-    explore: "Explore",
-    privacy: "Privacy policy",
-    rights: "All rights reserved.",
-  },
   news: {
     minutes: (n) => `${n} min read`,
     published: "Published",
