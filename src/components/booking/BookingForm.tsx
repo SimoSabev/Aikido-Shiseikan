@@ -94,7 +94,6 @@ export function BookingForm({ locale }: Props) {
     }
     const phone = String(data.get("phone") ?? "").trim();
     data.set("phone", normalisePhone(phone));
-    data.set("kind", "free-training");
     data.set("locale", locale);
     const attempt = status.attempt + 1;
     setStatus({ name: "sending", attempt: status.attempt });

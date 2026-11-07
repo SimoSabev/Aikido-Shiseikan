@@ -1,8 +1,8 @@
 import "server-only";
 import { dojo } from "./site";
 
+/** A free-class request from the form on /free-training. */
 export interface Lead {
-  kind: "free-training" | "course";
   locale: "bg" | "en";
   firstName: string;
   lastName: string;
@@ -25,10 +25,11 @@ const slotLabel = (id: string) => {
 
 const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+const LABEL = "Безплатна тренировка";
+
 function render(lead: Lead): { subject: string; text: string; html: string } {
-  const label = lead.kind === "free-training" ? "Безплатна тренировка" : "Курс за начинаещи";
   const rows: [string, string][] = [
-    ["Заявка", label],
+    ["Заявка", LABEL],
     ["Име", `${lead.firstName} ${lead.lastName}`.trim()],
     ["Телефон", lead.phone],
     ...(lead.email ? ([["Имейл", lead.email]] as [string, string][]) : []),
@@ -38,7 +39,7 @@ function render(lead: Lead): { subject: string; text: string; html: string } {
     ["Език на сайта", lead.locale.toUpperCase()],
   ];
   return {
-    subject: `Нова заявка: ${label} — ${lead.firstName}`,
+    subject: `Нова заявка: ${LABEL} — ${lead.firstName}`,
     text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
     html: `<table cellpadding="6">${rows.map(([k, v]) => `<tr><td><b>${escape(k)}</b></td><td>${escape(v)}</td></tr>`).join("")}</table>`,
   };

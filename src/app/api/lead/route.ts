@@ -42,9 +42,7 @@ export async function POST(request: Request) {
   if (str(form.get("hp_extra_field"), 200)) return NextResponse.json({ ok: true });
 
   const locale = form.get("locale") === "en" ? "en" : "bg";
-  const kind = form.get("kind") === "course" ? "course" : "free-training";
   const lead: Lead = {
-    kind,
     locale,
     firstName: str(form.get("firstName"), MAX.name),
     lastName: str(form.get("lastName"), MAX.name),
@@ -57,8 +55,8 @@ export async function POST(request: Request) {
 
   const phoneOk = /^[+\d][\d\s()-]{5,}$/.test(lead.phone);
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email);
-  const emailOk = lead.email ? emailValid : kind === "free-training";
-  const ageOk = kind === "course" || (/^\d{1,2}$/.test(lead.age) && Number(lead.age) >= 3);
+  const emailOk = !lead.email || emailValid;
+  const ageOk = /^\d{1,2}$/.test(lead.age) && Number(lead.age) >= 3;
   if (!lead.firstName || !phoneOk || !emailOk || !ageOk) {
     const msg = locale === "bg" ? "Моля, попълнете задължителните полета коректно." : "Please fill in the required fields correctly.";
     return NextResponse.json({ error: msg }, { status: 422 });
