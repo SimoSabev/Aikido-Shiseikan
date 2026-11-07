@@ -38,6 +38,8 @@ export interface LandingCopy {
     photoAlt: string;
     nextLabel: string;
     nextPick: string;
+    /** the Sunday class named with who trains in it, in the hero next-class line only */
+    nextMixed: string;
     kit: string;
     credentials: string;
   };
@@ -69,6 +71,7 @@ const bg: LandingCopy = {
     photoAlt: "Хвърляне в айкидо пред калиграфията „Айкидо“ в Шисейкан Айкидо Доджо, Варна",
     nextLabel: "Следваща тренировка:",
     nextPick: "Изберете",
+    nextMixed: "Смесена (деца и възрастни)",
     // OWNER-CONFIRM (Q7): "кимоно не е нужно" is migration-team copy, not from Wix.
     kit: "Елате със спортен екип. Кимоно не е нужно.",
     credentials: "VI\u00a0дан Айкикай, практикува айкидо от 1990\u00a0г. Шисейкан е част от Aikido World Alliance.",
@@ -136,6 +139,7 @@ const en: LandingCopy = {
     photoAlt: "An aikido throw in front of the “Aikido” calligraphy at Shiseikan Aikido Dojo, Varna",
     nextLabel: "Next class:",
     nextPick: "Choose",
+    nextMixed: "Mixed class (kids and adults)",
     kit: "Come in sportswear. No keikogi (training uniform) needed.",
     credentials: "6th Dan Aikikai, training in aikido since 1990. Shiseikan is part of the Aikido World Alliance.",
   },
