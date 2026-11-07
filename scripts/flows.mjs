@@ -11,8 +11,9 @@
  *    shows errors and focuses the first, a filled submit shows the server outcome (502 without
  *    delivery = the generic error with the phone).
  * 3. No JS: the form posts to /api/lead natively, the browser blocks an empty post, the API's 303
- *    lands on ?sent=1 / ?error=, the server checks the fields and the honeypot, and a post made
- *    before the script ran (mocked 303) shows the thank-you once it runs; ?error= shows the alert.
+ *    lands on ?sent=1#sent / ?error=<kind>#error-<kind>, where :target shows the static thank-you
+ *    (form hidden) or the alert (mocked 303s), the server checks the fields and the honeypot, and a
+ *    post made before the script ran shows the thank-you once it runs; ?error= shows one alert.
  * 4. The API rate limit answers 429.
  * 5. Phones: the call bar (#mbar) stays hidden over the first blue plane and appears after it.
  * Prints PASS/FAIL lines and exits non-zero on any FAIL. Sends nothing anywhere but the local API.
@@ -70,6 +71,22 @@ async function serverAnswer(ctx, fields) {
   return `${res.status()} ${res.headers().location ?? ""}`;
 }
 
+/** With no script: the block :target names, the static outcome blocks shown, and whether the form shows. */
+const noJsState = (page) =>
+  page.evaluate(() => {
+    const target = document.querySelector(":target");
+    const shown = [...document.querySelectorAll(".bk .nj")].filter((el) => el.getClientRects().length > 0);
+    const r = target?.getBoundingClientRect();
+    return {
+      target: target?.id ?? null,
+      shown: shown.map((el) => el.id),
+      role: shown[0]?.getAttribute("role") ?? null,
+      text: (shown[0]?.innerText ?? "").replace(/\s+/g, " ").trim(),
+      formShown: (document.querySelector(".bk form")?.getClientRects().length ?? 0) > 0,
+      inView: Boolean(r && r.top < innerHeight && r.bottom > 0),
+    };
+  });
+
 /** The form without the script, the server's checks, and a post made before the script ran. */
 async function noJsFlows(browser) {
   const ctx = await browser.newContext({ ...DESKTOP, javaScriptEnabled: false, extraHTTPHeaders: { "x-real-ip": runIp } });
@@ -84,21 +101,39 @@ async function noJsFlows(browser) {
 
   await fillForm(page);
   await page.locator('.bk select[name="slot"]').selectOption({ index: 1 });
-  await Promise.all([page.waitForURL(/\/free-training\?(sent=1|error=(generic|rate|invalid))#forma$/, { timeout: 10000 }), sendByKey(page)]);
+  await Promise.all([page.waitForURL(/\/free-training\?(sent=1#sent|error=(generic|rate|invalid)#error-(generic|rate|invalid))$/, { timeout: 10000 }), sendByKey(page)]);
   check("no JS: a real post is redirected back to the form (generic error locally: no delivery)", true, decodeURIComponent(page.url().replace(base, "")));
 
   let body = "";
   await page.route("**/api/lead", (route) => {
     body = route.request().postData() ?? "";
-    return route.fulfill({ status: 303, headers: { location: "/en/free-training?sent=1#forma" } });
+    return route.fulfill({ status: 303, headers: { location: "/en/free-training?sent=1#sent" } });
   });
   await page.goto(`${base}/en/free-training`, { waitUntil: "load" });
   await fillForm(page);
   await page.locator('.bk select[name="group"]').selectOption("kids");
-  await Promise.all([page.waitForURL(/\?sent=1#forma$/, { timeout: 10000 }), sendByKey(page)]);
+  await Promise.all([page.waitForURL(/\?sent=1#sent$/, { timeout: 10000 }), sendByKey(page)]);
   const posted = new URLSearchParams(body);
   const sentFields = ["firstName", "phone", "age", "locale", "group", "slot", "hp_extra_field"].map((k) => `${k}=${posted.get(k)}`).join(" ");
-  check("no JS: the post carries the fields, the locale and the group (mocked 303 to ?sent=1)", posted.get("locale") === "en" && posted.get("group") === "kids" && posted.get("age") === "8", sentFields);
+  check("no JS: the post carries the fields, the locale and the group (mocked 303 to ?sent=1#sent)", posted.get("locale") === "en" && posted.get("group") === "kids" && posted.get("age") === "8", sentFields);
+  const enDone = await noJsState(page);
+  check("no JS: #sent shows the EN thank-you in place of the form", enDone.target === "sent" && enDone.shown.join() === "sent" && /^Thank you! We will call you\./.test(enDone.text) && !enDone.formShown, JSON.stringify(enDone));
+
+  await page.unroute("**/api/lead");
+  await page.route("**/api/lead", (route) => route.fulfill({ status: 303, headers: { location: "/free-training?sent=1#sent" } }));
+  await page.goto(`${base}/free-training`, { waitUntil: "load" });
+  await fillForm(page);
+  await Promise.all([page.waitForURL(/\?sent=1#sent$/, { timeout: 10000 }), sendByKey(page)]);
+  const bgDone = await noJsState(page);
+  check("no JS: a 303 to ?sent=1#sent shows the thank-you with the phone, in view, form hidden", bgDone.target === "sent" && bgDone.shown.join() === "sent" && bgDone.role === "status" && /^Благодарим! Ще ви се обадим\./.test(bgDone.text) && /888 005561/.test(bgDone.text) && !bgDone.formShown && bgDone.inView, JSON.stringify(bgDone));
+
+  await page.unroute("**/api/lead");
+  await page.route("**/api/lead", (route) => route.fulfill({ status: 303, headers: { location: "/free-training?error=invalid#error-invalid" } }));
+  await page.goto(`${base}/free-training`, { waitUntil: "load" });
+  await fillForm(page);
+  await Promise.all([page.waitForURL(/\?error=invalid#error-invalid$/, { timeout: 10000 }), sendByKey(page)]);
+  const bad = await noJsState(page);
+  check("no JS: a 303 to ?error=invalid#error-invalid shows that alert with the phone, in view, over the form", bad.target === "error-invalid" && bad.shown.join() === "error-invalid" && bad.role === "alert" && /Проверете името/.test(bad.text) && /888 005561/.test(bad.text) && bad.formShown && bad.inView, JSON.stringify(bad));
   await ctx.close();
 
   const sctx = await browser.newContext(DESKTOP);
@@ -110,9 +145,9 @@ async function noJsFlows(browser) {
     "en, bad phone": await serverAnswer(sctx, { locale: "en", phone: "x" }),
   };
   const ok =
-    /^303 .*\/free-training\?sent=1#forma$/.test(answers.honeypot) &&
-    ["bad phone", "no age", "age 2"].every((k) => /^303 .*\/free-training\?error=invalid#forma$/.test(answers[k])) &&
-    /^303 .*\/en\/free-training\?error=invalid#forma$/.test(answers["en, bad phone"]);
+    /^303 .*\/free-training\?sent=1#sent$/.test(answers.honeypot) &&
+    ["bad phone", "no age", "age 2"].every((k) => /^303 .*\/free-training\?error=invalid#error-invalid$/.test(answers[k])) &&
+    /^303 .*\/en\/free-training\?error=invalid#error-invalid$/.test(answers["en, bad phone"]);
   check("no JS: the server checks the fields and swallows the honeypot", ok, Object.entries(answers).map(([k, v]) => `${k}: ${v.replace(/https?:\/\/[^/]+/, "")}`).join("; "));
   await sctx.close();
 
@@ -123,29 +158,31 @@ async function noJsFlows(browser) {
   await jpage.route("**/_next/static/chunks/**", (route) => (blockScripts ? route.abort() : route.continue()));
   await jpage.route("**/api/lead", (route) => {
     blockScripts = false;
-    return route.fulfill({ status: 303, headers: { location: "/free-training?sent=1#forma" } });
+    return route.fulfill({ status: 303, headers: { location: "/free-training?sent=1#sent" } });
   });
   await jpage.goto(`${base}/free-training`, { waitUntil: "load" });
   await fillForm(jpage);
   await sendByKey(jpage);
-  await jpage.locator('.bk .done[role="status"]').waitFor({ timeout: 10000 });
-  const doneText = (await jpage.locator(".bk .done h2").innerText()).trim();
+  await jpage.locator('.bk .done[role="status"]:not(.nj)').waitFor({ timeout: 10000 });
+  const doneText = (await jpage.locator(".bk .done:not(.nj) h2").innerText()).trim();
+  const staticLeft = await jpage.locator(".bk .nj").count();
   await jpage.waitForFunction(() => !location.search.includes("sent"), null, { timeout: 3000 }).catch(() => {});
   const where = await jpage.evaluate(() => location.pathname + location.search + location.hash);
   const doneFocused = await jpage.evaluate(() => document.activeElement?.classList.contains("done"));
-  check("post before the script ran: ?sent=1 shows the thank-you without a phone, focused, then leaves the address", doneText === "Благодарим! Ще ви се обадим." && !where.includes("sent") && doneFocused, `"${doneText}", address ${where}`);
+  check("post before the script ran: ?sent=1#sent shows one thank-you without a phone, focused, then leaves the address", doneText === "Благодарим! Ще ви се обадим." && !where.includes("sent") && doneFocused && staticLeft === 0, `"${doneText}", address ${where}, static blocks left ${staticLeft}`);
 
-  await jpage.goto(`${base}/free-training?error=rate#forma`, { waitUntil: "load" });
-  const alert = jpage.locator('.bk .falert[role="alert"]');
+  await jpage.goto(`${base}/free-training?error=rate#error-rate`, { waitUntil: "load" });
+  const alert = jpage.locator('.bk .falert[role="alert"]:not(.nj)');
   await alert.waitFor({ timeout: 8000 });
   const alertText = (await alert.innerText()).replace(/\s+/g, " ");
   await jpage.waitForFunction(() => !location.search.includes("error"), null, { timeout: 3000 }).catch(() => {});
-  const errCleaned = !(await jpage.evaluate(() => location.search)).includes("error");
+  const errCleaned = !(await jpage.evaluate(() => location.search + location.hash)).includes("error");
+  const alertsInDom = await jpage.locator('.bk [role="alert"]').count();
   await jpage.locator('.bk select[name="slot"]').selectOption({ index: 3 });
   await jpage.locator('.bk input[name="firstName"]').fill("Т");
   await jpage.locator('.bk input[name="phone"]').focus();
   const keptChoice = await jpage.locator(".bk .chosen").isVisible();
-  check("?error=rate shows the rate alert with the phone, leaves the address, keeps later choices", /няколко заявки/.test(alertText) && /888 005561/.test(alertText) && errCleaned && keptChoice, alertText.slice(0, 90));
+  check("?error=rate#error-rate shows one rate alert with the phone, leaves the address, keeps later choices", /няколко заявки/.test(alertText) && /888 005561/.test(alertText) && errCleaned && keptChoice && alertsInDom === 1, `${alertText.slice(0, 90)}, alerts in the DOM ${alertsInDom}`);
   await jctx.close();
 }
 

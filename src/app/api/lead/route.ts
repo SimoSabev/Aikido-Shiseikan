@@ -39,8 +39,10 @@ const EMAIL = /^[^\s@,;<>()"]+@[^\s@,;<>()"]+\.[^\s@,;<>()".]{2,}$/;
 
 type Outcome = "sent" | "malformed" | "invalid" | "rate" | "generic";
 const STATUS: Record<Outcome, number> = { sent: 200, malformed: 400, invalid: 422, rate: 429, generic: 502 };
-/** The ?error= value the free-training page reads (the client's error kinds). */
+/** The ?error= value the free-training page reads once its script runs (the client's error kinds). */
 const QUERY: Record<Outcome, string> = { sent: "sent=1", malformed: "error=invalid", invalid: "error=invalid", rate: "error=rate", generic: "error=generic" };
+/** The block the page shows with :target when no script runs (BookingForm's static outcomes). */
+const FRAGMENT: Record<Outcome, string> = { sent: "sent", malformed: "error-invalid", invalid: "error-invalid", rate: "error-rate", generic: "error-generic" };
 
 /** The locale a no-JS post came from, when the form carried no locale field. */
 const refererLocale = (request: Request): Locale => {
@@ -54,7 +56,7 @@ const refererLocale = (request: Request): Locale => {
 /** fetch() gets JSON with the status the client maps; a classic form post gets a 303 to the page. */
 function answer(request: Request, locale: Locale, outcome: Outcome, error?: string) {
   if (wantsRedirect(request)) {
-    return NextResponse.redirect(new URL(`${localePath(locale, "/free-training")}?${QUERY[outcome]}#forma`, request.url), 303);
+    return NextResponse.redirect(new URL(`${localePath(locale, "/free-training")}?${QUERY[outcome]}#${FRAGMENT[outcome]}`, request.url), 303);
   }
   if (outcome === "sent") return NextResponse.json({ ok: true });
   return NextResponse.json({ error }, { status: STATUS[outcome] });

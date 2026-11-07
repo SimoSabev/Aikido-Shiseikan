@@ -10,6 +10,7 @@ import { t } from "@/lib/i18n";
 import { bookingCopy, type FieldName } from "./booking-copy";
 import { BookingDone } from "./BookingDone";
 import { ClassPicker, readGroupParam } from "./ClassPicker";
+import { NoJsAlerts, NoJsDone, OUTCOME_FRAGMENTS } from "./NoJsOutcome";
 import { check, normalisePhone } from "./checks";
 
 type Props = { locale: Locale };
@@ -34,11 +35,12 @@ function outcomeFrom(params: URLSearchParams): Pick<Status, "name" | "error"> | 
   return error ? { name: "error", error } : null;
 }
 
-/** The address without the outcome, so a reload or a shared link does not show it again. */
+/** The address without the outcome (query and #sent / #error-<kind>), so a reload or a shared link does not show it again. */
 function dropOutcome() {
   const url = new URL(window.location.href);
   url.searchParams.delete("sent");
   url.searchParams.delete("error");
+  if (OUTCOME_FRAGMENTS.some((f) => url.hash === `#${f}`)) url.hash = "forma";
   window.history.replaceState(null, "", url);
 }
 
@@ -54,8 +56,9 @@ function errorKind(status: number): ErrorKind {
  * is left and again on sending; the first bad one takes the focus. The request goes to /api/lead;
  * its answer becomes the thank-you (which takes the focus) or an alert with the phone number.
  * Without the script the form posts to /api/lead itself (the browser checks the fields from the
- * pattern and required attributes) and the API redirects back with ?sent=1 or ?error=<kind>, which
- * shows the same outcome once the script runs and is then dropped from the address.
+ * pattern and required attributes) and the API redirects back with ?sent=1#sent or
+ * ?error=<kind>#error-<kind>: with no script at all `:target` shows the static block (NoJsOutcome);
+ * once the script runs the query shows the same outcome here and is then dropped from the address.
  */
 export function BookingForm({ locale }: Props) {
   const c = bookingCopy[locale];
@@ -153,7 +156,9 @@ export function BookingForm({ locale }: Props) {
 
   return (
     <>
+      {!hydrated && <NoJsDone locale={locale} />}
       <form key={formKey} action="/api/lead" method="post" onSubmit={onSubmit} noValidate={hydrated} aria-labelledby="h1">
+        {!hydrated && <NoJsAlerts locale={locale} />}
         <input type="hidden" name="locale" value={locale} />
         {FIELDS.map((name) => {
           const f = c.fields[name];

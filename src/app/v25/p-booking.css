@@ -11,10 +11,17 @@
 .done .btn-soft{background:#fff}
 .done .btn-soft:hover{background:var(--line)}
 .bk .fpriv .lnb{font-size:16px}
+/* the answer to a post made without the script (NoJsOutcome): /api/lead's 303 names #sent or
+   #error-<kind> and :target shows that block; the thank-you takes the form's place. With the
+   script (html.js) the form's own state shows the outcome, so these stay hidden */
+.nj:not(:target),.js .nj{display:none}
+html:not(.js) #sent:target~form{display:none}
 .chosen button:focus-visible{outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){
   .falert{animation:fa .35s var(--eo) backwards}
   .done{animation:fd .7s var(--eo) backwards}
+  /* fade only: the browser scrolls to a :target while it is still moved, and would leave it under the header */
+  .done.nj{animation-name:fa}
   @keyframes fa{from{opacity:0}}
   @keyframes fd{from{opacity:0;transform:translateY(20px)}}
 }
