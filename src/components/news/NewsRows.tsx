@@ -1,54 +1,61 @@
+import Image from "next/image";
 import Link from "next/link";
-import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { newsCopy } from "@/content/news-pages";
+import { categoryLabel, coverPhoto, dateParts, excerptOf } from "@/lib/news-view";
 import type { Post } from "@/lib/posts";
-import { formatDate, getPosts, summary } from "@/lib/posts";
 import type { Locale } from "@/lib/site";
-import { t } from "@/lib/i18n";
+import { Icon } from "../v25/Icon";
 
 type Props = {
   locale: Locale;
-  limit?: number;
-  posts?: Post[];
-  /** Print "Публикувано" above the date (seminar lists, where a title also holds event dates). */
+  posts: readonly Post[];
+  /** "Публикувано" before the date (seminar lists, where a title also holds event dates) */
   isDateLabelled?: boolean;
-  /** Lines of excerpt under each title. */
-  excerptLines?: 1 | 2;
-  /** Heading level of the titles: h3 under a chapter heading, h2 on a page that has none. */
-  headingAs?: "h2" | "h3";
 };
 
 /**
- * Posts as a typographic ruled list: date, title, a line or two of the text. No thumbnails (the
- * covers are posters, which are documents and live inside their own post). Posts exist only in
- * Bulgarian, so titles and excerpts are marked lang="bg" and always link to the BG URLs.
+ * One row per post under a hairline (concept 25 `.nrows`): the date and the category in the first
+ * three columns, the title and a line of the text from column four, a photograph or the arrow at
+ * the end. The whole row is the link. Posts exist only in Bulgarian: on /en the words are lang="bg"
+ * and the links go to the BG URLs without a prefetch (they live in the other root layout).
  */
-export function NewsRows({ locale, limit, posts, isDateLabelled = false, excerptLines = 1, headingAs: Heading = "h3" }: Props) {
-  const d = t(locale);
-  const list = (posts ?? getPosts()).slice(0, limit);
-
-  if (list.length === 0) return <p className="text-ink-soft">{d.news.empty}</p>;
-
+export function NewsRows({ locale, posts, isDateLabelled = false }: Props) {
+  const lang = locale === "bg" ? undefined : "bg";
   return (
-    <RevealGroup as="ol" className="border-t border-sumi">
-      {list.map((post) => (
-        <RevealItem key={post.id} className="border-b border-rule">
-          {/* Posts are BG-only and live in the other root layout: link them directly and skip the prefetch (it would 404 from /en). */}
-          <Link href={`/post/${post.slug}`} prefetch={false} className="group grid gap-x-8 gap-y-1 py-5 md:grid-cols-[11rem_1fr]">
-            <time dateTime={post.published} className="font-ui text-[0.9375rem] text-ink-soft md:pt-1.5">
-              {isDateLabelled && <span className="block">{d.news.published}</span>}
-              {formatDate(post.published, locale)}
-            </time>
-            <div>
-              <Heading lang="bg" className="max-w-[40ch] text-h3 underline-offset-4 group-hover:underline">
-                {post.title}
-              </Heading>
-              <p lang="bg" className={`mt-1 max-w-[62ch] text-ink-soft ${excerptLines === 2 ? "line-clamp-2" : "line-clamp-1"}`}>
-                {summary(post, excerptLines === 2 ? 170 : 140)}
+    <ul className="nrows rvl">
+      {posts.map((post) => {
+        const photo = coverPhoto(post);
+        return (
+          <li key={post.id} className={photo ? "nrow has-ph" : "nrow"}>
+            <p className="nr-date">
+              <time dateTime={post.published}>
+                {isDateLabelled && `${newsCopy[locale].published} `}
+                {dateParts(post.published, locale).full}
+              </time>
+              <span className="ncat">{categoryLabel(post, locale)}</span>
+            </p>
+            <div className="nr-tx">
+              <h3 lang={lang}>
+                <Link href={`/post/${post.slug}`} prefetch={false}>
+                  {post.title}
+                </Link>
+              </h3>
+              <p className="nex" lang={lang}>
+                {excerptOf(post)}
               </p>
             </div>
-          </Link>
-        </RevealItem>
-      ))}
-    </RevealGroup>
+            {photo ? (
+              <figure className="nr-ph">
+                <Image src={photo} alt="" width={400} height={300} sizes="(max-width: 900px) 96px, 200px" />
+              </figure>
+            ) : (
+              <span className="nr-ar">
+                <Icon name="arrow" />
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }

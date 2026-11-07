@@ -1,1 +1,36 @@
-/* v25 page styles: news, category, post, events, seminars, sponsors and not-found pages. Owned by one phase-2 port agent. */
+/* v25 page styles: news, category, post, events, seminars, sponsors and not-found pages.
+   The list and the reading view themselves are v25/news.css (concept 25 news.css). */
+
+/* the news head: the wave below runs into the soft plane of the latest post (concept .nf-next) */
+.phead.nfh>.edge{--next:var(--tint)}
+.nl-more{margin-top:var(--s4)}
+.nl>p:first-child{font-size:20px}
+.pcover video{display:block;width:100%;aspect-ratio:16/9;background:var(--ink)}
+
+/* ways on: ruled rows, the whole row is the link (events, 404) */
+.ways{border-bottom:1px solid var(--line)}
+.ways li{border-top:1px solid var(--line)}
+.ways a{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:72px;padding-block:18px;font-family:var(--fd);font-size:21px;font-weight:700;line-height:1.3;text-decoration:none;transition:color .2s}
+.ways a:hover{color:var(--blue)}
+.ways .ic{color:var(--blue);transition:transform .45s var(--eo)}
+.nfw{row-gap:var(--s5)}
+.nfw>.ways{grid-column:c-start/span 7}
+
+/* partners: the logos on white tiles of one size under a hairline frame */
+.spl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.spl a{position:relative;display:block;aspect-ratio:3/2;border:1px solid var(--line);border-radius:var(--rc);background:#fff;transition:border-color .2s,background-color .2s}
+.spl a:hover{border-color:var(--sky);background:var(--tint)}
+.spl img{padding:var(--s4);object-fit:contain}
+.spn-tx{grid-column:c-start/span 8;display:grid;gap:var(--s1);margin-top:var(--s5)}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .ways a:hover .ic{transform:translateX(4px)}
+}
+@media (max-width:900px){
+  .nfw>.ways,.spn-tx{grid-column:c-start/c-end}
+}
+@media (max-width:760px){
+  .ways a{min-height:64px;font-size:19px}
+  .spl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .spl img{padding:var(--s2)}
+}

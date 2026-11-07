@@ -60,39 +60,32 @@ export function getPost(slug: string): Post | undefined {
 
 const IMG_ONLY_PARAGRAPH = /<p>((?:\s*<img\s+[^>]*?\/?>)+)\s*<\/p>/g;
 const IMG = /<img\s+([^>]*?)\/?>/g;
-const GALLERY = /<div class="post-gallery">[\s\S]*?<\/div>/g;
-const CAPTION = /<figcaption>[\s\S]*?<\/figcaption>/g;
-const FIGURE = /<figure class="post-figure [^"]*" data-src="([^"]*)">[\s\S]*?<\/figure>/g;
+const GALLERY_OPEN = /<div class="post-gallery">/g;
+const FIGURE = /<figure class="pf[^"]*"><img src="([^"]*)"[^>]*><\/figure>/g;
 const attr = (attrs: string, name: string) => attrs.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? "";
 
 /**
- * An image in a paragraph of images becomes a figure; the title (or else the alt) is shown as the
- * caption. A photograph sits on a mounted plate inside a [data-photo] wrapper (the site's
- * monochrome treatment); a poster or flyer sits on a paper-deep mat, untouched.
+ * One image as a reading-view figure (design v25, `.prose .pf` in v25/news.css), with its size
+ * reserved. A poster or flyer is a document (`.pf.doc`: natural proportions on a soft mat); every
+ * other image is a photograph. The alt text describes the picture; there is no visible caption.
  */
-function toFigure(attrs: string): string {
-  const src = attr(attrs, "src");
-  const alt = attr(attrs, "alt");
-  const caption = attr(attrs, "title") || alt;
+export function figureHtml(src: string, alt: string, isEager = false): string {
   const size = publicImageSize(src);
   const dims = size ? ` width="${size.width}" height="${size.height}"` : "";
-  const img = `<img src="${src}" alt="${alt}"${dims} loading="lazy" decoding="async">`;
-  const isDocument = isDocumentImage(src);
-  const mat = isDocument ? `<div class="plate">${img}</div>` : `<div class="plate"><div data-photo>${img}</div></div>`;
-  return `<figure class="post-figure ${isDocument ? "is-document" : "is-photo"}" data-src="${src}">${mat}${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
+  const loading = isEager ? "" : ` loading="lazy"`;
+  return `<figure class="pf${isDocumentImage(src) ? " doc" : ""}"><img src="${src}" alt="${alt}"${dims}${loading} decoding="async"></figure>`;
 }
 
 /**
  * Post body → HTML. Content is first-party (migrated from the dojo's own Wix blog).
- * Paragraphs that only hold images become figures with captions and reserved space.
- * Gallery tiles keep their alt text but show no caption (ten equal captions are noise).
+ * Paragraphs that only hold images become figures; a Wix gallery becomes a two-column `.pgal`.
  * A body image equal to the cover is dropped: the page shows the cover itself.
  */
 export function renderPost(post: Post): string {
   const html = marked
     .parse(post.body, { async: false, gfm: true })
-    .replace(IMG_ONLY_PARAGRAPH, (_m, imgs: string) => imgs.replace(IMG, (_i, attrs: string) => toFigure(attrs)))
-    .replace(GALLERY, (block) => block.replace(CAPTION, ""));
+    .replace(IMG_ONLY_PARAGRAPH, (_m, imgs: string) => imgs.replace(IMG, (_i, attrs: string) => figureHtml(attr(attrs, "src"), attr(attrs, "alt"))))
+    .replace(GALLERY_OPEN, '<div class="pgal">');
   return post.cover ? html.replace(FIGURE, (figure, src: string) => (src === post.cover ? "" : figure)).trim() : html;
 }
 

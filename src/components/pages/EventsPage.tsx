@@ -1,57 +1,52 @@
-import { FreeClassLink } from "@/components/FreeClassLink";
-import { PageHero } from "@/components/PageHero";
-import { TextLink } from "@/components/TextLink";
-import { linkClass } from "@/components/ui";
+import Image from "next/image";
+import Link from "next/link";
+import { pageHeads } from "@/content/heads";
+import { eventsCopy } from "@/content/news-pages";
+import { photos } from "@/content/photos";
 import type { Locale } from "@/lib/site";
 import { dojo, localePath } from "@/lib/site";
+import { Go } from "../v25/Go";
+import { Icon } from "../v25/Icon";
+import { PageHead } from "../v25/PageHead";
 
-type Props = { locale: Locale };
+const PHOTO = photos["adults-practice-3"];
+const PHOTO_POSITION = { objectPosition: "45% 60%" };
 
 /**
- * Wix Events pages (/event-list, /events-page): the app never held an event.
- * No Event JSON-LD: the June 2026 camp is past and no new dated event exists.
- * OWNER-CONFIRM (Q17): dates and fee of the next international summer camp.
+ * Wix Events pages (/event-list, /events-page): the app never held an event, so the page says so
+ * and points to where courses and seminars are announced. No Event JSON-LD (no future dated event).
  */
-const copy = {
-  bg: {
-    title: "Събития",
-    lead: "В момента няма обявени събития. Курсовете и семинарите обявяваме в новините.",
-    photoAlt: "Практикуващи на светлото татами, единият е хвърлил партньора си",
-    callLead: "Въпроси? Обадете се на",
-    news: "Новини",
-    seminars: "Семинари",
-  },
-  en: {
-    title: "Events",
-    lead: "There are no events announced at the moment. We announce courses and seminars in the news.",
-    photoAlt: "Two people practising on the bright tatami, one has thrown his partner",
-    callLead: "Questions? Call",
-    news: "News",
-    seminars: "Seminars",
-  },
-} as const;
-
-export function EventsPage({ locale }: Props) {
-  const c = copy[locale];
+export function EventsPage({ locale }: { locale: Locale }) {
+  const c = eventsCopy[locale];
+  const ways = [
+    { path: "/webinar-registration", label: c.seminars },
+    { path: "/новини", label: c.news },
+  ];
   return (
     <>
-      <PageHero
-        title={c.title}
-        lead={c.lead}
-        plate={{ photo: "adults-practice-3", alt: c.photoAlt, focus: "object-[45%_60%]", aspect: "aspect-[4/3]", at: "right" }}
-      >
-        <div className="mt-6 flex flex-wrap gap-x-8">
-          <TextLink href={localePath(locale, "/webinar-registration")}>{c.seminars}</TextLink>
-          <TextLink href={localePath(locale, "/новини")}>{c.news}</TextLink>
+      <PageHead locale={locale} title={c.title} image={pageHeads.novini} crumbs={[{ label: c.title }]} lead={c.lead} />
+      <section className="sec bl split" aria-labelledby="h-ev">
+        <figure className="ph">
+          <Image src={PHOTO.src} width={PHOTO.width} height={PHOTO.height} alt={c.photoAlt} sizes="(max-width: 900px) 100vw, 600px" style={PHOTO_POSITION} />
+        </figure>
+        <div className="tx">
+          <h2 id="h-ev">{c.where}</h2>
+          <ul className="ways rvl">
+            {ways.map((way) => (
+              <li key={way.path}>
+                <Link href={localePath(locale, way.path)}>
+                  {way.label}
+                  <Icon name="arrow" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p>
+            {c.callLead} <a href={dojo.phoneHref}>{dojo.phone}</a>
+          </p>
+          <Go locale={locale} />
         </div>
-        <p className="mt-4 text-ink-soft">
-          {c.callLead}{" "}
-          <a href={dojo.phoneHref} className={linkClass}>
-            {dojo.phone}
-          </a>
-        </p>
-      </PageHero>
-      <FreeClassLink locale={locale} />
+      </section>
     </>
   );
 }
