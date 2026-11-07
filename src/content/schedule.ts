@@ -27,14 +27,12 @@ export const schedule: readonly ClassSlot[] = data.classes
     start: c.start,
     end: c.end,
     group: c.group as Group,
-    ...(c.morning ? { morning: true } : {}),
+    // "Сутрешна" only colours an adults' class; on kids or the mixed class the admin's tick is ignored.
+    ...(c.morning && c.group === "adults" ? { morning: true } : {}),
   }))
   .toSorted((a, b) => a.day - b.day || a.start.localeCompare(b.start));
 
 export const weekdays: readonly Weekday[] = [1, 2, 3, 4, 5, 6, 7];
-
-/** Days without a class (Monday and Friday today). */
-export const restDays: readonly Weekday[] = weekdays.filter((d) => !schedule.some((s) => s.day === d));
 
 export function slotsForDay(day: Weekday): ClassSlot[] {
   return schedule

@@ -10,7 +10,8 @@ import { SLUG_PATTERN, bgSlug } from "./lib/slug";
  * commit and the site rebuilds. src/lib/admin.ts keeps the admin out of production otherwise.
  *
  * Old Wix posts keep their own keys (published, cover, id, ...) as ignored fields, so saving one
- * never drops them; new posts use `date` and `coverImage`. src/lib/post-parse.ts reads both.
+ * never drops them; new posts use `date` and `coverImage`. src/lib/post-parse.ts reads both (on an
+ * old post `published` wins; its `date` is only there so the required field is filled).
  */
 const repo = process.env.NEXT_PUBLIC_KEYSTATIC_REPO as `${string}/${string}` | undefined;
 const storage =
@@ -55,8 +56,10 @@ export default config({
         }),
         date: fields.date({
           label: "Дата",
-          description: "Датата на новината. Новините от стария сайт пазят своята дата и тук остава празно.",
+          description:
+            "Задължителна: денят, под който новината излиза на сайта. При деветте новини от стария сайт тази дата не се използва: те пазят датата, с която са публикувани там.",
           defaultValue: { kind: "today" },
+          validation: { isRequired: true },
         }),
         excerpt: fields.text({ label: "Кратко описание", multiline: true }),
         coverImage: fields.image({ label: "Основна снимка", ...POST_IMAGES }),
@@ -106,15 +109,18 @@ export default config({
               options: DAYS.map((label, i) => ({ label, value: String(i + 1) })),
               defaultValue: "2",
             }),
-            start: fields.text({ label: "Начало", validation: { pattern: TIME } }),
-            end: fields.text({ label: "Край", validation: { pattern: TIME } }),
+            start: fields.text({ label: "Начало", validation: { isRequired: true, pattern: TIME } }),
+            end: fields.text({ label: "Край", validation: { isRequired: true, pattern: TIME } }),
             group: fields.select({ label: "Група", options: GROUPS, defaultValue: "adults" }),
-            morning: fields.checkbox({ label: "Сутрешна (светлосин цвят)" }),
+            morning: fields.checkbox({
+              label: "Сутрешна (светлосин цвят)",
+              description: "Само за група Възрастни. При Деца и Смесена отметката не променя нищо.",
+            }),
           }),
           {
             label: "Тренировки",
             itemLabel: (p) =>
-              `${DAYS[Number(p.fields.day.value) - 1]} ${p.fields.start.value} ${GROUPS.find((g) => g.value === p.fields.group.value)?.label ?? ""}${p.fields.morning.value ? " (сутрешна)" : ""}`,
+              `${DAYS[Number(p.fields.day.value) - 1]} ${p.fields.start.value} ${GROUPS.find((g) => g.value === p.fields.group.value)?.label ?? ""}${p.fields.morning.value && p.fields.group.value === "adults" ? " (сутрешна)" : ""}`,
           },
         ),
       },
@@ -126,7 +132,7 @@ export default config({
       schema: {
         show: fields.checkbox({ label: "Показвай съобщението" }),
         bg: fields.text({ label: "Текст на български", description: "Едно кратко изречение с деня и часа." }),
-        en: fields.text({ label: "Текст на английски" }),
+        en: fields.text({ label: "Текст на английски", description: "Същото изречение на английски." }),
       },
     }),
   },

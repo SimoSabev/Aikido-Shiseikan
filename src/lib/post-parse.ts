@@ -2,6 +2,7 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { parse as parseYaml } from "yaml";
+import { stripMarkdocTags } from "./html";
 
 export interface Post {
   id: string;
@@ -46,11 +47,46 @@ const FRONT_MATTER = /^---\n([\s\S]*?)\n---(?:\n|$)([\s\S]*)$/;
 const WORDS_PER_MINUTE = 200;
 
 const text = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
+/** A date as text; a YAML reader that turns `2026-11-08` into a Date gives the same day back. */
+const dateText = (v: unknown): string =>
+  v instanceof Date && !Number.isNaN(v.getTime()) ? v.toISOString().slice(0, 10) : text(v);
 const isDate = (v: string) => v !== "" && !Number.isNaN(Date.parse(v));
+
+/** A post image: a raster file under /media (the admin saves to /media/posts/), no query, no way up. */
+const IMAGE_PATH = /^\/media\/[^?#]*\.(jpe?g|png|webp|avif|gif)$/i;
+/** Markdown and Markdoc images, `![alt](src)` or `![alt](<src> "title")`: the src. */
+const BODY_IMAGE = /!\[[^\]]*\]\(\s*<?([^\s)>]+)/g;
+
+function decoded(path: string): string {
+  try {
+    return decodeURI(path);
+  } catch {
+    return path;
+  }
+}
+
+/** What is wrong with an image path, or "" for a good one. */
+function imageProblem(what: string, path: string): string {
+  if (path.includes("..") || decoded(path).includes("..")) return `${what} "${path}" съдържа "..", което не е позволено`;
+  if (!IMAGE_PATH.test(path)) return `${what} "${path}" трябва да е снимка под /media/ (jpg, png, webp, avif или gif)`;
+  return "";
+}
+
+/** The YAML between the --- lines; a broken one fails with the file's name. */
+function readFrontMatter(file: string, yaml: string): Record<string, unknown> {
+  let fm: unknown;
+  try {
+    fm = parseYaml(yaml);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(`Новина src/content/posts/${file}: заглавната част (между редовете ---) не се чете: ${reason}`);
+  }
+  return fm && typeof fm === "object" && !Array.isArray(fm) ? (fm as Record<string, unknown>) : {};
+}
 
 /** Reading time when the front matter has none (new posts): words / 200, at least one minute. */
 function minutesFor(body: string): number {
-  const words = body.replace(/\{%[^%]*%\}|!\[[^\]]*\]\([^)]*\)|<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  const words = stripMarkdocTags(body).replace(/!\[[^\]]*\]\([^)]*\)|<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 }
 
@@ -62,30 +98,37 @@ export interface ParsedFile {
 /**
  * One post file. The front matter is YAML (the admin writes plain YAML; the migrated Wix posts
  * use JSON-style quoted values, which YAML reads the same). The address is the file name.
- * Wix posts carry `published`/`updated`/`cover`; admin posts carry `date`/`coverImage`.
- * A missing or broken required field throws, so a bad save fails the build instead of the page.
+ * Wix posts carry `published`/`updated`/`cover` (their `date` only mirrors `published` for the
+ * admin, and `published` wins); admin posts carry `date`/`coverImage`. A draft is not checked: it
+ * is never shown, so an unfinished one cannot stop the site from building. On any other post a
+ * missing or broken field throws, in Bulgarian and naming the file, so a bad save fails the build
+ * instead of the page.
  */
 export function parsePostFile(file: string): ParsedFile {
   const raw = readFileSync(join(POSTS_DIR, file), "utf8").replace(/\r\n/g, "\n");
   const match = raw.match(FRONT_MATTER);
-  if (!match) throw new Error(`Post ${file}: no front matter between --- lines`);
-  const fm: Record<string, unknown> = parseYaml(match[1]) ?? {};
+  if (!match) throw new Error(`Новина src/content/posts/${file}: липсва заглавната част между редовете ---`);
+  const fm = readFrontMatter(file, match[1]);
   const body = match[2];
   const slug = basename(file, ".md").normalize("NFC");
+  const draft = fm.draft === true;
 
   const title = text(fm.title);
-  const published = text(fm.published) || text(fm.date);
+  const published = text(fm.published) || dateText(fm.date);
   const updated = text(fm.updated) || published;
   const categories = fm.categories ?? [];
   const cover = text(fm.coverImage) || text(fm.cover);
-  const problems = [
-    !title && "title is empty",
-    !isDate(published) && `date "${published}" is not a date`,
-    !isDate(updated) && `updated "${updated}" is not a date`,
-    !(Array.isArray(categories) && categories.every((c) => typeof c === "string")) && "categories must be a list",
-    cover && !cover.startsWith("/") && `cover "${cover}" must start with /`,
-  ].filter(Boolean);
-  if (problems.length) throw new Error(`Post ${file}: ${problems.join("; ")}`);
+  if (!draft) {
+    const problems = [
+      !title && "заглавието е празно",
+      !isDate(published) && (published ? `датата "${published}" не е дата` : "датата е празна"),
+      updated !== published && !isDate(updated) && `датата на промяна "${updated}" не е дата`,
+      !(Array.isArray(categories) && categories.every((c) => typeof c === "string")) && "категориите трябва да са списък",
+      cover && imageProblem("основната снимка", cover),
+      ...[...body.matchAll(BODY_IMAGE)].map((m) => imageProblem("снимката в текста", m[1])),
+    ].filter(Boolean);
+    if (problems.length) throw new Error(`Новина src/content/posts/${file} („${title || slug}“): ${problems.join("; ")}`);
+  }
 
   const minutes = Number(fm.minutesToRead);
   const post: Post = {
@@ -105,5 +148,5 @@ export function parsePostFile(file: string): ParsedFile {
     minutesToRead: Number.isFinite(minutes) && minutes > 0 ? minutes : minutesFor(body),
     body,
   };
-  return { post, draft: fm.draft === true };
+  return { post, draft };
 }

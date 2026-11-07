@@ -1,5 +1,6 @@
 import "server-only";
 import { newsCopy } from "@/content/news-pages";
+import { stripMarkdocTags } from "./html";
 import { isDocumentImage } from "./post-images";
 import type { Post } from "./posts";
 import { summary } from "./posts";
@@ -37,8 +38,7 @@ const FIRST_SENTENCE = /^(.+?[.!?…])(?=\s+[„"«A-ZА-ЯЁ0-9])/;
 
 /** One Markdown block as plain text: no tags, images, link syntax or emphasis marks. */
 function plain(block: string): string {
-  return block
-    .replace(/{%[^%]*%}/g, " ")
+  return stripMarkdocTags(block)
     .replace(/<[^>]+>/g, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
