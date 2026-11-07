@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { adminEnabled } from "@/lib/admin";
+import { adminEnabledFor } from "@/lib/admin";
 import KeystaticApp from "./keystatic/keystatic";
 
 export const metadata: Metadata = {
@@ -11,10 +12,12 @@ export const metadata: Metadata = {
 
 /**
  * Its own root document: the admin carries none of the site's CSS, fonts or shell.
- * Without the admin (src/lib/admin.ts) the whole path answers 404.
+ * Without the admin (src/lib/admin.ts) the whole path answers 404, and so does a request whose
+ * Host is not a local name in development (it blocks DNS rebinding to the unauthenticated local admin).
  */
-export default function AdminLayout({ children }: { children: ReactNode }) {
-  if (!adminEnabled()) notFound();
+export default async function AdminLayout({ children }: { children: ReactNode }) {
+  const host = (await headers()).get("host");
+  if (!adminEnabledFor(host)) notFound();
   return (
     <html lang="bg">
       <body>
