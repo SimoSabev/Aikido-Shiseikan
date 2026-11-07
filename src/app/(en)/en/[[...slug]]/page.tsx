@@ -6,6 +6,12 @@ import { decodeSegments } from "@/lib/seo";
 
 const LOCALE = "en" as const;
 
+/**
+ * Only the listed pages and posts exist: any other path misses the route, so Next answers it with
+ * the full 404 document (src/app/global-not-found.tsx). A notFound() from here streamed an empty one.
+ */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return staticParams(LOCALE);
 }

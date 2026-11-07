@@ -74,6 +74,8 @@ const nextConfig: NextConfig = {
   // A separate build folder lets parallel local checks run side by side (NEXT_DIST_DIR=.next-a).
   distDir: process.env.NEXT_DIST_DIR || ".next",
   trailingSlash: false,
+  // Two root layouts ((bg), (en)): a full 404 document comes from src/app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   images: {
     formats: ["image/avif", "image/webp"],
     // Shared with the post figures, which build their srcset by hand (src/lib/posts.ts).

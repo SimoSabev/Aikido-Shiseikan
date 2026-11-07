@@ -6,7 +6,7 @@
  *
  * Runs: tsc, eslint, build, verify-urls (97/97), avoid-ai-design detector,
  * the production headers (CSP, the admin answering 404), then (via playwright-core + installed
- * Chrome) horizontal overflow at 7 widths, reduced-motion and no-JS visibility, console errors.
+ * Chrome) horizontal overflow at 7 widths, reduced-motion and no-JS visibility, the no-JS 404, console errors.
  * Without --base it starts its own `next start` on QA_PORT (default 3199) and stops it at the end;
  * with --base (or QA_BASE) it tests that server as given. Prints a PASS/FAIL table and exits
  * non-zero on any FAIL. A check that cannot run is SKIP, never silently PASS.
@@ -44,6 +44,12 @@ const PAGES = [
 /** Pages whose reveals must all show under reduced motion and without JS: the home page and the hall on /контакти. */
 const REVEAL_PAGES = ["/", "/контакти"];
 const REVEALS = ".rv, .rvl > *, .hv, .h-c";
+/** Missing paths and the language their 404 must be in (src/app/global-not-found.tsx). */
+const MISSING = [
+  ["/nope", "bg"],
+  ["/en/nope", "en"],
+  ["/post/nope", "bg"],
+];
 const results = [];
 const record = (name, status, detail = "") => results.push({ name, status, detail });
 
@@ -97,6 +103,24 @@ async function headerChecks() {
     }
   }
   record("admin 404 (/keystatic, /api/keystatic/x)", admin.every((a) => a.endsWith(" 404")) ? "PASS" : "FAIL", admin.join(", "));
+}
+
+/** Without JS each missing path answers 404 with a whole page: its language, a title, main, h1, home and the phone. */
+async function notFoundChecks(page) {
+  const bad = [];
+  for (const [path, lang] of MISSING) {
+    const res = await page.goto(base + encodeURI(path), { waitUntil: "load" });
+    const doc = await page.evaluate(() => ({
+      lang: document.documentElement.lang,
+      title: document.title,
+      h1: document.querySelector("main h1")?.textContent?.trim() ?? "",
+      home: Boolean(document.querySelector('main a[href="/"], main a[href="/en"]')),
+      tel: Boolean(document.querySelector('main a[href^="tel:"]')),
+    }));
+    const ok = res?.status() === 404 && doc.lang === lang && doc.title && doc.h1 && doc.home && doc.tel;
+    if (!ok) bad.push(`${path} ${res?.status()} lang=${doc.lang} title="${doc.title}" h1="${doc.h1}" home=${doc.home} tel=${doc.tel}`);
+  }
+  record("no-JS 404 (status, lang, title, h1, phone)", bad.length ? "FAIL" : "PASS", bad.slice(0, 2).join(" | "));
 }
 
 async function browserChecks(pw) {
@@ -164,6 +188,7 @@ async function browserChecks(pw) {
       njHidden.push(...(await hiddenOn(njPage, path)));
     }
     record("no-JS shows all content (/, hall)", njHidden.length ? "FAIL" : "PASS", njHidden.length ? `${njHidden.length} hidden: ${njHidden.slice(0, 3).join(", ")}` : "");
+    await notFoundChecks(njPage);
     await nojs.close();
   } finally {
     await browser.close();
