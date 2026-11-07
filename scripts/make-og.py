@@ -1,81 +1,236 @@
-"""Build 1200x630 OG images: a real dojo photo, black and white, above a paper strip with the original wordmark.
+"""Build the 1200x630 share images (Open Graph) in the look of design v25 "Плоскости в движение".
 
-Usage: python scripts/make-og.py        (writes public/media/og/*.jpg)
-Design v2 (2026-10-15, requested by the owner): the strip is paper (#f3eee3) with sumi (#1e1b22) text in
-a serif, topped by the site's double rule; the photograph gets the same monochrome treatment as the
-site (CSS: grayscale(1) sepia(.12) contrast(1.06) brightness(.98)) so a social preview matches the page.
-No gradients or overlays on the photo. Add a row to JOBS to make another image.
+Usage: python scripts/make-og.py [--fonts DIR]
+  writes public/media/og/<name>.jpg (BG) and <name>-en.jpg (EN), and the default public/media/brand/og.jpg.
+  src/content/og.ts maps the pages to these files.
+
+Each image: one of the site's darkened black-and-white page-head photographs (public/media/v25/photos,
+pre-rendered so white text passes AA), the page name in Montserrat 700 and one short line in Fira Sans,
+both white, top left; at the foot a paper plane whose upper edge is the logo's wave (the --wa and --wb
+paths of src/app/v25/tokens.css), with the original logo artwork standing in the crest.
+No gradients, no shadows, no rings. Text is only what the site already says: the page name and the dojo name.
+If a bright patch of photo would sink the text below 4.5:1, the whole photo is darkened evenly.
+
+Fonts: Montserrat (variable, set to Bold) and Fira Sans from Google Fonts' GitHub. Pass --fonts DIR holding
+Montserrat[wght].ttf (or Montserrat.ttf) and FiraSans-Regular.ttf; otherwise they are downloaded once
+into the system temp folder. They are never written into the repo.
 """
+import argparse
+import sys
+import tempfile
+import urllib.request
 from pathlib import Path
+from typing import NamedTuple
+
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public/media/og"
-W, H, STRIP = 1200, 630, 130
-PAPER = (243, 238, 227)  # --washi #f3eee3
-SUMI = (30, 27, 34)  # --sumi #1e1b22
-# Georgia has Cyrillic; the site's Source Serif 4 is not installed as a desktop font on this machine.
-FONT = Path("C:/Windows/Fonts/georgia.ttf")
+DEFAULT_OUT = ROOT / "public/media/brand/og.jpg"
+PHOTOS = ROOT / "public/media/v25/photos"
+LOGO = ROOT / "public/media/brand/logo.png"  # the original Wix artwork on a transparent ground
 
-# name, photo, focus (x, y as fractions of the photo), tagline
+W, H = 1200, 630
+SS = 2  # supersampling for the wave edge
+PAPER = (245, 248, 250)  # --paper #f5f8fa
+WHITE = (255, 255, 255)
+MARGIN, TOP = 72, 84
+QUALITY = 84
+WAVE_H, WAVE_SHIFT = 250, -150  # the paper plane: its height, and how far the crest moves right
+CREST_X, LOGO_H = 1015, 176  # after the shift the crest of --wa stands near x=1015
+FONT_URLS = {
+    "Montserrat.ttf": "https://github.com/google/fonts/raw/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
+    "FiraSans-Regular.ttf": "https://github.com/google/fonts/raw/main/ofl/firasans/FiraSans-Regular.ttf",
+}
+
+
+class Frame(NamedTuple):
+    """Where the photo is cut (focus as fractions, zoom past cover) and how wide the text may run."""
+    photo: str
+    fx: float = 0.5
+    fy: float = 0.5
+    zoom: float = 1.0
+    width: int = W - 2 * MARGIN
+
+
+KICKER_BG = "Шисейкан Айкидо Доджо, Варна"  # the landing kicker (src/content/landing.ts)
+KICKER_EN = "Shiseikan Aikido Dojo, Varna"
+HOME = Frame("hero-throw-dark", 0.62, 0.5, 1.0, 470)  # Sensei's throw under the scroll stays clear of the text
+
+# file name, frame, BG (title, line), EN (title, line).
+# Titles are the pages' own names on the site (pages.ts meta titles, landing.ts section titles).
 JOBS = [
-    ("home", "throw-bw-4", (0.52, 0.42), "Първата тренировка е безплатна · Варна"),
-    ("schedule", "adults-practice-3", (0.5, 0.5), "Седмична програма · Варна"),
-    ("course", "kids-class-hall", (0.5, 0.55), "Курс за начинаещи · Варна"),
-    ("free", "adults-seiza-line", (0.5, 0.55), "Запиши се безплатно · Варна"),
-    ("news", "dojo-hall-warm-2", (0.5, 0.6), "Новини и семинари · Варна"),
+    ("home", HOME,
+     ("Шисейкан Айкидо Доджо", "Айкидо във Варна, при Сенсей Тодор Гетов."),
+     ("Shiseikan Aikido Dojo", "Aikido in Varna, with Sensei Todor Getov.")),
+    ("schedule", Frame("head-programa", fy=0.46), ("Седмична програма", KICKER_BG), ("Weekly schedule", KICKER_EN)),
+    ("course", Frame("head-kurs"), ("Курс за начинаещи", KICKER_BG), ("Beginners’ course", KICKER_EN)),
+    ("free", Frame("head-zapis"), ("Безплатна тренировка", KICKER_BG), ("Free class", KICKER_EN)),
+    ("news", Frame("head-novini", fy=0.4), ("Новини и семинари", KICKER_BG), ("News and seminars", KICKER_EN)),
+    ("sensei", Frame("head-sensei", fy=0.6), ("Сенсей и доджо", KICKER_BG), ("Sensei and dojo", KICKER_EN)),
+    ("contacts", Frame("head-kontakti", fy=0.8), ("Контакти", KICKER_BG), ("Contacts", KICKER_EN)),
 ]
+# The default image for every other page, BG or EN, so it names the dojo in both scripts.
+DEFAULT = (HOME, ("Шисейкан Айкидо Доджо", KICKER_EN))
+
+# The two wave paths of tokens.css (viewBox 1440x120), as cubic segments from a start point.
+WAVE_A = ((0, 92), [((160, 90), (420, 86), (600, 70)), ((760, 56), (860, 22), (985, 14)),
+                    ((1075, 8), (1150, 24), (1172, 48)), ((1192, 70), (1220, 86), (1262, 90)),
+                    ((1330, 94), (1390, 93), (1440, 92))])
+WAVE_B = ((0, 100), [((180, 98), (360, 84), (520, 66)), ((640, 52), (720, 40), (810, 42)),
+                     ((910, 44), (970, 70), (1090, 84)), ((1220, 98), (1340, 100), (1440, 100))])
 
 
-def cover(im, w, h, fx, fy):
-    scale = max(w / im.width, h / im.height)
+def font_dir(arg: str | None) -> Path:
+    if arg:
+        return Path(arg)
+    cache = Path(tempfile.gettempdir()) / "shiseikan-og-fonts"
+    cache.mkdir(exist_ok=True)
+    for name, url in FONT_URLS.items():
+        if not (cache / name).exists():
+            print("downloading", url)
+            urllib.request.urlretrieve(url, cache / name)
+    return cache
+
+
+def load_fonts(folder: Path):
+    mont = next((folder / n for n in ("Montserrat[wght].ttf", "Montserrat.ttf") if (folder / n).exists()), None)
+    fira = folder / "FiraSans-Regular.ttf"
+    if not mont or not fira.exists():
+        sys.exit(f"fonts missing in {folder}: need Montserrat[wght].ttf and FiraSans-Regular.ttf")
+
+    def display(size: int) -> ImageFont.FreeTypeFont:
+        font = ImageFont.truetype(str(mont), size)
+        font.set_variation_by_name("Bold")
+        return font
+
+    return display, lambda size: ImageFont.truetype(str(fira), size)
+
+
+def cover(im: Image.Image, frame: Frame) -> Image.Image:
+    scale = max(W / im.width, H / im.height) * frame.zoom
     nw, nh = round(im.width * scale), round(im.height * scale)
     im = im.resize((nw, nh), Image.LANCZOS)
-    left = min(max(round(fx * nw - w / 2), 0), nw - w)
-    top = min(max(round(fy * nh - h / 2), 0), nh - h)
-    return im.crop((left, top, left + w, top + h))
+    left = min(max(round(frame.fx * nw - W / 2), 0), nw - W)
+    top = min(max(round(frame.fy * nh - H / 2), 0), nh - H)
+    return im.crop((left, top, left + W, top + H))
 
 
-def channel_lut(gain):
-    """The CSS chain on a grey value v: sepia(.12) tint, contrast(1.06), brightness(.98)."""
-    def f(v):
-        x = min(v * gain / 255, 1.0)
-        x = (x - 0.5) * 1.06 + 0.5
-        return round(min(max(x * 0.98, 0.0), 1.0) * 255)
-
-    return [f(v) for v in range(256)]
+def bezier(p0, p1, p2, p3, steps=40):
+    for i in range(1, steps + 1):
+        t = i / steps
+        u = 1 - t
+        yield tuple(u**3 * a + 3 * u * u * t * b + 3 * u * t * t * c + t**3 * d for a, b, c, d in zip(p0, p1, p2, p3))
 
 
-# sepia(.12) of a grey pixel: each channel is v * (1 - .12 + .12 * row sum of the sepia matrix)
-GAINS = (0.88 + 0.12 * 1.351, 0.88 + 0.12 * 1.203, 0.88 + 0.12 * 0.937)
+def wave_mask(path, height: int, shift: int) -> Image.Image:
+    """The plane under a wave path, `height` px tall at the foot of the image, moved left by `shift` px."""
+    start, segs = path
+    pts, cur = [start], start
+    for c1, c2, end in segs:
+        pts.extend(bezier(cur, c1, c2, end))
+        cur = end
+    sx, sy = W * SS / 1440, height * SS / 120
+    top = (H - height) * SS
+    poly = [(0, top + pts[0][1] * sy)] + [(x * sx - shift * SS, top + y * sy) for x, y in pts]
+    poly += [(W * SS, top + pts[-1][1] * sy), (W * SS, H * SS), (0, H * SS)]
+    mask = Image.new("L", (W * SS, H * SS), 0)
+    ImageDraw.Draw(mask).polygon(poly, fill=255)
+    return mask.resize((W, H), Image.LANCZOS)
 
 
-def monochrome(im):
-    grey = im.convert("L")
-    r, g, b = (grey.point(channel_lut(gain)) for gain in GAINS)
-    return Image.merge("RGB", (r, g, b))
+def luminance(v: int) -> float:
+    c = v / 255
+    return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
 
 
-def main():
+def worst_contrast(img: Image.Image, box) -> float:
+    """White against the brightest pixel (99.5th percentile) behind the text."""
+    hist = img.crop(box).convert("L").histogram()
+    total, seen, level = sum(hist), 0, 255
+    for level in range(255, -1, -1):
+        seen += hist[level]
+        if seen > total * 0.005:
+            break
+    return 1.05 / (luminance(level) + 0.05)
+
+
+def wrap(draw, text: str, font, width: int) -> list[str]:
+    """Greedy line breaks so no line runs wider than `width`."""
+    lines: list[str] = []
+    for word in text.split():
+        if lines and draw.textlength(f"{lines[-1]} {word}", font=font) <= width:
+            lines[-1] = f"{lines[-1]} {word}"
+        else:
+            lines.append(word)
+    return lines
+
+
+def fit(draw, text: str, make, size: int, width: int, smallest: int):
+    """The largest size up to `size` at which every word fits the width, with the lines at that size."""
+    while size > smallest and any(draw.textlength(w, font=make(size)) > width for w in text.split()):
+        size -= 2
+    font = make(size)
+    return font, wrap(draw, text, font, width)
+
+
+def text_block(draw, y: int, lines: list[str], font, gap: int, fill=None):
+    """Lays the lines out from y (drawing them when `fill` is given); returns the bounding box."""
+    box = None
+    for line in lines:
+        b = draw.textbbox((MARGIN, y), line, font=font)
+        if fill:
+            draw.text((MARGIN, y), line, font=font, fill=fill)
+        box = b if box is None else (min(box[0], b[0]), box[1], max(box[2], b[2]), b[3])
+        y = b[3] + gap
+    return box
+
+
+def compose(frame: Frame, title: str, line: str, display, text):
+    img = cover(Image.open(PHOTOS / f"{frame.photo}.webp").convert("RGB"), frame)
+    draw = ImageDraw.Draw(img)
+    tfont, tlines = fit(draw, title, display, 80, frame.width, 56)
+    lfont, llines = fit(draw, line, text, 34, frame.width, 28)
+    blocks = [(TOP, tlines, tfont, 12)]
+    tb = text_block(draw, *blocks[0])
+    blocks.append((tb[3] + 26, llines, lfont, 10))
+    lb = text_block(draw, *blocks[1])
+    box = (MARGIN - 8, tb[1] - 8, max(tb[2], lb[2]) + 8, lb[3] + 8)
+    while (contrast := worst_contrast(img, box)) < 4.5:
+        img = img.point(lambda v: round(v * 0.94))
+    draw = ImageDraw.Draw(img)
+    for block in blocks:
+        text_block(draw, *block, fill=WHITE)
+    # the two wave layers, as on the page heads: a broad swell at .42 behind, the crest in front
+    paper = Image.new("RGB", (W, H), PAPER)
+    swell = wave_mask(WAVE_B, WAVE_H - 20, WAVE_SHIFT + 60).point(lambda v: round(v * 0.42))
+    img = Image.composite(paper, img, swell)
+    img = Image.composite(paper, img, wave_mask(WAVE_A, WAVE_H, WAVE_SHIFT))
+    return img, contrast
+
+
+def place_logo(img: Image.Image, logo: Image.Image) -> Image.Image:
+    """The logo stands in the crest of the wave, on clean paper."""
+    mark = logo.resize((round(logo.width * LOGO_H / logo.height), LOGO_H), Image.LANCZOS)
+    img.paste(mark, (CREST_X - mark.width // 2, H - LOGO_H - 22), mark)
+    return img
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--fonts", help="folder with Montserrat[wght].ttf and FiraSans-Regular.ttf")
+    display, text = load_fonts(font_dir(parser.parse_args().fonts))
+    logo = Image.open(LOGO).convert("RGBA")
+    logo = logo.crop(logo.getchannel("A").getbbox())
     OUT.mkdir(parents=True, exist_ok=True)
-    mark = Image.open(ROOT / "public/media/brand/wordmark.png").convert("RGBA")
-    mh = 92
-    mark = mark.resize((round(mark.width * mh / mark.height), mh), Image.LANCZOS)
-    font = ImageFont.truetype(str(FONT), 32) if FONT.exists() else ImageFont.load_default()
-    for name, photo, (fx, fy), tag in JOBS:
-        canvas = Image.new("RGB", (W, H), PAPER)
-        shot = cover(Image.open(ROOT / f"public/media/photos/{photo}.jpg").convert("RGB"), W, H - STRIP, fx, fy)
-        canvas.paste(monochrome(shot), (0, 0))
-        draw = ImageDraw.Draw(canvas)
-        # the site's double rule: 3px, a 4px gap, 1px
-        top = H - STRIP
-        draw.rectangle((0, top, W, top + 2), fill=SUMI)
-        draw.rectangle((0, top + 7, W, top + 7), fill=SUMI)
-        canvas.paste(mark, (36, top + 8 + (STRIP - 8 - mh) // 2), mark)
-        tw = draw.textlength(tag, font=font)
-        draw.text((W - 36 - tw, top + 8 + (STRIP - 8 - 40) // 2), tag, font=font, fill=SUMI)
-        canvas.save(OUT / f"{name}.jpg", quality=84, optimize=True)
-        print("wrote", OUT / f"{name}.jpg")
+    jobs = [(OUT / f"{name}.jpg", frame, *bg) for name, frame, bg, _ in JOBS]
+    jobs += [(OUT / f"{name}-en.jpg", frame, *en) for name, frame, _, en in JOBS]
+    jobs.append((DEFAULT_OUT, DEFAULT[0], *DEFAULT[1]))
+    for path, frame, title, line in jobs:
+        img, contrast = compose(frame, title, line, display, text)
+        place_logo(img, logo).save(path, quality=QUALITY, optimize=True, progressive=True)
+        kb = path.stat().st_size // 1024
+        print(f"wrote {path.relative_to(ROOT).as_posix()}  {kb} KB, white text at least {contrast:.1f}:1")
 
 
 if __name__ == "__main__":

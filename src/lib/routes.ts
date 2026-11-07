@@ -1,6 +1,6 @@
 import "server-only";
 import type { Metadata } from "next";
-import { ogImages } from "@/content/og";
+import { ogImageFor } from "@/content/og";
 import type { PageDef } from "@/content/pages";
 import { findPage, pages } from "@/content/pages";
 import type { Post } from "./posts";
@@ -71,7 +71,6 @@ export function metadataFor(locale: Locale, resolved: Resolved): Metadata {
     description: meta.description,
     locales: page.locales,
     noindex: page.noindex,
-    // The share images carry a Bulgarian tagline, so only the BG pages use them.
-    image: locale === "bg" ? ogImage(ogImages[page.path]) : undefined,
+    image: ogImage(ogImageFor(locale, page.path)),
   });
 }
