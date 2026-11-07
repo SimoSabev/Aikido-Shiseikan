@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import { legacyRedirects } from "./src/content/redirects";
 
 const nextConfig: NextConfig = {
+  // A separate build folder lets parallel local checks run side by side (NEXT_DIST_DIR=.next-a).
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   trailingSlash: false,
   turbopack: {
     rules: {
