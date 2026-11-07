@@ -73,25 +73,23 @@ const cache = new Map<string, ImageSize | null>();
  * reserve their space and pick their widths.
  */
 export function publicImageSize(src: string): ImageSize | null {
-  if (!src.startsWith("/media/")) return null;
+  // Only files under public/media: no step up a folder, no backslash (a Windows separator).
+  if (!src.startsWith("/media/") || src.includes("..") || src.includes("\\")) return null;
   const cached = cache.get(src);
   if (cached !== undefined) return cached;
 
   let size: ImageSize | null = null;
+  let fd: number | null = null;
   try {
-    const fd = openSync(join(process.cwd(), "public", src), "r");
-    try {
-      const head = Buffer.alloc(HEAD_BYTES);
-      const read = readSync(fd, head, 0, HEAD_BYTES, 0);
-      const bytes = head.subarray(0, read);
-      size = pngSize(bytes) ?? jpegSize(bytes) ?? webpSize(bytes);
-    } catch {
-      size = null;
-    } finally {
-      closeSync(fd);
-    }
+    fd = openSync(join(process.cwd(), "public", src), "r");
+    const head = Buffer.alloc(HEAD_BYTES);
+    const bytes = head.subarray(0, readSync(fd, head, 0, HEAD_BYTES, 0));
+    size = pngSize(bytes) ?? jpegSize(bytes) ?? webpSize(bytes);
   } catch {
+    // A missing or unreadable file, or a header cut short: no size, the figure just reserves none.
     size = null;
+  } finally {
+    if (fd !== null) closeSync(fd);
   }
   // In development the admin may add or replace a file at any time, so only production caches.
   if (process.env.NODE_ENV === "production") cache.set(src, size);

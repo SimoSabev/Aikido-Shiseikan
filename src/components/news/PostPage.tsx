@@ -14,8 +14,6 @@ type Props = { post: Post };
 const FALLBACK_SIZE = { width: 1600, height: 1067 };
 /** The video's still frame, resized: the browser shows it before anyone presses play. */
 const POSTER_WIDTH = 1080;
-const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
-const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (ch) => ESCAPES[ch]);
 
 /** A photograph or a video above the text, as wide as the page from column four (`.pcover`). */
 function Cover({ post }: { post: Post }) {
@@ -51,7 +49,7 @@ function Cover({ post }: { post: Post }) {
  */
 export function PostPage({ post }: Props) {
   const hasPosterCover = Boolean(post.cover) && !post.video && !coverPhoto(post);
-  const poster = hasPosterCover ? figureHtml(post.cover, escapeHtml(post.coverAlt ?? postCopy.posterAlt(post.title)), true, true) : "";
+  const poster = hasPosterCover ? figureHtml(post.cover, post.coverAlt ?? postCopy.posterAlt(post.title), { isEager: true, isDocument: true }) : "";
   // Nothing above the text (no cover photo, video or poster): its first image loads eagerly.
   const html = poster + renderPost(post, !poster && !post.video && !coverPhoto(post));
 
