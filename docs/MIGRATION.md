@@ -80,6 +80,19 @@ Check any time: `node scripts/verify-urls.mjs <baseUrl>` — currently **97/97 O
 - [ ] Vercel Firewall (WAF) rate limit on the lead form, owner step in the Vercel dashboard (Project → Firewall → Custom rule): **If** Request Path equals `/api/lead` **and** Method equals `POST`, **then** Rate limit, fixed window 60 s, 5 requests per IP, action Deny (429). The route's own limits (5 per IP per 10 minutes, 30 leads per hour) are per server instance only; the WAF rule is the shared one in front of all instances.
 - [ ] If `LEAD_WEBHOOK_URL` is used instead of Resend, it must start with `https://` (the route refuses anything else). Both delivery calls time out after 8 s and the form then shows the phone number.
 
+### 6.1 Admin go-live (Keystatic, live publishing)
+
+The admin (`/keystatic`, owner guide in Bulgarian: `docs/ADMIN.md`) runs in local mode with `npm run dev` today. A production build has **no** admin (both `/keystatic` and `/api/keystatic/*` answer 404) until all six variables below are set; `src/lib/admin.ts` decides.
+
+- [ ] Private GitHub repository (owner account with 2FA), e.g. `shiseikan-site`; push `main` (owner action or an explicit go-ahead).
+- [ ] Vercel project imported from that repo (Next.js preset, branch `main`, no domain yet). The Hobby plan is for non-commercial use; consider Pro.
+- [ ] Keystatic GitHub App, installed on this one repo only. Callback URLs: `https://<project>.vercel.app/api/keystatic/github/oauth/callback`, `http://127.0.0.1:3000/api/keystatic/github/oauth/callback`, and at the DNS switch `https://www.aikidoshiseikan.com/api/keystatic/github/oauth/callback`. Permissions: Contents read and write, Metadata read, Pull requests read and write. Exact clicks: `docs/ADMIN.md` section 7.
+- [ ] Vercel env vars (Production and Preview), then **Redeploy** (the `NEXT_PUBLIC_` values are baked in at build time):
+  `NEXT_PUBLIC_KEYSTATIC_STORAGE=github`, `NEXT_PUBLIC_KEYSTATIC_REPO=<user>/shiseikan-site`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`, `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` (at least 32 random bytes, e.g. `openssl rand -hex 32`).
+- [ ] Open `/keystatic` on the vercel.app address, sign in, publish a test post, check it on the site after the rebuild, delete it.
+- [ ] Security: the `keystatic-gh-access-token` cookie can be read by scripts on the site, so any XSS would leak repo write access. Mitigations in place: production CSP, raw HTML in post bodies is escaped, no third-party scripts. Keep it that way; revoke the app's tokens in GitHub if in doubt.
+- [ ] The admin has its own CSP (`adminCsp` in `next.config.ts`): `connect-src 'self' https://api.github.com`, GitHub avatars in `img-src`, `form-action` to github.com. The public pages keep the policy in 8.1 unchanged. Checked with placeholder values: the GitHub sign-in screen renders; the only blocked request is Keystar UI's Google Fonts stylesheet (Inter), which falls back to the system font and is left blocked on purpose. The signed-in editor could not be checked without the App: if it reports "Refused to ..." in the console, add that origin to `adminCsp` only.
+
 ## 7. Re-running the migration tooling
 
 - `node scripts/import-wix-posts.mjs` — rebuild `src/content/posts/*.md` from the audit.

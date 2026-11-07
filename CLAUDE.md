@@ -44,7 +44,7 @@ Preview config for the desktop app is `.claude/launch.json` (`shiseikan`, port 3
 - Lead form (`src/components/booking/BookingForm.tsx`) delivers to `shiseikan.dojo.varna@gmail.com` (Resend not provisioned yet). `?slot=` preselect must keep working from the next-class rows and the timetable.
 
 ## Where the facts live
-`dojo/` is the single knowledge base (start at `dojo/README.md`). Every fact is `confirmed (source: ...)` or `OWNER-CONFIRM`. The schedule's code source of truth is `src/content/schedule.ts`. Migration decisions and go-live checklist: `docs/MIGRATION.md`. Research: `docs/research/`. Overnight work log: `docs/overnight/` (PLAN, LOG, QUESTIONS, GAP-AUDIT, REPORT).
+`dojo/` is the single knowledge base (start at `dojo/README.md`). Every fact is `confirmed (source: ...)` or `OWNER-CONFIRM`. The schedule's source of truth is `src/content/data/schedule.json` (edited in the admin at `/keystatic`, read and typed by `src/content/schedule.ts`, checked at build by `src/content/schedule-check.ts`); the notice is `src/content/data/notice.json`; owner guide `docs/ADMIN.md`. Migration decisions and go-live checklist: `docs/MIGRATION.md`. Research: `docs/research/`. Overnight work log: `docs/overnight/` (PLAN, LOG, QUESTIONS, GAP-AUDIT, REPORT).
 
 Marking an unknown: put `// OWNER-CONFIRM: <what>` in code, show the most conservative default, and append the question to `dojo/open-questions.md` and `docs/overnight/QUESTIONS.md`.
 
