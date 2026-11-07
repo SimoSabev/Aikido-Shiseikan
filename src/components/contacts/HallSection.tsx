@@ -7,7 +7,6 @@ import { dojo, localePath } from "@/lib/site";
 import { Icon } from "../v25/Icon";
 import { HallMap } from "./HallMap";
 import { HallNow } from "./HallNow";
-import { HallReveals } from "./HallReveals";
 import { HallWeek } from "./HallWeek";
 
 const SECOND_PHOTO = { "--hd": "140ms" } as CSSProperties;
@@ -22,8 +21,9 @@ export function addressLines(locale: Locale): [string, string] {
 }
 
 /**
- * The hall (concept 25 kontakti.html `.hall`): the heading with what is on today, the hall in two
- * photographs, the address and the two ways to reach us, the week, and the map asleep until asked for.
+ * The hall (`.hall`): the heading with what is on today, the hall in two photographs, the address
+ * and the two ways to reach us, the week, and the map asleep until asked for. The `.hv` frames come
+ * in through the site's one reveal observer (motion/Reveals.tsx); the photographs open from their frame.
  */
 export function HallSection({ locale }: { locale: Locale }) {
   const c = contactsCopy[locale];
@@ -36,7 +36,7 @@ export function HallSection({ locale }: { locale: Locale }) {
         <HallNow locale={locale} />
       </div>
 
-      <div className="h-ph">
+      <div className="h-ph" data-rv-frame="">
         <figure className="h-p1 hv">
           <Image {...HALL_PHOTOS.hall} alt={c.photos.hall} sizes="(max-width: 760px) 100vw, 66vw" />
         </figure>
@@ -98,7 +98,6 @@ export function HallSection({ locale }: { locale: Locale }) {
       </div>
 
       <HallMap locale={locale} address={`${street}, ${rest}`} />
-      <HallReveals />
     </section>
   );
 }
