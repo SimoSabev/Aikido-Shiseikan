@@ -53,7 +53,7 @@
 .hf li{display:flex;align-items:center;gap:10px}
 .hf .ic{width:20px;height:20px;color:var(--sky)}
 .hf .mk{width:12px;height:12px;border-radius:3px;box-shadow:0 0 0 1.5px rgb(255 255 255/.85)}
-.hf a{display:inline-flex;text-decoration:underline;align-items:center;min-height:44px;margin-block:-10px;color:#fff;font-weight:600;text-underline-offset:.22em}
+.hf a:not(.btn){display:inline-flex;text-decoration:underline;align-items:center;min-height:44px;margin-block:-10px;color:#fff;font-weight:600;text-underline-offset:.22em}
 .hf a:hover{text-decoration-thickness:2px}
 .hf.go{gap:var(--s2) var(--s4)}
 
