@@ -8,6 +8,8 @@ import { MembersPage } from "./pages/MembersPage";
 import { EventsPage } from "./pages/EventsPage";
 import { SeminarsPage } from "./pages/SeminarsPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
+import { SenseiPage } from "./pages/SenseiPage";
+import { ContactsPage } from "./pages/ContactsPage";
 import { PostPage } from "./news/PostPage";
 import { JsonLd } from "./JsonLd";
 import type { Resolved } from "@/lib/routes";
@@ -50,6 +52,10 @@ export function PageView({ locale, resolved }: Props) {
         return <SeminarsPage locale={locale} />;
       case "privacy":
         return <PrivacyPage locale={locale} />;
+      case "sensei":
+        return <SenseiPage locale={locale} />;
+      case "contacts":
+        return <ContactsPage locale={locale} />;
     }
   })();
 

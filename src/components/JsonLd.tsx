@@ -110,7 +110,7 @@ export function JsonLd(props: Props) {
     });
   } else {
     graph.push({ "@type": "WebPage", url: absoluteUrl(localePath(locale, props.path)), isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": ORG_ID } });
-    if (props.kind === "schedule") graph.push(dojoEntity(locale));
+    if (props.kind === "schedule" || props.kind === "contacts") graph.push(dojoEntity(locale));
     if (props.kind === "free-training") graph.push(faqPage(locale));
   }
 

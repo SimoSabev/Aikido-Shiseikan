@@ -17,7 +17,9 @@ export type PageKind =
   | "events"
   | "free-training"
   | "seminars"
-  | "privacy";
+  | "privacy"
+  | "sensei"
+  | "contacts";
 
 interface PageMeta {
   title: string;
@@ -190,6 +192,37 @@ export const pages: readonly PageDef[] = [
     meta: {
       bg: { title: "Събития | Aikidoshiseikan", description: "Предстоящи събития и семинари на Шисейкан Айкидо Доджо." },
       en: { title: "Events Page | Aikidoshiseikan", description: "Upcoming events and seminars at Shiseikan Aikido Dojo." },
+    },
+  },
+  // New pages (owner, 2026-11-07, design v25): not on Wix, so their meta is new, not Wix-derived.
+  {
+    path: "/сенсей",
+    kind: "sensei",
+    locales: both,
+    meta: {
+      bg: {
+        title: "Сенсей и доджо | Aikidoshiseikan",
+        description: "Сенсей Тодор Гетов, VI дан Айкикай, и Шисейкан Айкидо Доджо във Варна, член на Aikido World Alliance.",
+      },
+      en: {
+        title: "Sensei and dojo | Aikidoshiseikan",
+        description: "Sensei Todor Getov, 6th Dan Aikikai, and Shiseikan Aikido Dojo in Varna, a member of the Aikido World Alliance.",
+      },
+    },
+  },
+  {
+    path: "/контакти",
+    kind: "contacts",
+    locales: both,
+    meta: {
+      bg: {
+        title: "Контакти | Aikidoshiseikan",
+        description: "Адрес, телефон и карта на залата на Шисейкан Айкидо Доджо във Варна. Елате на безплатна тренировка.",
+      },
+      en: {
+        title: "Contacts | Aikidoshiseikan",
+        description: "Address, phone and map of the Shiseikan Aikido Dojo hall in Varna. Come to a free class.",
+      },
     },
   },
   {
