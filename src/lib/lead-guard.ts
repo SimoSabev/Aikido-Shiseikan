@@ -23,7 +23,8 @@ export const isFormType = (request: Request): boolean => FORM_TYPES.has(mediaTyp
 /**
  * Same-origin posts only. Browsers send Origin on every POST, including a no-JS form post, so
  * a same-host form passes; a missing Origin (curl, old clients) is allowed for now. "null" or
- * any other host is refused.
+ * any other host is refused. X-Forwarded-Host counts only on Vercel, whose proxy sets it; on any
+ * other server a client could send it to pass for any host.
  */
 export function isAllowedOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
@@ -34,7 +35,8 @@ export function isAllowedOrigin(request: Request): boolean {
   } catch {
     return false;
   }
-  const own = [request.headers.get("host"), request.headers.get("x-forwarded-host"), SITE_HOST, SITE_APEX];
+  const forwarded = process.env.VERCEL ? request.headers.get("x-forwarded-host") : null;
+  const own = [request.headers.get("host"), forwarded, SITE_HOST, SITE_APEX];
   return own.some((h) => h !== null && h.toLowerCase() === host.toLowerCase());
 }
 
@@ -72,15 +74,20 @@ export async function readCappedBody(request: Request): Promise<Blob | null> {
 
 const HOUR_MS = 3_600_000;
 const MAX_LEADS_PER_HOUR = 30;
-let sentAt: readonly number[] = [];
+/** One address may use only a share of the hourly cap, so a few addresses cannot use it all up. */
+const MAX_LEADS_PER_IP_PER_HOUR = 5;
+let sent: readonly { at: number; ip: string }[] = [];
 
-/** True once this instance has sent MAX_LEADS_PER_HOUR leads in the last hour. */
-export function hourlyCapReached(): boolean {
+/**
+ * True once this instance has sent MAX_LEADS_PER_HOUR leads in the last hour, or this address
+ * MAX_LEADS_PER_IP_PER_HOUR of them.
+ */
+export function hourlyCapReached(ip: string): boolean {
   const now = Date.now();
-  sentAt = sentAt.filter((t) => now - t < HOUR_MS);
-  return sentAt.length >= MAX_LEADS_PER_HOUR;
+  sent = sent.filter((s) => now - s.at < HOUR_MS);
+  return sent.length >= MAX_LEADS_PER_HOUR || sent.filter((s) => s.ip === ip).length >= MAX_LEADS_PER_IP_PER_HOUR;
 }
 
-export function recordLeadSent(): void {
-  sentAt = [...sentAt, Date.now()];
+export function recordLeadSent(ip: string): void {
+  sent = [...sent, { at: Date.now(), ip }];
 }

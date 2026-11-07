@@ -11,6 +11,7 @@ import {
 } from "@/lib/lead-guard";
 import { localePath, type Locale } from "@/lib/site";
 import { classKinds, slotById } from "@/content/schedule";
+import { OUTCOME_STATUS, outcomeFragment, outcomeQuery, type LeadOutcome } from "@/components/booking/lead-outcome";
 
 const MAX = { name: 80, phone: 30, email: 120 } as const;
 const WINDOW_MS = 10 * 60_000;
@@ -37,12 +38,8 @@ const str = (v: FormDataEntryValue | null, max: number) =>
 /** No spaces or the characters that could split an address list or a header: , ; < > ( ) " */
 const EMAIL = /^[^\s@,;<>()"]+@[^\s@,;<>()"]+\.[^\s@,;<>()".]{2,}$/;
 
-type Outcome = "sent" | "malformed" | "invalid" | "rate" | "generic";
-const STATUS: Record<Outcome, number> = { sent: 200, malformed: 400, invalid: 422, rate: 429, generic: 502 };
-/** The ?error= value the free-training page reads once its script runs (the client's error kinds). */
-const QUERY: Record<Outcome, string> = { sent: "sent=1", malformed: "error=invalid", invalid: "error=invalid", rate: "error=rate", generic: "error=generic" };
-/** The block the page shows with :target when no script runs (BookingForm's static outcomes). */
-const FRAGMENT: Record<Outcome, string> = { sent: "sent", malformed: "error-invalid", invalid: "error-invalid", rate: "error-rate", generic: "error-generic" };
+/** The API's name rule, the same as the form's (checks.ts, booking-copy.ts minLength). */
+const MIN_NAME = 2;
 
 /** The locale a no-JS post came from, when the form carried no locale field. */
 const refererLocale = (request: Request): Locale => {
@@ -53,13 +50,17 @@ const refererLocale = (request: Request): Locale => {
   }
 };
 
-/** fetch() gets JSON with the status the client maps; a classic form post gets a 303 to the page. */
-function answer(request: Request, locale: Locale, outcome: Outcome, error?: string) {
+/**
+ * fetch() gets JSON with the status the client maps; a classic form post gets a 303 to the page,
+ * ?sent=1#sent or ?error=<kind>#error-<kind> (src/components/booking/lead-outcome.ts).
+ */
+function answer(request: Request, locale: Locale, outcome: LeadOutcome, error?: string) {
   if (wantsRedirect(request)) {
-    return NextResponse.redirect(new URL(`${localePath(locale, "/free-training")}?${QUERY[outcome]}#${FRAGMENT[outcome]}`, request.url), 303);
+    const to = `${localePath(locale, "/free-training")}?${outcomeQuery(outcome)}#${outcomeFragment(outcome)}`;
+    return NextResponse.redirect(new URL(to, request.url), 303);
   }
   if (outcome === "sent") return NextResponse.json({ ok: true });
-  return NextResponse.json({ error }, { status: STATUS[outcome] });
+  return NextResponse.json({ error }, { status: OUTCOME_STATUS[outcome] });
 }
 
 export async function POST(request: Request) {
@@ -102,13 +103,13 @@ export async function POST(request: Request) {
   const phoneOk = /^[+\d][\d\s()-]{5,}$/.test(lead.phone);
   const emailOk = !lead.email || EMAIL.test(lead.email);
   const ageOk = /^\d{1,2}$/.test(lead.age) && Number(lead.age) >= 3;
-  if (!lead.firstName || !phoneOk || !emailOk || !ageOk) {
+  if (lead.firstName.length < MIN_NAME || !phoneOk || !emailOk || !ageOk) {
     const msg = locale === "bg" ? "Моля, попълнете задължителните полета коректно." : "Please fill in the required fields correctly.";
     return answer(request, locale, "invalid", msg);
   }
 
-  if (hourlyCapReached()) return answer(request, locale, "rate", "Too many requests");
-  recordLeadSent();
+  if (hourlyCapReached(ip)) return answer(request, locale, "rate", "Too many requests");
+  recordLeadSent(ip);
 
   try {
     await deliverLead(lead);

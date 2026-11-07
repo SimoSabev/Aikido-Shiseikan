@@ -10,16 +10,15 @@ import { t } from "@/lib/i18n";
 import { bookingCopy, type FieldName } from "./booking-copy";
 import { BookingDone } from "./BookingDone";
 import { ClassPicker, readGroupParam } from "./ClassPicker";
-import { NoJsAlerts, NoJsDone, OUTCOME_FRAGMENTS } from "./NoJsOutcome";
+import { NoJsAlerts, NoJsDone } from "./NoJsOutcome";
 import { check, normalisePhone } from "./checks";
+import { OUTCOME_FRAGMENTS, errorKindFor, outcomeFrom, type ErrorKind } from "./lead-outcome";
 
 type Props = { locale: Locale };
 
-type ErrorKind = "rate" | "invalid" | "generic";
 type Status = { name: "idle" | "sending" | "ok" | "error"; error?: ErrorKind; phone?: string; attempt: number };
 
 const FIELDS: readonly FieldName[] = ["firstName", "phone", "age"];
-const ERROR_KINDS: readonly ErrorKind[] = ["rate", "invalid", "generic"];
 
 /** ?slot=3-20:00 and ?group=kids from the week, the next-class row and the group cards, read after hydration. */
 const noopSubscribe = () => () => {};
@@ -28,13 +27,6 @@ const serverSearch = () => "";
 const onClient = () => true;
 const onServer = () => false;
 
-/** What /api/lead answered a no-JS post with: its 303 lands here with ?sent=1 or ?error=<kind>. */
-function outcomeFrom(params: URLSearchParams): Pick<Status, "name" | "error"> | null {
-  if (params.get("sent") === "1") return { name: "ok" };
-  const error = ERROR_KINDS.find((k) => k === params.get("error"));
-  return error ? { name: "error", error } : null;
-}
-
 /** The address without the outcome (query and #sent / #error-<kind>), so a reload or a shared link does not show it again. */
 function dropOutcome() {
   const url = new URL(window.location.href);
@@ -42,12 +34,6 @@ function dropOutcome() {
   url.searchParams.delete("error");
   if (OUTCOME_FRAGMENTS.some((f) => url.hash === `#${f}`)) url.hash = "forma";
   window.history.replaceState(null, "", url);
-}
-
-function errorKind(status: number): ErrorKind {
-  if (status === 429) return "rate";
-  if (status === 400 || status === 422) return "invalid";
-  return "generic";
 }
 
 /**
@@ -76,8 +62,9 @@ export function BookingForm({ locale }: Props) {
   const params = new URLSearchParams(search);
   const fromSlot = slotById(params.get("slot") ?? "");
   const fromGroup = readGroupParam(params.get("group"));
+  // What /api/lead answered a no-JS post with: its 303 lands here with ?sent=1 or ?error=<kind>.
   const fromQuery = outcomeFrom(params);
-  const queryKey = fromQuery ? `${fromQuery.name}:${fromQuery.error ?? ""}` : "";
+  const queryKey = fromQuery ? `${fromQuery.name}:${fromQuery.name === "error" ? fromQuery.error : ""}` : "";
   // The browser validates only until the script runs; then checks.ts does, with its own messages.
   const hydrated = useSyncExternalStore(noopSubscribe, onClient, onServer);
 
@@ -137,7 +124,7 @@ export function BookingForm({ locale }: Props) {
     setStatus({ name: "sending", attempt: status.attempt });
     try {
       const res = await fetch("/api/lead", { method: "POST", body: data, headers: { Accept: "application/json" } });
-      setStatus(res.ok ? { name: "ok", phone, attempt } : { name: "error", error: errorKind(res.status), attempt });
+      setStatus(res.ok ? { name: "ok", phone, attempt } : { name: "error", error: errorKindFor(res.status), attempt });
     } catch {
       setStatus({ name: "error", error: "generic", attempt });
     }

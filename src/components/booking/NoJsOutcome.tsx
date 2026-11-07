@@ -2,10 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/lib/site";
 import { dojo, localePath } from "@/lib/site";
 import { bookingCopy } from "./booking-copy";
-
-/** The fragments /api/lead redirects a no-JS post to (route.ts FRAGMENT). */
-export const OUTCOME_FRAGMENTS = ["sent", "error-invalid", "error-rate", "error-generic"] as const;
-const ERROR_KINDS = ["invalid", "rate", "generic"] as const;
+import { ERROR_KINDS, outcomeFragment } from "./lead-outcome";
 
 type Props = { locale: Locale };
 
@@ -19,7 +16,7 @@ type Props = { locale: Locale };
 export function NoJsDone({ locale }: Props) {
   const c = bookingCopy[locale];
   return (
-    <div id="sent" className="done nj" tabIndex={-1} role="status">
+    <div id={outcomeFragment("sent")} className="done nj" tabIndex={-1} role="status">
       {/* eslint-disable-next-line @next/next/no-img-element -- a small decorative SVG mark, no optimisation needed */}
       <img className="done-w" src="/media/v25/brand/wave-mark-layers.svg" width={651} height={749} alt="" />
       <h2>{c.okTitle("")}</h2>
@@ -41,7 +38,7 @@ export function NoJsDone({ locale }: Props) {
 export function NoJsAlerts({ locale }: Props) {
   const c = bookingCopy[locale];
   return ERROR_KINDS.map((kind) => (
-    <p key={kind} id={`error-${kind}`} role="alert" tabIndex={-1} className="falert nj">
+    <p key={kind} id={outcomeFragment(kind)} role="alert" tabIndex={-1} className="falert nj">
       {c.errors[kind]}{" "}
       <a href={dojo.phoneHref} className="nowrap">
         {dojo.phone}

@@ -34,7 +34,9 @@ interface BookingCopy {
 
 /**
  * The browser's own checks, used only when the script has not run (the form posts to /api/lead
- * natively): the same rules the API applies. With the script, checks.ts gives the messages.
+ * natively). They mirror what the API accepts (src/app/api/lead/route.ts): a name of two
+ * characters or more, a phone of digits, spaces, brackets and dashes, an age of 3 to 99. With
+ * the script, checks.ts checks first and is stricter (a Bulgarian number), with its own messages.
  */
 const PHONE_PATTERN = String.raw`[+0-9][0-9 \(\)\-]{5,}`;
 const AGE_PATTERN = "[3-9]|[1-9][0-9]";
@@ -43,7 +45,7 @@ const AGE_PATTERN = "[3-9]|[1-9][0-9]";
 const bg: BookingCopy = {
   fields: {
     firstName: {
-      label: "Име",
+      label: "Вашето име",
       error: "Напишете име.",
       input: { type: "text", autoComplete: "name", autoCapitalize: "words", spellCheck: false, enterKeyHint: "next", minLength: 2, maxLength: 80 },
     },
@@ -83,7 +85,7 @@ const bg: BookingCopy = {
 const en: BookingCopy = {
   fields: {
     firstName: {
-      label: "Name",
+      label: "Your name",
       error: "Please write a name.",
       input: { type: "text", autoComplete: "name", autoCapitalize: "words", spellCheck: false, enterKeyHint: "next", minLength: 2, maxLength: 80 },
     },
