@@ -53,7 +53,11 @@ export default config({
             validation: { pattern: { regex: SLUG_PATTERN, message: "Само малки букви, цифри и тирета" } },
           },
         }),
-        date: fields.date({ label: "Дата", defaultValue: { kind: "today" } }),
+        date: fields.date({
+          label: "Дата",
+          description: "Датата на новината. Новините от стария сайт пазят своята дата и тук остава празно.",
+          defaultValue: { kind: "today" },
+        }),
         excerpt: fields.text({ label: "Кратко описание", multiline: true }),
         coverImage: fields.image({ label: "Основна снимка", ...POST_IMAGES }),
         coverAlt: fields.text({ label: "Какво се вижда на снимката" }),
@@ -110,7 +114,7 @@ export default config({
           {
             label: "Тренировки",
             itemLabel: (p) =>
-              `${DAYS[Number(p.fields.day.value) - 1]} ${p.fields.start.value} ${GROUPS.find((g) => g.value === p.fields.group.value)?.label ?? ""}`,
+              `${DAYS[Number(p.fields.day.value) - 1]} ${p.fields.start.value} ${GROUPS.find((g) => g.value === p.fields.group.value)?.label ?? ""}${p.fields.morning.value ? " (сутрешна)" : ""}`,
           },
         ),
       },
