@@ -18,6 +18,9 @@ export function Reveals() {
 
   useEffect(() => {
     const root = document.documentElement;
+    // The not-found page is rendered in the browser, where the inline head script never runs:
+    // without "js" the phone menu button stays hidden there and the phone bar never hides.
+    root.classList.add("js");
     if (!root.classList.contains("rvon")) return;
     const items = [...document.querySelectorAll<HTMLElement>(".rv:not(.in)")];
     document.querySelectorAll(".rvl").forEach((list) => {
