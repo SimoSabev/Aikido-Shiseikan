@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Нова публикация · Шисейкан Айкидо Доджо, Варна</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Добавяне на новина в концепцията на сайта на Шисейкан Айкидо Доджо.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="news.css">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>(function(R){R.classList.add("js");if(window.matchMedia&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)R.classList.add("rvon")})(document.documentElement)</script>
+<script src="news-data.js" defer></script>
+<script src="news.js" defer></script>
+<script src="admin.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body class="mbody">
+<a class="skip" href="#main">Към съдържанието</a>
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="../25-ploskosti-motion.html" aria-label="Шисейкан Айкидо Доджо, начало"><img src="../../assets/brand/logo-full-240.webp" srcset="../../assets/brand/logo-full-240.webp 1x, ../../assets/brand/logo-full-480.webp 2x" width="240" height="269" alt="Шисейкан Айкидо Доджо"></a>
+    <nav class="nav" aria-label="Основна навигация">
+      <a href="programa.html">Програма</a>
+      <a href="kurs.html">Курс</a>
+      <a href="sensei.html">Сенсей и доджо</a>
+      <a href="novini.html">Новини</a>
+      <a href="kontakti.html">Контакти</a>
+    </nav>
+    <div class="top-r">
+      <a class="top-tel" href="tel:+359888005561">+359 888 005561</a>
+      <a class="btn btn-blue" href="zapis.html">Запиши се безплатно</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" hidden>Меню</button>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Меню">
+      <a href="../25-ploskosti-motion.html">Начало</a>
+      <a href="programa.html">Програма</a>
+      <a href="kurs.html">Курс за начинаещи</a>
+      <a href="zapis.html">Безплатна тренировка</a>
+      <a href="sensei.html">Сенсей и доджо</a>
+      <a href="novini.html">Новини и семинари</a>
+      <a href="kontakti.html">Контакти</a>
+    </nav>
+    <div class="menu-b">
+      <a class="btn btn-blue" href="zapis.html">Запиши се безплатно</a>
+      <a class="btn btn-soft" href="tel:+359888005561">Обадете се: +359 888 005561</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="phead bl on-blue" aria-labelledby="h1">
+  <h1 id="h1">Добавяне на новина</h1>
+  <p class="lead">Напишете новина, курс или семинар и вижте веднага как ще изглежда в сайта.</p>
+  <div class="edge dn nf-next" aria-hidden="true"><i></i><i></i></div>
+</section>
+
+<section class="adm-note bl" aria-labelledby="h-note">
+  <div>
+    <h2 id="h-note">Това е концепция</h2>
+    <p>Публикациите, които запазите тук, остават само в този браузър като чернови. Нищо не се изпраща никъде и другите посетители не ги виждат.</p>
+    <p>На истинския сайт същият формуляр ще записва в хранилището за съдържание. Препоръчваме Keystatic: пази всяка публикация като Markdown файл в git, до сегашните публикации, и се вгражда направо в Next.js проекта.</p>
+    <noscript><p><b>Формулярът работи само с включен JavaScript.</b></p></noscript>
+  </div>
+</section>
+
+<section class="sec bl adm" aria-labelledby="h-form">
+  <div class="adm-f">
+    <h2 id="h-form">Нова публикация</h2>
+    <form id="news-form" novalidate>
+      <div class="field w">
+        <label for="a-title">Заглавие</label>
+        <input id="a-title" name="title" maxlength="200" autocomplete="off" required aria-describedby="e-title">
+        <p class="err" id="e-title" hidden>Напишете заглавие, поне 3 знака.</p>
+      </div>
+      <div class="field">
+        <label for="a-date">Дата</label>
+        <input id="a-date" name="date" type="date" required aria-describedby="e-date">
+        <p class="err" id="e-date" hidden>Изберете дата.</p>
+      </div>
+      <div class="field">
+        <label for="a-cat">Категория</label>
+        <select id="a-cat" name="category"><option>Новини</option><option>Курсове</option><option>Семинари</option></select>
+      </div>
+      <div class="field w">
+        <label for="a-ex">Кратко описание <span class="opt">(по желание)</span></label>
+        <textarea id="a-ex" name="excerpt" rows="3" maxlength="300" aria-describedby="hint-ex"></textarea>
+        <p class="hint" id="hint-ex">Показва се в списъка с новини. Ако го оставите празно, взимаме първото изречение от текста.</p>
+      </div>
+      <div class="field w">
+        <label for="a-text">Текст</label>
+        <textarea id="a-text" name="text" rows="12" required aria-describedby="hint-md e-text"></textarea>
+        <div class="mdhelp" id="hint-md">
+          <span>Празен ред започва нов абзац.</span>
+          <span><code>**дебел текст**</code> дава <strong>дебел текст</strong>.</span>
+          <span>Ред, който започва с <code>- </code>, е точка от списък.</span>
+          <span>Връзка: <code>[текст](https://...)</code></span>
+        </div>
+        <p class="err" id="e-text" hidden>Напишете текста на публикацията.</p>
+      </div>
+      <div class="field w">
+        <label for="a-pic">Снимка <span class="opt">(по желание)</span></label>
+        <div class="picker"><input class="sr-file" id="a-pic" name="picture" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="pic-name hint-pic e-pic"><label class="btn btn-soft" for="a-pic" aria-hidden="true">Изберете снимка</label><span id="pic-name">Няма избрана снимка</span></div>
+        <p class="hint" id="hint-pic">Само истинска снимка от доджото. Намаляваме я до 1600 пиксела ширина.</p>
+        <p class="err" id="e-pic" hidden></p>
+        <div class="pic" id="pic" hidden><img id="pic-img" alt="Избраната снимка" width="160" height="120"><button class="btn btn-soft" type="button" id="pic-x">Премахни снимката</button></div>
+      </div>
+      <div class="field w" id="alt-f" hidden>
+        <label for="a-alt">Какво се вижда на снимката</label>
+        <input id="a-alt" name="alt" maxlength="160" autocomplete="off" aria-describedby="hint-alt">
+        <p class="hint" id="hint-alt">За хората, които не виждат снимката. Например: Деца се покланят в залата.</p>
+      </div>
+      <p class="adm-msg" id="msg" role="status" aria-live="polite"></p>
+      <div class="adm-btns">
+        <button class="btn btn-blue" type="submit" id="save">Запази черновата</button>
+        <button class="btn btn-soft" type="button" id="clear">Изчисти формуляра</button>
+      </div>
+    </form>
+  </div>
+  <aside class="adm-p" aria-labelledby="h-prev">
+    <h2 id="h-prev">Преглед</h2>
+    <h3>В списъка с новини</h3>
+    <div class="prev" id="prev-card"></div>
+    <h3>Самата публикация</h3>
+    <div class="prev prev-post" id="prev-post"></div>
+  </aside>
+</section>
+
+<section class="sec bl adm-d" aria-labelledby="h-drafts">
+  <h2 id="h-drafts">Вашите чернови</h2>
+  <p class="dempty" id="d-empty">Все още няма чернови в този браузър.</p>
+  <ul class="dlist" id="d-list" hidden></ul>
+  <div class="exp">
+    <p>Изтеглете всички публикации в един файл <b>news.json</b>: деветте от стария сайт и вашите чернови, готови за публикуване.</p>
+    <button class="btn btn-blue" type="button" id="export">Изтегли news.json</button>
+  </div>
+</section>
+</main>
+
+<footer class="foot bl">
+  <a class="f-logo" href="../25-ploskosti-motion.html" aria-label="Шисейкан Айкидо Доджо, начало"><img src="../../assets/brand/logo-full-240.webp" srcset="../../assets/brand/logo-full-240.webp 1x, ../../assets/brand/logo-full-480.webp 2x" width="240" height="269" loading="lazy" alt="Шисейкан Айкидо Доджо"></a>
+  <div class="f-c">
+    <p class="f-h">Шисейкан Айкидо Доджо</p>
+    <p>ул. „Петко Стайнов“ 3, ССБ „Успех“, ет.&nbsp;4, Варна</p>
+    <p><a href="tel:+359888005561">+359 888 005561</a><br><a href="mailto:shiseikan.dojo.varna@gmail.com">shiseikan.dojo.varna@gmail.com</a></p>
+  </div>
+  <nav class="f-n" aria-label="Страници">
+    <a href="../25-ploskosti-motion.html">Начало</a>
+    <a href="programa.html">Програма</a>
+    <a href="kurs.html">Курс за начинаещи</a>
+    <a href="zapis.html">Безплатна тренировка</a>
+    <a href="sensei.html">Сенсей и доджо</a>
+    <a href="novini.html">Новини и семинари</a>
+    <a href="kontakti.html">Контакти</a>
+  </nav>
+  <div class="f-o">
+    <a href="https://www.aikidoshiseikan.com/членове" target="_blank" rel="noopener">Вход за членове<span class="sr"> (нов прозорец)</span></a>
+    <button class="lnb" type="button" data-priv hidden>Поверителност</button>
+    <a href="../25-ploskosti-motion.html" lang="en" aria-disabled="true">EN</a>
+  </div>
+  <p class="f-b">Част от Aikido World Alliance.</p>
+</footer>
+
+<dialog id="priv" aria-label="Поверителност">
+  <p>Използваме данните от формуляра само за да се свържем с вас.</p>
+  <button class="dx" type="button" id="priv-x" aria-label="Затвори"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</dialog>
+
+<div class="mbar" id="mbar"><a class="btn btn-blue" href="zapis.html">Запиши се безплатно</a><a class="btn btn-soft" href="tel:+359888005561" aria-label="Обадете се: +359 888 005561"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h2.6l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 5.8 5.8l1.4-2.1 4.2 1.6V17a2.5 2.5 0 0 1-2.6 2.5A15.5 15.5 0 0 1 4.5 6.1 2.5 2.5 0 0 1 7 3.5z"/></svg></a></div>
+</body>
+</html>

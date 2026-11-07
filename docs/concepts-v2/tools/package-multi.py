@@ -1,5 +1,6 @@
 """Packages a multi-page concept (landing NN-slug.html plus pages in concepts/NN/) as a site folder.
-The landing becomes index.html, the pages stay in NN/, assets are copied as referenced.
+The landing becomes index.html, the pages and their scripts, styles and data stay in NN/,
+with asset paths rewritten; assets are copied as referenced.
 Usage: python docs/concepts-v2/tools/package-multi.py <NN-slug> <NN> <out-name>
 Output: docs/concepts-v2/dist/<out-name>/
 """
@@ -23,7 +24,11 @@ refs |= set(re.findall(r"\.\./" + ASSET, landing))
 landing = landing.replace("../assets/", "assets/")
 open(f"{out}/index.html", "w", encoding="utf-8", newline="\n").write(landing)
 
+TEXT = (".html", ".js", ".css", ".json")
 for f in sorted(os.listdir(f"{W}/concepts/{num}")):
+    if not f.endswith(TEXT):
+        shutil.copy2(f"{W}/concepts/{num}/{f}", f"{out}/{num}/{f}")
+        continue
     src = open(f"{W}/concepts/{num}/{f}", encoding="utf-8").read()
     refs |= set(re.findall(r"\.\./\.\./" + ASSET, src))
     src = src.replace("../../assets/", "../assets/").replace(f"../{slug}.html", "../index.html")
