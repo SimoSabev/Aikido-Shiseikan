@@ -75,7 +75,10 @@ Check any time: `node scripts/verify-urls.mjs <baseUrl>` — currently **97/97 O
 - [ ] Bing Webmaster Tools: the `msvalidate.01` tag is carried over; resubmit `/sitemap.xml` there too.
 - [ ] Redirect check: open 5 old Wix URLs from the table in section 3 and confirm a 308 to the new URL.
 - [ ] Analytics: decide (see section 8). Nothing is enabled by default and no cookies are set.
-- [ ] Decide the security headers / CSP step (section 8) before or right after launch.
+- [ ] Security headers are on in production builds (section 8.1). After deploy, open `/`, `/free-training` (send a test lead), `/контакти` (click „Покажи картата“), a post with a video and `/en` with the browser console open: there must be no "Refused to ..." CSP messages.
+- [ ] HSTS (`max-age=63072000; includeSubDomains`) is sent by production builds. Before the domain goes live, confirm every subdomain of aikidoshiseikan.com that people use answers on https (Wix mail or other records too): browsers will refuse plain http on all of them for two years. Do not submit the domain to the HSTS preload list without a separate decision.
+- [ ] Vercel Firewall (WAF) rate limit on the lead form, owner step in the Vercel dashboard (Project → Firewall → Custom rule): **If** Request Path equals `/api/lead` **and** Method equals `POST`, **then** Rate limit, fixed window 60 s, 5 requests per IP, action Deny (429). The route's own limits (5 per IP per 10 minutes, 30 leads per hour) are per server instance only; the WAF rule is the shared one in front of all instances.
+- [ ] If `LEAD_WEBHOOK_URL` is used instead of Resend, it must start with `https://` (the route refuses anything else). Both delivery calls time out after 8 s and the form then shows the phone number.
 
 ## 7. Re-running the migration tooling
 
@@ -84,22 +87,16 @@ Check any time: `node scripts/verify-urls.mjs <baseUrl>` — currently **97/97 O
 
 ## 8. Proposals, not enabled (decide with the owner)
 
-### 8.1 Content Security Policy (not enabled: it could break the site overnight)
-Current headers (`next.config.ts`): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`. Proposed next step, in report-only mode first:
+### 8.1 Content Security Policy (enabled in production builds, 2026-11-07)
+Headers (`next.config.ts`): `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy` everywhere; in production builds also `Strict-Transport-Security` and this enforcing policy (no nonces, so every page stays statically prerendered); `X-Powered-By` is off:
 
 ```
-Content-Security-Policy-Report-Only:
-  default-src 'self';
-  script-src 'self' 'unsafe-inline';   # Next.js inline bootstrap scripts; move to nonces later
-  style-src 'self' 'unsafe-inline';
-  img-src 'self' data: blob:;
-  font-src 'self';
-  connect-src 'self';
-  frame-ancestors 'self';
-  base-uri 'self';
-  form-action 'self'
+default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';
+img-src 'self' data: blob:; font-src 'self'; connect-src 'self';
+frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'self';
+form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
 ```
-Steps: ship as Report-Only, watch the browser console on `/`, `/free-training`, a post and `/en` for violations for a week, then switch to enforcing. Add `https://vitals.vercel-insights.com` etc. only if an analytics tool is later enabled.
+Checked in Chrome on every page type (home, schedule, course, free-training with a form submit, sensei, contacts with the map, news, a post with video, a post with a gallery, /en, 404): no violations. The fonts are self-hosted by `next/font`, the post video is a file under `/media`, and the OpenStreetMap tiles load inside the iframe under that site's own policy. Anything new from another origin (analytics, a YouTube embed, an external image) needs its origin added to the matching directive, e.g. `https://vitals.vercel-insights.com` in `connect-src` for Vercel Speed Insights.
 
 ### 8.2 Analytics (not enabled)
 Recommendation: cookieless, aggregate-only (Vercel Web Analytics or Plausible), so no consent banner is needed. Conversion events to track: click on "Запиши се безплатно" (by placement: hero, header, mobile bar, footer), click on the phone number, `?slot=` booking started, form success. Do not enable before the owner approves and the privacy policy (`/privacy-policy`) names the tool.
