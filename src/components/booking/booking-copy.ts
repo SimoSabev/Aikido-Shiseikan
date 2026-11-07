@@ -19,10 +19,10 @@ interface BookingCopy {
   chosen: string;
   clear: string;
   sending: string;
-  noScript: string;
   /** the honeypot's label: hidden from people, read by bots, so it stays English in both languages */
   honeypot: string;
   // OWNER-CONFIRM (Q34): who calls back and how soon is not confirmed, so no person and no deadline are promised.
+  /** the visitor's number when the page knows it; after a no-JS post it does not */
   okTitle: (phone: string) => string;
   okText: string;
   okCall: string;
@@ -32,24 +32,31 @@ interface BookingCopy {
   privacyLink: string;
 }
 
+/**
+ * The browser's own checks, used only when the script has not run (the form posts to /api/lead
+ * natively): the same rules the API applies. With the script, checks.ts gives the messages.
+ */
+const PHONE_PATTERN = String.raw`[+0-9][0-9 \(\)\-]{5,}`;
+const AGE_PATTERN = "[3-9]|[1-9][0-9]";
+
 /** BG from concept 25 (zapis.html), EN its mirror. Field names are the ones /api/lead reads. */
 const bg: BookingCopy = {
   fields: {
     firstName: {
       label: "Име",
       error: "Напишете име.",
-      input: { type: "text", autoComplete: "name", autoCapitalize: "words", spellCheck: false, enterKeyHint: "next", maxLength: 80 },
+      input: { type: "text", autoComplete: "name", autoCapitalize: "words", spellCheck: false, enterKeyHint: "next", minLength: 2, maxLength: 80 },
     },
     phone: {
       label: "Телефон",
       error: "Напишете български номер, например 0888 123 456 или +359 888 123 456.",
-      input: { type: "tel", autoComplete: "tel", inputMode: "tel", enterKeyHint: "next", placeholder: "0888 123 456", maxLength: 30 },
+      input: { type: "tel", autoComplete: "tel", inputMode: "tel", enterKeyHint: "next", placeholder: "0888 123 456", pattern: PHONE_PATTERN, maxLength: 30 },
     },
     age: {
       label: "Възраст",
       hint: "на човека, който ще тренира",
       error: "Напишете възраст от 3 до 99.",
-      input: { type: "text", inputMode: "numeric", pattern: "[0-9]*", maxLength: 2, autoComplete: "off", enterKeyHint: "done" },
+      input: { type: "text", inputMode: "numeric", pattern: AGE_PATTERN, maxLength: 2, autoComplete: "off", enterKeyHint: "send" },
     },
   },
   optional: "(по избор)",
@@ -57,11 +64,10 @@ const bg: BookingCopy = {
   slotLabel: "Час",
   noPreference: "Без предпочитание",
   chosen: "Избран час:",
-  clear: "Махни",
+  clear: "Премахни",
   sending: "Изпращане…",
-  noScript: "Формулярът работи с JavaScript. Обадете ни се на",
   honeypot: "Leave this field empty",
-  okTitle: (phone) => `Благодарим! Ще ви се обадим на ${phone}.`,
+  okTitle: (phone) => (phone ? `Благодарим! Ще ви се обадим на ${phone}.` : "Благодарим! Ще ви се обадим."),
   okText: "Ще се видим на татамито!",
   okCall: "Ако предпочитате, обадете се вие:",
   again: "Нова заявка",
@@ -79,18 +85,18 @@ const en: BookingCopy = {
     firstName: {
       label: "Name",
       error: "Please write a name.",
-      input: { type: "text", autoComplete: "name", autoCapitalize: "words", spellCheck: false, enterKeyHint: "next", maxLength: 80 },
+      input: { type: "text", autoComplete: "name", autoCapitalize: "words", spellCheck: false, enterKeyHint: "next", minLength: 2, maxLength: 80 },
     },
     phone: {
       label: "Phone",
       error: "Please write a Bulgarian number, for example 0888 123 456 or +359 888 123 456.",
-      input: { type: "tel", autoComplete: "tel", inputMode: "tel", enterKeyHint: "next", placeholder: "0888 123 456", maxLength: 30 },
+      input: { type: "tel", autoComplete: "tel", inputMode: "tel", enterKeyHint: "next", placeholder: "0888 123 456", pattern: PHONE_PATTERN, maxLength: 30 },
     },
     age: {
       label: "Age",
       hint: "of the person who will train",
       error: "Please write an age from 3 to 99.",
-      input: { type: "text", inputMode: "numeric", pattern: "[0-9]*", maxLength: 2, autoComplete: "off", enterKeyHint: "done" },
+      input: { type: "text", inputMode: "numeric", pattern: AGE_PATTERN, maxLength: 2, autoComplete: "off", enterKeyHint: "send" },
     },
   },
   optional: "(optional)",
@@ -98,11 +104,10 @@ const en: BookingCopy = {
   slotLabel: "Class",
   noPreference: "No preference",
   chosen: "Chosen class:",
-  clear: "Clear",
+  clear: "Remove",
   sending: "Sending…",
-  noScript: "The form needs JavaScript. Please call us on",
   honeypot: "Leave this field empty",
-  okTitle: (phone) => `Thank you! We will call you on ${phone}.`,
+  okTitle: (phone) => (phone ? `Thank you! We will call you on ${phone}.` : "Thank you! We will call you."),
   okText: "See you on the tatami!",
   okCall: "If you prefer, call us:",
   again: "New request",

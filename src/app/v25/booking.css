@@ -4,7 +4,6 @@
 /* booking */
 .bk{background:var(--tint2);align-items:start;row-gap:var(--s5)}
 .fwrap{grid-column:c-start/span 7}
-.nsph{margin-bottom:var(--s3);font-size:20px;font-weight:600}
 .bk form{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
 .field{display:flex;flex-direction:column;gap:8px;min-width:0}
 .field.w{grid-column:1/-1}
@@ -16,6 +15,8 @@
 .bk :is(input,select):focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--wave),0 0 0 6px rgb(0 136 192/.16)}
 .bk input::placeholder{color:#5f6b78}
 .hint{color:var(--ink2);font-size:16px}
+/* the hint reads as the end of its label, above the field */
+.field label+.hint{margin-top:-6px}
 .err{display:flex;align-items:flex-start;gap:8px;color:var(--err);font-size:16px;font-weight:500}
 .err::before{content:"!";flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--err);color:#fff;font-size:13px;font-weight:700;line-height:1}
 .field.bad input{background-color:#fdf1f0;box-shadow:inset 0 0 0 2px var(--err)}

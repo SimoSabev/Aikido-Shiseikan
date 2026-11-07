@@ -27,9 +27,12 @@ type Props = {
 };
 
 /**
- * The two optional choices: the group and the class. Choosing a class sets its group; choosing a
- * different group drops the class. The chosen class shows as a row in its kind's colour, with a
- * button that clears it and returns the focus to the class list. The selects carry the values.
+ * The two optional choices, class first: each class already names its day, hour and group, so a
+ * chosen class makes the group select redundant. Once a class is chosen the group select gives its
+ * place to one row in the kind's colour ("Избран час: ..., деца") with a button that removes the
+ * class and returns the focus to the class list. Nothing above the class select moves, so the phone
+ * picker closes onto the same spot. The hidden group select still carries the class's kind; without
+ * the script both selects stay visible and post as they are.
  */
 export function ClassPicker({ locale, idPrefix, fromSlot, fromGroup }: Props) {
   const c = bookingCopy[locale];
@@ -47,31 +50,14 @@ export function ClassPicker({ locale, idPrefix, fromSlot, fromGroup }: Props) {
     const next = slotById(value);
     if (next) setGroup(kindOf(next));
   };
-  const pickGroup = (value: string) => {
-    setGroup(value);
-    if (chosen && kindOf(chosen) !== value) setSlot("");
-  };
-  const clear = () => {
+  const remove = () => {
     setSlot("");
     slotRef.current?.focus();
   };
 
   return (
     <>
-      <div className="field">
-        <label htmlFor={`${idPrefix}-group`}>
-          {c.groupLabel} <span className="opt">{c.optional}</span>
-        </label>
-        <select id={`${idPrefix}-group`} name="group" value={group} onChange={(e) => pickGroup(e.currentTarget.value)}>
-          <option value="">{c.noPreference}</option>
-          {GROUPS.map((k) => (
-            <option key={k} value={k}>
-              {kinds[k]}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="field">
+      <div className="field w">
         <label htmlFor={`${idPrefix}-slot`}>
           {c.slotLabel} <span className="opt">{c.optional}</span>
         </label>
@@ -84,9 +70,22 @@ export function ClassPicker({ locale, idPrefix, fromSlot, fromGroup }: Props) {
           ))}
         </select>
       </div>
+      <div className="field w" hidden={Boolean(chosen)}>
+        <label htmlFor={`${idPrefix}-group`}>
+          {c.groupLabel} <span className="opt">{c.optional}</span>
+        </label>
+        <select id={`${idPrefix}-group`} name="group" value={group} onChange={(e) => setGroup(e.currentTarget.value)}>
+          <option value="">{c.noPreference}</option>
+          {GROUPS.map((k) => (
+            <option key={k} value={k}>
+              {kinds[k]}
+            </option>
+          ))}
+        </select>
+      </div>
       <div className="chosen" style={chipStyle} hidden={!chosen}>
         <p aria-live="polite">{chosen ? `${c.chosen} ${label(chosen)}` : ""}</p>
-        <button type="button" onClick={clear}>
+        <button type="button" onClick={remove}>
           {c.clear}
         </button>
       </div>

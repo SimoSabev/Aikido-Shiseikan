@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, KeyboardEvent } from "react";
 import { slotById } from "@/content/schedule";
 import type { Locale } from "@/lib/site";
 import { dojo, localePath } from "@/lib/site";
@@ -18,11 +18,29 @@ type ErrorKind = "rate" | "invalid" | "generic";
 type Status = { name: "idle" | "sending" | "ok" | "error"; error?: ErrorKind; phone?: string; attempt: number };
 
 const FIELDS: readonly FieldName[] = ["firstName", "phone", "age"];
+const ERROR_KINDS: readonly ErrorKind[] = ["rate", "invalid", "generic"];
 
 /** ?slot=3-20:00 and ?group=kids from the week, the next-class row and the group cards, read after hydration. */
 const noopSubscribe = () => () => {};
 const readSearch = () => window.location.search;
 const serverSearch = () => "";
+const onClient = () => true;
+const onServer = () => false;
+
+/** What /api/lead answered a no-JS post with: its 303 lands here with ?sent=1 or ?error=<kind>. */
+function outcomeFrom(params: URLSearchParams): Pick<Status, "name" | "error"> | null {
+  if (params.get("sent") === "1") return { name: "ok" };
+  const error = ERROR_KINDS.find((k) => k === params.get("error"));
+  return error ? { name: "error", error } : null;
+}
+
+/** The address without the outcome, so a reload or a shared link does not show it again. */
+function dropOutcome() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("sent");
+  url.searchParams.delete("error");
+  window.history.replaceState(null, "", url);
+}
 
 function errorKind(status: number): ErrorKind {
   if (status === 429) return "rate";
@@ -35,6 +53,9 @@ function errorKind(status: number): ErrorKind {
  * both optional, with the chosen class shown in its kind's colour. Each field is checked when it
  * is left and again on sending; the first bad one takes the focus. The request goes to /api/lead;
  * its answer becomes the thank-you (which takes the focus) or an alert with the phone number.
+ * Without the script the form posts to /api/lead itself (the browser checks the fields from the
+ * pattern and required attributes) and the API redirects back with ?sent=1 or ?error=<kind>, which
+ * shows the same outcome once the script runs and is then dropped from the address.
  */
 export function BookingForm({ locale }: Props) {
   const c = bookingCopy[locale];
@@ -52,6 +73,21 @@ export function BookingForm({ locale }: Props) {
   const params = new URLSearchParams(search);
   const fromSlot = slotById(params.get("slot") ?? "");
   const fromGroup = readGroupParam(params.get("group"));
+  const fromQuery = outcomeFrom(params);
+  const queryKey = fromQuery ? `${fromQuery.name}:${fromQuery.error ?? ""}` : "";
+  // The browser validates only until the script runs; then checks.ts does, with its own messages.
+  const hydrated = useSyncExternalStore(noopSubscribe, onClient, onServer);
+
+  // The outcome in the address is taken once, during render (no effect round trip).
+  const [takenSearch, setTakenSearch] = useState("");
+  if (fromQuery && search !== takenSearch) {
+    setTakenSearch(search);
+    setStatus((s) => ({ ...fromQuery, attempt: s.attempt + 1 }));
+  }
+
+  useEffect(() => {
+    if (queryKey) dropOutcome();
+  }, [queryKey]);
 
   // Move focus to the outcome so it is seen and announced, not left under the fixed phone bar.
   useEffect(() => {
@@ -94,15 +130,22 @@ export function BookingForm({ locale }: Props) {
     }
     const phone = String(data.get("phone") ?? "").trim();
     data.set("phone", normalisePhone(phone));
-    data.set("locale", locale);
     const attempt = status.attempt + 1;
     setStatus({ name: "sending", attempt: status.attempt });
     try {
-      const res = await fetch("/api/lead", { method: "POST", body: data });
+      const res = await fetch("/api/lead", { method: "POST", body: data, headers: { Accept: "application/json" } });
       setStatus(res.ok ? { name: "ok", phone, attempt } : { name: "error", error: errorKind(res.status), attempt });
     } catch {
       setStatus({ name: "error", error: "generic", attempt });
     }
+  };
+
+  /** Enter on a field labelled "next" goes to the next field; on the last one it sends. */
+  const advance = (e: KeyboardEvent<HTMLInputElement>, name: FieldName) => {
+    const next = FIELDS[FIELDS.indexOf(name) + 1];
+    if (e.key !== "Enter" || !next || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    e.currentTarget.form?.querySelector<HTMLInputElement>(`[name="${next}"]`)?.focus();
   };
 
   const fieldId = (name: string) => `${uid}-${name}`;
@@ -110,12 +153,8 @@ export function BookingForm({ locale }: Props) {
 
   return (
     <>
-      <noscript>
-        <p className="nsph">
-          {c.noScript} <a href={dojo.phoneHref}>{dojo.phone}</a>
-        </p>
-      </noscript>
-      <form key={formKey} onSubmit={onSubmit} noValidate aria-labelledby="h1">
+      <form key={formKey} action="/api/lead" method="post" onSubmit={onSubmit} noValidate={hydrated} aria-labelledby="h1">
+        <input type="hidden" name="locale" value={locale} />
         {FIELDS.map((name) => {
           const f = c.fields[name];
           const isBad = Boolean(errors[name]);
@@ -124,6 +163,11 @@ export function BookingForm({ locale }: Props) {
           return (
             <div key={name} className={`field${name === "firstName" ? " w" : ""}${isBad ? " bad" : ""}`}>
               <label htmlFor={id}>{f.label}</label>
+              {f.hint && (
+                <p className="hint" id={`${id}-hint`}>
+                  {f.hint}
+                </p>
+              )}
               <input
                 ref={name === "firstName" ? nameRef : undefined}
                 id={id}
@@ -133,13 +177,9 @@ export function BookingForm({ locale }: Props) {
                 aria-describedby={describedBy || undefined}
                 onBlur={(e) => e.currentTarget.value !== "" && judge(name, e.currentTarget.value)}
                 onInput={(e) => isBad && judge(name, e.currentTarget.value)}
+                onKeyDown={(e) => advance(e, name)}
                 {...f.input}
               />
-              {f.hint && (
-                <p className="hint" id={`${id}-hint`}>
-                  {f.hint}
-                </p>
-              )}
               {isBad && (
                 <p className="err" id={`${id}-err`}>
                   {f.error}
@@ -149,7 +189,7 @@ export function BookingForm({ locale }: Props) {
           );
         })}
 
-        <ClassPicker key={search} locale={locale} idPrefix={uid} fromSlot={fromSlot} fromGroup={fromGroup} />
+        <ClassPicker key={`${params.get("slot")}|${params.get("group")}`} locale={locale} idPrefix={uid} fromSlot={fromSlot} fromGroup={fromGroup} />
 
         {/* Honeypot: hidden from people, tempting for bots. */}
         <div aria-hidden="true" className="hp">

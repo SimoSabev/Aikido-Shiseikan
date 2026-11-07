@@ -4,7 +4,6 @@
 /* the form: the bot trap, the server's answer, the thank-you */
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .nowrap{white-space:nowrap}
-.bk .nsph a{color:var(--blue)}
 .falert{grid-column:1/-1;padding:16px 20px 16px 24px;border-radius:var(--rc);background:#fdf1f0;box-shadow:inset 5px 0 0 var(--err);color:var(--ink);font-size:17px;font-weight:500;line-height:1.5}
 .falert a,.done .cn a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
 .falert:focus,.done:focus{outline:none}

@@ -5,12 +5,16 @@
  *   node scripts/flows.mjs [--base http://localhost:3105]
  *
  * 1. ?slot= from the hero's next-class fact and from the week, at 1440 and 390: the form shows the
- *    chosen class (.chosen) and preselects the class and its group in the selects. ?group= alone
- *    preselects the group.
- * 2. Keyboard only on /free-training: tab order, empty submit shows errors and focuses the first,
- *    a filled submit shows the server outcome (502 without delivery = the generic error with the phone).
- * 3. The API rate limit answers 429.
- * 4. Phones: the call bar (#mbar) stays hidden over the first blue plane and appears after it.
+ *    chosen class (.chosen) in place of the group select and preselects the class and its group.
+ *    ?group= alone preselects the group. Choosing and removing a class swaps the group select and the row.
+ * 2. Keyboard only on /free-training: tab order, Enter moves on from name and phone, empty submit
+ *    shows errors and focuses the first, a filled submit shows the server outcome (502 without
+ *    delivery = the generic error with the phone).
+ * 3. No JS: the form posts to /api/lead natively, the browser blocks an empty post, the API's 303
+ *    lands on ?sent=1 / ?error=, the server checks the fields and the honeypot, and a post made
+ *    before the script ran (mocked 303) shows the thank-you once it runs; ?error= shows the alert.
+ * 4. The API rate limit answers 429.
+ * 5. Phones: the call bar (#mbar) stays hidden over the first blue plane and appears after it.
  * Prints PASS/FAIL lines and exits non-zero on any FAIL. Sends nothing anywhere but the local API.
  */
 import { chromium } from "playwright-core";
@@ -36,8 +40,113 @@ async function slotFlow(browser, label, ctxOpts, selector) {
   const chosen = await page.locator(".bk .chosen").innerText();
   const group = await page.locator('.bk select[name="group"]').inputValue();
   const slot = await page.locator('.bk select[name="slot"]').inputValue();
-  check(`?slot= from ${label}`, group && slot && href.includes(encodeURIComponent(slot)), `${decodeURIComponent(href)} -> "${chosen.replace(/\s+/g, " ")}", group ${group}`);
+  const groupHidden = !(await page.locator('.bk select[name="group"]').isVisible());
+  check(`?slot= from ${label}`, group && slot && groupHidden && href.includes(encodeURIComponent(slot)), `${decodeURIComponent(href)} -> "${chosen.replace(/\s+/g, " ")}", group ${group}${groupHidden ? " (hidden)" : " (VISIBLE)"}`);
   await ctx.close();
+}
+
+/** A fresh client address per run, so the per-IP limit of an earlier run does not answer first. */
+const runIp = `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
+
+async function fillForm(page) {
+  await page.locator('.bk input[name="firstName"]').fill("Тест");
+  await page.locator('.bk input[name="phone"]').fill("0888 123 456");
+  await page.locator('.bk input[name="age"]').fill("8");
+}
+
+/** Sends with the keyboard (the page scrolls smoothly, which a pointer click races). */
+async function sendByKey(page) {
+  await page.locator(".bk form > .btn").focus();
+  await page.keyboard.press("Enter");
+}
+
+/** Where a classic (navigation) post to /api/lead is redirected, without following it. */
+async function serverAnswer(ctx, fields) {
+  const res = await ctx.request.post(`${base}/api/lead`, {
+    form: { firstName: "Тест", phone: "0888 123 456", age: "30", locale: "bg", ...fields },
+    headers: { "sec-fetch-mode": "navigate", "x-real-ip": `${runIp}-server` },
+    maxRedirects: 0,
+  });
+  return `${res.status()} ${res.headers().location ?? ""}`;
+}
+
+/** The form without the script, the server's checks, and a post made before the script ran. */
+async function noJsFlows(browser) {
+  const ctx = await browser.newContext({ ...DESKTOP, javaScriptEnabled: false, extraHTTPHeaders: { "x-real-ip": runIp } });
+  const page = await ctx.newPage();
+  await page.goto(`${base}/free-training`, { waitUntil: "load" });
+  const posts = [];
+  page.on("request", (r) => r.url().endsWith("/api/lead") && posts.push(r));
+  await sendByKey(page);
+  await page.waitForTimeout(500);
+  const both = (await page.locator('.bk select[name="group"]').isVisible()) && (await page.locator('.bk select[name="slot"]').isVisible());
+  check("no JS: the browser blocks an empty post, both selects show", posts.length === 0 && both, `posts ${posts.length}, both selects visible ${both}`);
+
+  await fillForm(page);
+  await page.locator('.bk select[name="slot"]').selectOption({ index: 1 });
+  await Promise.all([page.waitForURL(/\/free-training\?(sent=1|error=(generic|rate|invalid))#forma$/, { timeout: 10000 }), sendByKey(page)]);
+  check("no JS: a real post is redirected back to the form (generic error locally: no delivery)", true, decodeURIComponent(page.url().replace(base, "")));
+
+  let body = "";
+  await page.route("**/api/lead", (route) => {
+    body = route.request().postData() ?? "";
+    return route.fulfill({ status: 303, headers: { location: "/en/free-training?sent=1#forma" } });
+  });
+  await page.goto(`${base}/en/free-training`, { waitUntil: "load" });
+  await fillForm(page);
+  await page.locator('.bk select[name="group"]').selectOption("kids");
+  await Promise.all([page.waitForURL(/\?sent=1#forma$/, { timeout: 10000 }), sendByKey(page)]);
+  const posted = new URLSearchParams(body);
+  const sentFields = ["firstName", "phone", "age", "locale", "group", "slot", "hp_extra_field"].map((k) => `${k}=${posted.get(k)}`).join(" ");
+  check("no JS: the post carries the fields, the locale and the group (mocked 303 to ?sent=1)", posted.get("locale") === "en" && posted.get("group") === "kids" && posted.get("age") === "8", sentFields);
+  await ctx.close();
+
+  const sctx = await browser.newContext(DESKTOP);
+  const answers = {
+    honeypot: await serverAnswer(sctx, { hp_extra_field: "bot" }),
+    "bad phone": await serverAnswer(sctx, { phone: "12" }),
+    "no age": await serverAnswer(sctx, { age: "" }),
+    "age 2": await serverAnswer(sctx, { age: "2" }),
+    "en, bad phone": await serverAnswer(sctx, { locale: "en", phone: "x" }),
+  };
+  const ok =
+    /^303 .*\/free-training\?sent=1#forma$/.test(answers.honeypot) &&
+    ["bad phone", "no age", "age 2"].every((k) => /^303 .*\/free-training\?error=invalid#forma$/.test(answers[k])) &&
+    /^303 .*\/en\/free-training\?error=invalid#forma$/.test(answers["en, bad phone"]);
+  check("no JS: the server checks the fields and swallows the honeypot", ok, Object.entries(answers).map(([k, v]) => `${k}: ${v.replace(/https?:\/\/[^/]+/, "")}`).join("; "));
+  await sctx.close();
+
+  // A post sent before the script ran (its chunks blocked): once the landing page runs it, the thank-you shows.
+  const jctx = await browser.newContext(PHONE);
+  const jpage = await jctx.newPage();
+  let blockScripts = true;
+  await jpage.route("**/_next/static/chunks/**", (route) => (blockScripts ? route.abort() : route.continue()));
+  await jpage.route("**/api/lead", (route) => {
+    blockScripts = false;
+    return route.fulfill({ status: 303, headers: { location: "/free-training?sent=1#forma" } });
+  });
+  await jpage.goto(`${base}/free-training`, { waitUntil: "load" });
+  await fillForm(jpage);
+  await sendByKey(jpage);
+  await jpage.locator('.bk .done[role="status"]').waitFor({ timeout: 10000 });
+  const doneText = (await jpage.locator(".bk .done h2").innerText()).trim();
+  await jpage.waitForFunction(() => !location.search.includes("sent"), null, { timeout: 3000 }).catch(() => {});
+  const where = await jpage.evaluate(() => location.pathname + location.search + location.hash);
+  const doneFocused = await jpage.evaluate(() => document.activeElement?.classList.contains("done"));
+  check("post before the script ran: ?sent=1 shows the thank-you without a phone, focused, then leaves the address", doneText === "Благодарим! Ще ви се обадим." && !where.includes("sent") && doneFocused, `"${doneText}", address ${where}`);
+
+  await jpage.goto(`${base}/free-training?error=rate#forma`, { waitUntil: "load" });
+  const alert = jpage.locator('.bk .falert[role="alert"]');
+  await alert.waitFor({ timeout: 8000 });
+  const alertText = (await alert.innerText()).replace(/\s+/g, " ");
+  await jpage.waitForFunction(() => !location.search.includes("error"), null, { timeout: 3000 }).catch(() => {});
+  const errCleaned = !(await jpage.evaluate(() => location.search)).includes("error");
+  await jpage.locator('.bk select[name="slot"]').selectOption({ index: 3 });
+  await jpage.locator('.bk input[name="firstName"]').fill("Т");
+  await jpage.locator('.bk input[name="phone"]').focus();
+  const keptChoice = await jpage.locator(".bk .chosen").isVisible();
+  check("?error=rate shows the rate alert with the phone, leaves the address, keeps later choices", /няколко заявки/.test(alertText) && /888 005561/.test(alertText) && errCleaned && keptChoice, alertText.slice(0, 90));
+  await jctx.close();
 }
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
@@ -53,6 +162,16 @@ try {
   await gpage.goto(`${base}/free-training?group=kids`, { waitUntil: "load" });
   await gpage.waitForFunction(() => document.querySelector('.bk select[name="group"]')?.value === "kids", null, { timeout: 8000 }).catch(() => {});
   check("?group=kids preselects the group", (await gpage.locator('.bk select[name="group"]').inputValue()) === "kids");
+
+  // A chosen class takes the group select's place; Премахни brings it back and focuses the class list.
+  await gpage.locator('.bk select[name="slot"]').selectOption({ index: 2 });
+  const swapped = !(await gpage.locator('.bk select[name="group"]').isVisible()) && (await gpage.locator(".bk .chosen").isVisible());
+  const kind = await gpage.locator('.bk select[name="group"]').inputValue();
+  await gpage.locator(".bk .chosen button").click();
+  const back = (await gpage.locator('.bk select[name="group"]').isVisible()) && !(await gpage.locator(".bk .chosen").isVisible());
+  const refocused = await gpage.evaluate(() => document.activeElement?.getAttribute("name"));
+  const removeLabel = await gpage.locator(".bk .chosen button").textContent();
+  check("choosing a class hides the group select, Премахни restores it", swapped && back && refocused === "slot" && removeLabel === "Премахни", `group carried "${kind}", focus ${refocused}, button "${removeLabel}"`);
   await gctx.close();
 
   // Keyboard only.
@@ -69,10 +188,17 @@ try {
     }));
     await page.keyboard.press("Tab");
   }
-  const expected = ["firstName", "phone", "age", "group", "slot"];
-  check("tab order: name, phone, age, group, class, then send", expected.every((n, i) => order[i] === n) && /Запиши/.test(order[5] ?? ""), order.join(" > "));
+  const expected = ["firstName", "phone", "age", "slot", "group"];
+  check("tab order: name, phone, age, class, group, then send", expected.every((n, i) => order[i] === n) && /Запиши/.test(order[5] ?? ""), order.join(" > "));
 
   await page.locator('.bk input[name="firstName"]').focus();
+  await page.keyboard.press("Enter");
+  const afterName = await page.evaluate(() => document.activeElement?.getAttribute("name"));
+  await page.keyboard.press("Enter");
+  const afterPhone = await page.evaluate(() => document.activeElement?.getAttribute("name"));
+  const noErrorsYet = (await page.locator(".bk .err").count()) === 0;
+  check('Enter on name and phone ("next") moves on without sending', afterName === "phone" && afterPhone === "age" && noErrorsYet, `${afterName} > ${afterPhone}`);
+
   await page.keyboard.press("Enter");
   await page.waitForTimeout(300);
   const errors = await page.locator(".bk .err").count();
@@ -94,6 +220,8 @@ try {
   const text = await outcome.first().innerText();
   const outcomeFocused = await page.evaluate(() => document.activeElement?.classList.contains("falert") || document.activeElement?.classList.contains("done"));
   check("filled submit shows an outcome with the phone, focused", /888 005561/.test(text) && outcomeFocused, text.replace(/\s+/g, " ").slice(0, 110));
+
+  await noJsFlows(browser);
 
   // Rate limit (per instance, 5 requests per 10 minutes).
   const statuses = await page.evaluate(async () => {
