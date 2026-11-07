@@ -11,16 +11,15 @@ import { dayName, slotHref } from "@/lib/schedule-text";
 import { useNowMinute } from "@/lib/use-now-minute";
 import { hallState } from "./hall-time";
 
-/** Each distinct start time is one row, so every hour sits level across the week. */
+/**
+ * Each distinct start time is one row, so every hour sits level across the week. The rows come
+ * from the timetable: `--rows` on the week sizes the grid, `--r` on a class places it (hall.css).
+ */
 const STARTS = [...new Set(schedule.map((slot) => slot.start))].toSorted();
-/** hall.css places rows r1..r4 only; a fifth start time needs a .h-d li.r5 rule there first. */
-const CSS_ROWS = 4;
-if (STARTS.length > CSS_ROWS) {
-  throw new Error(`HallWeek: ${STARTS.length} start times, but hall.css has rows r1..r${CSS_ROWS} only`);
-}
+const rowOf = (slot: ClassSlot) => STARTS.indexOf(slot.start) + 1;
 /** A day's column ends under its last class (or its rest-day line), so a short day keeps a short plane. */
 function rowSpan(slots: readonly ClassSlot[]): CSSProperties {
-  const lastRow = Math.max(1, ...slots.map((slot) => STARTS.indexOf(slot.start) + 1));
+  const lastRow = Math.max(1, ...slots.map(rowOf));
   return { "--span": lastRow + 1 } as CSSProperties;
 }
 /** The classes in reading order, for the staggered entrance (--ci). */
@@ -39,7 +38,7 @@ export function HallWeek({ locale, labelledBy }: { locale: Locale; labelledBy: s
   const w = weekCopy[locale];
 
   return (
-    <ol className="h-wk" aria-labelledby={labelledBy}>
+    <ol className="h-wk" aria-labelledby={labelledBy} style={{ "--rows": Math.max(1, STARTS.length) } as CSSProperties}>
       {weekdays.map((day) => {
         const slots = slotsForDay(day);
         const isToday = day === today;
@@ -59,7 +58,7 @@ export function HallWeek({ locale, labelledBy }: { locale: Locale; labelledBy: s
                   const id = slotId(slot);
                   const kind = kindOf(slot);
                   return (
-                    <li key={id} className={`r${STARTS.indexOf(slot.start) + 1}`}>
+                    <li key={id} style={{ "--r": rowOf(slot) } as CSSProperties}>
                       <Link
                         className={id === ringId ? "h-c nx" : "h-c"}
                         data-kind={kind}

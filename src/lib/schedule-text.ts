@@ -14,11 +14,14 @@ export function dayName(locale: Locale, day: Weekday, { mid = false }: { mid?: b
   return mid && locale === "bg" ? name.toLowerCase() : name;
 }
 
-/** "днес, 19:00, Деца", "утре, 07:00, Възрастни сутрин", "сряда, 20:00, Възрастни": when, the hour and the kind. */
-export function whenLabel(locale: Locale, { slot, daysAhead }: UpcomingClass): string {
+/**
+ * "днес, 19:00, Деца", "утре, 07:00, Възрастни сутрин", "сряда, 20:00, Възрастни": when, the hour and
+ * the kind. `kindLabel` replaces the kind's usual name (the hero spells out who the mixed class is for).
+ */
+export function whenLabel(locale: Locale, { slot, daysAhead }: UpcomingClass, kindLabel?: string): string {
   const w = weekCopy[locale];
   const when = daysAhead === 0 ? w.today : daysAhead === 1 ? w.tomorrow : dayName(locale, slot.day, { mid: true });
-  return `${when}, ${slot.start}, ${w.kinds[kindOf(slot)]}`;
+  return `${when}, ${slot.start}, ${kindLabel ?? w.kinds[kindOf(slot)]}`;
 }
 
 export interface TimeLine {

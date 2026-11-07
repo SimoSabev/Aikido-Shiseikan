@@ -52,17 +52,17 @@
 /* the week: seven quiet columns, today on a soft plane; each class a link to the form with that hour chosen */
 .h-hrs{grid-column:span 7/c-end;border-top:1px solid var(--line);padding-top:18px}
 .h-hrs h3{color:var(--ink2);font-family:var(--ft);font-size:16px;font-weight:400;line-height:1.4;letter-spacing:0}
-.h-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(4,auto);column-gap:6px;margin-top:14px}
-/* each day spans the name row and the hour rows down to its last class (--span, HallWeek), so every hour
-   sits level across the week and a short day (Saturday, a rest day) keeps a short plane when it is today */
-.h-d{grid-row:1/span var(--span,5);display:grid;grid-template-rows:subgrid;row-gap:6px;min-width:0;padding:10px 4px 8px;border-radius:16px;transition:background-color .4s}
+.h-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(var(--rows,4),auto);column-gap:6px;margin-top:14px}
+/* one hour row per distinct start time (--rows, HallWeek); each day spans the name row and the hour rows down to
+   its last class (--span), so every hour sits level across the week and a short day (Saturday, a rest day) keeps
+   a short plane when it is today; a class sits in its hour row (--r) */
+.h-d{grid-row:1/span var(--span,calc(var(--rows,4) + 1));display:grid;grid-template-rows:subgrid;row-gap:6px;min-width:0;padding:10px 4px 8px;border-radius:16px;transition:background-color .4s}
 .h-d.today{background:var(--tint2)}
 .h-dn{display:flex;flex-direction:column;gap:0;min-height:44px;margin-bottom:2px;padding-inline:6px;font-family:var(--fd);font-size:19px;font-weight:700;line-height:1.2}
 .h-off .h-dn{color:var(--ink2)}
 .h-td{font-family:var(--ft);font-size:14px;font-weight:600;color:var(--blue);line-height:1.4}
 .h-d ul{grid-row:2/-1;display:grid;grid-template-rows:subgrid}
-.h-d li.r1{grid-row:1}.h-d li.r2{grid-row:2}.h-d li.r3{grid-row:3}.h-d li.r4{grid-row:4}
-.h-d li{display:grid}
+.h-d li{grid-row:var(--r,auto);display:grid}
 .h-rest{grid-row:2/-1;padding:8px 6px 0;color:var(--ink2);font-size:15px;line-height:1.35}
 .h-c{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:62px;padding:9px 4px 9px 12px;border-radius:10px;background:color-mix(in srgb,var(--kc) 9%,#fff);color:var(--ink);text-decoration:none;box-shadow:inset 4px 0 0 var(--kc);transition:background-color .25s,box-shadow .3s,transform .35s var(--eo)}
 .h-c b{font-family:var(--fd);font-size:19px;font-weight:700;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
@@ -153,7 +153,7 @@
   .h-wk{grid-template-rows:none}
   .h-d{grid-row:auto;grid-template-rows:none;grid-template-columns:52px minmax(0,1fr);align-items:start;column-gap:12px;padding:6px 8px;border-radius:14px}
   .h-d ul{grid-row:auto;grid-template-rows:none}
-  .h-d li.r1,.h-d li.r2,.h-d li.r3,.h-d li.r4{grid-row:auto}
+  .h-d li{grid-row:auto}
   .h-rest{grid-row:auto}
   .h-dn{min-height:48px;justify-content:center;padding:0;font-size:18px}
   .h-td{font-size:13px}

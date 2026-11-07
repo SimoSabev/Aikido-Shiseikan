@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { UpcomingClass } from "@/content/schedule";
 import { kindOf, nextClass } from "@/content/schedule";
 import { landingCopy } from "@/content/landing";
-import { weekCopy } from "@/content/week";
 import type { Locale } from "@/lib/site";
 import { slotHref, whenLabel } from "@/lib/schedule-text";
 import { useNowMinute } from "@/lib/use-now-minute";
@@ -12,9 +11,7 @@ import { Icon } from "./Icon";
 
 /** "днес, 10:00, Смесена (деца и възрастни)": here, and only here, the mixed class says who it is for. */
 function heroWhen(locale: Locale, next: UpcomingClass): string {
-  const label = whenLabel(locale, next);
-  if (kindOf(next.slot) !== "mixed") return label;
-  return label.slice(0, -weekCopy[locale].kinds.mixed.length) + landingCopy[locale].hero.nextMixed;
+  return whenLabel(locale, next, kindOf(next.slot) === "mixed" ? landingCopy[locale].hero.nextMixed : undefined);
 }
 
 /**

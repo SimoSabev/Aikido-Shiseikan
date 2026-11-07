@@ -15,7 +15,7 @@ export function Supporters({ locale }: { locale: Locale }) {
       <div className="logos rv">
         {partners.map((p) => (
           <a key={p.logo} href={p.href} target="_blank" rel="noopener noreferrer sponsored">
-            <Image src={`/media/partners/${p.logo}.png`} width={p.width} height={p.height} sizes="104px" alt={`${p.name}${c.newWindow}`} />
+            <Image src={`/media/partners/${p.logo}.png`} width={p.width} height={p.height} sizes="140px" alt={`${p.name}${c.newWindow}`} />
           </a>
         ))}
       </div>

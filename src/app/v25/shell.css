@@ -73,8 +73,8 @@ html:not(.js) .menu-btn{display:none}
   html:not(.js) .top-r .btn{display:none}
   .f-c,.f-n{grid-column:c-start/c-end}
   .f-o{display:flex;flex-wrap:wrap;column-gap:var(--s4)}
-  /* the bottom bar on a phone: the button, the phone beside it */
-  .mbar{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:6px;padding:5px;border-radius:20px;background:#fff;box-shadow:0 14px 36px -16px rgb(0 30 60/.45);visibility:hidden;transform:translateY(140%);transition:transform .35s var(--eo),visibility 0s .35s;view-transition-name:mbar}
+  /* the bottom bar on a phone: the button, the phone beside it; a hairline, no shadow, sets it off the page */
+  .mbar{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:6px;padding:4px;border:1px solid var(--line);border-radius:20px;background:#fff;visibility:hidden;transform:translateY(140%);transition:transform .35s var(--eo),visibility 0s .35s;view-transition-name:mbar}
   .mbar.show{visibility:visible;transform:none;transition:transform .35s var(--eo)}
   html:not(.js) .mbar{visibility:visible;transform:none}
   .mbar .btn{min-height:52px;min-width:0;padding:0 14px;font-size:17px}
