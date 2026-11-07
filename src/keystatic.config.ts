@@ -64,7 +64,9 @@ export default config({
         categories: fields.multiselect({ label: "Категории", options: [{ label: "Семинари", value: "seminari" }] }),
         draft: fields.checkbox({ label: "Чернова (не се показва на сайта)" }),
         // Keys of the posts migrated from Wix: kept on save, never edited here.
+        // Keystatic refuses keys it does not know; the address is the file name, `slug` is history.
         id: fields.ignored(),
+        slug: fields.ignored(),
         lang: fields.ignored(),
         published: fields.ignored(),
         updated: fields.ignored(),
