@@ -52,7 +52,7 @@ const bg: SenseiCopy = {
       { term: "Летен семинар", value: `Варна, юни 2026${NB}г.` },
     ],
     // OWNER-CONFIRM (Q17): whether the summer seminar is held every year.
-    seminar: `През юни 2026${NB}г. доджото посрещна Шихан Сато и гости от цял свят на летния семинар във Варна.`,
+    seminar: `През юни 2026${NB}г. доджото посрещна Шихан Сато на летния семинар във Варна.`,
   },
   art: {
     title: "Айкидо без състезания",
@@ -70,7 +70,7 @@ const bg: SenseiCopy = {
       { word: "уке и наге", meaning: "който приема и който изпълнява техниката" },
       { word: "татами", meaning: "постелката" },
       { word: "кейкоги", meaning: "тренировъчното облекло" },
-      { word: "хакама", meaning: "традиционните широки панталони с плисета, които се носят от определена степен" },
+      { word: "хакама", meaning: "традиционни широки панталони с плисета, които част от практикуващите носят" },
       { word: "шихан", meaning: "титла на старши учител" },
       { word: "О’Сенсей", meaning: "Морихей Уешиба, създателят на айкидо" },
     ],
@@ -101,7 +101,7 @@ const en: SenseiCopy = {
       { term: "Founder of AWA", value: `Shihan Andrew Sato, 7th${NB}Dan Aikikai` },
       { term: "Summer seminar", value: "Varna, June 2026" },
     ],
-    seminar: "In June 2026 the dojo welcomed Shihan Sato and guests from around the world to the summer seminar in Varna.",
+    seminar: "In June 2026 the dojo welcomed Shihan Sato to the summer seminar in Varna.",
   },
   art: {
     title: "Aikido without competition",
@@ -119,7 +119,7 @@ const en: SenseiCopy = {
       { word: "uke and nage", meaning: "the one who receives and the one who performs the technique" },
       { word: "tatami", meaning: "the mat" },
       { word: "keikogi", meaning: "the training uniform" },
-      { word: "hakama", meaning: "traditional wide pleated trousers, worn from a certain grade" },
+      { word: "hakama", meaning: "traditional wide pleated trousers worn by some practitioners" },
       { word: "shihan", meaning: "a title for a senior teacher" },
       { word: "O’Sensei", meaning: "Morihei Ueshiba, the founder of aikido" },
     ],

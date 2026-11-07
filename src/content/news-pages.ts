@@ -82,7 +82,7 @@ export const seminarsCopy = {
     lead: "Шисейкан Айкидо доджо Варна е активен организатор и участник в множество семинари.",
     featured: "Летен семинар 2026",
     featuredText:
-      "През юни 2026\u00a0г. летният семинар във Варна се проведе с инструктори от Aikido World Alliance: Шихан Андрю Сато (VII\u00a0дан Айкикай), Леонардо Х. Саканаши (VI\u00a0дан Айкикай) и Тодор Гетов (VI\u00a0дан Айкикай). Доджото посрещна гости от цял свят.",
+      "През юни 2026\u00a0г. летният семинар във Варна се проведе с инструктори от Aikido World Alliance: Шихан Андрю Сато (VII\u00a0дан Айкикай), Леонардо Х. Саканаши (VI\u00a0дан Айкикай) и Тодор Гетов (VI\u00a0дан Айкикай).",
     groupAlt: "Участници в международен семинар по айкидо във Варна",
     read: "Прочетете за семинара 2026",
     more: "Семинари и лагери в новините",
@@ -93,7 +93,7 @@ export const seminarsCopy = {
     lead: "Shiseikan Aikido Dojo Varna organises and takes part in many seminars.",
     featured: "Summer seminar 2026",
     featuredText:
-      "In June 2026 the summer seminar in Varna was led by Aikido World Alliance instructors: Shihan Andrew Sato (7th\u00a0Dan Aikikai), Leonardo H. Sakanashi (6th\u00a0Dan Aikikai) and Todor Getov (6th\u00a0Dan Aikikai). The dojo welcomed guests from around the world.",
+      "In June 2026 the summer seminar in Varna was led by Aikido World Alliance instructors: Shihan Andrew Sato (7th\u00a0Dan Aikikai), Leonardo H. Sakanashi (6th\u00a0Dan Aikikai) and Todor Getov (6th\u00a0Dan Aikikai).",
     groupAlt: "Participants at an international aikido seminar in Varna",
     read: "Read about the 2026 seminar (BG)",
     more: "Seminars and camps in the news",
