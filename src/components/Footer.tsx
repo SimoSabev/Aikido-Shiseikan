@@ -8,7 +8,7 @@ import { NavLinks } from "./v25/NavLinks";
 
 /**
  * The footer, the same on every page (concept 25 `.foot`): the logo, the address and the two ways
- * to reach the dojo, every page, the members' login, privacy and the other language, the AWA line.
+ * to reach the dojo, every page, „За членовете“, privacy and the other language, the AWA line.
  */
 export function Footer({ locale }: { locale: Locale }) {
   const c = shellCopy[locale];
@@ -18,7 +18,7 @@ export function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="foot bl">
       <Link className="f-logo" href={localePath(locale, "/")} aria-label={c.homeLabel}>
-        <Image src="/media/v25/brand/logo-full-240.webp" width={240} height={269} alt={name} />
+        <Image src="/media/v25/brand/logo-full-240.webp" width={100} height={112} alt={name} />
       </Link>
       <div className="f-c">
         <p className="f-h">{name}</p>

@@ -5,7 +5,7 @@ import { landingCopy } from "@/content/landing";
 import type { Locale } from "@/lib/site";
 import { Mark } from "./Mark";
 
-const SIZES = "(max-width: 760px) 100vw, (max-width: 1000px) 50vw, 400px";
+const SIZES = "(max-width: 760px) calc(100vw - 40px), (max-width: 1000px) 50vw, 400px";
 /** photo, title and text; each card adds its own rows after them */
 const BASE_ROWS = 3;
 

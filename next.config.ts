@@ -80,6 +80,12 @@ const nextConfig: NextConfig = {
         source: "/media/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
+      // The imported Wix files and the v25 set are fixed: a changed picture must get a new file name.
+      // So browsers may keep them for a year. Listed after /media, so these two win for their folders.
+      ...["/media/wix/:path*", "/media/v25/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      })),
       {
         source: "/:path*",
         headers: [

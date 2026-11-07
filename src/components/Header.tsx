@@ -70,7 +70,7 @@ export function Header({ locale }: { locale: Locale }) {
     <header className={isScrolled ? "top sc" : "top"} id="top" ref={headerRef}>
       <div className="top-in">
         <Link className="brand" href={localePath(locale, "/")} aria-label={c.homeLabel}>
-          <Image src="/media/v25/brand/logo-full-240.webp" width={240} height={269} alt={locale === "bg" ? dojo.name : dojo.nameEn} preload loading="eager" />
+          <Image src="/media/v25/brand/logo-full-240.webp" width={61} height={68} alt={locale === "bg" ? dojo.name : dojo.nameEn} loading="eager" />
         </Link>
         <nav className="nav" aria-label={c.navLabel}>
           <NavLinks locale={locale} items={c.nav} />

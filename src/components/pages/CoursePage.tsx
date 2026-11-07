@@ -33,7 +33,7 @@ export function CoursePage({ locale }: { locale: Locale }) {
             width={c.photo.width}
             height={c.photo.height}
             alt={c.photo.alt}
-            sizes="(max-width: 900px) 100vw, 620px"
+            sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 80px), 620px"
             style={{ objectPosition: c.photo.position }}
           />
         </figure>
