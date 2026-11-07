@@ -24,8 +24,10 @@ const noSubscribe = () => () => {};
 
 /**
  * The map, asleep until asked for: a still plate with the pin and the address, and a button that
- * makes the OpenStreetMap embed. Nothing is requested from anyone before the click. Without
- * JavaScript the button stays hidden and the Google Maps link below still works.
+ * makes the OpenStreetMap embed (sandboxed). Nothing is requested from anyone before the click.
+ * Focus stays on the button (aria-disabled, never disabled, so it is not dropped); a live line
+ * says when the map is there, and the next Tab enters it. Without JavaScript the button stays
+ * hidden and the Google Maps link below still works.
  */
 export function HallMap({ locale, address }: { locale: Locale; address: string }) {
   const c = contactsCopy[locale];
@@ -38,19 +40,20 @@ export function HallMap({ locale, address }: { locale: Locale; address: string }
     return () => window.clearTimeout(id);
   }, [state]);
 
-  const boxClass = ["h-mapc", state === "on" || state === "ready" ? "on" : "", state === "ready" ? "ready" : ""].filter(Boolean).join(" ");
+  const isAsleep = state === "asleep";
+  const isShown = state === "on" || state === "ready";
+  const wake = () => isAsleep && setState("loading");
+  const buttonLabel = isAsleep ? c.map.show : isShown ? c.map.frameTitle : c.map.loading;
+  const boxClass = ["h-mapc", isShown ? "on" : "", state === "ready" ? "ready" : ""].filter(Boolean).join(" ");
 
   return (
     <div className="h-map hv" id="h-map">
       <div className={boxClass}>
         <div className="h-ph0">
-          <svg className="h-pin" viewBox="0 0 40 52" aria-hidden="true" focusable="false">
-            <path d="M20 50s16-17.4 16-30A16 16 0 0 0 4 20c0 12.6 16 30 16 30z" />
-            <circle cx="20" cy="20" r="6" />
-          </svg>
+          <Icon name="pin" className="h-pin" />
           <p className="h-mapa">{address}</p>
-          <button className="btn btn-soft h-show" type="button" hidden={!hasJs} disabled={state !== "asleep"} onClick={() => setState("loading")}>
-            {state === "asleep" ? c.map.show : c.map.loading}
+          <button className="btn btn-soft h-show" type="button" hidden={!hasJs} aria-disabled={!isAsleep || undefined} onClick={wake}>
+            {buttonLabel}
           </button>
           <p className="h-mapn" hidden={!hasJs}>
             {c.map.note}
@@ -61,14 +64,15 @@ export function HallMap({ locale, address }: { locale: Locale; address: string }
             title={c.map.frameTitle}
             src={MAP_SRC}
             referrerPolicy="no-referrer"
-            tabIndex={0}
-            onLoad={(event) => {
-              setState("on");
-              event.currentTarget.focus();
-            }}
+            sandbox="allow-scripts allow-same-origin allow-popups"
+            loading="lazy"
+            onLoad={() => setState("on")}
           />
         )}
       </div>
+      <p className="sr" aria-live="polite">
+        {isShown ? c.map.frameTitle : ""}
+      </p>
       <a className="ln h-gm" href={dojo.mapsUrl} target="_blank" rel="noopener noreferrer">
         {c.map.google}
         <Icon name="arrow" />

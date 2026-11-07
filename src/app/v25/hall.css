@@ -75,8 +75,8 @@
 .h-map{grid-column:c-start/c-end;margin-top:var(--s3)}
 .h-mapc{position:relative;height:clamp(320px,27vw,380px);overflow:hidden;border-radius:var(--rp);background-color:var(--tint);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M56 .5H.5V56' fill='none' stroke='%23e3edf4'/%3E%3C/svg%3E");background-size:56px 56px;background-position:center center}
 .h-ph0{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:var(--s4) var(--s3);text-align:center;transition:opacity .4s}
-.h-pin{width:40px;height:52px;margin-bottom:2px}
-.h-pin path{fill:var(--wave)}
+/* the Icon pin drawn solid: at 63px its 13x17.5 grid shape is about 34x46, the size of the old plate pin */
+.h-pin.ic{width:63px;height:63px;margin:-5px 0 -4px;fill:var(--wave);stroke:none}
 .h-pin circle{fill:#fff}
 .h-mapa{max-width:30ch;font-size:19px;font-weight:600;line-height:1.4;color:var(--ink)}
 .h-show{margin-top:8px;min-height:52px;padding:0 26px;font-size:17px}
@@ -85,7 +85,9 @@
 .h-mapc.on{background-image:none}
 .h-mapc.on iframe{opacity:1}
 .h-mapc.on .h-ph0{opacity:0;pointer-events:none}
-.h-mapc.ready .h-ph0{visibility:hidden}
+.h-mapc.ready .h-ph0:not(:focus-within){visibility:hidden}
+/* the button keeps the focus once the map is in; the ring then goes round the map */
+.h-mapc.on:has(.h-show:focus-visible){outline:2px solid var(--wave);outline-offset:2px}
 .h-gm{margin-top:10px}
 
 /* motion: the photographs open from the floor up, the rest breathes up once (Reveals adds .in). Hidden only with JS
