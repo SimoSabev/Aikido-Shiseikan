@@ -349,8 +349,9 @@ details[open] .pm::after{transform:rotate(0)}
 .logos a:hover img{filter:none;opacity:1}
 
 /* the final band of the landing */
-.band{position:relative;background:var(--blue);color:#fff;padding-block:var(--s7) calc(var(--s7) + var(--wh));row-gap:var(--s4);align-items:center}
-.band h2{grid-column:c-start/span 6;font-size:clamp(34px,2vw + 20px,52px);line-height:1.08}
+.band{position:relative;background:var(--blue);color:#fff;padding-block:var(--s7);row-gap:var(--s4);align-items:center}
+.b-head{grid-column:c-start/span 6;display:flex;align-items:flex-start;font-size:min(clamp(34px,2vw + 20px,52px),11vw - 5px)}
+.band h2{font-size:1em;line-height:1.08}
 .band>.bgo{grid-column:span 6/c-end;display:flex;justify-content:flex-end}
 
 /* footer: the same on every page */
@@ -407,6 +408,17 @@ dialog p{padding-right:40px;font-size:19px}
   .rvon .rv.in{animation:rvu .7s var(--eo) var(--d,0ms) backwards}
   @keyframes rvu{from{opacity:0;transform:translateY(16px)}}
   @keyframes fs{to{opacity:1}}
+  /* the seal: once the greeting has risen, the wave is drawn round its own eye in the way it rolls,
+     from the tail, up the back, over the crest, 1.5s, then it stays. Two half-planes turn; a cover settles it */
+  .rvon .b-head h2:not(.in)~.sig :is(.sg-a,.sg-b){transform:rotate(-180deg)}
+  .rvon .b-head h2:not(.in)~.sig .sg-f{opacity:0;animation:fs .01s 2.5s forwards}
+  .sig .sg-a{transform-box:fill-box;transform-origin:50% 0}
+  .sig .sg-b{transform-box:fill-box;transform-origin:50% 100%}
+  .rvon .b-head h2.in~.sig .sg-a{animation:sgr .42s cubic-bezier(.3,.36,.7,.75) .35s backwards}
+  .rvon .b-head h2.in~.sig .sg-b{animation:sgr 1.08s cubic-bezier(.25,.55,.45,1) .77s backwards}
+  .rvon .b-head h2.in~.sig .sg-f{animation:sgf .01s 1.85s backwards}
+  @keyframes sgr{from{transform:rotate(-180deg)}to{transform:rotate(0deg)}}
+  @keyframes sgf{from{opacity:0}}
   .phead h1{animation:rise2 .7s var(--eo) backwards}
   .phead .lead{animation:rise2 .7s var(--eo) .08s backwards}
 }
@@ -451,7 +463,7 @@ dialog p{padding-right:40px;font-size:19px}
   .hero{min-height:0;padding-top:0;background:var(--blue)}
   .hero-bgp{position:relative;inset:auto;z-index:auto;grid-column:full-start/full-end;grid-row:auto;order:-1;aspect-ratio:16/10;margin-bottom:var(--s4)}
   .hero-bgp img{object-position:62% 50%}
-  .hero-t,.split>.ph,.split>.tx,.split.rev>.ph,.split.rev>.tx,.news>.ph,.news>.tx,.where>.tx,.where>.ph,.fwrap,.aside,.faq>h2,.qs,.band h2,.band>.bgo,.phead h1,.phead .lead,.bigq{grid-column:c-start/c-end;grid-row:auto}
+  .hero-t,.split>.ph,.split>.tx,.split.rev>.ph,.split.rev>.tx,.news>.ph,.news>.tx,.where>.tx,.where>.ph,.fwrap,.aside,.faq>h2,.qs,.b-head,.band>.bgo,.phead h1,.phead .lead,.bigq{grid-column:c-start/c-end;grid-row:auto}
   .sh>h2,.sh>.side{grid-column:1/-1}
   .split>.ph{min-height:0;aspect-ratio:3/2}
   .awa>.ph{grid-column:c-start/span 6;justify-self:start}
@@ -521,7 +533,7 @@ dialog p{padding-right:40px;font-size:19px}
   .nlist .nt{font-size:18px}
   .logos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .logos img{width:92px;height:40px}
-  .band{padding-block:var(--s6) calc(var(--s6) + var(--wh))}
+  .band{padding-block:var(--s6)}
   .f-c,.f-n{grid-column:c-start/c-end}
   .groups .ln{align-self:flex-start}
   /* the bottom bar on a phone: the button, the phone beside it */
@@ -545,10 +557,11 @@ dialog p{padding-right:40px;font-size:19px}
 .track .n{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;font:700 22px/1 var(--fd);font-feature-settings:"locl" 0,"tnum" 1}
 .track h3{margin-top:var(--s3);font-size:21px;line-height:1.25}
 .track p{margin-top:8px;font-size:17px;line-height:1.55;color:var(--ink2)}
-/* the final band: a calm edge with one small curl, the wave of the logo as a detail */
-.band:has(.curl){margin-top:clamp(40px,6.25vw,90px)}
-.curl{position:absolute;left:0;right:0;bottom:calc(100% - 1px);grid-column:full-start/full-end;grid-row:auto;height:clamp(56px,6.25vw,90px);pointer-events:none}
-.curl svg{display:block;width:100%;height:100%}
+/* the final band: a straight edge, and the dojo's wave signed once after the greeting, like a seal at the end of a letter.
+   One white print, the ink of the words, its water lines cut through to the blue (the footer keeps the full-colour logo).
+   It stands from the cap height of line 1 to the baseline of line 2 */
+.b-head h2{flex:none}
+.sig{flex:none;width:auto;height:1.82em;aspect-ratio:617/727;margin:.17em 0 0 .32em;overflow:visible}
 @media (prefers-reduced-motion:no-preference){
   .track>li:not(:last-child)::after{transition:transform 1s var(--eo) .35s}
   .rvon .track>li:not(.in)::after{transform:scaleX(0)}
