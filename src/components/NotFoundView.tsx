@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { pageHeads } from "@/content/heads";
 import { notFoundCopy } from "@/content/news-pages";
 import type { Locale } from "@/lib/site";
 import { localePath } from "@/lib/site";
@@ -20,7 +19,7 @@ export function NotFoundView({ locale }: { locale: Locale }) {
   ];
   return (
     <>
-      <PageHead locale={locale} title={d.notFound.title} image={pageHeads.programa} crumbs={[{ label: d.notFound.title }]} lead={d.notFound.body} />
+      <PageHead locale={locale} title={d.notFound.title} crumbs={[{ label: d.notFound.title }]} lead={d.notFound.body} />
       <section className="sec bl nfw" aria-labelledby="h-ways">
         <h2 className="sr" id="h-ways">
           {notFoundCopy[locale].ways}

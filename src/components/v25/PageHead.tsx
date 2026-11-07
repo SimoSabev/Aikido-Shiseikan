@@ -6,6 +6,7 @@ import type { PageHeadImage } from "@/content/heads";
 import { shellCopy } from "@/content/navigation";
 import type { Locale } from "@/lib/site";
 import { localePath } from "@/lib/site";
+import { FlowingWater } from "../motion/FlowingWater";
 import { Edge } from "./Edge";
 
 // avoid-ai-design-ignore-file: SD5 (every title word gets the same mask for the rise; no word is accented)
@@ -19,7 +20,8 @@ export interface Crumb {
 type Props = {
   locale: Locale;
   title: string;
-  image: PageHeadImage;
+  /** the darkened dojo photograph; leave it out on a page with little on it for the short head on the blue plane (.sm) */
+  image?: PageHeadImage;
   /** the path above the title, after "Начало"; the last one is the current page */
   crumbs: readonly Crumb[];
   lead?: ReactNode;
@@ -35,24 +37,31 @@ type Props = {
   className?: string;
 };
 
+/** Where the photograph is cut: --pos on wide screens, --posm on phones. */
+function photoPosition(image: PageHeadImage): CSSProperties {
+  return { "--pos": image.pos ?? "50% 50%", "--posm": image.posm ?? image.pos ?? "50% 50%" } as CSSProperties;
+}
+
 /**
  * The head of every inner page (`.phead`): a darkened black-and-white dojo photograph,
  * the path home, the title word by word out of its mask, one line, one row of facts, the soft wave.
+ * Without an image it is the short head (`.sm`) on the plain blue plane, with the same entrance.
  * The page's only <h1> has id "h1" and labels the section.
  */
 export function PageHead({ locale, title, image, crumbs, lead, facts, go, hasFlowingWater = false, next, className }: Props) {
-  const classes = ["phead", "bl", "on-blue", hasFlowingWater ? "kzs" : "", className ?? ""].filter(Boolean).join(" ");
-  const position = { "--pos": image.pos ?? "50% 50%", "--posm": image.posm ?? image.pos ?? "50% 50%" } as CSSProperties;
+  const classes = ["phead", "bl", "on-blue", image ? "" : "sm", hasFlowingWater ? "kzs" : "", className ?? ""].filter(Boolean).join(" ");
   const wave = next ? ({ "--next": next } as CSSProperties) : undefined;
   const words = title.split(/\s+/).filter(Boolean);
   const shell = shellCopy[locale];
 
   return (
     <section className={classes} style={wave} aria-labelledby="h1">
-      <figure className="ph-bg" style={position}>
-        <Image src={image.src} width={image.width} height={image.height} alt="" sizes="100vw" preload fetchPriority="high" loading="eager" />
-      </figure>
-      {hasFlowingWater && <div className="kz" aria-hidden="true" />}
+      {image && (
+        <figure className="ph-bg" style={photoPosition(image)}>
+          <Image src={image.src} width={image.width} height={image.height} alt="" sizes="100vw" preload fetchPriority="high" loading="eager" />
+        </figure>
+      )}
+      {hasFlowingWater && <FlowingWater />}
       <nav className="crumb" aria-label={shell.crumbLabel}>
         <ol>
           <li>

@@ -11,12 +11,13 @@ import { hallState } from "./hall-time";
 
 /**
  * The live line beside the hall heading, in Europe/Sofia time: the classes still on today
- * ("в момента" for one under way), or the next class. Browser only; without JavaScript it is absent.
+ * ("в момента" for one under way), or the next class. Browser only; without JavaScript its place stays empty.
  */
 export function HallNow({ locale }: { locale: Locale }) {
   const now = useNowMinute();
   const state = now ? hallState(now) : null;
-  if (!state) return null;
+  // The server and a page without JavaScript keep the line's place empty, so filling it moves nothing (hall.css).
+  if (!state) return <p className="h-now" aria-hidden="true" />;
 
   const c = contactsCopy[locale].live;
   const kinds = weekCopy[locale].kinds;

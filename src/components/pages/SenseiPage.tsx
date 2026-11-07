@@ -55,16 +55,14 @@ export function SenseiPage({ locale }: { locale: Locale }) {
             width={SENSEI_PHOTOS.sensei.width}
             height={SENSEI_PHOTOS.sensei.height}
             alt={c.sensei.photoAlt}
-            sizes="(max-width: 900px) 100vw, 620px"
+            sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 900px) calc(100vw - 80px), 620px"
             style={{ objectPosition: SENSEI_PHOTOS.sensei.position }}
           />
         </figure>
         <div className="tx rvl">
           <h2 id="h-sensei">{c.sensei.title}</h2>
           <Credentials items={c.sensei.credentials} />
-          <blockquote className="quote">
-            <p>{c.sensei.quote}</p>
-          </blockquote>
+          <p className="quote">{c.sensei.quote}</p>
           <p>
             {`${c.sensei.phoneBefore} `}
             <a href={dojo.phoneHref}>{dojo.phone}</a>.

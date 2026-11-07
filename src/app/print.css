@@ -1,5 +1,5 @@
 /* Print: black on white, the page text only. No header, menu, phone bar, notice, buttons, waves or
-   page-head photograph; every reveal shown; the address of each link in the text after it. */
+   page-head photograph; every reveal shown (the hall's frames and classes too); the address of each link in the text after it. */
 @media print {
   .skip,
   .top,
@@ -27,9 +27,11 @@
     animation: none !important;
     transition: none !important;
   }
-  :is(.rv, .rvl > *) {
+  :is(.rv, .rvl > *, .hv, .h-c),
+  .h-ph img {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
   }
   .phead {
     min-height: 0;

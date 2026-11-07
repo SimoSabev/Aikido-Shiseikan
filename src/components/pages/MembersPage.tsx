@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { pageHeads } from "@/content/heads";
 import { membersCopy } from "@/content/members";
 import type { Locale } from "@/lib/site";
 import { dojo, localePath } from "@/lib/site";
@@ -15,7 +14,7 @@ export function MembersPage({ locale }: { locale: Locale }) {
   const c = membersCopy[locale];
   return (
     <>
-      <PageHead locale={locale} title={c.title} image={pageHeads.kontakti} crumbs={[{ label: c.crumb }]} lead={c.lead} />
+      <PageHead locale={locale} title={c.title} crumbs={[{ label: c.crumb }]} lead={c.lead} />
       <section className="sec bl mem" aria-labelledby="h-mem">
         <div className="tx rvl">
           <h2 id="h-mem">{c.contact}</h2>

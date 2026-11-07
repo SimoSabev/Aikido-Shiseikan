@@ -1,24 +1,20 @@
-/* motion: light everywhere, heavy only in the landing first screen. Transform, opacity, clip-path, filter. */
-::view-transition-old(root){animation:vt-out .26s cubic-bezier(.4,0,1,1) both}
-::view-transition-new(root){animation:vt-in .62s var(--eo) both}
-::view-transition-group(phead){animation-duration:.55s;animation-timing-function:var(--eo)}
-::view-transition-old(phead){animation:vt-out .2s linear both}
-::view-transition-new(phead){animation:vt-fade .4s var(--eo) both}
-@keyframes vt-out{to{opacity:0}}
+/* motion: light everywhere, heavy only in the landing first screen. Transform, opacity, clip-path only. */
+/* a page load fades the new page in over the old one; nothing moves */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:vt-fade .3s cubic-bezier(.2,0,0,1) both}
 @keyframes vt-fade{from{opacity:0}}
-@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
 @media (prefers-reduced-motion:no-preference){
   html:focus-within{scroll-behavior:smooth}
   .err,dialog[open]{animation:v-rise .45s var(--eo)}
   @keyframes v-rise{from{opacity:0;transform:translateY(8px)}}
-  /* the landing's first screen, settled by about 1.2s: the photograph rides up on the tide,
-     the word climbs out of its mask letter by letter, the wave rolls in, the lines follow */
-  .js .h1-w .l{transform-origin:0 100%;animation:lt .85s var(--eo) backwards;animation-delay:calc(var(--i)*45ms + .06s)}
-  .js .hero-bgp img{animation:hbg 1.4s cubic-bezier(.3,.55,.15,1) backwards}
+  /* the landing's first screen, settled by about 1.2s: the photograph settles, the word climbs out of
+     its mask letter by letter (35ms apart), the wave rolls in, the lines follow */
+  .js .h1-w .l{transform-origin:0 100%;animation:lt .7s var(--eo) backwards;animation-delay:calc(var(--i)*35ms + .06s)}
+  .js .hero-bgp img{animation:hbg 1.1s cubic-bezier(.3,.55,.15,1) backwards}
   @keyframes hbg{from{transform:scale(1.08);opacity:.4}}
-  .js .hero .hr{animation:rise2 .75s var(--eo) backwards;animation-delay:calc(.18s + var(--i)*60ms)}
-  .js .hero>.edge{animation:wvin 1.15s var(--eo) .05s backwards}
-  @keyframes lt{from{opacity:0;transform:translateY(100%) rotate(6deg);filter:blur(5px)}40%{opacity:1;filter:blur(0)}}
+  .js .hero .hr{animation:rise2 .7s var(--eo) backwards;animation-delay:calc(.18s + var(--i)*60ms)}
+  .js .hero>.edge{animation:wvin 1.1s var(--eo) .05s backwards}
+  @keyframes lt{from{opacity:0;transform:translateY(100%) rotate(6deg)}40%{opacity:1}}
   @keyframes rise2{from{opacity:0;transform:translateY(20px)}}
   @keyframes wvin{from{transform:translate3d(-5%,70%,0)}}
   /* reveals on every page: text breathes up 16px, once. Until the observer is running (html.rvr),
@@ -28,18 +24,20 @@
   @keyframes fs{to{opacity:1}}
   .rvon :is(.rv,.rvl>*).in{animation:rvu .7s var(--eo) var(--d,0ms) backwards}
   @keyframes rvu{from{opacity:0;transform:translateY(16px)}}
-  /* every page head, the same entrance, settled by about 1s: the photograph settles, the path, the title
-     word by word out of its mask, the line and the facts follow */
-  .js .ph-bg img{animation:phbg 1s cubic-bezier(.3,.55,.15,1) backwards}
-  @keyframes phbg{from{transform:scale(1.06);opacity:.35}}
-  .js .crumb{animation:rise2 .6s var(--eo) .04s backwards}
-  .js .hw>span{animation:hwu .72s var(--eo) backwards;animation-delay:calc(.12s + var(--i,0)*45ms)}
+  /* every page head, the same entrance, lighter than the landing and settled by about .85s: the
+     photograph settles, the path, the title word by word out of its mask, the line and the facts */
+  .js .ph-bg img{animation:phbg .8s cubic-bezier(.3,.55,.15,1) backwards}
+  @keyframes phbg{from{transform:scale(1.03);opacity:.5}}
+  .js .crumb{animation:rise2 .45s var(--eo) .04s backwards}
+  .js .hw>span{animation:hwu .45s var(--eo) backwards;animation-delay:calc(.1s + var(--i,0)*45ms)}
   .hw:nth-child(2)>span{--i:1}.hw:nth-child(3)>span{--i:2}.hw:nth-child(4)>span{--i:3}.hw:nth-child(5)>span{--i:4}.hw:nth-child(6)>span{--i:5}.hw:nth-child(n+7)>span{--i:6}
   @keyframes hwu{from{transform:translateY(110%)}}
-  .js .phead .lead{animation:rise2 .65s var(--eo) .28s backwards}
-  .js .hf{animation:rise2 .65s var(--eo) .38s backwards}
-  .js .phead>.edge{animation:wvup 1s var(--eo) .05s backwards}
+  .js .phead .lead{animation:rise2 .45s var(--eo) .22s backwards}
+  .js .hf{animation:rise2 .45s var(--eo) .3s backwards}
+  .js .phead>.edge{animation:wvup .8s var(--eo) .05s backwards}
   @keyframes wvup{from{transform:translateY(70%)}}
+  /* press feedback, touch included */
+  .cls:active,.h-c:active{transform:scale(.97)}
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .ln:hover .ic,.cls:hover .pick .ic,.teasers>li:hover .ln .ic{transform:translateX(4px)}
@@ -57,12 +55,15 @@
   }
 }
 
+/* the flowing water: one wide still layer slides left by exactly four tiles, then starts over unseen.
+   It runs only while on screen and the tab is visible (FlowingWater sets .run) */
 @media (prefers-reduced-motion:no-preference){
-  .kzs .kz{animation:kzf 60s linear infinite}
-  @keyframes kzf{to{-webkit-mask-position:-600px 0;mask-position:-600px 0}}
+  .kz::before{animation:kzf 56s linear infinite paused}
+  .kz.run::before{animation-play-state:running}
+  @keyframes kzf{to{transform:translateX(calc(-4*var(--kzt)))}}
 }
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-  .btn:active,.cls:active,.flt button:active{transform:none!important}
+  .btn:active,.flt button:active{transform:none!important}
 }

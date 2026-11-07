@@ -17,7 +17,7 @@
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)}
 .go-t{display:grid;gap:2px;font-size:17px;line-height:1.4}
 .go-t b{font-weight:600}
-.go-t a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-block:-10px;color:var(--ink2);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.24em;transition:color .2s}
+.go-t a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-block:-10px;color:var(--ink2);font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:.24em;transition:color .2s}
 .go-t a:hover{color:var(--blue);text-decoration-color:currentColor}
 .go-t .ic{width:18px;height:18px;color:var(--wave)}
 .on-blue .go-t,.on-blue .go-t a,.on-blue .go-t a:hover{color:#fff}

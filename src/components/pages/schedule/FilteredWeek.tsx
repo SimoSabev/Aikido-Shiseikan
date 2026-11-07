@@ -26,14 +26,18 @@ function countOf(filter: ScheduleFilter): number {
   return schedule.filter((slot) => FILTER_KINDS[filter].includes(kindOf(slot))).length;
 }
 
-/** Classes that the new filter shows and the old one hid rise in, 30ms apart; never under reduced motion. */
-function riseIn(root: HTMLElement, from: ScheduleFilter, to: ScheduleFilter) {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) return;
+/**
+ * Classes that the new filter shows and the old one hid rise in, 30ms apart; never under reduced
+ * motion. Returns the new animations, so a quick next tap can cancel them before starting its own.
+ */
+function riseIn(root: HTMLElement, from: ScheduleFilter, to: ScheduleFilter): Animation[] {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) return [];
   const added = FILTER_KINDS[to].filter((kind) => !FILTER_KINDS[from].includes(kind));
-  if (!added.length) return;
+  if (!added.length) return [];
   const cards = root.querySelectorAll<HTMLElement>(added.map((kind: ClassKind) => `.cls[data-kind="${kind}"]`).join(","));
-  [...cards].forEach((card, i) => {
-    card.parentElement?.animate(RISE, { duration: RISE_MS, delay: i * STEP_MS, easing: EASE_OUT, fill: "backwards" });
+  return [...cards].flatMap((card, i) => {
+    const item = card.parentElement;
+    return item ? [item.animate(RISE, { duration: RISE_MS, delay: i * STEP_MS, easing: EASE_OUT, fill: "backwards" })] : [];
   });
 }
 
@@ -49,9 +53,13 @@ export function FilteredWeek({ locale }: { locale: Locale }) {
   const [hasChosen, setHasChosen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const previous = useRef<ScheduleFilter>("all");
+  const running = useRef<Animation[]>([]);
 
   useEffect(() => {
-    if (root.current && previous.current !== filter) riseIn(root.current, previous.current, filter);
+    if (root.current && previous.current !== filter) {
+      running.current.forEach((animation) => animation.cancel());
+      running.current = riseIn(root.current, previous.current, filter);
+    }
     previous.current = filter;
   }, [filter]);
 

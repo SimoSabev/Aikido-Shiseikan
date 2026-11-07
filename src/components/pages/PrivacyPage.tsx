@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import { PageHead } from "@/components/v25/PageHead";
 import { privacyCopy } from "@/content/free-training";
-import { pageHeads } from "@/content/heads";
 import type { Locale } from "@/lib/site";
 import { dojo } from "@/lib/site";
 
@@ -16,7 +15,7 @@ export function PrivacyPage({ locale }: Props) {
   const c = privacyCopy(locale, dojo);
   return (
     <>
-      <PageHead locale={locale} title={c.title} image={pageHeads.zapis} crumbs={[{ label: c.crumb }]} lead={c.updated} />
+      <PageHead locale={locale} title={c.title} crumbs={[{ label: c.crumb }]} lead={c.updated} />
       <section className="sec bl priv" aria-label={c.title}>
         <div className="ptx">
           {c.sections.map(([h, p]) => (

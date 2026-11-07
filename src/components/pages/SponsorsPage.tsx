@@ -8,7 +8,7 @@ import { Icon } from "../v25/Icon";
 import { PageHead } from "../v25/PageHead";
 
 /**
- * /спонсори: the partners' logos in colour (they are their marks) on tiles of one size, each a link
+ * /спонсори: the partners' logos in colour (they are their marks), all at one height on tiles of one size, each a link
  * to the partner in a new window, then the line about the 2026 summer seminar and its post.
  */
 export function SponsorsPage({ locale }: { locale: Locale }) {
@@ -24,7 +24,7 @@ export function SponsorsPage({ locale }: { locale: Locale }) {
           {partners.map((p) => (
             <li key={p.logo}>
               <a href={p.href} target="_blank" rel="noopener noreferrer sponsored">
-                <Image src={`/media/partners/${p.logo}.png`} alt={`${c.logoOf} ${p.name}`} fill sizes="(max-width: 760px) 40vw, 300px" />
+                <Image src={`/media/partners/${p.logo}.png`} width={p.width} height={p.height} alt={`${c.logoOf} ${p.name}`} sizes="(max-width: 760px) 150px, 270px" />
                 <span className="sr">{c.newWindow}</span>
               </a>
             </li>

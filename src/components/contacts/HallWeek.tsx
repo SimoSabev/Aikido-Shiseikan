@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import type { ClassSlot } from "@/content/schedule";
 import { kindOf, schedule, slotId, slotsForDay, sofiaWeekday, weekdays } from "@/content/schedule";
 import { weekCopy } from "@/content/week";
 import type { Locale } from "@/lib/site";
@@ -16,6 +17,11 @@ const STARTS = [...new Set(schedule.map((slot) => slot.start))].toSorted();
 const CSS_ROWS = 4;
 if (STARTS.length > CSS_ROWS) {
   throw new Error(`HallWeek: ${STARTS.length} start times, but hall.css has rows r1..r${CSS_ROWS} only`);
+}
+/** A day's column ends under its last class (or its rest-day line), so a short day keeps a short plane. */
+function rowSpan(slots: readonly ClassSlot[]): CSSProperties {
+  const lastRow = Math.max(1, ...slots.map((slot) => STARTS.indexOf(slot.start) + 1));
+  return { "--span": lastRow + 1 } as CSSProperties;
 }
 /** The classes in reading order, for the staggered entrance (--ci). */
 const ORDER = weekdays.flatMap((day) => slotsForDay(day).map(slotId));
@@ -39,7 +45,7 @@ export function HallWeek({ locale, labelledBy }: { locale: Locale; labelledBy: s
         const isToday = day === today;
         const classes = ["h-d", slots.length ? "" : "h-off", isToday ? "today" : ""].filter(Boolean).join(" ");
         return (
-          <li key={day} className={classes} data-d={day}>
+          <li key={day} className={classes} data-d={day} style={rowSpan(slots)}>
             <p className="h-dn">
               <span aria-hidden="true">{short[day]}</span>
               <span className="sr">{dayName(locale, day)}</span>

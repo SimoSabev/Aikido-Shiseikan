@@ -11,7 +11,7 @@ import { NewsRows } from "./NewsRows";
 
 type Props = { locale: Locale; posts: readonly Post[] };
 
-/** The latest post on a soft plane straight under the head: the day large on the left, the words from column four. */
+/** The latest post on a soft plane straight under the head: the date and the category as in the rows below, the words from column four. */
 function Featured({ locale, post }: { locale: Locale; post: Post }) {
   const c = newsCopy[locale];
   const date = dateParts(post.published, locale);
@@ -25,15 +25,13 @@ function Featured({ locale, post }: { locale: Locale; post: Post }) {
             <Image src={photo} alt={post.coverAlt ?? ""} width={1200} height={800} sizes="(max-width: 900px) 100vw, 600px" />
           </figure>
         )}
-        <p className="nf-date">
-          <time dateTime={post.published}>
-            <span className="nf-d">{date.day}</span> <span className="nf-my">{date.monthYear}</span>
-          </time>
+        <p className="nr-date nf-date">
+          <time dateTime={post.published}>{date.full}</time>
+          <span className="ncat">{categoryLabel(post, locale)}</span>
         </p>
         <div className="nf-tx">
           <p className="nmeta">
             <span className="nlab">{c.latest}</span>
-            <span className="ncat">{categoryLabel(post, locale)}</span>
           </p>
           <h2 id="h-feat" lang={lang}>
             <Link href={`/post/${post.slug}`} prefetch={false}>
