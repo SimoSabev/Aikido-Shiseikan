@@ -632,6 +632,20 @@
    "verdict": null,
    "remaining": [],
    "rounds": 0
+  },
+  {
+   "num": "25",
+   "slug": "ploskosti-motion",
+   "file": "C:\\Users\\User\\Desktop\\Shiseikan-New\\docs\\concepts-v2\\concepts\\25-ploskosti-motion.html",
+   "name_bg": "Плоскости в движение",
+   "tagline_bg": "Изборът на собственика, по-мек и в движение: синята плоскост завършва с вълна от логото, без кутии, а часът от програмата полита до формуляра.",
+   "fonts": "Montserrat + Fira Sans",
+   "colors": "синьо #00589a, меки оттенъци, хартия #f5f8fa, мастило #0e1c2b",
+   "theme": "mixed",
+   "scores": null,
+   "verdict": null,
+   "remaining": [],
+   "rounds": 0
   }
  ]
 }
