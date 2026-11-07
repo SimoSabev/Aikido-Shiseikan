@@ -1,4 +1,4 @@
-/* v25 page styles: news, category, post, events, seminars, sponsors and not-found pages.
+/* v25 page styles: news, category, post, events, seminars, sponsors and not-found pages, and the social links in the contacts head.
    The list and the reading view themselves are v25/news.css (concept 25 news.css). */
 
 .nl-more{margin-top:var(--s4)}
@@ -34,3 +34,6 @@
   .spl a{padding:var(--s2)}
   .spl img{height:56px}
 }
+
+/* the contacts head: the Facebook group and Instagram side by side under the phone (ContactsPage) */
+.hf .hf-soc{flex-wrap:wrap;column-gap:var(--s3)}

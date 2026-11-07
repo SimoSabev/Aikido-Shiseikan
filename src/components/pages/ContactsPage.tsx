@@ -3,11 +3,15 @@ import { pageHeads } from "@/content/heads";
 import type { Locale } from "@/lib/site";
 import { dojo } from "@/lib/site";
 import { addressLines, HallSection } from "../contacts/HallSection";
+import { SocialLinks } from "../Footer";
 import { Supporters } from "../contacts/Supporters";
 import { Icon } from "../v25/Icon";
 import { PageHead } from "../v25/PageHead";
 
-/** /контакти (concept 25 kontakti.html): the page head with the address and the phone, the hall, the supporters. */
+/**
+ * /контакти (concept 25 kontakti.html): the page head with the address, the phone and the dojo's
+ * Facebook group and Instagram (the Wix site linked both), the hall, the supporters.
+ */
 export function ContactsPage({ locale }: { locale: Locale }) {
   const c = contactsCopy[locale];
   const facts = (
@@ -21,6 +25,9 @@ export function ContactsPage({ locale }: { locale: Locale }) {
         <span>
           <a href={dojo.phoneHref}>{dojo.phone}</a>
         </span>
+      </li>
+      <li className="hf-soc">
+        <SocialLinks locale={locale} />
       </li>
     </>
   );

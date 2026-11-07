@@ -29,6 +29,10 @@ export interface ShellCopy {
   callLong: string;
   members: string;
   privacy: string;
+  /** the visible names of the dojo's profiles in src/lib/site.ts `socialLinks` */
+  social: Record<"Facebook" | "Instagram", string>;
+  /** read after a link that opens a new window */
+  newWindow: string;
   awa: string;
   /** the language switch, read out in the other language */
   langLabel: string;
@@ -63,6 +67,8 @@ const bg: ShellCopy = {
   callLong: "Обадете се:",
   members: "За членовете",
   privacy: "Поверителност",
+  social: { Facebook: "Facebook група", Instagram: "Instagram" },
+  newWindow: " (нов прозорец)",
   awa: "Част от Aikido World Alliance.",
   langLabel: "EN, English version",
 };
@@ -86,7 +92,7 @@ const en: ShellCopy = {
   all: [
     { path: "/", label: "Home" },
     { path: "/програма", label: "Schedule" },
-    { path: "/курс", label: "Beginners course" },
+    { path: "/курс", label: "Beginners’ course" },
     { path: "/free-training", label: "Free class" },
     { path: "/сенсей", label: "Sensei and dojo" },
     { path: "/новини", label: "News and seminars" },
@@ -96,6 +102,8 @@ const en: ShellCopy = {
   callLong: "Call:",
   members: "For members",
   privacy: "Privacy",
+  social: { Facebook: "Facebook group", Instagram: "Instagram" },
+  newWindow: " (opens in a new window)",
   awa: "Part of the Aikido World Alliance.",
   langLabel: "BG, Българска версия",
 };

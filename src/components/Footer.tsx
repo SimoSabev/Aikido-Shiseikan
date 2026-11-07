@@ -2,13 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { shellCopy } from "@/content/navigation";
 import type { Locale } from "@/lib/site";
-import { dojo, localePath } from "@/lib/site";
+import { dojo, localePath, socialLinks } from "@/lib/site";
 import { LangLink } from "./v25/LangLink";
 import { NavLinks } from "./v25/NavLinks";
 
 /**
  * The footer, the same on every page (concept 25 `.foot`): the logo, the address and the two ways
- * to reach the dojo, every page, „За членовете“, privacy and the other language, the AWA line.
+ * to reach the dojo, every page, „За членовете“, privacy, the Facebook group and Instagram, the other
+ * language, the AWA line.
  */
 export function Footer({ locale }: { locale: Locale }) {
   const c = shellCopy[locale];
@@ -35,9 +36,25 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="f-o">
         <Link href={localePath(locale, "/членове")}>{c.members}</Link>
         <Link href={localePath(locale, "/privacy-policy")}>{c.privacy}</Link>
+        <SocialLinks locale={locale} />
         <LangLink locale={locale} />
       </div>
       <p className="f-b">{c.awa}</p>
     </footer>
+  );
+}
+
+/** The dojo's Facebook group and Instagram as plain text links, each opening a new window (footer, /контакти). */
+export function SocialLinks({ locale }: { locale: Locale }) {
+  const c = shellCopy[locale];
+  return (
+    <>
+      {socialLinks.map((s) => (
+        <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">
+          {c.social[s.name]}
+          <span className="sr">{c.newWindow}</span>
+        </a>
+      ))}
+    </>
   );
 }
