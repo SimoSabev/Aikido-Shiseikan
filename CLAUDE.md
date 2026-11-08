@@ -15,7 +15,7 @@ npm run qa                          # every gate: tsc, eslint, build, verify-url
 node scripts/qa.mjs --skip-build --base http://localhost:3101
 node scripts/verify-urls.mjs http://localhost:3101       # must say 97/97 OK
 node .claude/skills/avoid-ai-design/scripts/detect.mjs src   # 0 P0, 0 P1
-node scripts/flows.mjs --base http://localhost:3101       # ?slot= flows, keyboard form, rate limit, phone bar
+node scripts/flows.mjs --base http://localhost:3101       # needs the server started with VERCEL=1 (per-address rate limit); ?slot= flows, keyboard form, rate limit, phone bar
 node scripts/shots.mjs <dir> --base http://localhost:3101 --fold   # screenshots at 1440 and 390
 node scripts/frames.mjs <dir> --base http://localhost:3101        # hero entrance frames for motion review
 python scripts/contact-sheet.py public/media/photos <out_dir>   # photo contact sheets
