@@ -4,6 +4,10 @@
  *
  *   node scripts/flows.mjs [--base http://localhost:3105]
  *
+ * Start the server with VERCEL=1 (e.g. `VERCEL=1 npx next start -p 3105`). The API trusts x-real-ip
+ * only on Vercel (src/lib/lead-guard.ts clientKey); without it every local request shares one key,
+ * so the rate limit answers after five posts and the later checks see ?error=rate instead.
+ *
  * 1. ?slot= from the hero's next-class fact and from the week, at 1440 and 390: the form shows the
  *    chosen class (.chosen) in place of the group select and preselects the class and its group.
  *    ?group= alone preselects the group. Choosing and removing a class swaps the group select and the row.
@@ -46,7 +50,7 @@ async function slotFlow(browser, label, ctxOpts, selector) {
   await ctx.close();
 }
 
-/** A fresh client address per run, so the per-IP limit of an earlier run does not answer first. */
+/** A fresh client address per run (read with VERCEL=1), so the per-IP limit of an earlier run does not answer first. */
 const runIp = `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
 
 async function fillForm(page) {
@@ -209,7 +213,7 @@ try {
   await gpage.waitForFunction(() => document.querySelector('.bk select[name="group"]')?.value === "kids", null, { timeout: 8000 }).catch(() => {});
   check("?group=kids preselects the group", (await gpage.locator('.bk select[name="group"]').inputValue()) === "kids");
 
-  // A chosen class takes the group select's place; Премахни brings it back and focuses the class list.
+  // A chosen class takes the group select's place; Премахнете brings it back and focuses the class list.
   await gpage.locator('.bk select[name="slot"]').selectOption({ index: 2 });
   const swapped = !(await gpage.locator('.bk select[name="group"]').isVisible()) && (await gpage.locator(".bk .chosen").isVisible());
   const kind = await gpage.locator('.bk select[name="group"]').inputValue();
@@ -217,7 +221,7 @@ try {
   const back = (await gpage.locator('.bk select[name="group"]').isVisible()) && !(await gpage.locator(".bk .chosen").isVisible());
   const refocused = await gpage.evaluate(() => document.activeElement?.getAttribute("name"));
   const removeLabel = await gpage.locator(".bk .chosen button").textContent();
-  check("choosing a class hides the group select, Премахни restores it", swapped && back && refocused === "slot" && removeLabel === "Премахни", `group carried "${kind}", focus ${refocused}, button "${removeLabel}"`);
+  check("choosing a class hides the group select, Премахнете restores it", swapped && back && refocused === "slot" && removeLabel === "Премахнете", `group carried "${kind}", focus ${refocused}, button "${removeLabel}"`);
   await gctx.close();
 
   // Keyboard only (its own client address: the real post and the rate-limit burst below count against it).

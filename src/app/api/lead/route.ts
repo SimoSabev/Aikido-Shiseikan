@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { deliverLead, type Lead } from "@/lib/lead-delivery";
 import {
+  clientKey,
   hourlyCapReached,
   isAllowedOrigin,
   isFormType,
@@ -13,7 +14,7 @@ import { localePath, type Locale } from "@/lib/site";
 import { classKinds, slotById } from "@/content/schedule";
 import { OUTCOME_STATUS, outcomeFragment, outcomeQuery, type LeadOutcome } from "@/components/booking/lead-outcome";
 
-const MAX = { name: 80, phone: 30, email: 120 } as const;
+const MAX = { name: 80, phone: 30 } as const;
 const WINDOW_MS = 10 * 60_000;
 const MAX_PER_WINDOW = 5;
 
@@ -34,9 +35,6 @@ function rateLimited(ip: string): boolean {
 /** Trim, cap length and strip control characters (no header/subject injection). */
 const str = (v: FormDataEntryValue | null, max: number) =>
   typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max) : "";
-
-/** No spaces or the characters that could split an address list or a header: , ; < > ( ) " */
-const EMAIL = /^[^\s@,;<>()"]+@[^\s@,;<>()"]+\.[^\s@,;<>()".]{2,}$/;
 
 /** The API's name rule, the same as the form's (checks.ts, booking-copy.ts minLength). */
 const MIN_NAME = 2;
@@ -69,8 +67,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: `Unsupported content type ${mediaType(request) || "(none)"}` }, { status: 415 });
   }
 
-  // On Vercel x-real-ip is set by the platform; fall back to the first forwarded hop.
-  const ip = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const ip = clientKey(request);
   if (rateLimited(ip)) return answer(request, refererLocale(request), "rate", "Too many requests");
 
   const body = await readCappedBody(request);
@@ -92,18 +89,15 @@ export async function POST(request: Request) {
   const lead: Lead = {
     locale,
     firstName: str(form.get("firstName"), MAX.name),
-    lastName: str(form.get("lastName"), MAX.name),
     phone: str(form.get("phone"), MAX.phone),
-    email: str(form.get("email"), MAX.email),
     age: str(form.get("age"), 3),
     slot: slotById(str(form.get("slot"), 12)) ? str(form.get("slot"), 12) : "",
     group: classKinds.find((k) => k === str(form.get("group"), 12)) ?? "",
   };
 
   const phoneOk = /^[+\d][\d\s()-]{5,}$/.test(lead.phone);
-  const emailOk = !lead.email || EMAIL.test(lead.email);
   const ageOk = /^\d{1,2}$/.test(lead.age) && Number(lead.age) >= 3;
-  if (lead.firstName.length < MIN_NAME || !phoneOk || !emailOk || !ageOk) {
+  if (lead.firstName.length < MIN_NAME || !phoneOk || !ageOk) {
     const msg = locale === "bg" ? "Моля, попълнете задължителните полета коректно." : "Please fill in the required fields correctly.";
     return answer(request, locale, "invalid", msg);
   }

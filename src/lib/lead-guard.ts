@@ -72,6 +72,20 @@ export async function readCappedBody(request: Request): Promise<Blob | null> {
   return new Blob(chunks as BlobPart[]);
 }
 
+/** The one key every request shares when the client address cannot be trusted (off Vercel). */
+const LOCAL_KEY = "local";
+
+/**
+ * The key the rate limits count by. On Vercel the platform sets x-real-ip (and x-forwarded-for)
+ * itself, so they name the client. Anywhere else (next start, another host) a client can send
+ * those headers with any value and get a fresh limit per request, so they are ignored and every
+ * request shares one local key: the limits then hold for the whole server, which is stricter.
+ */
+export function clientKey(request: Request): string {
+  if (!process.env.VERCEL) return LOCAL_KEY;
+  return request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? LOCAL_KEY;
+}
+
 const HOUR_MS = 3_600_000;
 const MAX_LEADS_PER_HOUR = 30;
 /** One address may use only a share of the hourly cap, so a few addresses cannot use it all up. */

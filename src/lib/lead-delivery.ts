@@ -5,9 +5,7 @@ import { dojo } from "./site";
 export interface Lead {
   locale: "bg" | "en";
   firstName: string;
-  lastName: string;
   phone: string;
-  email: string;
   age: string;
   /** Preselected class id, e.g. "3-20:00" (day-start), or "". */
   slot: string;
@@ -33,9 +31,8 @@ const DELIVERY_TIMEOUT_MS = 8_000;
 function render(lead: Lead): { subject: string; text: string; html: string } {
   const rows: [string, string][] = [
     ["Заявка", LABEL],
-    ["Име", `${lead.firstName} ${lead.lastName}`.trim()],
+    ["Име", lead.firstName],
     ["Телефон", lead.phone],
-    ...(lead.email ? ([["Имейл", lead.email]] as [string, string][]) : []),
     ...(lead.age ? ([["Възраст", lead.age]] as [string, string][]) : []),
     ...(lead.group ? ([["Група", GROUPS[lead.group] ?? lead.group]] as [string, string][]) : []),
     ...(lead.slot ? ([["Избран час", slotLabel(lead.slot)]] as [string, string][]) : []),
@@ -69,7 +66,6 @@ export async function deliverLead(lead: Lead): Promise<void> {
         // address, so production needs LEAD_FROM_EMAIL on a verified domain (docs/MIGRATION.md).
         from: process.env.LEAD_FROM_EMAIL || "Aikidoshiseikan <onboarding@resend.dev>",
         to: [to],
-        reply_to: lead.email || undefined,
         subject: message.subject,
         text: message.text,
         html: message.html,
