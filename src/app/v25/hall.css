@@ -143,8 +143,10 @@
   .h-p1{grid-column:1/-1;aspect-ratio:4/3}
   .h-p1 img{object-position:46% 78%}
   .h-p2{display:none}
-  .h-now-i{font-size:18px}
-  .h-now{min-height:calc(16px*1.4 + 6px + 18px*1.35)}
+  /* the longest next class ("вторник, 07:00, Възрастни сутрин") wraps at 320 instead of overflowing */
+  .h-now{max-width:100%;min-height:calc(16px*1.4 + 6px + 18px*1.35)}
+  .h-now-i{font-size:18px;white-space:normal;align-items:flex-start}
+  .h-now-i::before{margin-top:calc((18px*1.35 - 12px)/2)}
   .h-cl{grid-template-columns:minmax(0,1fr)}
   .h-adr{font-size:19px}
   .h-cl dd a.h-act{font-size:17px}
