@@ -36,8 +36,10 @@ PAPER = (245, 248, 250)  # --paper #f5f8fa
 WHITE = (255, 255, 255)
 MARGIN, TOP = 72, 84
 QUALITY = 84
-WAVE_H, WAVE_SHIFT = 250, -150  # the paper plane: its height, and how far the crest moves right
-CREST_X, LOGO_H = 1015, 176  # after the shift the crest of --wa stands near x=1015
+WAVE_H, WAVE_SHIFT = 250, -205  # the paper plane: its height, and how far the crest moves right
+CREST_X, LOGO_H = 867 - WAVE_SHIFT, 176  # the crest of --wa (x≈1040 of 1440) after the shift, clear of the photo's action
+TITLE_MAX, TITLE_MIN, TITLE_LINES = 80, 56, 2  # the page name: px at 1200 wide, and at most two lines
+LINE_MAX, LINE_MIN = 40, 32  # the short line under it, never under 32px at 1200 wide
 FONT_URLS = {
     "Montserrat.ttf": "https://github.com/google/fonts/raw/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
     "FiraSans-Regular.ttf": "https://github.com/google/fonts/raw/main/ofl/firasans/FiraSans-Regular.ttf",
@@ -166,12 +168,26 @@ def wrap(draw, text: str, font, width: int) -> list[str]:
     return lines
 
 
-def fit(draw, text: str, make, size: int, width: int, smallest: int):
-    """The largest size up to `size` at which every word fits the width, with the lines at that size."""
-    while size > smallest and any(draw.textlength(w, font=make(size)) > width for w in text.split()):
+def fit(draw, text: str, make, size: int, width: int, smallest: int, max_lines: int = 99):
+    """The largest size up to `size` at which every word fits the width in at most `max_lines` lines."""
+    def fits(n: int) -> bool:
+        font = make(n)
+        return all(draw.textlength(w, font=font) <= width for w in text.split()) and len(wrap(draw, text, font, width)) <= max_lines
+    while size > smallest and not fits(size):
         size -= 2
     font = make(size)
-    return font, wrap(draw, text, font, width)
+    return font, balance(draw, text, font, width)
+
+
+def balance(draw, text: str, font, width: int) -> list[str]:
+    """Like text-wrap: balance: the narrowest measure that keeps the same number of lines, so no line ends as an orphan."""
+    lines = wrap(draw, text, font, width)
+    while len(lines) > 1 and width > 0:
+        narrower = wrap(draw, text, font, width - 8)
+        if len(narrower) > len(lines) or any(draw.textlength(w, font=font) > width - 8 for w in text.split()):
+            break
+        lines, width = narrower, width - 8
+    return lines
 
 
 def text_block(draw, y: int, lines: list[str], font, gap: int, fill=None):
@@ -189,8 +205,8 @@ def text_block(draw, y: int, lines: list[str], font, gap: int, fill=None):
 def compose(frame: Frame, title: str, line: str, display, text):
     img = cover(Image.open(PHOTOS / f"{frame.photo}.webp").convert("RGB"), frame)
     draw = ImageDraw.Draw(img)
-    tfont, tlines = fit(draw, title, display, 80, frame.width, 56)
-    lfont, llines = fit(draw, line, text, 34, frame.width, 28)
+    tfont, tlines = fit(draw, title, display, TITLE_MAX, frame.width, TITLE_MIN, TITLE_LINES)
+    lfont, llines = fit(draw, line, text, LINE_MAX, frame.width, LINE_MIN)
     blocks = [(TOP, tlines, tfont, 12)]
     tb = text_block(draw, *blocks[0])
     blocks.append((tb[3] + 26, llines, lfont, 10))
@@ -206,7 +222,7 @@ def compose(frame: Frame, title: str, line: str, display, text):
     swell = wave_mask(WAVE_B, WAVE_H - 20, WAVE_SHIFT + 60).point(lambda v: round(v * 0.42))
     img = Image.composite(paper, img, swell)
     img = Image.composite(paper, img, wave_mask(WAVE_A, WAVE_H, WAVE_SHIFT))
-    return img, contrast
+    return img, contrast, f"title {tfont.size}px in {len(tlines)} lines, line {lfont.size}px"
 
 
 def place_logo(img: Image.Image, logo: Image.Image) -> Image.Image:
@@ -227,10 +243,10 @@ def main() -> None:
     jobs += [(OUT / f"{name}-en.jpg", frame, *en) for name, frame, _, en in JOBS]
     jobs.append((DEFAULT_OUT, DEFAULT[0], *DEFAULT[1]))
     for path, frame, title, line in jobs:
-        img, contrast = compose(frame, title, line, display, text)
+        img, contrast, sizes = compose(frame, title, line, display, text)
         place_logo(img, logo).save(path, quality=QUALITY, optimize=True, progressive=True)
         kb = path.stat().st_size // 1024
-        print(f"wrote {path.relative_to(ROOT).as_posix()}  {kb} KB, white text at least {contrast:.1f}:1")
+        print(f"wrote {path.relative_to(ROOT).as_posix()}  {kb} KB, white text at least {contrast:.1f}:1, {sizes}")
 
 
 if __name__ == "__main__":
