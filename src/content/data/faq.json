@@ -1,0 +1,54 @@
+{
+  "bg": [
+    {
+      "q": "Трябва ли да съм във форма или гъвкав?",
+      "a": "Не. Не са нужни опит и специална подготовка. Заниманията развиват координация, гъвкавост и издръжливост."
+    },
+    {
+      "q": "Какво да облека на първата тренировка?",
+      "a": "Достатъчен е спортен екип. Кимоно не е нужно за първата тренировка."
+    },
+    {
+      "q": "Наистина ли първата тренировка е безплатна?",
+      "a": "Първата тренировка е безплатна. Елате, вижте залата и решете спокойно. Цените за редовните занимания ви съобщаваме по телефон или при първото посещение."
+    },
+    {
+      "q": "Защо няма състезания?",
+      "a": "Обучението по айкидо не акцентува към боя и състезателния принцип. Бойните знания развиват защитните навици и поведението в житейски ситуации. Подпомагат се лидерските умения, работата в екип и вземането на решения, за които се носи отговорност."
+    },
+    {
+      "q": "Как да се запиша?",
+      "a": "Попълнете формуляра за безплатна тренировка или се обадете на {телефон}. Ще ви се обадим, за да изберем удобен ден."
+    },
+    {
+      "q": "Мога ли първо да се обадя?",
+      "a": "Да. Обадете се на {телефон}. Това е телефонът на главния инструктор Тодор Гетов."
+    }
+  ],
+  "en": [
+    {
+      "q": "Do I need to be fit or flexible?",
+      "a": "No. You don’t need experience or special preparation. Classes develop coordination, flexibility and endurance."
+    },
+    {
+      "q": "What should I wear to the first class?",
+      "a": "Sportswear is enough. You don’t need a keikogi (training uniform) for your first class."
+    },
+    {
+      "q": "Is the first class really free?",
+      "a": "The first class is free. Come, see the dojo and decide in your own time. We tell you the prices of the regular classes by phone or at your first visit."
+    },
+    {
+      "q": "Why are there no competitions?",
+      "a": "Aikido training does not emphasise fighting or competition. What you learn as a martial art builds habits of protecting yourself and shapes how you act in everyday situations. It also develops leadership, teamwork and the ability to make decisions and take responsibility for them."
+    },
+    {
+      "q": "How do I sign up?",
+      "a": "Fill in the free class form or call {телефон}. We’ll call you to find a day that suits you."
+    },
+    {
+      "q": "Can I call first?",
+      "a": "Yes. Call {телефон}. It is the phone of the head instructor, Todor Getov."
+    }
+  ]
+}

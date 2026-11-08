@@ -52,7 +52,7 @@ Check any time: `node scripts/verify-urls.mjs <baseUrl>` — currently **97/97 O
 - Images referenced by posts → `public/media/wix/<wixFileId>.<ext>` (26 files, downscaled).
 - The course post's cover video re-encoded 24 MB → 3.5 MB (`public/media/video/`).
 - Design v25 photographs (webp, page heads darkened black and white) and the logo as served → `public/media/v25/`.
-- Partner logos → `public/media/partners/`. Original logo artwork, wave mark, default share image `og.jpg`, favicons → `public/media/brand/`, `src/app/`.
+- Partner logos → `public/media/partners/partners/<name>/logo.png` (the admin's layout, "Спонсори"). Original logo artwork, wave mark, default share image `og.jpg`, favicons → `public/media/brand/`, `src/app/`.
 - Share images per page, BG and EN → `public/media/og/` (built by `python scripts/make-og.py`, mapped in `src/content/og.ts`).
 - 106 AI-generated images in the Wix library (Social Planner / Google Ads) are **not** used as dojo imagery. One post cover that is AI-generated was kept because it is that post's original cover.
 
@@ -68,7 +68,7 @@ Check any time: `node scripts/verify-urls.mjs <baseUrl>` — currently **97/97 O
 
 ## 6. Go-live checklist
 
-In this order. Each step names who does it; nothing here is done yet. The owner's guide to the admin in Bulgarian is `docs/ADMIN.md` (section 7 has the exact clicks for the GitHub App).
+In this order. Each step names who does it; nothing here is done yet. The owner's guide to the admin in Bulgarian is `docs/ADMIN.md` (section 8 has the exact clicks for the GitHub App).
 
 1. [ ] **Repository and push (owner).** A private GitHub repository on the owner's account with 2FA, e.g. `shiseikan-site`; push `main`. The repo has no remote today; nobody pushes without the owner.
 2. [ ] **Vercel project.** Import that repo (Next.js preset, branch `main`, no domain yet). The Hobby plan is for non-commercial use; consider Pro (it also decides step 6). Turn on email alerts for failed deployments (Vercel → Settings → Notifications → Deployment Failed), so a broken admin publish is noticed.

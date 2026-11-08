@@ -4,19 +4,41 @@
     {
       "name": "shiseikan",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["next", "start", "-p", "3100"],
+      "runtimeArgs": [
+        "next",
+        "start",
+        "-p",
+        "3100"
+      ],
       "port": 3100
+    },
+    {
+      "name": "shiseikan-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "next",
+        "dev",
+        "-H",
+        "127.0.0.1",
+        "-p",
+        "3200"
+      ],
+      "port": 3200
     },
     {
       "name": "concepts-20",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["docs/concepts-20/tools/serve.mjs"],
+      "runtimeArgs": [
+        "docs/concepts-20/tools/serve.mjs"
+      ],
       "port": 4000
     },
     {
       "name": "concepts-v2",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["docs/concepts-v2/tools/serve.mjs"],
+      "runtimeArgs": [
+        "docs/concepts-v2/tools/serve.mjs"
+      ],
       "port": 5000
     }
   ]

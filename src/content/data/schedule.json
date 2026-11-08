@@ -63,5 +63,6 @@
       "group": "mixed",
       "morning": false
     }
-  ]
+  ],
+  "cancellations": []
 }

@@ -29,7 +29,7 @@ export function HallNow({ locale }: { locale: Locale }) {
       <span className="h-now-c">
         {state.items.map(({ slot, isOn }, i) => {
           const kind = kindOf(slot);
-          const text = state.isToday ? `${slot.start} ${kinds[kind]}` : whenLabel(locale, { slot, daysAhead: state.daysAhead });
+          const text = state.isToday ? `${slot.start} ${kinds[kind]}` : whenLabel(locale, { slot, daysAhead: state.daysAhead, date: state.date });
           return (
             <Fragment key={`${slot.day}-${slot.start}`}>
               {i > 0 && <span className="sr">, </span>}

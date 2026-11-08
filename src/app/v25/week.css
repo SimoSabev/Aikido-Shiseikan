@@ -24,6 +24,11 @@
 .pick{display:inline-flex;align-items:center;gap:6px;margin-top:auto;color:var(--blue);font-size:15px;font-weight:600}
 .pick .ic{width:16px;height:16px;transition:transform .45s var(--eo)}
 .nxm{order:-1;padding:2px 8px;border-radius:6px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;line-height:1.4}
+/* a class the admin cancelled for its date this week: no colour, the hour struck through, an outlined mark */
+.cls.off{--kc:var(--line);background:var(--paper)}
+.cls.off .t{color:var(--ink2);text-decoration:line-through;text-decoration-thickness:2px}
+.cls.off .chip{color:var(--ink)}
+.ofm{order:-1;padding:1px 7px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.4}
 .mk{display:inline-block;flex:none;width:14px;height:14px;border-radius:4px;background:var(--kc,var(--k-ad))}
 .wnote{margin-top:var(--s4);color:var(--ink2);font-size:17px}
 
@@ -72,7 +77,7 @@ html:not(.js) .flt{display:none}
   .cls .t{display:flex;align-items:baseline;gap:8px;font-size:22px}
   .cls .te{margin:0;font-size:14px}
   .pick{margin:0 0 0 auto}
-  .nxm{flex-basis:100%;max-width:max-content}
+  .nxm,.ofm{flex-basis:100%;max-width:max-content}
   .groups>li{grid-column:span 6}
   .groups>li:last-child{grid-column:3/span 8}
   .teasers>li{grid-column:span 6}

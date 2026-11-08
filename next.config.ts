@@ -1,13 +1,15 @@
 import type { NextConfig } from "next";
 import { legacyRedirects } from "./src/content/redirects";
+import { assertValidContent } from "./src/content/data-check";
 import { assertValidSchedule } from "./src/content/schedule-check";
 import { IMAGE_WIDTHS } from "./src/lib/image-config";
 
 const isProd = process.env.NODE_ENV === "production";
 
-// A class the site cannot show (edited in the admin) stops the build and the dev server here,
-// with the list of problems, before any page renders.
+// A class, contact, question or sponsor the site cannot show (edited in the admin) stops the
+// build and the dev server here, with the list of problems, before any page renders.
 assertValidSchedule();
+assertValidContent();
 
 /**
  * Static-render friendly CSP (no nonces, so every page stays prerendered). 'unsafe-inline' scripts

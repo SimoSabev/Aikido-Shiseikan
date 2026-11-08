@@ -24,7 +24,7 @@ export function SponsorsPage({ locale }: { locale: Locale }) {
           {partners.map((p) => (
             <li key={p.logo}>
               <a href={p.href} target="_blank" rel="noopener noreferrer sponsored">
-                <Image src={`/media/partners/${p.logo}.png`} width={p.width} height={p.height} alt={`${c.logoOf} ${p.name}`} sizes="(max-width: 760px) 150px, 270px" />
+                <Image src={p.logo} width={p.width} height={p.height} alt={`${c.logoOf} ${p.name}`} sizes="(max-width: 760px) 150px, 270px" />
                 <span className="sr">{c.newWindow}</span>
               </a>
             </li>

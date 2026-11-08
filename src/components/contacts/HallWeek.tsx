@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { ClassSlot } from "@/content/schedule";
-import { kindOf, schedule, slotId, slotsForDay, sofiaWeekday, weekdays } from "@/content/schedule";
+import { cancelledThisWeek, kindOf, schedule, slotId, slotsForDay, sofiaWeekday, weekdays } from "@/content/schedule";
 import { weekCopy } from "@/content/week";
 import type { Locale } from "@/lib/site";
 import { t } from "@/lib/i18n";
@@ -34,6 +34,7 @@ export function HallWeek({ locale, labelledBy }: { locale: Locale; labelledBy: s
   const now = useNowMinute();
   const today = now ? sofiaWeekday(now) : null;
   const ringId = now ? hallState(now)?.ringId : undefined;
+  const off = now ? cancelledThisWeek(now) : null;
   const short = t(locale).daysShort;
   const w = weekCopy[locale];
 
@@ -57,17 +58,19 @@ export function HallWeek({ locale, labelledBy }: { locale: Locale; labelledBy: s
                 {slots.map((slot) => {
                   const id = slotId(slot);
                   const kind = kindOf(slot);
+                  const isOff = off?.has(id) ?? false;
+                  const cls = ["h-c", id === ringId && !isOff ? "nx" : "", isOff ? "off" : ""].filter(Boolean).join(" ");
                   return (
                     <li key={id} style={{ "--r": rowOf(slot) } as CSSProperties}>
                       <Link
-                        className={id === ringId ? "h-c nx" : "h-c"}
+                        className={cls}
                         data-kind={kind}
                         href={slotHref(locale, slot)}
                         style={{ "--ci": ORDER.indexOf(id) } as CSSProperties}
                       >
                         <span className="sr">{`${dayName(locale, day)}, `}</span>
                         <b>{slot.start}</b>
-                        <span className="h-k">{w.kinds[kind]}</span>
+                        <span className="h-k">{isOff ? w.off : w.kinds[kind]}</span>
                       </Link>
                     </li>
                   );

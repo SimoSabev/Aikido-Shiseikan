@@ -18,10 +18,23 @@ export function dayName(locale: Locale, day: Weekday, { mid = false }: { mid?: b
  * "днес, 19:00, Деца", "утре, 07:00, Възрастни сутрин", "сряда, 20:00, Възрастни": when, the hour and
  * the kind. `kindLabel` replaces the kind's usual name (the hero spells out who the mixed class is for).
  */
-export function whenLabel(locale: Locale, { slot, daysAhead }: UpcomingClass, kindLabel?: string): string {
+export function whenLabel(locale: Locale, { slot, daysAhead, date }: UpcomingClass, kindLabel?: string): string {
   const w = weekCopy[locale];
-  const when = daysAhead === 0 ? w.today : daysAhead === 1 ? w.tomorrow : dayName(locale, slot.day, { mid: true });
+  const day = dayName(locale, slot.day, { mid: true });
+  // A week or more ahead (the classes before it are cancelled), the weekday alone would point at the wrong date.
+  const when =
+    daysAhead === 0 ? w.today : daysAhead === 1 ? w.tomorrow : daysAhead >= 7 && date ? `${day}, ${dayMonth(locale, date)}` : day;
   return `${when}, ${slot.start}, ${kindLabel ?? w.kinds[kindOf(slot)]}`;
+}
+
+const DAY_MONTH: Record<Locale, Intl.DateTimeFormat> = {
+  bg: new Intl.DateTimeFormat("bg-BG", { day: "numeric", month: "long", timeZone: "UTC" }),
+  en: new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }),
+};
+
+/** "2027-01-05" as "5 януари" / "5 January". */
+function dayMonth(locale: Locale, date: string): string {
+  return DAY_MONTH[locale].format(new Date(`${date}T00:00:00Z`));
 }
 
 export interface TimeLine {

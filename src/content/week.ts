@@ -9,6 +9,8 @@ export interface WeekCopy {
   today: string;
   tomorrow: string;
   next: string;
+  /** a class cancelled on its date in the coming week (the admin's "Отменени тренировки") */
+  off: string;
   to: string;
   pick: string;
 }
@@ -21,6 +23,7 @@ export const weekCopy: Record<Locale, WeekCopy> = {
     today: "днес",
     tomorrow: "утре",
     next: "Следваща",
+    off: "Отменена",
     to: "до",
     pick: "Изберете",
   },
@@ -30,6 +33,7 @@ export const weekCopy: Record<Locale, WeekCopy> = {
     today: "today",
     tomorrow: "tomorrow",
     next: "Next",
+    off: "Cancelled",
     to: "to",
     pick: "Choose",
   },

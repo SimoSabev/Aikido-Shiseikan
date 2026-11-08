@@ -70,6 +70,8 @@
 .h-c:hover{background:color-mix(in srgb,var(--kc) 17%,#fff)}
 /* the class the live line names wears a thin ink ring */
 .h-c.nx{box-shadow:inset 4px 0 0 var(--kc),inset 0 0 0 1.5px var(--ink)}
+.h-c.off{--kc:var(--line);background:var(--paper)}
+.h-c.off b{color:var(--ink2);text-decoration:line-through;text-decoration-thickness:2px}
 .h-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;margin-top:14px;color:var(--ink2);font-size:16px}
 
 /* the map: a still plate with the pin and the address. Nothing is fetched from anyone until the button is pressed */

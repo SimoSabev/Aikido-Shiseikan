@@ -1,23 +1,24 @@
+import "server-only";
+import { publicImageSize } from "@/lib/image-size";
+import data from "./data/partners.json";
+
 /**
- * The dojo's partners, in the order and with the links of the Wix /спонсори page.
- * Logos live in public/media/partners/<logo>.png at their own sizes.
+ * The dojo's partners, edited in the admin (/keystatic, "Спонсори"), which writes
+ * src/content/data/partners.json; each logo lives at public/media/partners/partners/<file name>/logo.png,
+ * the folder the admin names after the sponsor. The order is the order on the site (first the Wix
+ * /спонсори order). Each logo's size is read from the file at build time;
+ * src/content/data-check.ts fails the build on a missing logo or a bad link.
  */
 export interface Partner {
   name: string;
   href: string;
+  /** "/media/partners/partners/brevco/logo.png" */
   logo: string;
   width: number;
   height: number;
 }
 
-export const partners: readonly Partner[] = [
-  { name: "Top Rent-a-Car", href: "https://toprentacar.bg/", logo: "top-rent-a-car", width: 640, height: 326 },
-  { name: "Бул Имот", href: "https://bulimot.imot.bg/", logo: "bul-imot", width: 640, height: 272 },
-  { name: "Силекс Арт", href: "https://www.silexart.com/", logo: "silex-art", width: 640, height: 430 },
-  { name: "Plasico IT Superstore", href: "https://plasico.bg/", logo: "plasico", width: 640, height: 251 },
-  { name: "Enterpryze Consulting", href: "https://enterpryzeconsulting.com/", logo: "enterpryze-consulting", width: 640, height: 349 },
-  { name: "ПИАР Петров Строй", href: "https://www.facebook.com/prpetrovstroy/", logo: "pr-petrov-stroy", width: 640, height: 348 },
-  { name: "Brevco", href: "https://brevcoservices.com/", logo: "brevco", width: 640, height: 279 },
-  { name: "Fly Ticket", href: "https://www.fly-ticket.com", logo: "fly-ticket", width: 357, height: 234 },
-  { name: "Click & Rent", href: "https://clickandrent.bg/", logo: "click-and-rent", width: 640, height: 342 },
-];
+export const partners: readonly Partner[] = data.partners.flatMap((p) => {
+  const size = p.logo ? publicImageSize(p.logo) : null;
+  return size ? [{ name: p.name.name.trim(), href: p.href.trim(), logo: p.logo, ...size }] : [];
+});

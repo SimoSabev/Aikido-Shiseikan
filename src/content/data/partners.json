@@ -1,0 +1,76 @@
+{
+  "partners": [
+    {
+      "name": {
+        "name": "Top Rent-a-Car",
+        "slug": "top-rent-a-car"
+      },
+      "href": "https://toprentacar.bg/",
+      "logo": "/media/partners/partners/top-rent-a-car/logo.png"
+    },
+    {
+      "name": {
+        "name": "Бул Имот",
+        "slug": "bul-imot"
+      },
+      "href": "https://bulimot.imot.bg/",
+      "logo": "/media/partners/partners/bul-imot/logo.png"
+    },
+    {
+      "name": {
+        "name": "Силекс Арт",
+        "slug": "silex-art"
+      },
+      "href": "https://www.silexart.com/",
+      "logo": "/media/partners/partners/silex-art/logo.png"
+    },
+    {
+      "name": {
+        "name": "Plasico IT Superstore",
+        "slug": "plasico"
+      },
+      "href": "https://plasico.bg/",
+      "logo": "/media/partners/partners/plasico/logo.png"
+    },
+    {
+      "name": {
+        "name": "Enterpryze Consulting",
+        "slug": "enterpryze-consulting"
+      },
+      "href": "https://enterpryzeconsulting.com/",
+      "logo": "/media/partners/partners/enterpryze-consulting/logo.png"
+    },
+    {
+      "name": {
+        "name": "ПИАР Петров Строй",
+        "slug": "pr-petrov-stroy"
+      },
+      "href": "https://www.facebook.com/prpetrovstroy/",
+      "logo": "/media/partners/partners/pr-petrov-stroy/logo.png"
+    },
+    {
+      "name": {
+        "name": "Brevco",
+        "slug": "brevco"
+      },
+      "href": "https://brevcoservices.com/",
+      "logo": "/media/partners/partners/brevco/logo.png"
+    },
+    {
+      "name": {
+        "name": "Fly Ticket",
+        "slug": "fly-ticket"
+      },
+      "href": "https://www.fly-ticket.com",
+      "logo": "/media/partners/partners/fly-ticket/logo.png"
+    },
+    {
+      "name": {
+        "name": "Click & Rent",
+        "slug": "click-and-rent"
+      },
+      "href": "https://clickandrent.bg/",
+      "logo": "/media/partners/partners/click-and-rent/logo.png"
+    }
+  ]
+}

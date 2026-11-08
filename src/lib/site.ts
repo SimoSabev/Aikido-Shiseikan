@@ -1,20 +1,28 @@
+import contacts from "../content/data/contacts.json";
+
 export const SITE_URL = "https://www.aikidoshiseikan.com";
 
 export type Locale = "bg" | "en";
 export const locales: readonly Locale[] = ["bg", "en"];
 
-/** Business facts — single source of truth for UI, footer and JSON-LD. */
+/**
+ * Business facts — single source of truth for UI, footer and JSON-LD. The phone, email, street and
+ * social links come from src/content/data/contacts.json, which the owner edits in the admin
+ * (/keystatic, "Контакти"); src/content/data-check.ts fails the build on a bad value. The values
+ * there are the Wix site's, unchanged; keep them the same as the Google Business Profile.
+ */
 export const dojo = {
   name: "Шисейкан Айкидо Доджо",
   nameEn: "Shiseikan Aikido Dojo",
   legalBrand: "Aikidoshiseikan",
-  phone: "+359 888 005561",
-  phoneHref: "tel:+359888005561",
+  phone: contacts.phone.trim(),
+  /** "+359 888 005561" as "tel:+359888005561" */
+  phoneHref: `tel:${contacts.phone.replace(/[^\d+]/g, "")}`,
   /** Owner-confirmed primary address (2026-10-11). */
-  email: "shiseikan.dojo.varna@gmail.com",
+  email: contacts.email.trim(),
   address: {
-    bg: { street: "ул. „Петко Стайнов“ 3, ССБ „Успех“, ет. 4", city: "Варна" },
-    en: { street: "3 Petko Staynov St., Uspeh Sports Hall, 4th floor", city: "Varna" },
+    bg: { street: contacts.streetBg.trim(), city: "Варна" },
+    en: { street: contacts.streetEn.trim(), city: "Varna" },
     country: "BG",
   },
   headInstructor: {
@@ -33,10 +41,16 @@ export const dojo = {
 } as const;
 
 /** The dojo's social profiles, for the JSON-LD `sameAs` (src/components/JsonLd.tsx). */
-export const socialLinks = [
-  { name: "Facebook", href: "https://www.facebook.com/groups/46210916707/" },
-  { name: "Instagram", href: "https://www.instagram.com/aikidoshiseikan/" },
-] as const;
+export interface SocialLink {
+  name: "Facebook" | "Instagram";
+  href: string;
+}
+
+/** An empty link in the admin hides that profile. */
+export const socialLinks: readonly SocialLink[] = ([
+  { name: "Facebook", href: contacts.facebook.trim() },
+  { name: "Instagram", href: contacts.instagram.trim() },
+] as const satisfies readonly SocialLink[]).filter((link) => link.href);
 
 export function localePath(locale: Locale, path: string): string {
   const clean = path === "/" ? "" : path;

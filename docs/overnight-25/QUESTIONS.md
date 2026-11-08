@@ -24,7 +24,7 @@ Each item says what the site shows meanwhile (the safest default) and what your 
 
 ## Go-live steps only you can do
 11. **Lead delivery.** The form sends a real request, but nothing arrives until Resend is set up (or a webhook). Steps are in `docs/MIGRATION.md`.
-12. **Admin panel for news.** It works on this computer now. To publish from the live site: GitHub account with 2FA, a private repo, push the code, import it in Vercel, create the Keystatic GitHub App, add 6 environment variables, redeploy. Every step is in `docs/ADMIN.md` (section 7, for the developer) and `docs/MIGRATION.md` (go-live checklist).
+12. **Admin panel for news.** It works on this computer now. To publish from the live site: GitHub account with 2FA, a private repo, push the code, import it in Vercel, create the Keystatic GitHub App, add 6 environment variables, redeploy. Every step is in `docs/ADMIN.md` (section 8, for the developer) and `docs/MIGRATION.md` (go-live checklist).
 13. **Vercel plan.** The free Hobby plan is for non-commercial use, and the firewall rule that protects the form may need a paid plan. Which plan?
 14. **Domain.** Where is aikidoshiseikan.com registered, and who runs its DNS (Wix?). This decides how the switch is done.
 
