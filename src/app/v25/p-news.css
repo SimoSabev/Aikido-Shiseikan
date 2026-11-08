@@ -11,8 +11,10 @@
 .ways a{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:72px;padding-block:18px;font-family:var(--fd);font-size:21px;font-weight:700;line-height:1.3;text-decoration:none;transition:color .2s}
 .ways a:hover{color:var(--blue)}
 .ways .ic{color:var(--blue);transition:transform .45s var(--eo)}
-.nfw{row-gap:var(--s5)}
-.nfw>.ways{grid-column:c-start/span 7}
+.nfw{row-gap:var(--s5);align-items:start}
+/* the 404: the ways on at the left, the sign-up with the phone at the right, both under a hairline */
+.nfw>.ways{grid-column:c-start/span 6}
+.nfw>.go{grid-column:span 5/c-end;flex-direction:column;align-items:flex-start;padding-top:var(--s3);border-top:1px solid var(--line)}
 
 /* partners: the logos on white tiles of one size under a hairline frame */
 .spl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
@@ -26,7 +28,7 @@
   .ways a:hover .ic{transform:translateX(4px)}
 }
 @media (max-width:900px){
-  .nfw>.ways,.spn-tx{grid-column:c-start/c-end}
+  .nfw>.ways,.nfw>.go,.spn-tx{grid-column:c-start/c-end}
 }
 @media (max-width:760px){
   .ways a{min-height:64px;font-size:19px}
