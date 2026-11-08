@@ -45,8 +45,9 @@
 .f-c p+p{margin-top:8px}
 .f-c a{display:inline-flex;align-items:center;min-height:44px;margin-block:-8px;color:var(--blue);font-weight:600;text-decoration:none}
 .f-h{margin-bottom:8px;font-size:17px;font-weight:600}
-.f-n{grid-column:span 4;display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:var(--g);align-content:start}
-.f-o{grid-column:span 2/c-end;display:grid;align-content:start;justify-items:start}
+/* the links stand in three even columns of four: the pages (with „За членовете“) in two, the rest in one */
+.f-n{grid-column:span 4;display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:var(--g);align-content:start;justify-items:start}
+.f-o{grid-column:span 2/c-end;display:grid;grid-template-rows:repeat(4,auto);align-content:start;justify-items:start}
 .f-n a,.f-o a,.f-o .lnb{display:flex;align-items:center;min-width:44px;min-height:44px;color:var(--ink);font-size:16px;font-weight:400;text-decoration:none}
 .f-n a[aria-current]{color:var(--blue);font-weight:600}
 .f-c a:hover,.f-n a:hover,.f-o a:hover,.f-o .lnb:hover{text-decoration:underline}
@@ -60,11 +61,16 @@
   .menu-btn{display:inline-flex}
   html:not(.js) .top-r .btn{display:inline-flex}
 }
+/* a narrower desktop: the logo above, the three link columns wide enough for one line each */
+@media (min-width:901px) and (max-width:1219px){
+  .f-logo{grid-column:c-start/c-end}
+  .f-c{grid-column:c-start/span 4}.f-n{grid-column:span 6}
+}
 /* without JavaScript there is no menu to open: the footer carries every link */
 html:not(.js) .menu-btn{display:none}
 @media (max-width:900px){
   .f-logo{grid-column:c-start/c-end}
-  .f-c{grid-column:c-start/span 6}.f-n{grid-column:span 6/c-end}.f-o{grid-column:c-start/c-end;grid-template-columns:repeat(3,max-content);column-gap:var(--s4)}
+  .f-c{grid-column:c-start/span 6}.f-n{grid-column:span 6/c-end}.f-o{grid-column:c-start/c-end;grid-template-rows:none;grid-template-columns:repeat(4,max-content);column-gap:var(--s4)}
 }
 @media (max-width:760px){
   .brand img{height:52px}
@@ -72,7 +78,10 @@ html:not(.js) .menu-btn{display:none}
   .top-r .btn{display:none}
   html:not(.js) .top-r .btn{display:none}
   .f-c,.f-n{grid-column:c-start/c-end}
-  .f-o{display:flex;flex-wrap:wrap;column-gap:var(--s4)}
+  /* phones: the rest stands in the same two columns as the pages; a wrapped link keeps its lines together */
+  .f-n,.f-o{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g)}
+  .f-o{grid-template-rows:none}
+  .f-n a,.f-o a,.f-o .lnb{padding-block:6px;line-height:1.3}
   /* the bottom bar on a phone: the button, the phone beside it; a hairline, no shadow, sets it off the page */
   .mbar{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:6px;padding:4px;border:1px solid var(--line);border-radius:20px;background:#fff;visibility:hidden;transform:translateY(140%);transition:transform .35s var(--eo),visibility 0s .35s;view-transition-name:mbar}
   .mbar.show{visibility:visible;transform:none;transition:transform .35s var(--eo)}

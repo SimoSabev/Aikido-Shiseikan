@@ -8,13 +8,14 @@ import { NavLinks } from "./v25/NavLinks";
 
 /**
  * The footer, the same on every page (concept 25 `.foot`): the logo, the address and the two ways
- * to reach the dojo, every page, „За членовете“, privacy, the Facebook group and Instagram, the other
- * language, the AWA line.
+ * to reach the dojo, every page with „За членовете“ (two columns of four), then privacy, the Facebook
+ * group, Instagram and the other language (a third column of four), the AWA line.
  */
 export function Footer({ locale }: { locale: Locale }) {
   const c = shellCopy[locale];
   const name = locale === "bg" ? dojo.name : dojo.nameEn;
   const addr = dojo.address[locale];
+  const pages = [...c.all, { path: "/членове", label: c.members }];
 
   return (
     <footer className="foot bl">
@@ -31,10 +32,9 @@ export function Footer({ locale }: { locale: Locale }) {
         </p>
       </div>
       <nav className="f-n" aria-label={c.pagesLabel}>
-        <NavLinks locale={locale} items={c.all} />
+        <NavLinks locale={locale} items={pages} />
       </nav>
       <div className="f-o">
-        <Link href={localePath(locale, "/членове")}>{c.members}</Link>
         <Link href={localePath(locale, "/privacy-policy")}>{c.privacy}</Link>
         <SocialLinks locale={locale} />
         <LangLink locale={locale} />
