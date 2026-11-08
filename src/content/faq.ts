@@ -10,22 +10,23 @@ export interface FaqItem {
 /**
  * Questions and answers for visitors. Every answer is a line marked `confirmed`
  * in dojo/faq.md (sections 1.3, 3.1, 4.4, 4.6, 5.2 and the phone contact in
- * dojo/people.md), kept at its own strength. Shared by the home page and /free-training,
- * where the same answers also feed the FAQPage JSON-LD (src/components/JsonLd.tsx).
+ * dojo/people.md), kept at its own strength. Read on /free-training, where the same answers
+ * also feed the FAQPage JSON-LD (src/components/JsonLd.tsx). The fitness question comes first:
+ * the page opens the first item by default, and it is the beginner's first worry.
  * OWNER-CONFIRM: the clothes answer is migration-team copy (Q7); the booking
  * answer promises a call back (Q1, Q34).
  */
 export const faq: Record<Locale, readonly FaqItem[]> = {
   bg: [
     {
-      id: "clothes",
-      q: "Какво да облека на първата тренировка?",
-      a: "Достатъчен е спортен екип. Кимоно не е нужно за първата тренировка.",
-    },
-    {
       id: "fitness",
       q: "Трябва ли да съм във форма или гъвкав?",
       a: "Не. Не са нужни опит и специална подготовка. Заниманията развиват координация, гъвкавост и издръжливост.",
+    },
+    {
+      id: "clothes",
+      q: "Какво да облека на първата тренировка?",
+      a: "Достатъчен е спортен екип. Кимоно не е нужно за първата тренировка.",
     },
     {
       id: "free",
@@ -51,14 +52,14 @@ export const faq: Record<Locale, readonly FaqItem[]> = {
   ],
   en: [
     {
-      id: "clothes",
-      q: "What should I wear to the first class?",
-      a: "Sportswear is enough. You don’t need a keikogi (training uniform) for your first class.",
-    },
-    {
       id: "fitness",
       q: "Do I need to be fit or flexible?",
       a: "No. You don’t need experience or special preparation. Classes develop coordination, flexibility and endurance.",
+    },
+    {
+      id: "clothes",
+      q: "What should I wear to the first class?",
+      a: "Sportswear is enough. You don’t need a keikogi (training uniform) for your first class.",
     },
     {
       id: "free",

@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { BookingForm } from "@/components/booking/BookingForm";
+import { addressLines } from "@/components/contacts/HallSection";
 import { Icon } from "@/components/v25/Icon";
 import { PageHead } from "@/components/v25/PageHead";
 import { faq } from "@/content/faq";
@@ -10,14 +12,18 @@ import { dojo } from "@/lib/site";
 
 type Props = { locale: Locale };
 
+/** the address sits a step below the instructor line (spacing only; the aside styles live in booking.css) */
+const ADDRESS_GAP: CSSProperties = { marginTop: "var(--s2)" };
+
 /**
  * Безплатна тренировка (concept 25 zapis.html): the head on the hall photograph with the phone
- * and the kit, then the form on the soft blue with the call and the four steps beside it, then
+ * and the kit, then the form on the soft blue with the call, the address and the four steps beside it, then
  * the questions (the same ones the FAQPage JSON-LD carries).
  */
 export function FreeTrainingPage({ locale }: Props) {
   const c = freeTrainingCopy[locale];
   const landing = landingCopy[locale];
+  const [street, rest] = addressLines(locale);
   const facts = (
     <>
       <li>
@@ -47,6 +53,11 @@ export function FreeTrainingPage({ locale }: Props) {
             {dojo.phone}
           </a>
           <p>{c.asideWho(dojo.headInstructor[locale])}</p>
+          <p style={ADDRESS_GAP}>
+            {street}
+            <br />
+            {rest}
+          </p>
           <h2 className="mini-h">{c.stepsTitle}</h2>
           <ol className="mini">
             {landing.steps.map((s) => (

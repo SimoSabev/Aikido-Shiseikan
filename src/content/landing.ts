@@ -82,7 +82,7 @@ const bg: LandingCopy = {
     link: "Цялата програма",
   },
   groupsTitle: "За деца и за възрастни",
-  groupsLink: "Виж програмата",
+  groupsLink: "Вижте програмата",
   groups: [
     {
       kind: "kids",

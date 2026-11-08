@@ -19,7 +19,7 @@ interface BookingCopy {
   chosen: string;
   clear: string;
   sending: string;
-  /** the honeypot's label: hidden from people, read by bots, so it stays English in both languages */
+  /** the honeypot's label: hidden from people (aria-hidden, off screen), read by bots; in the page's language */
   honeypot: string;
   // OWNER-CONFIRM (Q34): who calls back and how soon is not confirmed, so no person and no deadline are promised.
   /** the visitor's number when the page knows it; after a no-JS post it does not */
@@ -66,9 +66,9 @@ const bg: BookingCopy = {
   slotLabel: "Час",
   noPreference: "Без предпочитание",
   chosen: "Избран час:",
-  clear: "Премахни",
+  clear: "Премахнете",
   sending: "Изпращане…",
-  honeypot: "Leave this field empty",
+  honeypot: "Оставете това поле празно",
   okTitle: (phone) => (phone ? `Благодарим! Ще ви се обадим на ${phone}.` : "Благодарим! Ще ви се обадим."),
   okText: "Ще се видим на татамито!",
   okCall: "Ако предпочитате, обадете се вие:",
