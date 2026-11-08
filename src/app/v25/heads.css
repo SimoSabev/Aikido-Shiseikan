@@ -47,7 +47,8 @@
 .crumb li+li::before{content:"";flex:none;width:7px;height:7px;margin:0 14px 0 8px;border-top:1.5px solid var(--sky);border-right:1.5px solid var(--sky);transform:rotate(45deg)}
 .crumb a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:rgb(255 255 255/.5);text-underline-offset:.24em;transition:text-decoration-color .2s}
 .crumb a:hover{text-decoration-color:#fff}
-.phead h1{margin-top:var(--s1);font-size:clamp(40px,2.4vw + 22px,60px);line-height:1.06;overflow-wrap:anywhere}
+/* a clear step between the path home and the title */
+.phead h1{margin-top:var(--s3);font-size:clamp(40px,2.4vw + 22px,60px);line-height:1.06;overflow-wrap:anywhere}
 /* a long word under wider text spacing (WCAG 1.4.12) wraps inside the column instead of running past it */
 .hw{display:inline-block;max-width:100%;margin:-.06em 0 -.16em;padding:.06em 0 .16em;overflow:clip;vertical-align:top}
 .hw>span{display:inline-block;max-width:100%}
@@ -98,7 +99,7 @@
   .phead.sm{min-height:280px}
   .ph-bg img{object-position:var(--posm,var(--pos,50% 50%))}
   .crumb ol{font-size:15px}
-  .phead h1{margin-top:4px;font-size:36px;line-height:1.08}
+  .phead h1{margin-top:var(--s2);font-size:36px;line-height:1.08}
   .phead .lead{margin-top:var(--s2)}
   .hf{gap:8px var(--s3);margin-top:var(--s3);padding-top:var(--s2);font-size:16px}
   .band{padding-block:var(--s6) calc(var(--s6) + var(--wh))}
