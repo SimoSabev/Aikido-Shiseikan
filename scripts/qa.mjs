@@ -124,7 +124,9 @@ async function notFoundChecks(page) {
 }
 
 async function browserChecks(pw) {
-  const browser = await pw.chromium.launch({ channel: "chrome", headless: true });
+  // QA_BROWSER_PATH names another Chromium build (Brave, Edge) on a machine without Chrome.
+  const which = process.env.QA_BROWSER_PATH ? { executablePath: process.env.QA_BROWSER_PATH } : { channel: "chrome" };
+  const browser = await pw.chromium.launch({ ...which, headless: true });
   try {
     const overflow = [];
     const consoleErrors = [];

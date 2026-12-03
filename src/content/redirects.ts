@@ -49,4 +49,10 @@ export const legacyRedirects: readonly LegacyRedirect[] = [
   { from: "/en/thank-you-page", to: "/en", reason: "Wix form thank-you page (now inline confirmation)" },
   { from: "/search-results", to: "/новини", reason: "Wix site search results page" },
   { from: "/en/search-results", to: "/en/новини", reason: "Wix site search results page" },
+
+  // Wix's sitemap files (its robots.txt named two; search consoles may still hold them) and its blog feed.
+  ...["/pages-sitemap.xml", "/blog-posts-sitemap.xml", "/blog-categories-sitemap.xml", "/en_en-sitemap.xml", "/en_en-pages-sitemap.xml"].map(
+    (from) => ({ from, to: "/sitemap.xml", reason: "Wix sitemap file; one sitemap now" }),
+  ),
+  { from: "/blog-feed.xml", to: "/новини", reason: "Wix blog RSS feed (none on the new site)" },
 ];

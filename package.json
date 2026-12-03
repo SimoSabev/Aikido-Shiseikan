@@ -10,10 +10,10 @@
     "qa": "node scripts/qa.mjs"
   },
   "dependencies": {
-    "@keystatic/core": "0.6.9",
+    "@keystatic/core": "0.6.10",
     "@keystatic/next": "5.0.5",
     "marked": "^16.4.2",
-    "next": "16.4.3",
+    "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "yaml": "^2.9.1"
@@ -23,7 +23,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.4.6",
     "playwright-core": "^1.64.0",
     "typescript": "^5"
   }
